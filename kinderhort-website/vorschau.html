@@ -2980,6 +2980,15 @@ a.ph-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 .lb-btn { z-index: 3; }
 @media (max-width: 700px) { .lightbox figcaption span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
 
+/* ===== Termine: Pünktchen beim Merken, Datum klappt herunter (30.11.2026) ===== */
+.event .save { position: relative; overflow: visible; }
+.merk-funke { position: absolute; z-index: 2; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; pointer-events: none; }
+@keyframes datum-flip { 0% { transform: perspective(300px) rotateX(-90deg); opacity: 0; } 60% { transform: perspective(300px) rotateX(12deg); opacity: 1; } 100% { transform: perspective(300px) rotateX(0); } }
+.js .event.reveal.visible .date { transform-origin: 50% 0; animation: datum-flip .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 120ms + 100ms); }
+@media (prefers-reduced-motion: reduce) { .js .event.reveal.visible .date { animation: none; } }
+html.calm .js .event.reveal.visible .date, html.calm.js .event.reveal.visible .date { animation: none; }
+.event .save > .merk-funke { display: block; transition: none; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -5230,6 +5239,17 @@ window.KITA = {
       if (on) list.push(key); else list.splice(list.indexOf(key), 1);
       setSaved(list);
       paint(on);   /* sofort umschalten, erst danach die Flug-Animation */
+      /* kleine Pünktchen springen aus dem Knopf (nur beim Merken) */
+      if (on && !reduced && btn.animate) {
+        var farben = ["#C9A49E", "#2D6A6A", "#D4B5B0", "#1E3B44"];
+        for (var fi = 0; fi < 10; fi++) {
+          var fu = document.createElement("span"); fu.className = "merk-funke"; fu.setAttribute("aria-hidden", "true");
+          fu.style.background = farben[fi % 4]; btn.appendChild(fu);
+          var w = fi / 10 * Math.PI * 2 + Math.random() * .4, r = 30 + Math.random() * 14;
+          fu.animate([{ opacity: 1, translate: "0 0", scale: 1 }, { opacity: 0, translate: (Math.cos(w) * r * 1.5) + "px " + (Math.sin(w) * r) + "px", scale: .4 }], { duration: 550, easing: EASE_OUT, fill: "forwards" })
+            .onfinish = (function (x) { return function () { x.remove(); }; })(fu);
+        }
+      }
       var t = calTarget(), date = $(".date", li);
       if (on && t && !reduced && date.animate) {
         var a = date.getBoundingClientRect(), b = t.getBoundingClientRect();

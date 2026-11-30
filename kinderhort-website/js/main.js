@@ -875,6 +875,17 @@
       if (on) list.push(key); else list.splice(list.indexOf(key), 1);
       setSaved(list);
       paint(on);   /* sofort umschalten, erst danach die Flug-Animation */
+      /* kleine Pünktchen springen aus dem Knopf (nur beim Merken) */
+      if (on && !reduced && btn.animate) {
+        var farben = ["#C9A49E", "#2D6A6A", "#D4B5B0", "#1E3B44"];
+        for (var fi = 0; fi < 10; fi++) {
+          var fu = document.createElement("span"); fu.className = "merk-funke"; fu.setAttribute("aria-hidden", "true");
+          fu.style.background = farben[fi % 4]; btn.appendChild(fu);
+          var w = fi / 10 * Math.PI * 2 + Math.random() * .4, r = 30 + Math.random() * 14;
+          fu.animate([{ opacity: 1, translate: "0 0", scale: 1 }, { opacity: 0, translate: (Math.cos(w) * r * 1.5) + "px " + (Math.sin(w) * r) + "px", scale: .4 }], { duration: 550, easing: EASE_OUT, fill: "forwards" })
+            .onfinish = (function (x) { return function () { x.remove(); }; })(fu);
+        }
+      }
       var t = calTarget(), date = $(".date", li);
       if (on && t && !reduced && date.animate) {
         var a = date.getBoundingClientRect(), b = t.getBoundingClientRect();
