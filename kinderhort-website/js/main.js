@@ -1463,69 +1463,101 @@
     });
   })();
 
-  /* ---------- Tagesablauf als A4-Blatt drucken (Entwurf C: Salbei-Rahmen) ---------- */
+  /* ---------- Druckblätter im Salbei-Stil (Tagesablauf, Ferienplan, Neu bei uns, Telefonliste) ---------- */
   (function () {
-    var sec = $("#tagesablauf"); if (!sec || !$(".timeline", sec)) return;
-    var kopf = $(".section-head", sec);
-    var knopf = document.createElement("button");
-    knopf.type = "button"; knopf.className = "tb-knopf no-print";
-    knopf.innerHTML = svg('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>', 18) + "<span>Als Blatt drucken</span>";
-    kopf.appendChild(knopf);
-    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    var DRUCK = '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>';
+    function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
     function wimpel() {
       var F = ["#A8C5C0", "#D4B5B0", "#1E3B44"], n = 11, st = 300 / n, out = "";
       for (var i = 0; i < n; i++) { var x0 = i * st + 3, x1 = x0 + st - 6, xm = (x0 + x1) / 2, y = function (x) { return 3 + 32 * (x / 300) * (1 - x / 300); };
         out += '<path d="M' + x0.toFixed(1) + " " + y(x0).toFixed(1) + " L" + x1.toFixed(1) + " " + y(x1).toFixed(1) + " L" + xm.toFixed(1) + " " + ((y(x0) + y(x1)) / 2 + 20).toFixed(1) + 'Z" fill="' + F[i % 3] + '"/>'; }
       return '<svg class="tb-wimpel" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width=".8"/>' + out + "</svg>";
     }
-    function bauen() {
-      var titel = ($(".page-hero h1") || {}).textContent || "", gruppe = ($(".page-hero .eyebrow") || {}).textContent || "";
-      var zeilen = "";
-      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
-        if (el.classList.contains("timeline-sub")) { zeilen += '<li class="tb-zw">' + esc(el.textContent) + "</li>"; return; }
-        $$("li", el).forEach(function (li) {
-          var t = ($("time", li) || {}).textContent || "", b = ($(".tl-body", li) || {}).textContent || "";
-          zeilen += "<li><time>" + esc(t.replace(/\s*Uhr$/, "")) + "</time><span>" + esc(b) + "</span></li>";
-        });
-      });
+    /* baut ein A4-Blatt, verkleinert die Schrift nur so weit wie nötig und druckt es */
+    function drucken(ueber, titel, inhalt) {
+      var alt = $(".tagesblatt"); if (alt) alt.remove();
       var bl = document.createElement("div"); bl.className = "tagesblatt"; bl.setAttribute("aria-hidden", "true");
-      bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + esc(titel) + (gruppe ? " · " + esc(gruppe) : "") + '</p><h2 class="tb-titel">So sieht unser <mark>Tag</mark> aus</h2><ul class="tb-liste">' + zeilen + '</ul>' +
+      bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + ueber + '</p><h2 class="tb-titel">' + titel + '</h2><div class="tb-inhalt">' + inhalt + '</div>' +
         '<div class="tb-fuss"><span>kinderhort-grombuehl.de</span><span>Lindleinstraße 20 · 97080 Würzburg</span><span>0931 2789892 0</span></div></div>';
       document.body.appendChild(bl);
-      /* passt alles auf eine Seite? sonst Schrift schrittweise etwas kleiner */
-      var innen = $(".tb-innen", bl), gr = 10.5;
+      var innen = $(".tb-innen", bl), ih = $(".tb-inhalt", bl), fu = $(".tb-fuss", bl), gr = 10.5;
+      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ih.offsetTop + ih.offsetHeight) < 40; };
       bl.classList.add("messen");
-      var ul = $(".tb-liste", bl), fu = $(".tb-fuss", bl);
-      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ul.offsetTop + ul.offsetHeight) < 40; };
       while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
       bl.classList.remove("messen");
-      return bl;
-    }
-    knopf.addEventListener("click", function () {
-      var alt = $(".tagesblatt"); if (alt) alt.remove();
-      bauen(); document.body.classList.add("print-tagesblatt");
+      document.body.classList.add("print-tagesblatt");
       var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
       addEventListener("afterprint", weg);
       window.print();
       setTimeout(weg, 1000);
+    }
+    function knopf(text, ort, nachher) {
+      var k = document.createElement("button"); k.type = "button"; k.className = "tb-knopf no-print";
+      k.innerHTML = svg(DRUCK, 18) + "<span>" + text + "</span>";
+      if (nachher) ort.parentNode.insertBefore(k, ort.nextSibling); else ort.appendChild(k);
+      return k;
+    }
+
+    /* Tagesablauf (Krippe, Kindergarten, Hort) */
+    var sec = $("#tagesablauf");
+    if (sec && $(".timeline", sec)) knopf("Als Blatt drucken", $(".section-head", sec)).addEventListener("click", function () {
+      var titel = txt($(".page-hero h1")), gruppe = txt($(".page-hero .eyebrow")), z = "";
+      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
+        if (el.classList.contains("timeline-sub")) { z += '<li class="tb-zw">' + esc(txt(el)) + "</li>"; return; }
+        $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li))) + "</span></li>"; });
+      });
+      drucken(esc(titel) + (gruppe ? " · " + esc(gruppe) : ""), "So sieht unser <mark>Tag</mark> aus", '<ul class="tb-liste">' + z + "</ul>");
+    });
+
+    /* Ferienplan (Aktuelles) */
+    $$(".js-print-plan").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var fp = $("#ferienplan"); if (!fp) return;
+        var z = "", summe = 0;
+        $$("table.plan tbody tr", fp).forEach(function (tr) {
+          var c = tr.children; if (c.length < 6) return;
+          var name = txt(c[0]).replace(/\s*(in \d+ Tagen?|morgen|heute|jetzt)$/i, "");
+          var von = txt(c[2]).replace(/\s*\(.*\)/, ""), bis = txt(c[3]).replace(/\s*\(.*\)/, ""), t = parseInt(txt(c[5]), 10) || 0;
+          summe += t;
+          var zeit = von === bis ? von : von.slice(0, 6) + " – " + bis;
+          z += '<li><span class="fp-name">' + esc(name) + "</span><time>" + esc(zeit) + '</time><span class="fp-wieder">wieder offen ab ' + esc(txt(c[4]).slice(0, 6)) + '</span><span class="fp-tage">' + t + (t === 1 ? " Tag" : " Tage") + "</span></li>";
+        });
+        var jahr = (txt($(".section-head h2", fp)).match(/\d{4}\/\d{2,4}/) || [""])[0].replace(/\/(\d\d)(\d\d)$/, "/$2");
+        var stand = txt($(".stand-chip", fp));
+        drucken("Krippe · Kindergarten · Kinderhort", "Unsere <mark>Schließtage</mark> " + esc(jahr),
+          '<p class="fp-intro">In allen Abteilungen des Hauses haben wir an denselben Tagen geschlossen.</p><ul class="fp-liste">' + z + '</ul><p class="fp-summe">Zusammen <b>' + summe + " Schließtage</b>" + (stand ? " · " + esc(stand) : "") + "</p>" +
+          '<p class="fp-tipp">Tipp: Die Schließtage gibt es auch kostenlos für den Handy-Kalender, unter kinderhort-grombuehl.de/downloads</p>');
+      });
+    });
+
+    /* Neu bei uns */
+    $$(".js-druck-blatt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var drei = $$(".nb-karte").map(function (k) {
+          return "<section><h3>" + esc(txt($("h3", k))) + "</h3><ul>" + $$("li", k).map(function (li) { return "<li>" + esc(txt(li)) + "</li>"; }).join("") + "</ul></section>";
+        }).join("");
+        var alle = $$(".nb-alle a").map(function (a) { var bb = $("b", a), rest = txt(a).replace(txt(bb), "").trim(); return "<div><b>" + esc(txt(bb)) + "</b><span>" + esc(rest) + "</span></div>"; }).join("");
+        drucken("Für Familien, die neu bei uns sind", "Schön, dass Sie <mark>da</mark> sind",
+          '<p class="fp-intro">Was in den ersten Wochen wichtig ist, je nach Bereich.</p><div class="db-drei">' + drei + '</div><h3 class="db-zw">Für alle Bereiche</h3><div class="db-alle">' + alle + "</div>" +
+          '<div class="db-qr"><img src="img/qr-neu-bei-uns.svg" alt="" width="100" height="100"><p><b>Alles online:</b><br>kinderhort-grombuehl.de/neu-bei-uns.html<br>E-Mail: kinderhort.grombuehl@t-online.de</p></div>');
+      });
+    });
+
+    /* Telefonliste (Kontakt) */
+    var karten = $$(".phone-card");
+    if (karten.length) knopf("Telefonliste drucken", karten[karten.length - 1], true).addEventListener("click", function () {
+      var mail = ($('a[href^="mailto:"]') || {}).getAttribute ? $('a[href^="mailto:"]').getAttribute("href").replace(/^mailto:/, "").split("?")[0] : "";
+      var drei = karten.map(function (k) {
+        return "<section><h3>" + esc(txt($("h3", k))) + "</h3>" + $$(".phone-list li", k).map(function (li) {
+          var a = $('a[href^="tel:"]', li); if (!a) return ""; return '<div class="db-z"><span>' + esc(txt(li).replace(txt(a), "").trim()) + "</span><b>" + esc(txt(a)) + "</b></div>";
+        }).join("") + "</section>";
+      }).join("");
+      drucken("Zum Aufhängen", "So erreichen Sie <mark>uns</mark>",
+        '<div class="db-zentrale"><span>Zentrale</span><b>0931 2789892 0</b><span>' + esc(mail) + '</span></div><div class="db-krank"><b>Kind krank?</b> Bitte bei der Gruppe anrufen oder eine E-Mail schreiben.</div>' +
+        '<div class="db-gruppen">' + drei + '</div><div class="db-notiz"><span>Name Ihres Kindes und Gruppe:</span><i></i><i></i></div>');
     });
   })();
-
-  /* ---------- Ferienplan drucken ---------- */
-  /* „Neu bei uns“ als Blatt drucken */
-  $$(".js-druck-blatt").forEach(function (b) {
-    b.addEventListener("click", function () {
-      $$(".reveal").forEach(function (el) { el.classList.add("visible"); });
-      window.print();
-    });
-  });
-  $$(".js-print-plan").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.body.classList.add("print-plan");
-      $$(".reveal").forEach(function (el) { el.classList.add("visible"); });
-      window.print();
-    });
-  });
   window.addEventListener("afterprint", function () { document.body.classList.remove("print-plan"); });
 
 

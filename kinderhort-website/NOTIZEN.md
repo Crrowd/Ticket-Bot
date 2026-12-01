@@ -744,3 +744,10 @@ Entscheidung offen.
 ## Tagesablauf als A4-Blatt (Entwurf C, 01.12.2026)
 - Knopf „Als Blatt drucken“ unter der Überschrift „Tagesablauf“ auf Krippe, Kindergarten, Hort (vom Skript eingefügt).
 - Das Blatt wird beim Klick aus dem Tagesablauf der Seite gebaut (Salbei-Rahmen, Wimpelkette, Uhrzeiten in rosé Kapseln, Zwischenüberschriften beim Hort). Passt der Text nicht auf eine Seite, wird die Schrift schrittweise kleiner (Hort: 9,5 pt, sonst 10,5 pt). Immer genau 1 Seite A4.
+
+## Druckblätter im Salbei-Stil (01.12.2026)
+- Gemeinsamer Baukasten in js/main.js (drucken(): Salbei-Rahmen, Wimpelkette, Fußzeile, Schrift wird nur bei Bedarf kleiner, immer 1 Seite A4).
+- Ferienplan (Aktuelles, Knopf „Ferienplan drucken“): Liste aus der Tabelle, mit Summe und Stand. Behebt den alten Ausdruck, bei dem die Tabelle rechts abgeschnitten war.
+- Neu bei uns (Knopf „Als Blatt drucken“): Inhalte der Seite + QR-Code.
+- Kontakt: neuer Knopf „Telefonliste drucken“ unter den Durchwahlen; Nummern kommen aus der Seite.
+- Strg+P ohne Knopf druckt weiterhin die normale Druckansicht der Seite.
