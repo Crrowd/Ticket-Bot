@@ -716,3 +716,8 @@ Entscheidung offen.
 - Logo im Fußbereich: in Schrift, Schnur und 7 Wimpel zerlegt (img/logo-schrift.png, logo-schnur.png, logo-wimpel-1…7.png). Kette hängt sich einmal auf, Antippen lässt einen Wimpel schwingen. logo.png bleibt für Google (strukturierte Daten).
 - Bild beim Teilen: neues og-bild.jpg (Hausfoto + „Weil Qualität zählt.“) und eigene Bilder og-krippe.jpg, og-kindergarten.jpg, og-kinderhort.jpg. Neu erzeugen: node entwurf/og_bilder.js
 - Idee 6 (Heute im Ferienplan) gab es schon.
+
+## Seitenwechsel G + E (01.12.2026)
+- G „Leichte Tiefe“ für alle Seitenwechsel: alte Seite blendet aus und tritt minimal zurück (0,18 s), neue kommt minimal nach vorn (0,32 s). Leiste oben bleibt stehen. Ersetzt die bisherigen Richtungs-Übergänge (seitlich, Karte, hoch).
+- E „Foto wächst“: nur beim Antippen einer Bereichskarte auf der Startseite wächst ihr Foto zum Titelbild der Bereichsseite (Name wird per Skript nur für diesen Wechsel gesetzt).
+- Ohne Wirkung bei „Bewegung aus“, reduzierter Bewegung und in Browsern ohne View Transitions (dort normaler Wechsel).

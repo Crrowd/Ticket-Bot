@@ -2081,31 +2081,24 @@
     els.forEach(function (el) { o.observe(el); });
   }
 
-  /* Übergang 2, 7, 36, 48 – Richtung des Seitenwechsels */
+  /* Seitenwechsel G + E: alles tritt leicht zurück, die neue Seite kommt leicht nach vorn.
+     Wer auf der Startseite eine Bereichskarte antippt, sieht ihr Foto zum großen Titelbild wachsen. */
   (function () {
-    var ORDER = ["index", "kinderkrippe", "kindergarten", "kinderhort", "aktuelles", "downloads", "kontakt"];
-    var EXTRA = ["impressum", "datenschutz", "404"];
-    function nameOf(u) { var m = /([^\/]*?)(?:\.html)?(?:[?#].*)?$/.exec(new URL(u, location.href).pathname); return (m && m[1]) || "index"; }
+    var KARTE = { "kinderkrippe.html": "bild-krippe", "kindergarten.html": "bild-kiga", "kinderhort.html": "bild-hort" };
+    function ziel(u) { var m = /([^\/]*\.html)(?:[?#].*)?$/.exec(new URL(u, location.href).pathname); return m ? m[1] : "index.html"; }
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
-      try { sessionStorage.setItem("vt-hoch", a.closest(".cta-band, [data-vt='hoch']") ? "1" : ""); } catch (x) {}
+      var a = e.target.closest && e.target.closest("a.lp-karte-link[href]"); if (!a) return;
+      var n = KARTE[ziel(a.href)], im = $(".lp-bf img", a);
+      try { sessionStorage.setItem("vt-karte", n || ""); } catch (x) {}
+      if (n && im) im.style.viewTransitionName = n;
     });
-    window.addEventListener("pagereveal", function (e) {
-      if (!e.viewTransition) return;
-      var from = null, back = false;
-      try { from = navigation.activation.from && navigation.activation.from.url; back = navigation.activation.navigationType === "traverse" && navigation.activation.entry.index < navigation.activation.from.index; } catch (x) {}
-      if (!from) return;
-      var a = nameOf(from), b = nameOf(location.href), ia = ORDER.indexOf(a), ib = ORDER.indexOf(b), type = "";
-      var hoch = false; try { hoch = sessionStorage.getItem("vt-hoch") === "1"; sessionStorage.removeItem("vt-hoch"); } catch (x) {}
-      if (a === b) type = "";
-      else if (EXTRA.indexOf(b) >= 0) type = "karte";
-      else if (EXTRA.indexOf(a) >= 0) type = "karte-zu";
-      else if (hoch && !back) type = "hoch";
-      else if (ia >= 0 && ib >= 0) type = (ib > ia) !== back ? "vor" : "zurueck";
-      if (back && type === "vor") type = "zurueck";
-      if (!type) return;
-      root.setAttribute("data-vt", type);
-      e.viewTransition.finished.finally(function () { root.removeAttribute("data-vt"); });
+    addEventListener("pageshow", function () { $$(".lp-karte-link .lp-bf img").forEach(function (im) { im.style.viewTransitionName = ""; }); });
+    addEventListener("pagereveal", function (e) {
+      var n = ""; try { n = sessionStorage.getItem("vt-karte") || ""; sessionStorage.removeItem("vt-karte"); } catch (x) {}
+      if (!e.viewTransition || !n || KARTE[ziel(location.href)] !== n) return;
+      var h = $(".page-hero-card > img"); if (!h) return;
+      h.style.viewTransitionName = n;
+      e.viewTransition.finished.finally(function () { h.style.viewTransitionName = ""; });
     });
   })();
 

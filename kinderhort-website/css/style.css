@@ -3112,3 +3112,14 @@ html.calm .logo-teile .lt-schnur { clip-path: none; animation: none; }
 html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 @media (prefers-reduced-motion: reduce) { .timeline li::before, .timeline li > *, .logo-teile img, .group-ic svg { animation: none !important; } }
 .timeline.tl-lauf li::before { z-index: 1; }
+
+/* ===== Seitenwechsel G „Leichte Tiefe“ + E „Foto wächst“ (01.12.2026) ===== */
+/* Feste Foto-Namen aus: das Foto wächst nur, wenn man auf der Startseite die Karte antippt (Skript setzt den Namen dann) */
+.area-card .thumb img, .theme-krippe > main .page-hero-card > img, .theme-kiga > main .page-hero-card > img, .theme-hort > main .page-hero-card > img { view-transition-name: none; }
+@keyframes vt-g-out { to { opacity: 0; scale: .97; } }
+@keyframes vt-g-in { from { opacity: 0; scale: 1.03; } }
+::view-transition-old(root) { animation: vt-g-out .18s var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-g-in .32s var(--ease-out) .04s both; }
+::view-transition-group(kopf) { animation-duration: .25s; }
+::view-transition-group(bild-krippe), ::view-transition-group(bild-kiga), ::view-transition-group(bild-hort) { animation-duration: .45s; animation-timing-function: var(--ease-in-out-stark); }
+::view-transition-old(bild-krippe), ::view-transition-new(bild-krippe), ::view-transition-old(bild-kiga), ::view-transition-new(bild-kiga), ::view-transition-old(bild-hort), ::view-transition-new(bild-hort) { height: 100%; object-fit: cover; overflow: clip; border-radius: 20px; }
