@@ -1166,6 +1166,52 @@
     els.forEach(function (el) { cio.observe(el); });
   })();
 
+  /* ---------- Tagesablauf zeichnet sich einmal (Linie, dann Punkte und Zeiten nacheinander) ---------- */
+  (function () {
+    var tls = $$(".timeline");
+    if (!tls.length || reduced || !("IntersectionObserver" in window)) return;
+    tls.forEach(function (t) { $$("li", t).forEach(function (li, i) { li.style.setProperty("--i", Math.min(i, 9)); }); t.classList.add("tl-warte"); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        e.target.classList.remove("tl-warte"); e.target.classList.add("tl-lauf");
+        setTimeout(function () { e.target.classList.remove("tl-lauf"); }, 2400);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -20% 0px" });
+    tls.forEach(function (t) { io.observe(t); });
+  })();
+
+  /* ---------- Gruppen-Symbole spielen beim Antippen (auch am Handy) ---------- */
+  $$(".group-chip").forEach(function (c) {
+    var ic = $(".group-ic", c); if (!ic) return;
+    c.addEventListener("click", function () {
+      if (reduced || document.documentElement.classList.contains("calm")) return;
+      ic.classList.remove("los"); void ic.offsetWidth; ic.classList.add("los");
+    });
+    ic.addEventListener("animationend", function () { ic.classList.remove("los"); });
+  });
+
+  /* ---------- Wimpel im Logo: einmal aufhängen, Antippen lässt einen Wimpel schwingen ---------- */
+  (function () {
+    var lg = $("[data-logo-wimpel]");
+    if (!lg || reduced) return;
+    if ("IntersectionObserver" in window) {
+      lg.classList.add("wartet");
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        lg.classList.remove("wartet"); lg.classList.add("haengt");
+        setTimeout(function () { lg.classList.remove("haengt"); }, 1800);
+      }, { threshold: .6 });
+      io.observe(lg);
+    }
+    lg.addEventListener("click", function (e) {
+      var f = e.target.closest(".lt-flag");
+      if (!f || lg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
+      f.classList.remove("tipp"); void f.offsetWidth; f.classList.add("tipp");
+    });
+    lg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
+  })();
+
   /* ---------- Wimpelkette: einmal aufhängen, wenn sie ins Bild kommt; Antippen lässt einen Wimpel schwingen ---------- */
   (function () {
     var svg = $(".site-footer .bunting");

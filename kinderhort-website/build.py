@@ -317,7 +317,7 @@ FOOTER = f'''<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <img class="footer-logo" src="img/logo.png" alt="Logo {ORG}" width="1030" height="608" loading="lazy">
+        <div class="footer-logo logo-teile" data-logo-wimpel><img class="lt-schrift" src="img/logo-schrift.png" alt="Logo {ORG}" width="1030" height="608" loading="lazy"><img class="lt-schnur" src="img/logo-schnur.png" alt="" width="718" height="187" loading="lazy"><img class="lt-flag lt-w1" src="img/logo-wimpel-1.png" alt="" width="80" height="116" loading="lazy"><img class="lt-flag lt-w2" src="img/logo-wimpel-2.png" alt="" width="81" height="118" loading="lazy"><img class="lt-flag lt-w3" src="img/logo-wimpel-3.png" alt="" width="81" height="120" loading="lazy"><img class="lt-flag lt-w4" src="img/logo-wimpel-4.png" alt="" width="81" height="122" loading="lazy"><img class="lt-flag lt-w5" src="img/logo-wimpel-5.png" alt="" width="80" height="122" loading="lazy"><img class="lt-flag lt-w6" src="img/logo-wimpel-6.png" alt="" width="84" height="122" loading="lazy"><img class="lt-flag lt-w7" src="img/logo-wimpel-7.png" alt="" width="93" height="119" loading="lazy"></div>
         <p>Kinderkrippe • Kindergarten • Kinderhort<br><span class="footer-claim">Weil Qualität zählt!</span></p>
       </div>
       <div>
@@ -405,7 +405,7 @@ CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(S
        "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
        "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
 
-def page(fname, title, desc, active, body, theme="", head=""):
+def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
     body = glossar(body)
     full_title = f"{title} – {ORG}" if title else f"{ORG} – Weil Qualität zählt!"
     bcls = f' class="{theme}"' if theme else ""
@@ -425,7 +425,7 @@ def page(fname, title, desc, active, body, theme="", head=""):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="{SITE}{'' if fname == 'index.html' else fname}">
-<meta property="og:image" content="{SITE}img/og-bild.jpg">
+<meta property="og:image" content="{SITE}img/{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -962,7 +962,7 @@ def auch_bei_uns(eigene):
 krippe += anmeldung_section("Kinderkrippe")
 krippe += auch_bei_uns("kinderkrippe.html")
 krippe += ferienplan_section(cls="", kurz=True, kicker="")
-page("kinderkrippe.html", "Kinderkrippe", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "kinderkrippe.html", krippe, "theme-krippe")
+page("kinderkrippe.html", "Kinderkrippe", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "kinderkrippe.html", krippe, "theme-krippe", og="og-krippe.jpg")
 
 # =====================================================================
 # KINDERGARTEN
@@ -1065,7 +1065,7 @@ kiga += abc_section("KindergartenABC", "Zum Downloadbereich")
 kiga += anmeldung_section("Kindergarten")
 kiga += auch_bei_uns("kindergarten.html")
 kiga += ferienplan_section(cls="", kurz=True, kicker="")
-page("kindergarten.html", "Kindergarten", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "kindergarten.html", kiga, "theme-kiga")
+page("kindergarten.html", "Kindergarten", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "kindergarten.html", kiga, "theme-kiga", og="og-kindergarten.jpg")
 
 # =====================================================================
 # KINDERHORT
@@ -1274,7 +1274,7 @@ hort += abc_section("KinderhortABC", "KinderhortABC herunterladen")
 hort += anmeldung_section("Kinderhort")
 hort += auch_bei_uns("kinderhort.html")
 hort += ferienplan_section(cls="", kurz=True, kicker="")
-page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "kinderhort.html", hort, "theme-hort")
+page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg")
 
 # =====================================================================
 # AKTUELLES

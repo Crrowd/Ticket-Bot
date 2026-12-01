@@ -709,3 +709,10 @@ Entscheidung offen.
 - Entwurf 6 „Antippen“: Antippen/Klicken lässt einen Wimpel schwingen.
 - Entfernt: Wimpel wehen beim Scrollen (Regel: beim Scrollen bewegt sich nichts) und die alte Wellen-Bewegung.
 - Mit „Bewegung aus“ oder reduzierter Bewegung hängt die Kette sofort fertig da.
+
+## Vier Ideen eingebaut (01.12.2026)
+- Tagesablauf: Linie zieht sich einmal von oben nach unten, Punkte und Zeiten erscheinen nacheinander (startet, sobald die Zeitleiste ins Bild kommt; auch bei sehr langen Listen).
+- Gruppen-Symbole auf Krippe/Kindergarten: Antippen lässt das Symbol spielen (Sonne dreht, Stern funkelt, Bär nickt, Biene summt, Spatz hüpft). Startseite: dort sind die Gruppen Teil des Karten-Links, Antippen öffnet die Seite.
+- Logo im Fußbereich: in Schrift, Schnur und 7 Wimpel zerlegt (img/logo-schrift.png, logo-schnur.png, logo-wimpel-1…7.png). Kette hängt sich einmal auf, Antippen lässt einen Wimpel schwingen. logo.png bleibt für Google (strukturierte Daten).
+- Bild beim Teilen: neues og-bild.jpg (Hausfoto + „Weil Qualität zählt.“) und eigene Bilder og-krippe.jpg, og-kindergarten.jpg, og-kinderhort.jpg. Neu erzeugen: node entwurf/og_bilder.js
+- Idee 6 (Heute im Ferienplan) gab es schon.

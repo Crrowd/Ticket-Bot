@@ -3066,3 +3066,49 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 html.calm .site-footer .bunting .seil, html.calm .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .site-footer .bunting .seil, .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; } }
 .site-footer { overflow-x: clip; }
+
+/* ===== Tagesablauf zeichnet sich einmal (01.12.2026) ===== */
+.timeline.tl-lauf::after { content: ""; position: absolute; left: 127px; top: 14px; bottom: 14px; width: 2px; background: var(--rose-deep); transform-origin: 50% 0; scale: 1 0; animation: tl-linie 1.2s var(--ease-in-out-stark) both; }
+.timeline.tl-warte li::before, .timeline.tl-warte li > * { opacity: 0; }
+.timeline.tl-lauf li::before { animation: tl-punkt .4s var(--ease-out) both; animation-delay: calc(.1s + var(--i, 0) * 120ms); }
+.timeline.tl-lauf li > * { animation: tl-ein .45s var(--ease-out) both; animation-delay: calc(.15s + var(--i, 0) * 120ms); }
+@keyframes tl-linie { 0% { scale: 1 0; opacity: 1; } 80% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tl-punkt { from { opacity: 0; scale: .5; } }
+@keyframes tl-ein { from { opacity: 0; translate: 0 8px; } }
+@media (max-width: 600px) { .timeline.tl-lauf::after { left: 6px; } }
+html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { opacity: 1; }
+
+/* ===== Gruppen-Symbole beim Antippen (01.12.2026) ===== */
+.group-chip { cursor: default; -webkit-tap-highlight-color: transparent; }
+.group-ic svg { transform-box: fill-box; transform-origin: 50% 50%; }
+.group-ic.gi-sonne.los svg { animation: gi-dreh .7s var(--ease-out); }
+.group-ic.gi-stern.los svg { animation: gi-funkel .6s var(--ease-out); }
+.group-ic.gi-baer.los svg { animation: gi-nod .6s var(--io); }
+.group-ic.gi-biene.los svg { animation: gi-buzz .5s linear; }
+.group-ic.gi-spatz.los svg { animation: gi-hop .55s var(--io); }
+@keyframes gi-dreh { from { rotate: -90deg; } }
+@keyframes gi-funkel { 40% { scale: 1.25; rotate: 18deg; } }
+
+/* ===== Wimpel im Logo (01.12.2026) ===== */
+.logo-teile { position: relative; }
+.logo-teile img { position: absolute; height: auto; display: block; }
+.logo-teile .lt-schrift { position: relative; width: 100%; }
+.logo-teile .lt-flag { transform-origin: 50% 0; cursor: pointer; }
+.logo-teile .lt-schnur { left: 30.291%; top: 51.151%; width: 69.709%; }
+.logo-teile .lt-w1 { left: 33.786%; top: 80.921%; width: 7.767%; --i: 0; }
+.logo-teile .lt-w2 { left: 43.204%; top: 79.770%; width: 7.864%; --i: 1; }
+.logo-teile .lt-w3 { left: 52.913%; top: 77.632%; width: 7.864%; --i: 2; }
+.logo-teile .lt-w4 { left: 62.524%; top: 73.520%; width: 7.864%; --i: 3; }
+.logo-teile .lt-w5 { left: 71.748%; top: 68.750%; width: 7.767%; --i: 4; }
+.logo-teile .lt-w6 { left: 81.165%; top: 62.007%; width: 8.155%; --i: 5; }
+.logo-teile .lt-w7 { left: 90.097%; top: 54.276%; width: 9.029%; --i: 6; }
+.logo-teile.wartet .lt-schnur { clip-path: inset(0 100% 0 0); }
+.logo-teile.wartet .lt-flag { opacity: 0; }
+.logo-teile.haengt .lt-schnur { animation: logo-schnur .6s var(--ease-out) both; }
+.logo-teile.haengt .lt-flag { animation: wimpel-haengen .9s var(--ease-out) backwards; animation-delay: calc(.2s + var(--i, 0) * 70ms); }
+.logo-teile .lt-flag.tipp { animation: wimpel-tipp .9s var(--ease-out); }
+@keyframes logo-schnur { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+html.calm .logo-teile .lt-schnur { clip-path: none; animation: none; }
+html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { .timeline li::before, .timeline li > *, .logo-teile img, .group-ic svg { animation: none !important; } }
+.timeline.tl-lauf li::before { z-index: 1; }
