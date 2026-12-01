@@ -639,20 +639,18 @@
     searchBtns.forEach(function (b) { b.hidden = true; });
   }
 
-  /* ---------- Startseite: Leitsatz wird Wort für Wort kräftiger (einmalig, nur Farbe) ---------- */
+  /* ---------- Startseite: Leitsatz-Karte erscheint einmal (Karte, Kreis, Wörter, Marker, Schild) ---------- */
   (function () {
-    var leit = $(".lp-leit[data-woerter]");
-    if (!leit || reduced || !("IntersectionObserver" in window)) return;
-    $$(".lp-w", leit).forEach(function (w, i) { w.style.setProperty("--w", i); });
-    var vorher = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; vorher.disconnect();
-      if (es[0].boundingClientRect.top > innerHeight * .6) leit.classList.add("vor");
-    }, { rootMargin: "0px 0px 30% 0px" });
-    var los = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; los.disconnect();
-      requestAnimationFrame(function () { requestAnimationFrame(function () { leit.classList.remove("vor"); }); });
-    }, { threshold: .45 });
-    vorher.observe(leit); los.observe(leit);
+    var leit = $(".lp-leit[data-leitsatz]");
+    if (!leit) return;
+    $$(".ls-w", leit).forEach(function (w, i) { w.style.setProperty("--i", i); });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    leit.classList.add("ls-warten");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      leit.classList.remove("ls-warten"); leit.classList.add("ls-lauf");
+    }, { threshold: .35 });
+    io.observe(leit);
   })();
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */

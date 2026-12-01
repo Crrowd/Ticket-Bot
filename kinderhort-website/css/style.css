@@ -2989,3 +2989,27 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .lp-leit { background-image: radial-gradient(circle, var(--rose-deep) 1.6px, transparent 1.8px); background-size: 14px 14px; }
 .lp-rosehell, .page-hero.simple .page-hero-card { background-image: radial-gradient(circle, rgb(212 181 176 / .55) 1.4px, transparent 1.6px); background-size: 14px 14px; }
 @media print { body::before { display: none; } .lp-leit, .lp-rosehell, .page-hero.simple .page-hero-card { background-image: none; } }
+
+/* ===== Leitsatz als Karte mit Zitat-Kreis (01.12.2026) ===== */
+.lp-leit .container { display: grid; justify-items: center; }
+.ls-karte { position: relative; display: grid; justify-items: center; text-align: center; width: min(100%, 780px); margin-top: 28px; padding: 64px clamp(20px, 5vw, 56px) 40px; border-radius: 28px; background: var(--paper); box-shadow: 0 24px 50px -28px rgb(var(--deep-rgb) / .45); }
+.ls-kreis { position: absolute; left: 50%; top: 0; translate: -50% -50%; width: 72px; height: 72px; border-radius: 50%; background: var(--rose); color: var(--paper); display: grid; place-items: center; padding-top: 26px; overflow: hidden; font: 700 64px/1 var(--font-head); box-shadow: 0 0 0 6px var(--paper); }
+.lp-leit .ls-zitat { margin: 0 0 20px; max-width: none; font: 600 clamp(38px, 6vw, 76px)/1.05 var(--font-head); letter-spacing: -.035em; text-wrap: balance; color: var(--ink); }
+.ls-w { display: inline-block; }
+.ls-mark { color: inherit; background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 0 / 100% 100%; padding: 0 .14em; border-radius: .18em; }
+.lp-leit .ls-text { margin: 0; max-width: 44ch; font: 500 clamp(18px, 1.6vw, 22px)/1.5 var(--font-body); letter-spacing: 0; color: var(--ink); }
+.lp-leit .ls-schild { margin: 22px 0 0; padding: 5px 14px; border-radius: 999px; background: var(--rose); font: 600 14px/20px var(--font-body); letter-spacing: .02em; color: var(--ink); }
+@keyframes ls-heben { from { opacity: 0; translate: 0 24px; scale: .97; } }
+@keyframes ls-plopp { 0% { opacity: 0; scale: .4; rotate: -12deg; } 70% { opacity: 1; scale: 1.1; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes ls-ein { from { opacity: 0; translate: 0 14px; } }
+@keyframes ls-wisch { from { background-size: 0% 100%; } }
+.ls-warten :is(.ls-karte, .ls-kreis, .ls-w, .ls-text, .ls-schild) { opacity: 0; }
+.ls-lauf .ls-karte { animation: ls-heben .6s var(--ease-out) both; }
+.ls-lauf .ls-kreis { animation: ls-plopp .5s var(--ease-out) both .35s; }
+.ls-lauf .ls-w { animation: ls-ein .5s var(--ease-out) both; animation-delay: calc(.5s + var(--i, 0) * 90ms); }
+.ls-lauf .ls-mark { animation: ls-wisch .6s var(--ease-in-out-stark) both 1s; }
+.ls-lauf .ls-text { animation: ls-ein .6s var(--ease-out) both 1.1s; }
+.ls-lauf .ls-schild { animation: ls-plopp .45s var(--ease-out) both 1.35s; }
+html.calm .ls-warten :is(.ls-karte, .ls-kreis, .ls-w, .ls-text, .ls-schild) { opacity: 1; }
+@media print { .ls-karte { box-shadow: none; border: 1px solid #999; } }
+.lp-leit .ls-zitat span { color: var(--ink); }

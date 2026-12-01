@@ -2997,6 +2997,30 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .lp-rosehell, .page-hero.simple .page-hero-card { background-image: radial-gradient(circle, rgb(212 181 176 / .55) 1.4px, transparent 1.6px); background-size: 14px 14px; }
 @media print { body::before { display: none; } .lp-leit, .lp-rosehell, .page-hero.simple .page-hero-card { background-image: none; } }
 
+/* ===== Leitsatz als Karte mit Zitat-Kreis (01.12.2026) ===== */
+.lp-leit .container { display: grid; justify-items: center; }
+.ls-karte { position: relative; display: grid; justify-items: center; text-align: center; width: min(100%, 780px); margin-top: 28px; padding: 64px clamp(20px, 5vw, 56px) 40px; border-radius: 28px; background: var(--paper); box-shadow: 0 24px 50px -28px rgb(var(--deep-rgb) / .45); }
+.ls-kreis { position: absolute; left: 50%; top: 0; translate: -50% -50%; width: 72px; height: 72px; border-radius: 50%; background: var(--rose); color: var(--paper); display: grid; place-items: center; padding-top: 26px; overflow: hidden; font: 700 64px/1 var(--font-head); box-shadow: 0 0 0 6px var(--paper); }
+.lp-leit .ls-zitat { margin: 0 0 20px; max-width: none; font: 600 clamp(38px, 6vw, 76px)/1.05 var(--font-head); letter-spacing: -.035em; text-wrap: balance; color: var(--ink); }
+.ls-w { display: inline-block; }
+.ls-mark { color: inherit; background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 0 / 100% 100%; padding: 0 .14em; border-radius: .18em; }
+.lp-leit .ls-text { margin: 0; max-width: 44ch; font: 500 clamp(18px, 1.6vw, 22px)/1.5 var(--font-body); letter-spacing: 0; color: var(--ink); }
+.lp-leit .ls-schild { margin: 22px 0 0; padding: 5px 14px; border-radius: 999px; background: var(--rose); font: 600 14px/20px var(--font-body); letter-spacing: .02em; color: var(--ink); }
+@keyframes ls-heben { from { opacity: 0; translate: 0 24px; scale: .97; } }
+@keyframes ls-plopp { 0% { opacity: 0; scale: .4; rotate: -12deg; } 70% { opacity: 1; scale: 1.1; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes ls-ein { from { opacity: 0; translate: 0 14px; } }
+@keyframes ls-wisch { from { background-size: 0% 100%; } }
+.ls-warten :is(.ls-karte, .ls-kreis, .ls-w, .ls-text, .ls-schild) { opacity: 0; }
+.ls-lauf .ls-karte { animation: ls-heben .6s var(--ease-out) both; }
+.ls-lauf .ls-kreis { animation: ls-plopp .5s var(--ease-out) both .35s; }
+.ls-lauf .ls-w { animation: ls-ein .5s var(--ease-out) both; animation-delay: calc(.5s + var(--i, 0) * 90ms); }
+.ls-lauf .ls-mark { animation: ls-wisch .6s var(--ease-in-out-stark) both 1s; }
+.ls-lauf .ls-text { animation: ls-ein .6s var(--ease-out) both 1.1s; }
+.ls-lauf .ls-schild { animation: ls-plopp .45s var(--ease-out) both 1.35s; }
+html.calm .ls-warten :is(.ls-karte, .ls-kreis, .ls-w, .ls-text, .ls-schild) { opacity: 1; }
+@media print { .ls-karte { box-shadow: none; border: 1px solid #999; } }
+.lp-leit .ls-zitat span { color: var(--ink); }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -3144,7 +3168,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   </div>
 </section>
 
-<section class="lp-leit" data-woerter><div class="container"><p>Weil Qualität zählt. <span><span class="lp-w">Vielfalt</span> <span class="lp-w">und</span> <span class="lp-w">Individualität</span> <span class="lp-w">sind</span> <span class="lp-w">uns</span> <span class="lp-w">wichtig,</span> <span class="lp-w">und</span> <span class="lp-w">das</span> <span class="lp-w">leben</span> <span class="lp-w">wir</span> <span class="lp-w">jeden</span> <span class="lp-w">Tag</span> <span class="lp-w">in</span> <span class="lp-w">unserer</span> <span class="lp-w">Pädagogik.</span></span></p></div></section>
+<section class="lp-leit" data-leitsatz><div class="container"><div class="ls-karte"><span class="ls-kreis" aria-hidden="true">“</span><p class="ls-zitat"><span class="ls-w">Weil</span> <span class="ls-w"><mark class="ls-mark">Qualität</mark></span> <span class="ls-w">zählt.</span></p><p class="ls-text">Vielfalt und Individualität sind uns wichtig, und das leben wir jeden Tag in unserer Pädagogik.</p><p class="ls-schild">Unser Leitsatz</p></div></div></section>
 
 <section class="lp-ab lp-papier" id="platz">
   <div class="container">
@@ -5004,20 +5028,18 @@ window.KITA = {
     searchBtns.forEach(function (b) { b.hidden = true; });
   }
 
-  /* ---------- Startseite: Leitsatz wird Wort für Wort kräftiger (einmalig, nur Farbe) ---------- */
+  /* ---------- Startseite: Leitsatz-Karte erscheint einmal (Karte, Kreis, Wörter, Marker, Schild) ---------- */
   (function () {
-    var leit = $(".lp-leit[data-woerter]");
-    if (!leit || reduced || !("IntersectionObserver" in window)) return;
-    $$(".lp-w", leit).forEach(function (w, i) { w.style.setProperty("--w", i); });
-    var vorher = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; vorher.disconnect();
-      if (es[0].boundingClientRect.top > innerHeight * .6) leit.classList.add("vor");
-    }, { rootMargin: "0px 0px 30% 0px" });
-    var los = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; los.disconnect();
-      requestAnimationFrame(function () { requestAnimationFrame(function () { leit.classList.remove("vor"); }); });
-    }, { threshold: .45 });
-    vorher.observe(leit); los.observe(leit);
+    var leit = $(".lp-leit[data-leitsatz]");
+    if (!leit) return;
+    $$(".ls-w", leit).forEach(function (w, i) { w.style.setProperty("--i", i); });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    leit.classList.add("ls-warten");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      leit.classList.remove("ls-warten"); leit.classList.add("ls-lauf");
+    }, { threshold: .35 });
+    io.observe(leit);
   })();
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */

@@ -695,3 +695,4 @@ Entscheidung offen.
 - 01.12.: Ladezeit gemessen (Handy, langsames 4G, echtes Upload-Paket mit Komprimierung): vorher LCP 1,5–1,9 s, Startseite 510 KB. Neu: mittlere Bildgröße -1200.webp im srcset → Startseite 345 KB, LCP 1,3–1,5 s (Kontakt 1,5 s ohne Bild). Messskript: speed2.js + gzserver.js im Scratchpad.
 - 01.12.: Struktur: feines Papierkorn über dem ganzen Hintergrund (body::before, SVG-Rauschen, nicht im Druck), Halbton-Punkte auf rosé Flächen (Leitsatz, Schluss „Lernen Sie uns kennen“, Kopf der Kontaktseite).
 - 01.12.: Kreis um „Qualität“ im Leitsatz entfernt. Entwürfe zur Schrift des Leitsatzes: Scratchpad ty.js / leitsatz.html.
+- 01.12.: Leitsatz als helle Karte mit rosé Zitat-Kreis, Wörter nacheinander, Textmarker auf „Qualität“, Schild „Unser Leitsatz“ (einmalige Animation beim Erscheinen; alte Wort-für-Wort-Färbung entfernt).

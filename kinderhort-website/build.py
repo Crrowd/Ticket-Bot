@@ -767,7 +767,7 @@ home = f'''
   </div>
 </section>
 
-<section class="lp-leit" data-woerter><div class="container"><p>Weil Qualität zählt. <span><span class="lp-w">Vielfalt</span> <span class="lp-w">und</span> <span class="lp-w">Individualität</span> <span class="lp-w">sind</span> <span class="lp-w">uns</span> <span class="lp-w">wichtig,</span> <span class="lp-w">und</span> <span class="lp-w">das</span> <span class="lp-w">leben</span> <span class="lp-w">wir</span> <span class="lp-w">jeden</span> <span class="lp-w">Tag</span> <span class="lp-w">in</span> <span class="lp-w">unserer</span> <span class="lp-w">Pädagogik.</span></span></p></div></section>
+<section class="lp-leit" data-leitsatz><div class="container"><div class="ls-karte"><span class="ls-kreis" aria-hidden="true">“</span><p class="ls-zitat"><span class="ls-w">Weil</span> <span class="ls-w"><mark class="ls-mark">Qualität</mark></span> <span class="ls-w">zählt.</span></p><p class="ls-text">Vielfalt und Individualität sind uns wichtig, und das leben wir jeden Tag in unserer Pädagogik.</p><p class="ls-schild">Unser Leitsatz</p></div></div></section>
 
 <section class="lp-ab lp-papier" id="platz">
   <div class="container">
