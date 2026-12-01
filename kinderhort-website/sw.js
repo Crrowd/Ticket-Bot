@@ -1,5 +1,5 @@
 /* Automatisch erzeugt von build.py */
-const CACHE = "kita-202612011913";
+const CACHE = "kita-202612011921";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

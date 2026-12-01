@@ -3076,3 +3076,18 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 ::view-transition-group(kopf) { animation-duration: .25s; }
 ::view-transition-group(bild-krippe), ::view-transition-group(bild-kiga), ::view-transition-group(bild-hort) { animation-duration: .45s; animation-timing-function: var(--ease-in-out-stark); }
 ::view-transition-old(bild-krippe), ::view-transition-new(bild-krippe), ::view-transition-old(bild-kiga), ::view-transition-new(bild-kiga), ::view-transition-old(bild-hort), ::view-transition-new(bild-hort) { height: 100%; object-fit: cover; overflow: clip; border-radius: 20px; }
+
+/* ===== Kopfleiste schaltet einmal um (01.12.2026) ===== */
+.header-inner::after { transition: opacity .25s var(--ease-out); }
+
+/* ===== Fehlerseite: schiefe Wimpelkette, ein Wimpel liegt unten (01.12.2026) ===== */
+.e404-card { position: relative; }
+.e404-kette { display: block; width: min(100%, 520px); margin-bottom: -8px; overflow: visible; }
+.e404-kette .kf { transform-box: fill-box; transform-origin: 50% 0; }
+.e404-kette .kf.fehlt { opacity: 0; }
+.e404-kette .kf.haengt { animation: wimpel-haengen .9s var(--ease-out); }
+.e404-wimpel { position: absolute; right: 2%; bottom: -36px; width: 48px; padding: 0; border: 0; background: none; cursor: pointer; rotate: 152deg; transform-origin: 50% 0; -webkit-tap-highlight-color: transparent; }
+.e404-wimpel::after { content: ""; position: absolute; inset: -12px; }
+.e404-wimpel svg { display: block; width: 100%; height: auto; }
+.e404-wimpel:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.e404-wimpel { position: relative; right: auto; bottom: auto; justify-self: end; margin: 4px 14% 0 0; transform-origin: 50% 50%; }

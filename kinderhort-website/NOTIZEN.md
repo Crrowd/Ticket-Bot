@@ -725,3 +725,8 @@ Entscheidung offen.
 ## Aufgeräumt + Ladezeit (01.12.2026)
 - Entfernt: nicht mehr genutzte Regeln (alte Richtungs-Seitenwechsel, alte Wellenbewegung, alte Zeitleiste, abgeschaltete Scroll-Animationen). style.css ca. 4 KB kleiner.
 - Startseite: Untertitel im Kopf startet beim Einblenden mit Deckkraft 0,01 statt 0, damit der Browser ihn sofort als „sichtbar“ zählt. Größtes Element jetzt nach ca. 1,1 s statt 1,75 s (langsames 4G, gemessen mit Upload-Paket).
+
+## Kopfleiste + Fehlerseite (01.12.2026)
+- Kopfleiste: wird nicht mehr stufenlos beim Scrollen fester, sondern schaltet einmal sanft um (ab 24 px gescrollt).
+- 404-Seite: schiefe Wimpelkette über der „404“, ein Wimpel fehlt und liegt unter den Knöpfen. Antippen: er fliegt zurück und schwingt aus. Bei „Bewegung aus“ springt er sofort an seinen Platz.
+- Vorlesen-Knopf: Entwürfe für eine kleinere, unauffälligere Version folgen.

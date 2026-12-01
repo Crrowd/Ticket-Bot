@@ -1577,6 +1577,7 @@ page("datenschutz.html", "Datenschutz", "Datenschutzerklärung des Kath. Kinder-
 nf = f'''<section class="section e404">
   <div class="container">
     <div class="e404-card">
+      <svg class="e404-kette" viewBox="0 0 600 90" aria-hidden="true"><path d="M0 8 Q300 52 600 38" fill="none" stroke="#D4B5B0" stroke-width="2"/><path class="kf" d="M6.0 8.9 L60.7 16.1 L33.3 46.5 Z" fill="#F3F8F7"/><path class="kf" d="M72.7 17.6 L127.3 23.7 L100.0 54.7 Z" fill="#D4B5B0"/><path class="kf" d="M139.3 25.0 L194.0 30.0 L166.7 61.5 Z" fill="#1E3B44"/><path class="kf" d="M206.0 30.9 L260.7 34.8 L233.3 66.9 Z" fill="#F3F8F7"/><path class="kf" d="M272.7 35.5 L327.3 38.3 L300.0 70.9 Z" fill="#D4B5B0"/><path class="kf fehlt" id="e404-luecke" d="M339.3 38.7 L394.0 40.3 L366.7 73.5 Z" fill="#1E3B44"/><path class="kf" d="M406.0 40.6 L460.7 41.0 L433.3 74.8 Z" fill="#F3F8F7"/><path class="kf" d="M472.7 41.0 L527.3 40.3 L500.0 74.7 Z" fill="#D4B5B0"/><path class="kf" d="M539.3 40.1 L594.0 38.3 L566.7 73.2 Z" fill="#1E3B44"/></svg>
       <div class="num4" aria-label="404"><span>4</span><i aria-hidden="true"></i><span>4</span></div>
       <h1>Diese Seite gibt es leider nicht (mehr).</h1>
       <p>Unsere Webseite ist neu, manche alten Adressen gibt es nicht mehr. Hier geht es weiter:</p>
@@ -1585,6 +1586,7 @@ nf = f'''<section class="section e404">
         <a class="btn btn-primary" href="kontakt.html#krank">{icon("phone", 20)} Kind krankmelden</a>
         <button class="btn btn-ghost js-search" type="button">{icon("search", 20)} Suchen</button>
       </div>
+      <button type="button" class="e404-wimpel" aria-label="Heruntergefallenen Wimpel wieder aufhängen"><svg viewBox="0 0 54 38" aria-hidden="true"><path d="M0 0 L54 0 L27 38Z" fill="#1E3B44"/></svg></button>
     </div>
   </div>
 </section>'''

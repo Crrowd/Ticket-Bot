@@ -733,10 +733,6 @@ table.plan tfoot td { font-weight: 600; background: var(--rose); color: var(--in
 
 /* Weicher Seitenwechsel (Browser mit View Transitions) */
 @view-transition { navigation: auto; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; translate: 0 10px; } }
-::view-transition-old(root) { animation: vt-out .18s ease both; }
-::view-transition-new(root) { animation: vt-in .32s var(--ease) both; }
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -1437,12 +1433,6 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 .app-dialog .btn-row { margin-top: 6px; }
 
 /* 1 Weg durch den Tag */
-.timeline.tl-draw::after { content: ""; position: absolute; left: 127px; top: 14px; width: 2px; height: calc(100% - 28px); background: var(--rose-deep); transform-origin: 50% 0; scale: 1 var(--tl, 0); }
-.timeline.tl-draw li::before { background: var(--paper); transition: background .35s var(--ease-out), scale .35s var(--ease-out); }
-.timeline.tl-draw li.on::before { background: var(--rose); scale: 1.15; }
-.timeline.tl-draw li time { transition: color .3s; }
-.timeline.tl-draw li:not(.on) time { color: var(--fg-soft); }
-@media (max-width: 700px) { .timeline.tl-draw::after { left: 6px; } }
 
 /* 40 Gleitender Fokus-Rahmen */
 .focus-ring { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 0 0 4px rgba(212, 181, 176, .55); opacity: 0;
@@ -1632,10 +1622,6 @@ b, strong { font-weight: 600; }
 .foot-wave { position: absolute; left: 0; top: 1px; width: 100%; height: 48px; translate: 0 -100%; display: block; pointer-events: none; }
 .foot-wave path { fill: var(--deep); }
 .foot-wave .w2 { opacity: .45; }
-.foot-wave.go .w2 { animation: wave-a 2.4s ease-in-out 2 alternate; }
-.foot-wave.go .w1 { animation: wave-b 2.4s ease-in-out 2 alternate; }
-@keyframes wave-a { to { translate: -40px 3px; } }
-@keyframes wave-b { to { translate: 30px -2px; } }
 .foot-wave { overflow: visible; }
 
 /* Idee 102 – Gruppensymbole werden lebendig */
@@ -1671,38 +1657,6 @@ b, strong { font-weight: 600; }
 /* Übergang 2, 7, 36, 48 – Seitenwechsel je nach Richtung */
 .site-header { view-transition-name: kopf; }
 ::view-transition-group(kopf) { animation-duration: .3s; }
-@keyframes vt-fade-out { to { opacity: 0; translate: 0 -6px; } }
-@keyframes vt-rise-in { from { opacity: 0; translate: 0 8px; } }
-::view-transition-old(root) { animation: vt-fade-out .18s var(--io) both; }
-::view-transition-new(root) { animation: vt-rise-in .4s var(--io) .05s both; }
-@keyframes vt-l-out { to { opacity: 0; translate: -12% 0; } } @keyframes vt-r-in { from { opacity: 0; translate: 16% 0; } }
-@keyframes vt-r-out { to { opacity: 0; translate: 12% 0; } } @keyframes vt-l-in { from { opacity: 0; translate: -16% 0; } }
-html[data-vt="vor"]::view-transition-old(root) { animation: vt-l-out .3s var(--io) both; }
-html[data-vt="vor"]::view-transition-new(root) { animation: vt-r-in .4s var(--io) both; }
-html[data-vt="zurueck"]::view-transition-old(root) { animation: vt-r-out .3s var(--io) both; }
-html[data-vt="zurueck"]::view-transition-new(root) { animation: vt-l-in .4s var(--io) both; }
-@keyframes vt-sink { to { scale: .96; opacity: .4; } } @keyframes vt-card-in { from { translate: 0 72px; opacity: 0; } }
-@keyframes vt-card-out { to { translate: 0 72px; opacity: 0; } } @keyframes vt-unsink { from { scale: .96; opacity: .4; } }
-html[data-vt="karte"]::view-transition-old(root) { animation: vt-sink .4s var(--io) both; }
-html[data-vt="karte"]::view-transition-new(root) { animation: vt-card-in .42s var(--io) both; box-shadow: 0 -20px 60px -20px rgb(var(--deep-rgb) / .5); }
-html[data-vt="karte-zu"]::view-transition-old(root) { animation: vt-card-out .32s var(--io) both; z-index: 2; }
-html[data-vt="karte-zu"]::view-transition-new(root) { animation: vt-unsink .4s var(--io) both; }
-@keyframes vt-up-out { to { opacity: 0; translate: 0 -48px; } } @keyframes vt-up-in { from { opacity: 0; translate: 0 48px; } }
-html[data-vt="hoch"]::view-transition-old(root) { animation: vt-up-out .3s var(--io) both; }
-html[data-vt="hoch"]::view-transition-new(root) { animation: vt-up-in .42s var(--io) both; }
-
-/* Übergang 14 – große Fotos öffnen sich wie ein Fenster */
-@supports (animation-timeline: view()) {
-  .teasers:not(.three) .teaser { animation: win-open linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  .teasers:not(.three) .teaser img { animation: win-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  @keyframes win-open { from { clip-path: inset(6% 10% round 28px); } to { clip-path: inset(0 round 20px); } }
-  @keyframes win-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
-  /* Übergang 27 – Abschnitte schieben sich heran */
-  .section > .container { animation: sec-near linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-  @keyframes sec-near { from { transform: translateY(24px) scale(.97); } to { transform: none; } }
-  /* Übergang 53 – großer Titel wird kleiner und blasser */
-  .page-hero .page-hero-content { animation: title-shrink linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; transform-origin: left bottom; }
-  @keyframes title-shrink { to { transform: scale(.92); opacity: .35; } }
 }
 .section > .container:has(.subnav), .section > .container:has(.sticky-title) { animation: none !important; }
 
@@ -2260,7 +2214,6 @@ html.revisit .hero-grid > div:first-child > *, html.revisit .hero-collage figure
 /* 4 Große Fotos bewegen sich nicht mehr mit dem Scrollen (einmaliges Einblenden bleibt) */
 .teasers:not(.three) .teaser, .teasers:not(.three) .teaser img { animation: none; }
 /* 5 Welle über der Fußzeile bleibt ruhig */
-.foot-wave.go .w1, .foot-wave.go .w2 { animation: none; }
 /* 7 Hervorhebungen im Fließtext und kleine Beschriftungen eine Stufe leichter; Überschriften und Knöpfe bleiben */
 :is(p, li, td, dd, figcaption, small) :is(b, strong):not(button *, .btn *) { font-weight: 500; }
 .kurz-t { font-weight: 500; }
@@ -2700,7 +2653,7 @@ main .lp-h3 { margin: 0; font: 600 36px/40px var(--font-head); letter-spacing: -
 
 /* ===== Bewegung Startseite (25.11.2026) ===== */
 /* 1 Einstieg beim Laden: Text nacheinander, Foto weich, Kreis zuletzt */
-@keyframes lp-ein { from { opacity: 0; translate: 0 10px; } }
+@keyframes lp-ein { from { opacity: .01; translate: 0 10px; } }
 @keyframes lp-bild { from { opacity: 0; scale: .97; } }
 @keyframes lp-pop { from { opacity: 0; scale: .6; rotate: -30deg; } }
 .lp-hero-txt > .lp-e { animation: lp-ein .5s var(--ease-out) backwards; }
@@ -3130,6 +3083,21 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 ::view-transition-group(kopf) { animation-duration: .25s; }
 ::view-transition-group(bild-krippe), ::view-transition-group(bild-kiga), ::view-transition-group(bild-hort) { animation-duration: .45s; animation-timing-function: var(--ease-in-out-stark); }
 ::view-transition-old(bild-krippe), ::view-transition-new(bild-krippe), ::view-transition-old(bild-kiga), ::view-transition-new(bild-kiga), ::view-transition-old(bild-hort), ::view-transition-new(bild-hort) { height: 100%; object-fit: cover; overflow: clip; border-radius: 20px; }
+
+/* ===== Kopfleiste schaltet einmal um (01.12.2026) ===== */
+.header-inner::after { transition: opacity .25s var(--ease-out); }
+
+/* ===== Fehlerseite: schiefe Wimpelkette, ein Wimpel liegt unten (01.12.2026) ===== */
+.e404-card { position: relative; }
+.e404-kette { display: block; width: min(100%, 520px); margin-bottom: -8px; overflow: visible; }
+.e404-kette .kf { transform-box: fill-box; transform-origin: 50% 0; }
+.e404-kette .kf.fehlt { opacity: 0; }
+.e404-kette .kf.haengt { animation: wimpel-haengen .9s var(--ease-out); }
+.e404-wimpel { position: absolute; right: 2%; bottom: -36px; width: 48px; padding: 0; border: 0; background: none; cursor: pointer; rotate: 152deg; transform-origin: 50% 0; -webkit-tap-highlight-color: transparent; }
+.e404-wimpel::after { content: ""; position: absolute; inset: -12px; }
+.e404-wimpel svg { display: block; width: 100%; height: auto; }
+.e404-wimpel:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+.e404-wimpel { position: relative; right: auto; bottom: auto; justify-self: end; margin: 4px 14% 0 0; transform-origin: 50% 50%; }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -6806,11 +6774,24 @@ window.KITA = {
     ul.addEventListener("mouseleave", function () { line.style.opacity = 0; });
   })();
 
-  /* Übergang 44 – Kopfleiste wird Pixel für Pixel fester */
+  /* Kopfleiste schaltet einmal sanft um, sobald man ein Stück gescrollt hat (kein stufenloses Mitlaufen) */
   (function () {
-    if (!header) return; var raf = 0;
-    function upd() { raf = 0; header.style.setProperty("--hp", Math.min(1, Math.max(0, scrollY / 160)).toFixed(3)); }
+    if (!header) return; var raf = 0, fest = null;
+    function upd() { raf = 0; var f = scrollY > 24; if (f === fest) return; fest = f; header.style.setProperty("--hp", f ? "1" : "0"); }
     addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  })();
+
+  /* Fehlerseite: heruntergefallenen Wimpel antippen, er hängt sich wieder auf */
+  (function () {
+    var g = $(".e404-wimpel"), l = document.getElementById("e404-luecke"); if (!g || !l) return;
+    g.addEventListener("click", function () {
+      var fertig = function () { g.hidden = true; l.classList.remove("fehlt"); l.classList.add("haengt"); };
+      if (reduced || root.classList.contains("calm")) return fertig();
+      var a = g.getBoundingClientRect(), z = l.getBoundingClientRect();
+      var dx = z.left - a.left + (z.width - a.width) / 2, dy = z.top - a.top;
+      g.animate([{ translate: "0 0", rotate: "152deg", scale: "1" }, { translate: dx * .5 + "px " + (dy - 60) + "px", rotate: "40deg", scale: "1", offset: .55 },
+        { translate: dx + "px " + dy + "px", rotate: "0deg", scale: (z.width / a.width).toFixed(2) }], { duration: 650, easing: "cubic-bezier(.65,0,.35,1)" }).onfinish = fertig;
+    });
   })();
 
   /* Übergang 45 – Wörter rollen um, wenn sich die Geöffnet-Anzeige ändert */

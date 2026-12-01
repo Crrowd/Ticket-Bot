@@ -2307,11 +2307,24 @@
     ul.addEventListener("mouseleave", function () { line.style.opacity = 0; });
   })();
 
-  /* Übergang 44 – Kopfleiste wird Pixel für Pixel fester */
+  /* Kopfleiste schaltet einmal sanft um, sobald man ein Stück gescrollt hat (kein stufenloses Mitlaufen) */
   (function () {
-    if (!header) return; var raf = 0;
-    function upd() { raf = 0; header.style.setProperty("--hp", Math.min(1, Math.max(0, scrollY / 160)).toFixed(3)); }
+    if (!header) return; var raf = 0, fest = null;
+    function upd() { raf = 0; var f = scrollY > 24; if (f === fest) return; fest = f; header.style.setProperty("--hp", f ? "1" : "0"); }
     addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  })();
+
+  /* Fehlerseite: heruntergefallenen Wimpel antippen, er hängt sich wieder auf */
+  (function () {
+    var g = $(".e404-wimpel"), l = document.getElementById("e404-luecke"); if (!g || !l) return;
+    g.addEventListener("click", function () {
+      var fertig = function () { g.hidden = true; l.classList.remove("fehlt"); l.classList.add("haengt"); };
+      if (reduced || root.classList.contains("calm")) return fertig();
+      var a = g.getBoundingClientRect(), z = l.getBoundingClientRect();
+      var dx = z.left - a.left + (z.width - a.width) / 2, dy = z.top - a.top;
+      g.animate([{ translate: "0 0", rotate: "152deg", scale: "1" }, { translate: dx * .5 + "px " + (dy - 60) + "px", rotate: "40deg", scale: "1", offset: .55 },
+        { translate: dx + "px " + dy + "px", rotate: "0deg", scale: (z.width / a.width).toFixed(2) }], { duration: 650, easing: "cubic-bezier(.65,0,.35,1)" }).onfinish = fertig;
+    });
   })();
 
   /* Übergang 45 – Wörter rollen um, wenn sich die Geöffnet-Anzeige ändert */
