@@ -3091,3 +3091,8 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .e404-wimpel svg { display: block; width: 100%; height: auto; }
 .e404-wimpel:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 .e404-wimpel { position: relative; right: auto; bottom: auto; justify-self: end; margin: 4px 14% 0 0; transform-origin: 50% 50%; }
+
+/* ===== „Stand: …“ bei Schließtagen und Terminen (01.12.2026) ===== */
+.stand-chip { display: flex; align-items: center; gap: 6px; width: fit-content; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 .82rem/1.3 var(--font-body); }
+.stand-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface, #2D6A6A); flex: none; }
+@media print { .stand-chip { background: none; padding: 0; } }

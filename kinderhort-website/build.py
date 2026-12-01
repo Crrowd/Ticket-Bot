@@ -635,17 +635,32 @@ def plan_table():
   <button class="btn btn-ghost js-poster" type="button">{icon("poster", 20)} Jahresposter drucken</button>
 </div>'''
 
+# „Stand: …“ – Datum der letzten inhaltlichen Änderung einer Datentabelle (in daten/stand.json gemerkt)
+def stand(name):
+    import hashlib, json, datetime
+    pfad = os.path.join(W, "daten", "stand.json")
+    try: st = json.load(open(pfad, encoding="utf-8"))
+    except Exception: st = {}
+    inhalt = open(os.path.join(W, "daten", name), "rb").read().replace(b"\r\n", b"\n").strip()
+    h = hashlib.sha1(inhalt).hexdigest()[:12]
+    if st.get(name, {}).get("hash") != h:
+        st[name] = {"hash": h, "datum": datetime.date.today().isoformat()}
+        with open(pfad, "w", encoding="utf-8") as f: json.dump(st, f, ensure_ascii=False, indent=1)
+    j, m, t = st[name]["datum"].split("-")
+    MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+    return f'<span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="{st[name]["datum"]}">{int(t)}. {MON[int(m) - 1]} {j}</time></span>'
+
 def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
     if not PLAN:
         return section("ferienplan", "Schließtage", "Schließtage", "Der Ferienplan für das nächste Kita-Jahr folgt in Kürze.", "", cls=cls)
     if kurz:
         return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
-                       "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen.",
+                       "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
                        f'<div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
                        f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a></div>'
                        '<div class="yearline reveal" data-yearline></div>', cls=cls)
     return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
-                   "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen.",
+                   "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
                    '<div class="yearline reveal" data-yearline></div>' + plan_table(), cls=cls)
 
 def anmeldung_section(bereich):
@@ -1283,7 +1298,7 @@ akt = page_hero("Aktuelles", "Hier finden Sie aktuelle Termine und Informationen
                 [("termine", "Termine")] + ([("elternbrief", "Liebe Eltern")] if read_csv("elternbriefe.csv") else []) + [("ferienplan", "Schließtage")], alt="Bauecke im Kinderhort", rahmen=True)
 EV_FILTER = ('<div class="ev-filter no-print" role="group" aria-label="Termine nach Bereich">' + "".join(
     f'<button type="button" data-b="{k}" aria-pressed="{"true" if k == "alle" else "false"}">{t}</button>' for k, t in [("alle", "Alle"), ("krippe", "Krippe"), ("kiga", "Kindergarten"), ("hort", "Hort")]) + "</div>") if any(r.get("_b") for r in TERMINE) else ""
-akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern:", f'''
+akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern: " + stand("termine.csv"), f'''
 <div class="ev-tools">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
     <button type="button" data-view="list" aria-pressed="true">{icon("list", 18)} Liste</button><button type="button" data-view="cal" aria-pressed="false">{icon("grid", 18)} Kalender</button></div>

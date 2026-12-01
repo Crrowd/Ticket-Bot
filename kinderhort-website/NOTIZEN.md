@@ -736,3 +736,7 @@ Entscheidung offen.
 - Behoben: 404-Wimpel ließ sich in älteren Browsern nicht aufhängen (fehlende Animations-Schnittstelle) → springt dort direkt an seinen Platz.
 - Bei „Bewegung aus“ laufen nur noch kurze Farb-/Deckkraft-Überblendungen (0,15 s), gewollt.
 - Testskript: scratchpad abschluss.js (nicht im Projekt).
+
+## Stand-Datum + Suche (01.12.2026)
+- „Stand: …“ unter Schließtage (Aktuelles + Bereichsseiten) und Aktuelle Termine. Datum = letzte inhaltliche Änderung von daten/schliesstage.csv bzw. daten/termine.csv; gemerkt in daten/stand.json (wird beim Bauen automatisch aktualisiert, mit committen).
+- Suche: Tippfehler-Toleranz und „Meinten Sie …?“ gab es schon (geprüft: Schliestage, Kinderkripe, Anmeldng, krankmeldn, Mitagessen, Ferein, Telefn, Hortt). Keine Änderung nötig.
