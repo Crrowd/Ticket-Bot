@@ -1549,7 +1549,8 @@
     function isoD(s) { var t = s.split("-"); return new Date(+t[0], +t[1] - 1, +t[2]); }
     function zz(n) { return (n < 10 ? "0" : "") + n; }
     var tsec = $("#termine");
-    if (tsec && K) knopf("Termine drucken", $(".section-head", tsec)).addEventListener("click", function () {
+    var tk = tsec && $(".js-termine-druck", tsec);
+    if (tk && K) tk.addEventListener("click", function () {
       var heute = iso(new Date()), liste = [];
       $$(".event[data-von]", tsec).forEach(function (ev) {
         if ((ev.getAttribute("data-ende") || ev.getAttribute("data-von")) < heute) return;
@@ -1626,10 +1627,9 @@
         qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
   })();
-  window.addEventListener("afterprint", function () { document.body.classList.remove("print-plan"); });
   (function () {
     var w = getParam("druck"); if (!w) return;
-    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf", termine: "#termine .tb-knopf", poster: ".js-poster" }[w];
+    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf", termine: ".js-termine-druck", poster: ".js-poster" }[w];
     setParam("druck", null);
     var b = k && $(k); if (!b) return;
     var los = function () { setTimeout(function () { b.click(); }, 300); };

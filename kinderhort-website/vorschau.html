@@ -754,7 +754,6 @@ table.plan tfoot td { font-weight: 600; background: var(--rose); color: var(--in
   .table-wrap, table.plan, table.plan * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
   table.plan th, table.plan td { border: 1px solid #999 !important; padding: 6pt 8pt; }
   table.plan { min-width: 0; }
-  body.print-plan main > *:not(#ferienplan) { display: none !important; }
   a { color: #000; text-decoration: none; }
 }
 
@@ -1529,26 +1528,6 @@ table.plan tr.next .amp-tag { background: var(--state-next); color: #fff; }
 .route-alt { font-size: .84rem; margin: 12px 0 0; }
 .route-alt a { color: inherit; }
 
-/* 82 Jahresposter (nur Druck) */
-.poster-print { display: none; }
-@media print {
-  body.print-poster > *:not(.poster-print) { display: none !important; }
-  body.print-poster .poster-print { display: block !important; color: #1E3B44; font-family: var(--font-body); }
-  .poster-print h1 { font-size: 20pt; margin: 0 0 4pt; text-align: center; }
-  .poster-print .sub { text-align: center; font-size: 10pt; margin: 0 0 14pt; color: var(--print-soft); }
-  .poster-print .months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt 16pt; }
-  .poster-print .mo b { display: block; font-size: 11pt; margin-bottom: 4pt; }
-  .poster-print .g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2pt; font-size: 8pt; text-align: center; }
-  .poster-print .g span { padding: 2pt 0; border-radius: 3pt; }
-  .poster-print .g .wd { font-weight: 600; color: var(--print-soft); font-size: 7pt; }
-  .poster-print .g .we { color: var(--past-ink); }
-  .poster-print .g .z { background: #D4B5B0; font-weight: 600; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .poster-print .g .f { color: var(--state-now); font-weight: 600; }
-  .poster-print .leg { display: flex; justify-content: center; gap: 18pt; margin-top: 14pt; font-size: 9pt; }
-  .poster-print .leg i { display: inline-block; width: 10pt; height: 10pt; border-radius: 2pt; background: #D4B5B0; vertical-align: -1pt; margin-right: 4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .poster-print .foot { text-align: center; font-size: 8pt; color: var(--print-soft); margin-top: 10pt; }
-  @page { size: A4 portrait; margin: 14mm; }
-}
 
 /* Hierarchie über Größe statt Gewicht */
 b, strong { font-weight: 600; }
@@ -2065,7 +2044,6 @@ html.revisit .hero-grid > div:first-child > *, html.revisit .hero-collage figure
 /* Ersatz für frühere style-Attribute (strenge CSP) */
 .mc-legend .lg-ev { background: var(--ink); }
 .mc-legend .lg-zu { background: var(--rose-soft); }
-.poster-print .f-num { color: #B8574A; font-weight: 600; }
 
 /* Feinschliff Bewegung: Knopf „… anrufen“ blendet weich ein, Bereichs-Knöpfe geben beim Drücken nach */
 .krank .krank-last { transition: opacity .2s var(--ease-out), scale .2s var(--ease-out), background var(--fast); }
@@ -3457,7 +3435,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </section>
 <nav class="subnav no-print" aria-label="Auf dieser Seite"><div class="container"><ul><li><a href="#aktuelles:termine">Termine</a></li><li><a href="#aktuelles:elternbrief">Liebe Eltern</a></li><li><a href="#aktuelles:ferienplan">Schließtage</a></li></ul></div></nav><section class="section " id="termine">
   <div class="container">
-    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
+    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
 
 <div class="ev-tools">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
@@ -6145,7 +6123,8 @@ window.KITA = {
     function isoD(s) { var t = s.split("-"); return new Date(+t[0], +t[1] - 1, +t[2]); }
     function zz(n) { return (n < 10 ? "0" : "") + n; }
     var tsec = $("#termine");
-    if (tsec && K) knopf("Termine drucken", $(".section-head", tsec)).addEventListener("click", function () {
+    var tk = tsec && $(".js-termine-druck", tsec);
+    if (tk && K) tk.addEventListener("click", function () {
       var heute = iso(new Date()), liste = [];
       $$(".event[data-von]", tsec).forEach(function (ev) {
         if ((ev.getAttribute("data-ende") || ev.getAttribute("data-von")) < heute) return;
@@ -6222,10 +6201,9 @@ window.KITA = {
         qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
   })();
-  window.addEventListener("afterprint", function () { document.body.classList.remove("print-plan"); });
   (function () {
     var w = getParam("druck"); if (!w) return;
-    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf", termine: "#termine .tb-knopf", poster: ".js-poster" }[w];
+    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf", termine: ".js-termine-druck", poster: ".js-poster" }[w];
     setParam("druck", null);
     var b = k && $(k); if (!b) return;
     var los = function () { setTimeout(function () { b.click(); }, 300); };

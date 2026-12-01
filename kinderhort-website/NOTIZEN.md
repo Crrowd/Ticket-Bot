@@ -765,3 +765,8 @@ Entscheidung offen.
 - „Jahresposter drucken“ neu im Salbei-Stil (12 Monate, Schließtage rosé, Feiertage mit Ring, Summe, Stand, QR). Alter Poster-Code entfernt.
 - Zum Ausdrucken (Downloads) jetzt 8 Karten, inkl. Termine und Jahresposter (?druck=termine / ?druck=poster).
 - Start-Checkliste (Artefakt) um „Selbst ausprobieren“ mit 10 Punkten ergänzt.
+
+## Aufräumen + Entscheidung Vorlesen (01.12.2026)
+- Entfernt: alte Regeln für Jahresposter (.poster-print) und alten Ferienplan-Druck (print-plan).
+- „Termine drucken“ steht jetzt fest im HTML (kein Verrutschen beim Laden mehr, CLS auf Aktuelles wieder 0).
+- Entscheidung: KEINE Vorlese-Funktion.

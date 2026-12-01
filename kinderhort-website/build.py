@@ -1304,7 +1304,7 @@ akt = page_hero("Aktuelles", "Hier finden Sie aktuelle Termine und Informationen
                 [("termine", "Termine")] + ([("elternbrief", "Liebe Eltern")] if read_csv("elternbriefe.csv") else []) + [("ferienplan", "Schließtage")], alt="Bauecke im Kinderhort", rahmen=True)
 EV_FILTER = ('<div class="ev-filter no-print" role="group" aria-label="Termine nach Bereich">' + "".join(
     f'<button type="button" data-b="{k}" aria-pressed="{"true" if k == "alle" else "false"}">{t}</button>' for k, t in [("alle", "Alle"), ("krippe", "Krippe"), ("kiga", "Kindergarten"), ("hort", "Hort")]) + "</div>") if any(r.get("_b") for r in TERMINE) else ""
-akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern: " + stand("termine.csv"), f'''
+akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern: " + stand("termine.csv") + f'</p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck">{icon("print", 18)}<span>Termine drucken</span></button>', f'''
 <div class="ev-tools">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
     <button type="button" data-view="list" aria-pressed="true">{icon("list", 18)} Liste</button><button type="button" data-view="cal" aria-pressed="false">{icon("grid", 18)} Kalender</button></div>
