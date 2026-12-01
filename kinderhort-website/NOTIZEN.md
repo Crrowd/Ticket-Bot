@@ -693,3 +693,4 @@ Entscheidung offen.
 - 28.11.: Startseite Großansicht: Weißer Raum blättert durch seine 5 Fotos, Außenbereich durch Garten + Hausfoto, Küche einzeln (versteckte .lb-mehr-Links). Pfeile in der Großansicht liegen über langen Texten, Text auf dem Handy max. 3 Zeilen.
 - 30.11.: Termine: Pünktchen springen beim Merken (Burst), Datumskästchen klappen beim ersten Erscheinen herunter (Flip). Lichtschimmer über Platz anfragen: nein.
 - 01.12.: Ladezeit gemessen (Handy, langsames 4G, echtes Upload-Paket mit Komprimierung): vorher LCP 1,5–1,9 s, Startseite 510 KB. Neu: mittlere Bildgröße -1200.webp im srcset → Startseite 345 KB, LCP 1,3–1,5 s (Kontakt 1,5 s ohne Bild). Messskript: speed2.js + gzserver.js im Scratchpad.
+- 01.12.: Struktur: feines Papierkorn über dem ganzen Hintergrund (body::before, SVG-Rauschen, nicht im Druck), Halbton-Punkte auf rosé Flächen (Leitsatz, Schluss „Lernen Sie uns kennen“, Kopf der Kontaktseite).
