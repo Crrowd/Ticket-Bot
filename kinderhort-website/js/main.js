@@ -2319,7 +2319,7 @@
     var g = $(".e404-wimpel"), l = document.getElementById("e404-luecke"); if (!g || !l) return;
     g.addEventListener("click", function () {
       var fertig = function () { g.hidden = true; l.classList.remove("fehlt"); l.classList.add("haengt"); };
-      if (reduced || root.classList.contains("calm")) return fertig();
+      if (reduced || root.classList.contains("calm") || !g.animate) return fertig();
       var a = g.getBoundingClientRect(), z = l.getBoundingClientRect();
       var dx = z.left - a.left + (z.width - a.width) / 2, dy = z.top - a.top;
       g.animate([{ translate: "0 0", rotate: "152deg", scale: "1" }, { translate: dx * .5 + "px " + (dy - 60) + "px", rotate: "40deg", scale: "1", offset: .55 },

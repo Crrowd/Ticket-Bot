@@ -730,3 +730,9 @@ Entscheidung offen.
 - Kopfleiste: wird nicht mehr stufenlos beim Scrollen fester, sondern schaltet einmal sanft um (ab 24 px gescrollt).
 - 404-Seite: schiefe Wimpelkette über der „404“, ein Wimpel fehlt und liegt unter den Knöpfen. Antippen: er fliegt zurück und schwingt aus. Bei „Bewegung aus“ springt er sofort an seinen Platz.
 - Vorlesen-Knopf: Entwürfe für eine kleinere, unauffälligere Version folgen.
+
+## Abschlusstest (01.12.2026)
+- Geprüft: schnelles Mehrfach-Tippen (Wimpel, Logo, Gruppen-Symbole, 404), Zurück-Taste mitten im Seitenwechsel, mehrere Wechsel kurz hintereinander, iPad quer (7 Seiten), älterer Browser ohne Einblend-Beobachter/Animations-Schnittstelle, „Bewegung aus“.
+- Behoben: 404-Wimpel ließ sich in älteren Browsern nicht aufhängen (fehlende Animations-Schnittstelle) → springt dort direkt an seinen Platz.
+- Bei „Bewegung aus“ laufen nur noch kurze Farb-/Deckkraft-Überblendungen (0,15 s), gewollt.
+- Testskript: scratchpad abschluss.js (nicht im Projekt).
