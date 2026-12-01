@@ -775,3 +775,7 @@ Entscheidung offen.
 - Tagesablauf (Krippe/Kindergarten/Hort): An Öffnungstagen wird der laufende Abschnitt rosé hinterlegt mit Schild „Jetzt“ (aktualisiert jede Minute). Nicht an Wochenenden, Feiertagen, Schließzeiten und außerhalb der Zeiten. Hort: berücksichtigt „Montag bis Donnerstag“, „Freitags“, „Täglich“. Richtet sich nach den Uhrzeiten im Tagesablauf (noch unbestätigt!).
 - Fußbereich: „Übersetzen · Translate“ (2 Wörter, Wunsch) öffnet kurze Anleitung für iPhone/Android/Computer. Nichts wird an fremde Dienste geschickt.
 - Abgelehnt: Abendmodus, Countdown zum ersten Tag (nicht gewählt).
+
+## Handy-Menü + Platz-Abschnitt (01.12.2026)
+- Handy-Menü: Die Liste beginnt jetzt immer 24 px unter dem Schließen-Knopf (Position wird beim Öffnen gemessen). Vorher konnte das X auf Geräten/Apps mit großem oberem Rand über „Startseite“ liegen.
+- Startseite „So bekommen Sie einen Platz“: Hintergrund heller Salbei statt Papier, damit die weißen Karten nicht auf Weiß liegen.

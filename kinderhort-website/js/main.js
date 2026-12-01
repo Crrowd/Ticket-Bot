@@ -107,6 +107,8 @@
 
   var toggle = $(".nav-toggle");
   function setMenu(open) {
+    /* Menü beginnt immer unter dem Schließen-Knopf, egal wie viel Platz das Handy oben braucht */
+    if (open) { var tb = toggle.getBoundingClientRect().bottom; if (tb > 0) root.style.setProperty("--nav-top", Math.round(tb + 24) + "px"); }
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");

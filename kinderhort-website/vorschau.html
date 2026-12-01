@@ -243,7 +243,7 @@ strong, b { font-weight: 600; }
   .nav-toggle { display: inline-flex; }
   .main-nav {
     position: fixed; inset: 0; z-index: -2; margin: 0; background: var(--bg); overflow-y: auto; pointer-events: auto;
-    padding: calc(96px + env(safe-area-inset-top, 0px)) 16px 112px;
+    padding: max(calc(96px + env(safe-area-inset-top, 0px)), var(--nav-top, 0px)) 16px 112px;
     /* Menü öffnet sich kreisförmig aus dem Menü-Knopf oben rechts */
     /* Menü schiebt sich von rechts herein (Variante B), die Seite dahinter wird leicht abgedunkelt */
     /* Die Fläche wird von rechts freigelegt und der Inhalt fährt im selben Takt mit – sieht aus wie Hereinschieben,
@@ -3215,6 +3215,9 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .ue-hilfe ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink); }
 .ue-hilfe kbd { font: 600 .85em/1 var(--font-body); background: #fff; border-radius: 6px; padding: 2px 6px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / .15); color: var(--ink); }
 
+/* ===== „So bekommen Sie einen Platz“: heller Salbei-Grund, damit die weißen Karten nicht auf Weiß liegen (01.12.2026) ===== */
+#platz.lp-papier { background: var(--bg-alt); }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -4702,6 +4705,8 @@ window.KITA = {
 
   var toggle = $(".nav-toggle");
   function setMenu(open) {
+    /* Menü beginnt immer unter dem Schließen-Knopf, egal wie viel Platz das Handy oben braucht */
+    if (open) { var tb = toggle.getBoundingClientRect().bottom; if (tb > 0) root.style.setProperty("--nav-top", Math.round(tb + 24) + "px"); }
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");

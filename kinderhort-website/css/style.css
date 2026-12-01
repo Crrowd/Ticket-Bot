@@ -236,7 +236,7 @@ strong, b { font-weight: 600; }
   .nav-toggle { display: inline-flex; }
   .main-nav {
     position: fixed; inset: 0; z-index: -2; margin: 0; background: var(--bg); overflow-y: auto; pointer-events: auto;
-    padding: calc(96px + env(safe-area-inset-top, 0px)) 16px 112px;
+    padding: max(calc(96px + env(safe-area-inset-top, 0px)), var(--nav-top, 0px)) 16px 112px;
     /* Menü öffnet sich kreisförmig aus dem Menü-Knopf oben rechts */
     /* Menü schiebt sich von rechts herein (Variante B), die Seite dahinter wird leicht abgedunkelt */
     /* Die Fläche wird von rechts freigelegt und der Inhalt fährt im selben Takt mit – sieht aus wie Hereinschieben,
@@ -3207,3 +3207,6 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .site-footer .ue-tabs button[aria-selected="true"] { background: var(--rose); }
 .ue-hilfe ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink); }
 .ue-hilfe kbd { font: 600 .85em/1 var(--font-body); background: #fff; border-radius: 6px; padding: 2px 6px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / .15); color: var(--ink); }
+
+/* ===== „So bekommen Sie einen Platz“: heller Salbei-Grund, damit die weißen Karten nicht auf Weiß liegen (01.12.2026) ===== */
+#platz.lp-papier { background: var(--bg-alt); }
