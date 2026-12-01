@@ -107,13 +107,6 @@ window.KITA = {
  "schluss": "18:00",
  "termine": [
   {
-   "von": "2026-11-18",
-   "bis": "2026-11-18",
-   "titel": "Buß- und Bettag",
-   "text": "Unsere Einrichtung hat zu den üblichen Zeiten geöffnet. Für die Hortkinder zählt dieser Tag wie ein Ferientag, hier sind die Ferienbuchungszeiten Ihres Kindes relevant.",
-   "bereich": []
-  },
-  {
    "von": "2026-12-04",
    "bis": "2026-12-04",
    "titel": "Weihnachtsmarkt mit Christbaumverkauf",
