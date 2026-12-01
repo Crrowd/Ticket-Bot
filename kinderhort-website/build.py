@@ -767,7 +767,7 @@ home = f'''
   </div>
 </section>
 
-<section class="lp-leit" data-woerter><div class="container"><p>Weil <span class="mark circle">Qualität{MARK_CIRCLE}</span> zählt. <span><span class="lp-w">Vielfalt</span> <span class="lp-w">und</span> <span class="lp-w">Individualität</span> <span class="lp-w">sind</span> <span class="lp-w">uns</span> <span class="lp-w">wichtig,</span> <span class="lp-w">und</span> <span class="lp-w">das</span> <span class="lp-w">leben</span> <span class="lp-w">wir</span> <span class="lp-w">jeden</span> <span class="lp-w">Tag</span> <span class="lp-w">in</span> <span class="lp-w">unserer</span> <span class="lp-w">Pädagogik.</span></span></p></div></section>
+<section class="lp-leit" data-woerter><div class="container"><p>Weil Qualität zählt. <span><span class="lp-w">Vielfalt</span> <span class="lp-w">und</span> <span class="lp-w">Individualität</span> <span class="lp-w">sind</span> <span class="lp-w">uns</span> <span class="lp-w">wichtig,</span> <span class="lp-w">und</span> <span class="lp-w">das</span> <span class="lp-w">leben</span> <span class="lp-w">wir</span> <span class="lp-w">jeden</span> <span class="lp-w">Tag</span> <span class="lp-w">in</span> <span class="lp-w">unserer</span> <span class="lp-w">Pädagogik.</span></span></p></div></section>
 
 <section class="lp-ab lp-papier" id="platz">
   <div class="container">
