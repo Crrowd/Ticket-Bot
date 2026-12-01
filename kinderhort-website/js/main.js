@@ -1166,33 +1166,28 @@
     els.forEach(function (el) { cio.observe(el); });
   })();
 
-  /* ---------- Wimpelkette weht beim Scrollen (reines Schmuck-Element, darf nachschwingen) ---------- */
+  /* ---------- Wimpelkette: einmal aufhängen, wenn sie ins Bild kommt; Antippen lässt einen Wimpel schwingen ---------- */
   (function () {
-    var flags = $$(".site-footer .bunting .flag");
-    if (!flags.length || reduced) return;
-    var st = flags.map(function (f, i) { return { el: f, a: 0, v: 0, k: .8 + (i % 3) * .15 }; });
-    var lastY = scrollY, lastT = performance.now(), wind = 0, running = false, visible = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(flags[0].ownerSVGElement);
-    function tick() {
-      var still = true;
-      st.forEach(function (f) {
-        var target = Math.max(-28, Math.min(28, wind * f.k));
-        f.v += (target - f.a) * .06; f.v *= .86; f.a += f.v;
-        f.el.style.transform = "rotate(" + f.a.toFixed(2) + "deg)";
-        if (Math.abs(f.v) > .02 || Math.abs(f.a) > .05) still = false;
-      });
-      wind *= .88;
-      if (Math.abs(wind) > .05) still = false;
-      if (still) { running = false; st.forEach(function (f) { f.el.style.transform = ""; }); return; }
-      requestAnimationFrame(tick);
+    var svg = $(".site-footer .bunting");
+    if (!svg) return;
+    var flags = $$(".flag", svg);
+    flags.forEach(function (f, i) { f.style.setProperty("--i", i); });
+    if (reduced) return;
+    if ("IntersectionObserver" in window) {
+      svg.classList.add("wartet");
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        svg.classList.remove("wartet"); svg.classList.add("haengt");
+        setTimeout(function () { svg.classList.remove("haengt"); }, 1100 + flags.length * 32);
+      }, { threshold: .6 });
+      io.observe(svg);
     }
-    addEventListener("scroll", function () {
-      var now = performance.now(), dy = scrollY - lastY, dt = Math.max(16, now - lastT);
-      lastY = scrollY; lastT = now;
-      if (!visible) return;
-      wind = Math.max(-30, Math.min(30, wind + dy / dt * 9));
-      if (!running) { running = true; requestAnimationFrame(tick); }
-    }, { passive: true });
+    svg.addEventListener("click", function (e) {
+      var f = e.target.closest && e.target.closest(".flag");
+      if (!f || svg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
+      f.classList.remove("tipp"); void f.getBoundingClientRect(); f.classList.add("tipp");
+    });
+    svg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
   })();
 
   /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
@@ -2163,8 +2158,6 @@
     setTimeout(function () { $$(".ch", ls).forEach(function (c) { c.replaceWith(c.textContent); }); ls.normalize(); ls.classList.remove("typing"); ls.removeAttribute("aria-label"); }, n * 22 + 400);
   })();
 
-  /* Idee 101 – Welle bewegt sich kurz, wenn der Fußbereich erscheint (höchstens 5 s) */
-  if (!reduced) seen($$(".foot-wave"), function (w) { w.classList.add("go"); }, "0px");
 
   /* „Das zeichnet uns aus“: weitere Punkte auf Wunsch */
   $$(".fx-more").forEach(function (b) {

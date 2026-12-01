@@ -703,3 +703,9 @@ Entscheidung offen.
 - Krippe/Kindergarten/Hort: Leitgedanke nach „Das Wichtigste in Kürze“.
 - Hort-Zahlen als Karten mit Symbolen (Personen, Buch, Stern) statt Emojis; Zahl mit Marker, Hochzählen bleibt.
 - Elternstimmen: Karten-Raster, erscheint nur, wenn in daten/elternstimmen.csv echte Stimmen stehen (Spalten Zitat;Von, optional Wort = markiertes Wort). Keine erfundenen Stimmen verwenden.
+
+## Wimpelkette am Seitenende (01.12.2026)
+- Entwurf 1 „Aufhängen“: Schnur zieht sich einmal von links nach rechts, Wimpel hängen sich nacheinander auf und pendeln aus (nur beim ersten Sichtbarwerden).
+- Entwurf 6 „Antippen“: Antippen/Klicken lässt einen Wimpel schwingen.
+- Entfernt: Wimpel wehen beim Scrollen (Regel: beim Scrollen bewegt sich nichts) und die alte Wellen-Bewegung.
+- Mit „Bewegung aus“ oder reduzierter Bewegung hängt die Kette sofort fertig da.

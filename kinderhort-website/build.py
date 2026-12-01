@@ -193,7 +193,7 @@ def bunting(colors=("#D4B5B0", "#A8C5C0", "#D4B5B0", "#F3F8F7"), n=18, bg=None):
     parts = []
     if bg:
         parts.append(f'<rect width="{w}" height="46" fill="{bg}"/>')
-    parts.append(f'<path d="M0 6 Q {w/2} 22 {w} 6" fill="none" stroke="#D4B5B0" stroke-width="1.5" opacity=".7"/>')
+    parts.append(f'<path class="seil" pathLength="1" d="M0 6 Q {w/2} 22 {w} 6" fill="none" stroke="#D4B5B0" stroke-width="1.5" opacity=".7"/>')
     for i in range(n):
         x0 = i * step + 4
         x1 = x0 + step - 8

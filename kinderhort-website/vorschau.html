@@ -3059,6 +3059,21 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 .stats.three .zk-stat b { white-space: nowrap; font-size: clamp(34px, 3.4vw, 48px); }
 .zk-stat .zk-ic { display: grid; place-items: center; padding: 0; color: var(--ink); }
 
+/* ===== Wimpelkette wird einmal aufgehängt + Antippen (01.12.2026) ===== */
+.site-footer .bunting .seil { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.site-footer .bunting .flag { cursor: pointer; }
+.site-footer .bunting.wartet .seil { stroke-dashoffset: 1; }
+.site-footer .bunting.wartet .flag { opacity: 0; }
+.site-footer .bunting.haengt .seil { animation: wimpel-seil .7s var(--ease-out) backwards; }
+.site-footer .bunting.haengt .flag { animation: wimpel-haengen .9s var(--ease-out) backwards; animation-delay: calc(.15s + var(--i, 0) * 32ms); }
+.site-footer .bunting .flag.tipp { animation: wimpel-tipp .9s var(--ease-out); }
+@keyframes wimpel-seil { from { stroke-dashoffset: 1; } }
+@keyframes wimpel-haengen { 0% { opacity: 0; translate: 0 -10px; rotate: -16deg; } 35% { opacity: 1; translate: 0 0; rotate: 9deg; } 60% { rotate: -4deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes wimpel-tipp { 0% { rotate: 0deg; } 20% { rotate: 18deg; } 45% { rotate: -9deg; } 70% { rotate: 4deg; } 100% { rotate: 0deg; } }
+html.calm .site-footer .bunting .seil, html.calm .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .site-footer .bunting .seil, .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; } }
+.site-footer { overflow-x: clip; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -3839,7 +3854,7 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 </main>
 <footer class="site-footer">
   <svg class="foot-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path class="w2" d="M0 34 C240 8 480 8 720 30 S1200 54 1440 26 V60 H0Z"/><path class="w1" d="M0 40 C240 20 480 54 720 40 S1200 18 1440 38 V60 H0Z"/></svg>
-  <svg class="bunting" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 600.0 22 1200 6" fill="none" stroke="#D4B5B0" stroke-width="1.5" opacity=".7"/><path class="flag" d="M4.0 6.2 L62.7 9.2 L33.3 33.7 Z" fill="#D4B5B0"/><path class="flag" d="M70.7 9.5 L129.3 12.2 L100.0 36.9 Z" fill="#A8C5C0"/><path class="flag" d="M137.3 12.5 L196.0 14.7 L166.7 39.6 Z" fill="#D4B5B0"/><path class="flag" d="M204.0 15.0 L262.7 16.9 L233.3 42.0 Z" fill="#F3F8F7"/><path class="flag" d="M270.7 17.2 L329.3 18.7 L300.0 44.0 Z" fill="#D4B5B0"/><path class="flag" d="M337.3 18.9 L396.0 20.2 L366.7 45.5 Z" fill="#A8C5C0"/><path class="flag" d="M404.0 20.3 L462.7 21.2 L433.3 46.7 Z" fill="#D4B5B0"/><path class="flag" d="M470.7 21.3 L529.3 21.8 L500.0 47.5 Z" fill="#F3F8F7"/><path class="flag" d="M537.3 21.8 L596.0 22.0 L566.7 47.9 Z" fill="#D4B5B0"/><path class="flag" d="M604.0 22.0 L662.7 21.8 L633.3 47.9 Z" fill="#A8C5C0"/><path class="flag" d="M670.7 21.8 L729.3 21.3 L700.0 47.5 Z" fill="#D4B5B0"/><path class="flag" d="M737.3 21.2 L796.0 20.3 L766.7 46.7 Z" fill="#F3F8F7"/><path class="flag" d="M804.0 20.2 L862.7 18.9 L833.3 45.5 Z" fill="#D4B5B0"/><path class="flag" d="M870.7 18.7 L929.3 17.2 L900.0 44.0 Z" fill="#A8C5C0"/><path class="flag" d="M937.3 16.9 L996.0 15.0 L966.7 42.0 Z" fill="#D4B5B0"/><path class="flag" d="M1004.0 14.7 L1062.7 12.5 L1033.3 39.6 Z" fill="#F3F8F7"/><path class="flag" d="M1070.7 12.2 L1129.3 9.5 L1100.0 36.9 Z" fill="#D4B5B0"/><path class="flag" d="M1137.3 9.2 L1196.0 6.2 L1166.7 33.7 Z" fill="#A8C5C0"/></svg>
+  <svg class="bunting" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path class="seil" pathLength="1" d="M0 6 Q 600.0 22 1200 6" fill="none" stroke="#D4B5B0" stroke-width="1.5" opacity=".7"/><path class="flag" d="M4.0 6.2 L62.7 9.2 L33.3 33.7 Z" fill="#D4B5B0"/><path class="flag" d="M70.7 9.5 L129.3 12.2 L100.0 36.9 Z" fill="#A8C5C0"/><path class="flag" d="M137.3 12.5 L196.0 14.7 L166.7 39.6 Z" fill="#D4B5B0"/><path class="flag" d="M204.0 15.0 L262.7 16.9 L233.3 42.0 Z" fill="#F3F8F7"/><path class="flag" d="M270.7 17.2 L329.3 18.7 L300.0 44.0 Z" fill="#D4B5B0"/><path class="flag" d="M337.3 18.9 L396.0 20.2 L366.7 45.5 Z" fill="#A8C5C0"/><path class="flag" d="M404.0 20.3 L462.7 21.2 L433.3 46.7 Z" fill="#D4B5B0"/><path class="flag" d="M470.7 21.3 L529.3 21.8 L500.0 47.5 Z" fill="#F3F8F7"/><path class="flag" d="M537.3 21.8 L596.0 22.0 L566.7 47.9 Z" fill="#D4B5B0"/><path class="flag" d="M604.0 22.0 L662.7 21.8 L633.3 47.9 Z" fill="#A8C5C0"/><path class="flag" d="M670.7 21.8 L729.3 21.3 L700.0 47.5 Z" fill="#D4B5B0"/><path class="flag" d="M737.3 21.2 L796.0 20.3 L766.7 46.7 Z" fill="#F3F8F7"/><path class="flag" d="M804.0 20.2 L862.7 18.9 L833.3 45.5 Z" fill="#D4B5B0"/><path class="flag" d="M870.7 18.7 L929.3 17.2 L900.0 44.0 Z" fill="#A8C5C0"/><path class="flag" d="M937.3 16.9 L996.0 15.0 L966.7 42.0 Z" fill="#D4B5B0"/><path class="flag" d="M1004.0 14.7 L1062.7 12.5 L1033.3 39.6 Z" fill="#F3F8F7"/><path class="flag" d="M1070.7 12.2 L1129.3 9.5 L1100.0 36.9 Z" fill="#D4B5B0"/><path class="flag" d="M1137.3 9.2 L1196.0 6.2 L1166.7 33.7 Z" fill="#A8C5C0"/></svg>
   <div class="container">
     <div class="footer-grid">
       <div>
@@ -5593,33 +5608,28 @@ window.KITA = {
     els.forEach(function (el) { cio.observe(el); });
   })();
 
-  /* ---------- Wimpelkette weht beim Scrollen (reines Schmuck-Element, darf nachschwingen) ---------- */
+  /* ---------- Wimpelkette: einmal aufhängen, wenn sie ins Bild kommt; Antippen lässt einen Wimpel schwingen ---------- */
   (function () {
-    var flags = $$(".site-footer .bunting .flag");
-    if (!flags.length || reduced) return;
-    var st = flags.map(function (f, i) { return { el: f, a: 0, v: 0, k: .8 + (i % 3) * .15 }; });
-    var lastY = scrollY, lastT = performance.now(), wind = 0, running = false, visible = false;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(flags[0].ownerSVGElement);
-    function tick() {
-      var still = true;
-      st.forEach(function (f) {
-        var target = Math.max(-28, Math.min(28, wind * f.k));
-        f.v += (target - f.a) * .06; f.v *= .86; f.a += f.v;
-        f.el.style.transform = "rotate(" + f.a.toFixed(2) + "deg)";
-        if (Math.abs(f.v) > .02 || Math.abs(f.a) > .05) still = false;
-      });
-      wind *= .88;
-      if (Math.abs(wind) > .05) still = false;
-      if (still) { running = false; st.forEach(function (f) { f.el.style.transform = ""; }); return; }
-      requestAnimationFrame(tick);
+    var svg = $(".site-footer .bunting");
+    if (!svg) return;
+    var flags = $$(".flag", svg);
+    flags.forEach(function (f, i) { f.style.setProperty("--i", i); });
+    if (reduced) return;
+    if ("IntersectionObserver" in window) {
+      svg.classList.add("wartet");
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        svg.classList.remove("wartet"); svg.classList.add("haengt");
+        setTimeout(function () { svg.classList.remove("haengt"); }, 1100 + flags.length * 32);
+      }, { threshold: .6 });
+      io.observe(svg);
     }
-    addEventListener("scroll", function () {
-      var now = performance.now(), dy = scrollY - lastY, dt = Math.max(16, now - lastT);
-      lastY = scrollY; lastT = now;
-      if (!visible) return;
-      wind = Math.max(-30, Math.min(30, wind + dy / dt * 9));
-      if (!running) { running = true; requestAnimationFrame(tick); }
-    }, { passive: true });
+    svg.addEventListener("click", function (e) {
+      var f = e.target.closest && e.target.closest(".flag");
+      if (!f || svg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
+      f.classList.remove("tipp"); void f.getBoundingClientRect(); f.classList.add("tipp");
+    });
+    svg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
   })();
 
   /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
@@ -6590,8 +6600,6 @@ window.KITA = {
     setTimeout(function () { $$(".ch", ls).forEach(function (c) { c.replaceWith(c.textContent); }); ls.normalize(); ls.classList.remove("typing"); ls.removeAttribute("aria-label"); }, n * 22 + 400);
   })();
 
-  /* Idee 101 – Welle bewegt sich kurz, wenn der Fußbereich erscheint (höchstens 5 s) */
-  if (!reduced) seen($$(".foot-wave"), function (w) { w.classList.add("go"); }, "0px");
 
   /* „Das zeichnet uns aus“: weitere Punkte auf Wunsch */
   $$(".fx-more").forEach(function (b) {
