@@ -3096,3 +3096,29 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .stand-chip { display: flex; align-items: center; gap: 6px; width: fit-content; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--paper); color: var(--ink); font: 600 .82rem/1.3 var(--font-body); }
 .stand-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface, #2D6A6A); flex: none; }
 @media print { .stand-chip { background: none; padding: 0; } }
+
+/* ===== Tagesablauf als A4-Blatt (Entwurf C, 01.12.2026) ===== */
+#tagesablauf .section-head { position: relative; }
+.tb-knopf { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--ink-rgb) / .3); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .tb-knopf:hover { background: rgb(var(--ink-rgb) / .06); } }
+.tagesblatt { display: none; }
+.tagesblatt.messen { display: flex; position: fixed; left: -10000px; top: 0; }
+.tagesblatt { --tb-gr: 10.5pt; width: 190mm; height: 275mm; padding: 9mm; background: #A8C5C0; color: #1E3B44; font-family: var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tb-innen { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: #fff; border-radius: 7mm; padding: 0 11mm 9mm; }
+.tb-wimpel { display: block; width: calc(100% + 22mm); height: 12mm; margin: 0 -11mm 7mm; }
+.tb-ueber { margin: 0; text-align: center; font-size: 10pt; font-weight: 600; color: #2D6A6A; }
+.tb-titel { margin: 1.5mm 0 8mm; text-align: center; font-size: 27pt; font-weight: 600; letter-spacing: -.03em; line-height: 1.08; color: #1E3B44; }
+.tb-titel mark { color: inherit; background: #D4B5B0; padding: 0 .1em; border-radius: .14em; }
+.tb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--tb-gr) * .75); font-size: var(--tb-gr); line-height: 1.38; }
+.tb-liste li { display: grid; grid-template-columns: 33mm 1fr; gap: 5mm; align-items: start; }
+.tb-liste time { justify-self: start; background: #F1E5E3; border-radius: 99px; padding: .5mm 3.2mm; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .93em; }
+.tb-liste .tb-zw { display: block; margin-top: 2mm; font-weight: 700; font-size: .9em; letter-spacing: .12em; text-transform: uppercase; color: #C9A49E; }
+.tb-fuss { margin-top: auto; padding-top: 4mm; border-top: .4mm solid #F1E5E3; display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; color: rgb(30 59 68 / .75); }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body.print-tagesblatt > *:not(.tagesblatt) { display: none !important; }
+  body.print-tagesblatt { background: #fff !important; }
+  body.print-tagesblatt::before, body.print-tagesblatt::after { display: none !important; }
+  body.print-tagesblatt .tagesblatt { display: flex !important; margin: 0 auto; break-inside: avoid; }
+  .tb-knopf { display: none !important; }
+}

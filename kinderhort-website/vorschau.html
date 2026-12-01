@@ -3104,6 +3104,32 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .stand-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface, #2D6A6A); flex: none; }
 @media print { .stand-chip { background: none; padding: 0; } }
 
+/* ===== Tagesablauf als A4-Blatt (Entwurf C, 01.12.2026) ===== */
+#tagesablauf .section-head { position: relative; }
+.tb-knopf { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1.5px rgb(var(--ink-rgb) / .3); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .tb-knopf:hover { background: rgb(var(--ink-rgb) / .06); } }
+.tagesblatt { display: none; }
+.tagesblatt.messen { display: flex; position: fixed; left: -10000px; top: 0; }
+.tagesblatt { --tb-gr: 10.5pt; width: 190mm; height: 275mm; padding: 9mm; background: #A8C5C0; color: #1E3B44; font-family: var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tb-innen { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: #fff; border-radius: 7mm; padding: 0 11mm 9mm; }
+.tb-wimpel { display: block; width: calc(100% + 22mm); height: 12mm; margin: 0 -11mm 7mm; }
+.tb-ueber { margin: 0; text-align: center; font-size: 10pt; font-weight: 600; color: #2D6A6A; }
+.tb-titel { margin: 1.5mm 0 8mm; text-align: center; font-size: 27pt; font-weight: 600; letter-spacing: -.03em; line-height: 1.08; color: #1E3B44; }
+.tb-titel mark { color: inherit; background: #D4B5B0; padding: 0 .1em; border-radius: .14em; }
+.tb-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--tb-gr) * .75); font-size: var(--tb-gr); line-height: 1.38; }
+.tb-liste li { display: grid; grid-template-columns: 33mm 1fr; gap: 5mm; align-items: start; }
+.tb-liste time { justify-self: start; background: #F1E5E3; border-radius: 99px; padding: .5mm 3.2mm; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .93em; }
+.tb-liste .tb-zw { display: block; margin-top: 2mm; font-weight: 700; font-size: .9em; letter-spacing: .12em; text-transform: uppercase; color: #C9A49E; }
+.tb-fuss { margin-top: auto; padding-top: 4mm; border-top: .4mm solid #F1E5E3; display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; color: rgb(30 59 68 / .75); }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body.print-tagesblatt > *:not(.tagesblatt) { display: none !important; }
+  body.print-tagesblatt { background: #fff !important; }
+  body.print-tagesblatt::before, body.print-tagesblatt::after { display: none !important; }
+  body.print-tagesblatt .tagesblatt { display: flex !important; margin: 0 auto; break-inside: avoid; }
+  .tb-knopf { display: none !important; }
+}
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -5932,6 +5958,54 @@ window.KITA = {
       if (e.key === "ArrowRight") show(i + 1);
       if (e.key === "ArrowLeft") show(i - 1);
       if (e.key === " " && e.target === document.body) { e.preventDefault(); hold = !hold; card.classList.toggle("hold", hold); }
+    });
+  })();
+
+  /* ---------- Tagesablauf als A4-Blatt drucken (Entwurf C: Salbei-Rahmen) ---------- */
+  (function () {
+    var sec = $("#tagesablauf"); if (!sec || !$(".timeline", sec)) return;
+    var kopf = $(".section-head", sec);
+    var knopf = document.createElement("button");
+    knopf.type = "button"; knopf.className = "tb-knopf no-print";
+    knopf.innerHTML = svg('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>', 18) + "<span>Als Blatt drucken</span>";
+    kopf.appendChild(knopf);
+    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    function wimpel() {
+      var F = ["#A8C5C0", "#D4B5B0", "#1E3B44"], n = 11, st = 300 / n, out = "";
+      for (var i = 0; i < n; i++) { var x0 = i * st + 3, x1 = x0 + st - 6, xm = (x0 + x1) / 2, y = function (x) { return 3 + 32 * (x / 300) * (1 - x / 300); };
+        out += '<path d="M' + x0.toFixed(1) + " " + y(x0).toFixed(1) + " L" + x1.toFixed(1) + " " + y(x1).toFixed(1) + " L" + xm.toFixed(1) + " " + ((y(x0) + y(x1)) / 2 + 20).toFixed(1) + 'Z" fill="' + F[i % 3] + '"/>'; }
+      return '<svg class="tb-wimpel" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width=".8"/>' + out + "</svg>";
+    }
+    function bauen() {
+      var titel = ($(".page-hero h1") || {}).textContent || "", gruppe = ($(".page-hero .eyebrow") || {}).textContent || "";
+      var zeilen = "";
+      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
+        if (el.classList.contains("timeline-sub")) { zeilen += '<li class="tb-zw">' + esc(el.textContent) + "</li>"; return; }
+        $$("li", el).forEach(function (li) {
+          var t = ($("time", li) || {}).textContent || "", b = ($(".tl-body", li) || {}).textContent || "";
+          zeilen += "<li><time>" + esc(t.replace(/\s*Uhr$/, "")) + "</time><span>" + esc(b) + "</span></li>";
+        });
+      });
+      var bl = document.createElement("div"); bl.className = "tagesblatt"; bl.setAttribute("aria-hidden", "true");
+      bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + esc(titel) + (gruppe ? " · " + esc(gruppe) : "") + '</p><h2 class="tb-titel">So sieht unser <mark>Tag</mark> aus</h2><ul class="tb-liste">' + zeilen + '</ul>' +
+        '<div class="tb-fuss"><span>kinderhort-grombuehl.de</span><span>Lindleinstraße 20 · 97080 Würzburg</span><span>0931 2789892 0</span></div></div>';
+      document.body.appendChild(bl);
+      /* passt alles auf eine Seite? sonst Schrift schrittweise etwas kleiner */
+      var innen = $(".tb-innen", bl), gr = 10.5;
+      bl.classList.add("messen");
+      var ul = $(".tb-liste", bl), fu = $(".tb-fuss", bl);
+      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ul.offsetTop + ul.offsetHeight) < 40; };
+      while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      bl.classList.remove("messen");
+      return bl;
+    }
+    knopf.addEventListener("click", function () {
+      var alt = $(".tagesblatt"); if (alt) alt.remove();
+      bauen(); document.body.classList.add("print-tagesblatt");
+      var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
+      addEventListener("afterprint", weg);
+      window.print();
+      setTimeout(weg, 1000);
     });
   })();
 

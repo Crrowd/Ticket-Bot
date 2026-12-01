@@ -1463,6 +1463,54 @@
     });
   })();
 
+  /* ---------- Tagesablauf als A4-Blatt drucken (Entwurf C: Salbei-Rahmen) ---------- */
+  (function () {
+    var sec = $("#tagesablauf"); if (!sec || !$(".timeline", sec)) return;
+    var kopf = $(".section-head", sec);
+    var knopf = document.createElement("button");
+    knopf.type = "button"; knopf.className = "tb-knopf no-print";
+    knopf.innerHTML = svg('<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>', 18) + "<span>Als Blatt drucken</span>";
+    kopf.appendChild(knopf);
+    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    function wimpel() {
+      var F = ["#A8C5C0", "#D4B5B0", "#1E3B44"], n = 11, st = 300 / n, out = "";
+      for (var i = 0; i < n; i++) { var x0 = i * st + 3, x1 = x0 + st - 6, xm = (x0 + x1) / 2, y = function (x) { return 3 + 32 * (x / 300) * (1 - x / 300); };
+        out += '<path d="M' + x0.toFixed(1) + " " + y(x0).toFixed(1) + " L" + x1.toFixed(1) + " " + y(x1).toFixed(1) + " L" + xm.toFixed(1) + " " + ((y(x0) + y(x1)) / 2 + 20).toFixed(1) + 'Z" fill="' + F[i % 3] + '"/>'; }
+      return '<svg class="tb-wimpel" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width=".8"/>' + out + "</svg>";
+    }
+    function bauen() {
+      var titel = ($(".page-hero h1") || {}).textContent || "", gruppe = ($(".page-hero .eyebrow") || {}).textContent || "";
+      var zeilen = "";
+      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
+        if (el.classList.contains("timeline-sub")) { zeilen += '<li class="tb-zw">' + esc(el.textContent) + "</li>"; return; }
+        $$("li", el).forEach(function (li) {
+          var t = ($("time", li) || {}).textContent || "", b = ($(".tl-body", li) || {}).textContent || "";
+          zeilen += "<li><time>" + esc(t.replace(/\s*Uhr$/, "")) + "</time><span>" + esc(b) + "</span></li>";
+        });
+      });
+      var bl = document.createElement("div"); bl.className = "tagesblatt"; bl.setAttribute("aria-hidden", "true");
+      bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + esc(titel) + (gruppe ? " · " + esc(gruppe) : "") + '</p><h2 class="tb-titel">So sieht unser <mark>Tag</mark> aus</h2><ul class="tb-liste">' + zeilen + '</ul>' +
+        '<div class="tb-fuss"><span>kinderhort-grombuehl.de</span><span>Lindleinstraße 20 · 97080 Würzburg</span><span>0931 2789892 0</span></div></div>';
+      document.body.appendChild(bl);
+      /* passt alles auf eine Seite? sonst Schrift schrittweise etwas kleiner */
+      var innen = $(".tb-innen", bl), gr = 10.5;
+      bl.classList.add("messen");
+      var ul = $(".tb-liste", bl), fu = $(".tb-fuss", bl);
+      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ul.offsetTop + ul.offsetHeight) < 40; };
+      while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      bl.classList.remove("messen");
+      return bl;
+    }
+    knopf.addEventListener("click", function () {
+      var alt = $(".tagesblatt"); if (alt) alt.remove();
+      bauen(); document.body.classList.add("print-tagesblatt");
+      var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
+      addEventListener("afterprint", weg);
+      window.print();
+      setTimeout(weg, 1000);
+    });
+  })();
+
   /* ---------- Ferienplan drucken ---------- */
   /* „Neu bei uns“ als Blatt drucken */
   $$(".js-druck-blatt").forEach(function (b) {
