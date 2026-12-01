@@ -3179,3 +3179,39 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .db-unten { margin-top: 5mm; }
 .db-zentrale { padding: 4mm; margin-bottom: 4mm; }
 .db-krank { margin-bottom: 5mm; }
+
+/* ===== Druckblätter Termine + Jahresposter (01.12.2026) ===== */
+#termine .section-head .tb-knopf { margin-left: 0; }
+.t-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4mm; }
+.t-liste li { display: grid; grid-template-columns: 24mm 1fr; gap: 5mm; align-items: center; }
+.t-kachel { display: grid; place-items: center; align-content: center; height: 14mm; border-radius: 3mm; background: #F3F8F7; text-align: center; line-height: 1.1; }
+.t-kachel b { font-size: 1.25em; letter-spacing: -.02em; }
+.t-kachel small { font-size: .76em; font-weight: 600; color: rgb(30 59 68 / .75); }
+.t-liste li.zu .t-kachel { background: #D4B5B0; }
+.t-text { display: grid; gap: .4mm; line-height: 1.3; }
+.t-text b { font-size: 1.1em; }
+.t-text i { justify-self: start; font-style: normal; font-size: .76em; font-weight: 700; padding: .3mm 2.4mm; border-radius: 99px; background: #A8C5C0; }
+.t-text small { font-size: .9em; color: rgb(30 59 68 / .8); }
+.t-leg { margin: 6mm 0 0; font-size: .86em; display: flex; align-items: center; gap: 2mm; color: rgb(30 59 68 / .8); }
+.t-leg .lz { width: 4mm; height: 4mm; border-radius: 1mm; background: #D4B5B0; flex: none; }
+.p-monate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm 6mm; }
+.p-monate .mo b { display: block; font-size: 10pt; margin: 0 0 1.2mm; }
+.p-monate .mo b small { font-weight: 500; color: rgb(30 59 68 / .6); font-size: 8.5pt; }
+.p-monate .g { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3mm; font-size: 7.2pt; text-align: center; font-variant-numeric: tabular-nums; }
+.p-monate .g span { display: grid; place-items: center; height: 4.6mm; border-radius: 99px; }
+.p-monate .g .wd { font-weight: 700; font-size: 6.8pt; color: rgb(30 59 68 / .55); }
+.p-monate .g .we { color: rgb(30 59 68 / .4); }
+.p-monate .g .z { background: #D4B5B0; font-weight: 700; }
+.p-monate .g .f { box-shadow: inset 0 0 0 .35mm #C9A49E; color: #a0716a; font-weight: 700; }
+.p-unten { margin-top: 5mm; display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: end; }
+.p-unten .db-qrb { margin: 0; max-width: 72mm; }
+.p-leg { margin: 0; display: grid; gap: 1.6mm; font-size: 9pt; }
+.p-leg span { display: flex; align-items: center; gap: 2mm; }
+.p-leg i { width: 4.5mm; height: 4.5mm; border-radius: 50%; display: inline-block; flex: none; }
+.p-leg i.z { background: #D4B5B0; }
+.p-leg i.f { box-shadow: inset 0 0 0 .35mm #C9A49E; }
+@media (min-width: 1001px) { .dk-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tagesblatt .t-text b, .tagesblatt .t-kachel b, .tagesblatt .p-leg b, .tagesblatt .db-qrb b, .tagesblatt .mo b { font-weight: 700; }
+.tagesblatt .p-monate { gap: 2.6mm 6mm; }
+.tagesblatt .p-monate .g span { height: 4.3mm; }
+.tagesblatt .p-unten .db-qrb p { font-size: 9pt; }

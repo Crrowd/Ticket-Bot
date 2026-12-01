@@ -759,3 +759,9 @@ Entscheidung offen.
 - Druckblatt wartet, bis die QR-Bilder geladen sind (höchstens 1,5 s), dann Druckfenster.
 - Downloads: neuer Abschnitt „Zum Ausdrucken“ mit 6 Karten + Vorschaubild (img/druck-*.webp, aus den Test-PDFs erzeugt; bei größeren Änderungen der Blätter neu erzeugen). Links mit ?druck=tagesablauf|ferienplan|neu|telefon öffnen die Seite und direkt das Druckfenster; der Zusatz verschwindet danach aus der Adresse.
 - Hort-Tagesablauf mit QR-Code: Schrift 8,75 pt (passt so auf eine Seite).
+
+## Termine-Blatt + Jahresposter (01.12.2026)
+- Aktuelles: Knopf „Termine drucken“ (unter „Aktuelle Termine“): Termine + kommende Schließzeiten nach Datum, Schließtage rosé, Bereichs-Schild, QR zum Abo.
+- „Jahresposter drucken“ neu im Salbei-Stil (12 Monate, Schließtage rosé, Feiertage mit Ring, Summe, Stand, QR). Alter Poster-Code entfernt.
+- Zum Ausdrucken (Downloads) jetzt 8 Karten, inkl. Termine und Jahresposter (?druck=termine / ?druck=poster).
+- Start-Checkliste (Artefakt) um „Selbst ausprobieren“ mit 10 Punkten ergänzt.

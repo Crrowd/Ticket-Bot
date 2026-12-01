@@ -1543,6 +1543,60 @@
       });
     });
 
+    /* Termine + Schließzeiten (Aktuelles) */
+    var MK = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+    var MLANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    function isoD(s) { var t = s.split("-"); return new Date(+t[0], +t[1] - 1, +t[2]); }
+    function zz(n) { return (n < 10 ? "0" : "") + n; }
+    var tsec = $("#termine");
+    if (tsec && K) knopf("Termine drucken", $(".section-head", tsec)).addEventListener("click", function () {
+      var heute = iso(new Date()), liste = [];
+      $$(".event[data-von]", tsec).forEach(function (ev) {
+        if ((ev.getAttribute("data-ende") || ev.getAttribute("data-von")) < heute) return;
+        var v = isoD(ev.getAttribute("data-von")), e2 = isoD(ev.getAttribute("data-ende") || ev.getAttribute("data-von"));
+        var tag = zz(v.getDate()) + (+e2 !== +v && e2.getMonth() === v.getMonth() ? ".–" + zz(e2.getDate()) + "." : "");
+        liste.push({ d: ev.getAttribute("data-von"), tag: tag, mon: MK[v.getMonth()] + " " + v.getFullYear(), titel: ev.getAttribute("data-titel"), text: ev.getAttribute("data-text") || "", ber: ev.getAttribute("data-bereich") || "", zu: false });
+      });
+      K.schliesszeiten.forEach(function (z) {
+        if (z.bis < heute) return;
+        var v = isoD(z.von), b2 = isoD(z.bis), gleich = z.von === z.bis;
+        var tag = gleich ? zz(v.getDate()) + "." : v.getMonth() === b2.getMonth() ? zz(v.getDate()) + ".–" + zz(b2.getDate()) + "." : zz(v.getDate()) + ".";
+        liste.push({ d: z.von, tag: tag, mon: MK[v.getMonth()] + " " + v.getFullYear(), titel: z.name, text: (gleich ? "Geschlossen" : "Geschlossen bis " + zz(b2.getDate()) + "." + zz(b2.getMonth() + 1) + "." + b2.getFullYear()) + " · alle Bereiche", ber: "", zu: true });
+      });
+      liste.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+      var stand = txt($(".stand-chip", tsec));
+      drucken("Für die Pinnwand", "Was bei uns <mark>ansteht</mark>",
+        '<ul class="t-liste">' + liste.map(function (x) {
+          return '<li class="' + (x.zu ? "zu" : "") + '"><span class="t-kachel"><b>' + esc(x.tag) + "</b><small>" + esc(x.mon) + '</small></span><span class="t-text"><b>' + esc(x.titel) + "</b>" + (x.ber ? "<i>" + esc(x.ber.charAt(0).toUpperCase() + x.ber.slice(1)) + "</i>" : "") + "<small>" + esc(x.text) + "</small></span></li>";
+        }).join("") + '</ul><p class="t-leg"><span class="lz"></span> rosé = an diesem Tag geschlossen' + (stand ? " · " + esc(stand) : "") + "</p>" +
+        qrbox("qr-abo.svg", "Alle Termine im Handy-Kalender", "Scannen und das kostenlose Abo antippen. Neue Termine kommen von selbst."));
+    });
+
+    /* Jahresposter: alle zwölf Monate mit Schließ- und Feiertagen */
+    $$(".js-poster").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!K) return;
+        var ende = isoD(K.planEnde), y1 = ende.getFullYear() - 1, feier = {}, h = "";
+        K.feiertage.forEach(function (f) { feier[f.datum] = f.name; });
+        for (var k = 0; k < 12; k++) {
+          var y = k < 4 ? y1 : y1 + 1, m = (8 + k) % 12, off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+          var g = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(function (w) { return '<span class="wd">' + w + "</span>"; }).join("");
+          for (var i = 0; i < off; i++) g += "<span></span>";
+          for (var d = 1; d <= n; d++) {
+            var dt = new Date(y, m, d), s = iso(dt), we = dt.getDay() === 0 || dt.getDay() === 6;
+            var zu = !we && K.schliesszeiten.some(function (z) { return s >= z.von && s <= z.bis; });
+            g += '<span class="' + (we ? "we" : feier[s] ? "f" : zu ? "z" : "") + '"' + (feier[s] ? ' title="' + esc(feier[s]) + '"' : "") + ">" + d + "</span>";
+          }
+          h += '<div class="mo"><b>' + MLANG[m] + " <small>" + y + '</small></b><div class="g">' + g + "</div></div>";
+        }
+        var total = K.schliesszeiten.reduce(function (a, z) { return a + z.tage; }, 0);
+        var st = $(".stand-chip"), stand = st ? txt(st) : "";
+        drucken("Krippe · Kindergarten · Kinderhort", "Unser Kita-Jahr <mark>" + y1 + "/" + String(y1 + 1).slice(2) + "</mark>",
+          '<div class="p-monate">' + h + '</div><div class="p-unten"><p class="p-leg"><span><i class="z"></i>Schließtag</span><span><i class="f"></i>Feiertag</span><span><b>' + total + "</b>&nbsp;Schließtage im Kita-Jahr</span>" + (stand ? "<span>" + esc(stand) + "</span>" : "") + "</p>" +
+          qrbox("qr-abo.svg", "Schließtage im Handy", "Scannen, Abo antippen, fertig.") + "</div>");
+      });
+    });
+
     /* Neu bei uns */
     $$(".js-druck-blatt").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -1575,7 +1629,7 @@
   window.addEventListener("afterprint", function () { document.body.classList.remove("print-plan"); });
   (function () {
     var w = getParam("druck"); if (!w) return;
-    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf" }[w];
+    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf", termine: "#termine .tb-knopf", poster: ".js-poster" }[w];
     setParam("druck", null);
     var b = k && $(k); if (!b) return;
     var los = function () { setTimeout(function () { b.click(); }, 300); };
@@ -2141,32 +2195,6 @@
   });
 
   /* ---------- Ferienplan als Jahresposter drucken ---------- */
-  $$(".js-poster").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (!K) return;
-      var end = parse(K.planEnde), y1 = end.getFullYear() - 1, MN = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-      var feier = {}; K.feiertage.forEach(function (f) { feier[f.datum] = f.name; });
-      var h = "<h1>Schließtage " + y1 + "/" + (y1 + 1) + "</h1><p class=\"sub\">Kath. Kinder- und Jugendhort Grombühl · Kinderkrippe, Kindergarten und Kinderhort</p><div class=\"months\">";
-      for (var k = 0; k < 12; k++) {
-        var y = k < 4 ? y1 : y1 + 1, m = (8 + k) % 12, off = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
-        var g = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(function (w) { return '<span class="wd">' + w + "</span>"; }).join("");
-        for (var i = 0; i < off; i++) g += "<span></span>";
-        for (var d = 1; d <= n; d++) {
-          var dt = new Date(y, m, d), s = iso(dt), wd = dt.getDay(), we = wd === 0 || wd === 6;
-          var zu = !we && K.schliesszeiten.some(function (z) { return s >= z.von && s <= z.bis; });
-          g += '<span class="' + (we ? "we" : feier[s] ? "f" : zu ? "z" : "") + '">' + d + "</span>";
-        }
-        h += '<div class="mo"><b>' + MN[m] + " " + y + '</b><div class="g">' + g + "</div></div>";
-      }
-      var total = K.schliesszeiten.reduce(function (a, z) { return a + z.tage; }, 0);
-      h += '</div><div class="leg"><span><i></i>Schließtag</span><span class="f-num">12</span><span>= Feiertag</span><span>' + total + ' Schließtage im Kita-Jahr</span></div><p class="foot">Stand: ' + fmt(new Date()) + " · Alle Termine aktuell auf der Webseite unter „Aktuelles“</p>";
-      var box = document.createElement("div"); box.className = "poster-print"; box.innerHTML = h; document.body.appendChild(box);
-      document.body.classList.add("print-poster");
-      var done = function () { document.body.classList.remove("print-poster"); box.parentNode && box.parentNode.removeChild(box); window.removeEventListener("afterprint", done); };
-      window.addEventListener("afterprint", done);
-      window.print();
-    });
-  });
   /* ---------- Schnelle Wiederbesuche ---------- */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () { /* ohne geht es auch */ }); });
