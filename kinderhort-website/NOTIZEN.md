@@ -721,3 +721,7 @@ Entscheidung offen.
 - G „Leichte Tiefe“ für alle Seitenwechsel: alte Seite blendet aus und tritt minimal zurück (0,18 s), neue kommt minimal nach vorn (0,32 s). Leiste oben bleibt stehen. Ersetzt die bisherigen Richtungs-Übergänge (seitlich, Karte, hoch).
 - E „Foto wächst“: nur beim Antippen einer Bereichskarte auf der Startseite wächst ihr Foto zum Titelbild der Bereichsseite (Name wird per Skript nur für diesen Wechsel gesetzt).
 - Ohne Wirkung bei „Bewegung aus“, reduzierter Bewegung und in Browsern ohne View Transitions (dort normaler Wechsel).
+
+## Aufgeräumt + Ladezeit (01.12.2026)
+- Entfernt: nicht mehr genutzte Regeln (alte Richtungs-Seitenwechsel, alte Wellenbewegung, alte Zeitleiste, abgeschaltete Scroll-Animationen). style.css ca. 4 KB kleiner.
+- Startseite: Untertitel im Kopf startet beim Einblenden mit Deckkraft 0,01 statt 0, damit der Browser ihn sofort als „sichtbar“ zählt. Größtes Element jetzt nach ca. 1,1 s statt 1,75 s (langsames 4G, gemessen mit Upload-Paket).
