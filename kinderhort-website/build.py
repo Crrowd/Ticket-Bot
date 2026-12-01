@@ -610,12 +610,16 @@ PLAN = [(r["Anlass"], r["geöffnet bis"], r["erster Schließtag"], r.get("Hinwei
          r["letzter Schließtag"], r.get("Hinweis letzter Tag", ""), r["wieder geöffnet"], int(r["Schließtage"]) if r["Schließtage"].strip().isdigit() else 0)
         for r in SCHLIESSTAGE]
 
-def plan_table():
+def plan_rows():
     rows = []
     for name, open_until, first, fn, last, ln, reopen, n in PLAN:
         f = first + (f"<small>({fn})</small>" if fn else "")
         l = last + (f"<small>({ln})</small>" if ln else "")
         rows.append(f"<tr data-von=\"{d(first).isoformat()}\" data-bis=\"{d(last).isoformat()}\"><th scope=\"row\">{name}</th><td data-l=\"Geöffnet bis\">{open_until}</td><td data-l=\"Erster Schließtag\">{f}</td><td data-l=\"Letzter Schließtag\">{l}</td><td data-l=\"Wieder offen\">{reopen}</td><td class=\"num\" data-l=\"Schließtage\">{n:02d}</td></tr>")
+    return rows
+
+def plan_table():
+    rows = plan_rows()
     total = sum(p[-1] for p in PLAN)
     return f'''<div class="table-wrap reveal" tabindex="0" role="region" aria-label="Ferienplan – Tabelle, seitlich scrollbar">
 <table class="plan">
@@ -657,8 +661,10 @@ def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
         return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                        "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
                        f'<div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
-                       f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a></div>'
-                       '<div class="yearline reveal" data-yearline></div>', cls=cls)
+                       f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>'
+                       f'<button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button></div>'
+                       '<div class="yearline reveal" data-yearline></div>'
+                       f'<table class="plan plan-druck" hidden><tbody>{"".join(plan_rows())}</tbody></table>', cls=cls)
     return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                    "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
                    '<div class="yearline reveal" data-yearline></div>' + plan_table(), cls=cls)

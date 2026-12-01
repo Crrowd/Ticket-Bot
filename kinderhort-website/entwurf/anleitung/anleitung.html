@@ -192,7 +192,21 @@ Upload-Paket: 196 Dateien in kinderhort-webseite.zip (ohne Notizen, Tabellen, En
 </section>
 
 <section>
-  <h2><span class="n">9</span>Wenn etwas nicht klappt</h2>
+  <h2><span class="n">9</span>Was die Webseite von selbst erledigt</h2>
+  <p>Diese Dinge müssen Sie nicht pflegen. Sie passen sich an, sobald Sie eine Tabelle ändern und die Webseite neu bauen (Schritt 7).</p>
+  <table class="uebersicht">
+    <tr><th>Was</th><th>Woher es kommt</th></tr>
+    <tr><td><b>„Stand: …“</b> unter den Schließtagen und den Terminen</td><td>Das Datum ist der Tag, an dem sich <span class="datei">schliesstage.csv</span> bzw. <span class="datei">termine.csv</span> inhaltlich zuletzt geändert hat. Ändern Sie nur etwas anderes, bleibt das Datum gleich.</td></tr>
+    <tr><td><b>Druckblatt Tagesablauf</b> (Krippe, Kindergarten, Hort)</td><td>Aus dem Tagesablauf, der auf der jeweiligen Seite steht. Passt der Text nicht auf eine Seite, wird die Schrift etwas kleiner.</td></tr>
+    <tr><td><b>Druckblatt Ferienplan</b></td><td>Aus <span class="datei">schliesstage.csv</span>, mit Summe der Schließtage und dem Stand-Datum.</td></tr>
+    <tr><td><b>Druckblatt „Neu bei uns“</b></td><td>Aus den Texten der Seite „Neu bei uns“, mit QR-Code.</td></tr>
+    <tr><td><b>Telefonliste</b> (Kontakt)</td><td>Aus den Durchwahlen auf der Kontaktseite.</td></tr>
+  </table>
+  <div class="tipp"><b>Druckblätter mit Farbe</b>Die Blätter haben einen Rahmen in Salbei. Druckt der Rahmen nicht mit, im Druckfenster „Hintergrundgrafiken“ einschalten.</div>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Wenn etwas nicht klappt</h2>
   <table class="uebersicht">
     <tr><th>Problem</th><th>Lösung</th></tr>
     <tr><td>Umlaute erscheinen als „Ã¤“ o. Ä.</td><td>Die Tabelle wurde nicht als UTF-8 gespeichert. Noch einmal als „CSV UTF-8“ speichern.</td></tr>
@@ -202,8 +216,9 @@ Upload-Paket: 196 Dateien in kinderhort-webseite.zip (ohne Notizen, Tabellen, En
     <tr><td>Die Prüfung meldet „Semikolon im Text“</td><td>Im Text steht ein Semikolon (;). Die Zeile wird trotzdem richtig angezeigt. Bitte das Semikolon durch Komma oder Punkt ersetzen.</td></tr>
     <tr><td>Ein Termin fehlt auf der Seite</td><td>Liegt das Datum in der Vergangenheit? Meldet die Daten-Prüfung einen Fehler in dieser Zeile?</td></tr>
     <tr><td>Die Datei <span class="datei">erstmals.json</span></td><td>Bitte nicht von Hand ändern – sie merkt sich, seit wann ein Termin auf der Seite steht.</td></tr>
+    <tr><td>Die Datei <span class="datei">stand.json</span></td><td>Bitte nicht von Hand ändern – sie merkt sich das Datum für „Stand: …“. Mit hochladen ist nicht nötig.</td></tr>
   </table>
-  <p class="fuss">Kath. Kinder- und Jugendhort Grombühl e. V. · Anleitung zur Webseite · Stand November 2026<br>Die Kurzfassung steht auch in der Datei <span class="datei">daten/LIESMICH.txt</span>.</p>
+  <p class="fuss">Kath. Kinder- und Jugendhort Grombühl e. V. · Anleitung zur Webseite · Stand Dezember 2026<br>Die Kurzfassung steht auch in der Datei <span class="datei">daten/LIESMICH.txt</span>.</p>
 </section>
 
 </body>

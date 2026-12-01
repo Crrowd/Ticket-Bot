@@ -751,3 +751,5 @@ Entscheidung offen.
 - Neu bei uns (Knopf „Als Blatt drucken“): Inhalte der Seite + QR-Code.
 - Kontakt: neuer Knopf „Telefonliste drucken“ unter den Durchwahlen; Nummern kommen aus der Seite.
 - Strg+P ohne Knopf druckt weiterhin die normale Druckansicht der Seite.
+- Ferienplan-Knopf jetzt auch bei der kurzen Schließtage-Übersicht auf Krippe/Kindergarten/Hort (versteckte Datentabelle .plan-druck liefert die Zeilen).
+- Team-Anleitung (PDF) um Abschnitt 9 „Was die Webseite von selbst erledigt“ ergänzt (Stand-Datum, Druckblätter), Hinweis zu stand.json. Jetzt 9 Seiten.
