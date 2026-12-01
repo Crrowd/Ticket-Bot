@@ -117,15 +117,18 @@ def webp(src):
     if not src.endswith(".jpg"):
         return ""
     base = src[:-4]
-    full, small = os.path.join(W, base + ".webp"), os.path.join(W, base + "-800.webp")
-    if not os.path.exists(full) or not os.path.exists(small):
+    full, small, mid = (os.path.join(W, base + x) for x in (".webp", "-800.webp", "-1200.webp"))
+    w, h = dims(src)
+    gross = max(w, h) > 1200          # mittlere Größe für Handys mit hoher Pixeldichte (spart ca. 40 %)
+    if not os.path.exists(full) or not os.path.exists(small) or (gross and not os.path.exists(mid)):
         with Image.open(os.path.join(W, src)) as im:
             im = im.convert("RGB")
-            im.save(full, "WEBP", quality=74, method=6)
-            sm = im.copy(); sm.thumbnail((800, 800)); sm.save(small, "WEBP", quality=74, method=6)
-    w, _ = dims(src)
-    sw = min(800, w) if w >= dims(src)[1] else int(800 * w / dims(src)[1])
-    return f"{base}-800.webp {sw}w, {base}.webp {w}w"
+            if not os.path.exists(full): im.save(full, "WEBP", quality=74, method=6)
+            if not os.path.exists(small): sm = im.copy(); sm.thumbnail((800, 800)); sm.save(small, "WEBP", quality=74, method=6)
+            if gross: md = im.copy(); md.thumbnail((1200, 1200)); md.save(mid, "WEBP", quality=74, method=6)
+    sw = min(800, w) if w >= h else int(800 * w / h)
+    mw = min(1200, w) if w >= h else int(1200 * w / h)
+    return f"{base}-800.webp {sw}w, " + (f"{base}-1200.webp {mw}w, " if gross else "") + f"{base}.webp {w}w"
 
 _lqip = {}
 def lqip(src):
