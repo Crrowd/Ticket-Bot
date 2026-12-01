@@ -1482,16 +1482,24 @@
         '<div class="tb-fuss"><span>kinderhort-grombuehl.de</span><span>Lindleinstraße 20 · 97080 Würzburg</span><span>0931 2789892 0</span></div></div>';
       document.body.appendChild(bl);
       var innen = $(".tb-innen", bl), ih = $(".tb-inhalt", bl), fu = $(".tb-fuss", bl), gr = 10.5;
-      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ih.offsetTop + ih.offsetHeight) < 40; };
+      var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ih.offsetTop + ih.offsetHeight) < 16; };
       bl.classList.add("messen");
       while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
       bl.classList.remove("messen");
       document.body.classList.add("print-tagesblatt");
       var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
-      addEventListener("afterprint", weg);
-      window.print();
-      setTimeout(weg, 1000);
+      var los = function () { addEventListener("afterprint", weg); window.print(); setTimeout(weg, 1000); };
+      var bilder = $$("img", bl).filter(function (i) { return !i.complete; });
+      if (!bilder.length) return los();
+      var offen = bilder.length, fertig = false, eins = function () { if (--offen <= 0 && !fertig) { fertig = true; los(); } };
+      bilder.forEach(function (i) { i.addEventListener("load", eins); i.addEventListener("error", eins); });
+      setTimeout(function () { if (!fertig) { fertig = true; los(); } }, 1500);
     }
+    function qrbox(datei, titel, text) {
+      return '<div class="db-qrb"><img src="img/' + datei + '" alt="" width="96" height="96"><p><b>' + titel + "</b><br>" + text + "</p></div>";
+    }
+    /* QR-Bilder schon vorab in den Zwischenspeicher holen */
+    function vorladen(datei) { var i = new Image(); i.src = "img/" + datei; }
     function knopf(text, ort, nachher) {
       var k = document.createElement("button"); k.type = "button"; k.className = "tb-knopf no-print";
       k.innerHTML = svg(DRUCK, 18) + "<span>" + text + "</span>";
@@ -1501,16 +1509,20 @@
 
     /* Tagesablauf (Krippe, Kindergarten, Hort) */
     var sec = $("#tagesablauf");
+    if (sec && $(".timeline", sec)) vorladen("qr-" + (location.pathname.split("/").pop() || "").replace(".html", "") + ".svg");
     if (sec && $(".timeline", sec)) knopf("Als Blatt drucken", $(".section-head", sec)).addEventListener("click", function () {
       var titel = txt($(".page-hero h1")), gruppe = txt($(".page-hero .eyebrow")), z = "";
       $$(".timeline, .timeline-sub", sec).forEach(function (el) {
         if (el.classList.contains("timeline-sub")) { z += '<li class="tb-zw">' + esc(txt(el)) + "</li>"; return; }
         $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li))) + "</span></li>"; });
       });
-      drucken(esc(titel) + (gruppe ? " · " + esc(gruppe) : ""), "So sieht unser <mark>Tag</mark> aus", '<ul class="tb-liste">' + z + "</ul>");
+      var seite = (location.pathname.split("/").pop() || "").replace(".html", "");
+      drucken(esc(titel) + (gruppe ? " · " + esc(gruppe) : ""), "So sieht unser <mark>Tag</mark> aus", '<ul class="tb-liste">' + z + "</ul>" +
+        qrbox("qr-" + seite + ".svg", "Mehr über " + (titel === "Kinderkrippe" ? "die " : titel === "Kindergarten" ? "den " : "den ") + esc(titel), "kinderhort-grombuehl.de/" + seite));
     });
 
     /* Ferienplan (Aktuelles) */
+    if ($(".js-print-plan")) vorladen("qr-abo.svg");
     $$(".js-print-plan").forEach(function (b) {
       b.addEventListener("click", function () {
         var fp = $("#ferienplan"); if (!fp) return;
@@ -1527,7 +1539,7 @@
         var stand = txt($(".stand-chip", fp));
         drucken("Krippe · Kindergarten · Kinderhort", "Unsere <mark>Schließtage</mark> " + esc(jahr),
           '<p class="fp-intro">In allen Abteilungen des Hauses haben wir an denselben Tagen geschlossen.</p><ul class="fp-liste">' + z + '</ul><p class="fp-summe">Zusammen <b>' + summe + " Schließtage</b>" + (stand ? " · " + esc(stand) : "") + "</p>" +
-          '<p class="fp-tipp">Tipp: Die Schließtage gibt es auch kostenlos für den Handy-Kalender, unter kinderhort-grombuehl.de/downloads</p>');
+          qrbox("qr-abo.svg", "Schließtage im Handy-Kalender", "Code mit der Handy-Kamera scannen und das kostenlose Abo antippen. Neue oder geänderte Tage kommen von selbst."));
       });
     });
 
@@ -1546,6 +1558,7 @@
 
     /* Telefonliste (Kontakt) */
     var karten = $$(".phone-card");
+    if (karten.length) vorladen("qr-kontakt.svg");
     if (karten.length) knopf("Telefonliste drucken", karten[karten.length - 1], true).addEventListener("click", function () {
       var mail = ($('a[href^="mailto:"]') || {}).getAttribute ? $('a[href^="mailto:"]').getAttribute("href").replace(/^mailto:/, "").split("?")[0] : "";
       var drei = karten.map(function (k) {
@@ -1555,10 +1568,19 @@
       }).join("");
       drucken("Zum Aufhängen", "So erreichen Sie <mark>uns</mark>",
         '<div class="db-zentrale"><span>Zentrale</span><b>0931 2789892 0</b><span>' + esc(mail) + '</span></div><div class="db-krank"><b>Kind krank?</b> Bitte bei der Gruppe anrufen oder eine E-Mail schreiben.</div>' +
-        '<div class="db-gruppen">' + drei + '</div><div class="db-notiz"><span>Name Ihres Kindes und Gruppe:</span><i></i><i></i></div>');
+        '<div class="db-gruppen">' + drei + '</div><div class="db-unten"><div class="db-notiz"><span>Name Ihres Kindes und Gruppe:</span><i></i><i></i></div>' +
+        qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
   })();
   window.addEventListener("afterprint", function () { document.body.classList.remove("print-plan"); });
+  (function () {
+    var w = getParam("druck"); if (!w) return;
+    var k = { tagesablauf: "#tagesablauf .tb-knopf", ferienplan: ".js-print-plan", neu: ".js-druck-blatt", telefon: ".contact-grid .tb-knopf" }[w];
+    setParam("druck", null);
+    var b = k && $(k); if (!b) return;
+    var los = function () { setTimeout(function () { b.click(); }, 300); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(los); else los();
+  })();
 
 
   /* =====================================================================

@@ -753,3 +753,9 @@ Entscheidung offen.
 - Strg+P ohne Knopf druckt weiterhin die normale Druckansicht der Seite.
 - Ferienplan-Knopf jetzt auch bei der kurzen Schließtage-Übersicht auf Krippe/Kindergarten/Hort (versteckte Datentabelle .plan-druck liefert die Zeilen).
 - Team-Anleitung (PDF) um Abschnitt 9 „Was die Webseite von selbst erledigt“ ergänzt (Stand-Datum, Druckblätter), Hinweis zu stand.json. Jetzt 9 Seiten.
+
+## QR-Codes + „Zum Ausdrucken“ (01.12.2026)
+- QR-Codes (img/qr-abo.svg, qr-kontakt.svg, qr-kinderkrippe/-kindergarten/-kinderhort.svg) erzeugt mit entwurf/qr_codes.py (segno). Ferienplan → Kalender-Abo, Telefonliste → Kontaktdatei (.vcf), Tagesablauf → Bereichsseite. Funktionieren, sobald die Seite unter kinderhort-grombuehl.de läuft.
+- Druckblatt wartet, bis die QR-Bilder geladen sind (höchstens 1,5 s), dann Druckfenster.
+- Downloads: neuer Abschnitt „Zum Ausdrucken“ mit 6 Karten + Vorschaubild (img/druck-*.webp, aus den Test-PDFs erzeugt; bei größeren Änderungen der Blätter neu erzeugen). Links mit ?druck=tagesablauf|ferienplan|neu|telefon öffnen die Seite und direkt das Druckfenster; der Zusatz verschwindet danach aus der Adresse.
+- Hort-Tagesablauf mit QR-Code: Schrift 8,75 pt (passt so auf eine Seite).
