@@ -1463,6 +1463,58 @@
     });
   })();
 
+  /* ---------- Tagesablauf: „Jetzt“ markiert den laufenden Abschnitt (nur an Öffnungstagen) ---------- */
+  (function () {
+    var sec = $("#tagesablauf"); if (!sec || !K) return;
+    function zuMin(t) { var m = /(\d{1,2}):(\d{2})/.exec(t); return m ? +m[1] * 60 + +m[2] : null; }
+    function geschlossen(d) {
+      var s = iso(d), wd = d.getDay(); if (wd === 0 || wd === 6) return true;
+      return K.feiertage.some(function (f) { return f.datum === s; }) || K.schliesszeiten.some(function (z) { return s >= z.von && s <= z.bis; });
+    }
+    function gilt(label, wd) {
+      if (!label || /täglich/i.test(label)) return true;
+      if (/montag bis donnerstag/i.test(label)) return wd >= 1 && wd <= 4;
+      if (/freitag/i.test(label)) return wd === 5;
+      return true;
+    }
+    function markieren() {
+      $$(".tl-jetzt", sec).forEach(function (li) { li.classList.remove("tl-jetzt"); var c = $(".jetzt-chip", li); if (c) c.remove(); });
+      var jetzt = new Date(); if (geschlossen(jetzt)) return;
+      var m = jetzt.getHours() * 60 + jetzt.getMinutes(), wd = jetzt.getDay(), label = "", punkte = [];
+      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
+        if (el.classList.contains("timeline-sub")) { label = el.textContent; return; }
+        if (!gilt(label, wd)) return;
+        $$("li", el).forEach(function (li) {
+          var t = ($("time", li) || {}).textContent || "", teile = t.split(/[–-]/), von = zuMin(teile[0]), bis = teile.length > 1 ? zuMin(teile[1]) : null;
+          if (von !== null) punkte.push({ li: li, von: von, bis: bis });
+        });
+      });
+      punkte.sort(function (a, b) { return a.von - b.von; });
+      var treffer = null;
+      punkte.forEach(function (p, i) {
+        var ende = p.bis !== null ? p.bis : (punkte[i + 1] ? punkte[i + 1].von : p.von);
+        if (m >= p.von && m < ende) treffer = p;   /* spätere Abschnitte gewinnen bei Überschneidung */
+      });
+      if (!treffer) return;
+      treffer.li.classList.add("tl-jetzt");
+      var body = $(".tl-body", treffer.li);
+      if (body) body.insertAdjacentHTML("afterbegin", '<span class="jetzt-chip"><i aria-hidden="true"></i>Jetzt</span>');
+    }
+    markieren(); setInterval(markieren, 60000);
+  })();
+
+  /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
+  $$(".js-ue").forEach(function (b) {
+    var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
+    b.addEventListener("click", function () { var auf = p.hidden; p.hidden = !auf; b.setAttribute("aria-expanded", auf); });
+    $$("[data-ue]", p).forEach(function (t) {
+      t.addEventListener("click", function () {
+        $$("[data-ue]", p).forEach(function (x) { x.setAttribute("aria-selected", x === t); });
+        $$("[data-ue-p]", p).forEach(function (o) { o.hidden = o.getAttribute("data-ue-p") !== t.getAttribute("data-ue"); });
+      });
+    });
+  });
+
   /* ---------- Druckblätter im Salbei-Stil (Tagesablauf, Ferienplan, Neu bei uns, Telefonliste) ---------- */
   (function () {
     var DRUCK = '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>';
@@ -1514,7 +1566,7 @@
       var titel = txt($(".page-hero h1")), gruppe = txt($(".page-hero .eyebrow")), z = "";
       $$(".timeline, .timeline-sub", sec).forEach(function (el) {
         if (el.classList.contains("timeline-sub")) { z += '<li class="tb-zw">' + esc(txt(el)) + "</li>"; return; }
-        $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li))) + "</span></li>"; });
+        $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li)).replace(/^Jetzt\s*/, "")) + "</span></li>"; });
       });
       var seite = (location.pathname.split("/").pop() || "").replace(".html", "");
       drucken(esc(titel) + (gruppe ? " · " + esc(gruppe) : ""), "So sieht unser <mark>Tag</mark> aus", '<ul class="tb-liste">' + z + "</ul>" +

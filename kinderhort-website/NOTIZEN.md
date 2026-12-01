@@ -770,3 +770,8 @@ Entscheidung offen.
 - Entfernt: alte Regeln für Jahresposter (.poster-print) und alten Ferienplan-Druck (print-plan).
 - „Termine drucken“ steht jetzt fest im HTML (kein Verrutschen beim Laden mehr, CLS auf Aktuelles wieder 0).
 - Entscheidung: KEINE Vorlese-Funktion.
+
+## „Jetzt“ im Tagesablauf + Übersetzen-Hilfe (01.12.2026)
+- Tagesablauf (Krippe/Kindergarten/Hort): An Öffnungstagen wird der laufende Abschnitt rosé hinterlegt mit Schild „Jetzt“ (aktualisiert jede Minute). Nicht an Wochenenden, Feiertagen, Schließzeiten und außerhalb der Zeiten. Hort: berücksichtigt „Montag bis Donnerstag“, „Freitags“, „Täglich“. Richtet sich nach den Uhrzeiten im Tagesablauf (noch unbestätigt!).
+- Fußbereich: „Übersetzen · Translate“ (2 Wörter, Wunsch) öffnet kurze Anleitung für iPhone/Android/Computer. Nichts wird an fremde Dienste geschickt.
+- Abgelehnt: Abendmodus, Countdown zum ersten Tag (nicht gewählt).

@@ -3201,6 +3201,20 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .tagesblatt .p-monate .g span { height: 4.3mm; }
 .tagesblatt .p-unten .db-qrb p { font-size: 9pt; }
 
+/* ===== Tagesablauf „Jetzt“ + Übersetzen-Hilfe (01.12.2026) ===== */
+.timeline li.tl-jetzt .tl-body { background: var(--rose-soft); box-shadow: 0 0 0 2px var(--rose); color: var(--ink); }
+.timeline li.tl-jetzt::before { background: var(--ink); border-color: var(--rose); scale: 1.2; }
+.jetzt-chip { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; background: var(--rose); color: var(--ink); font: 700 .78rem/1.4 var(--font-body); }
+.jetzt-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+@media print { .jetzt-chip { display: none; } .timeline li.tl-jetzt .tl-body { box-shadow: none; } }
+.ue-hilfe { margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: var(--paper); color: var(--ink); max-width: 360px; }
+.ue-titel { margin: 0 0 8px; font-weight: 700; }
+.ue-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.site-footer .ue-tabs button { border: 0; border-radius: 999px; min-height: 40px; padding: 8px 12px; background: rgb(var(--ink-rgb) / .07); color: var(--ink); font: 600 14px/1 var(--font-body); cursor: pointer; }
+.site-footer .ue-tabs button[aria-selected="true"] { background: var(--rose); }
+.ue-hilfe ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; color: var(--ink); }
+.ue-hilfe kbd { font: 600 .85em/1 var(--font-body); background: #fff; border-radius: 6px; padding: 2px 6px; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / .15); color: var(--ink); }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -4018,6 +4032,13 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
           <li><button type="button" class="link-btn js-app">Als App aufs Handy</button></li>
           <li><button class="link-btn js-calm" type="button" role="switch" aria-checked="false">Bewegung aus</button></li>
+          <li class="ue-li"><button class="link-btn js-ue" type="button" aria-expanded="false" aria-controls="ue-hilfe" translate="no">Übersetzen · Translate</button>
+            <div class="ue-hilfe" id="ue-hilfe" hidden><p class="ue-titel">Seite übersetzen</p>
+              <div class="ue-tabs" role="tablist" aria-label="Gerät wählen"><button type="button" role="tab" aria-selected="true" data-ue="ios">iPhone</button><button type="button" role="tab" aria-selected="false" data-ue="android">Android</button><button type="button" role="tab" aria-selected="false" data-ue="pc">Computer</button></div>
+              <ol data-ue-p="ios"><li>Unten in der Adresszeile auf <kbd>aA</kbd> tippen.</li><li><kbd>In Sprache übersetzen</kbd> wählen.</li></ol>
+              <ol data-ue-p="android" hidden><li>In Chrome oben rechts auf <kbd>⋮</kbd> tippen.</li><li><kbd>Übersetzen …</kbd> wählen.</li></ol>
+              <ol data-ue-p="pc" hidden><li>Mit der rechten Maustaste auf die Seite klicken.</li><li><kbd>Übersetzen</kbd> wählen.</li></ol>
+            </div></li>
         </ul>
       </div>
     </div>
@@ -6037,6 +6058,58 @@ window.KITA = {
     });
   })();
 
+  /* ---------- Tagesablauf: „Jetzt“ markiert den laufenden Abschnitt (nur an Öffnungstagen) ---------- */
+  (function () {
+    var sec = $("#tagesablauf"); if (!sec || !K) return;
+    function zuMin(t) { var m = /(\d{1,2}):(\d{2})/.exec(t); return m ? +m[1] * 60 + +m[2] : null; }
+    function geschlossen(d) {
+      var s = iso(d), wd = d.getDay(); if (wd === 0 || wd === 6) return true;
+      return K.feiertage.some(function (f) { return f.datum === s; }) || K.schliesszeiten.some(function (z) { return s >= z.von && s <= z.bis; });
+    }
+    function gilt(label, wd) {
+      if (!label || /täglich/i.test(label)) return true;
+      if (/montag bis donnerstag/i.test(label)) return wd >= 1 && wd <= 4;
+      if (/freitag/i.test(label)) return wd === 5;
+      return true;
+    }
+    function markieren() {
+      $$(".tl-jetzt", sec).forEach(function (li) { li.classList.remove("tl-jetzt"); var c = $(".jetzt-chip", li); if (c) c.remove(); });
+      var jetzt = new Date(); if (geschlossen(jetzt)) return;
+      var m = jetzt.getHours() * 60 + jetzt.getMinutes(), wd = jetzt.getDay(), label = "", punkte = [];
+      $$(".timeline, .timeline-sub", sec).forEach(function (el) {
+        if (el.classList.contains("timeline-sub")) { label = el.textContent; return; }
+        if (!gilt(label, wd)) return;
+        $$("li", el).forEach(function (li) {
+          var t = ($("time", li) || {}).textContent || "", teile = t.split(/[–-]/), von = zuMin(teile[0]), bis = teile.length > 1 ? zuMin(teile[1]) : null;
+          if (von !== null) punkte.push({ li: li, von: von, bis: bis });
+        });
+      });
+      punkte.sort(function (a, b) { return a.von - b.von; });
+      var treffer = null;
+      punkte.forEach(function (p, i) {
+        var ende = p.bis !== null ? p.bis : (punkte[i + 1] ? punkte[i + 1].von : p.von);
+        if (m >= p.von && m < ende) treffer = p;   /* spätere Abschnitte gewinnen bei Überschneidung */
+      });
+      if (!treffer) return;
+      treffer.li.classList.add("tl-jetzt");
+      var body = $(".tl-body", treffer.li);
+      if (body) body.insertAdjacentHTML("afterbegin", '<span class="jetzt-chip"><i aria-hidden="true"></i>Jetzt</span>');
+    }
+    markieren(); setInterval(markieren, 60000);
+  })();
+
+  /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
+  $$(".js-ue").forEach(function (b) {
+    var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
+    b.addEventListener("click", function () { var auf = p.hidden; p.hidden = !auf; b.setAttribute("aria-expanded", auf); });
+    $$("[data-ue]", p).forEach(function (t) {
+      t.addEventListener("click", function () {
+        $$("[data-ue]", p).forEach(function (x) { x.setAttribute("aria-selected", x === t); });
+        $$("[data-ue-p]", p).forEach(function (o) { o.hidden = o.getAttribute("data-ue-p") !== t.getAttribute("data-ue"); });
+      });
+    });
+  });
+
   /* ---------- Druckblätter im Salbei-Stil (Tagesablauf, Ferienplan, Neu bei uns, Telefonliste) ---------- */
   (function () {
     var DRUCK = '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>';
@@ -6088,7 +6161,7 @@ window.KITA = {
       var titel = txt($(".page-hero h1")), gruppe = txt($(".page-hero .eyebrow")), z = "";
       $$(".timeline, .timeline-sub", sec).forEach(function (el) {
         if (el.classList.contains("timeline-sub")) { z += '<li class="tb-zw">' + esc(txt(el)) + "</li>"; return; }
-        $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li))) + "</span></li>"; });
+        $$("li", el).forEach(function (li) { z += "<li><time>" + esc(txt($("time", li)).replace(/\s*Uhr$/, "")) + "</time><span>" + esc(txt($(".tl-body", li)).replace(/^Jetzt\s*/, "")) + "</span></li>"; });
       });
       var seite = (location.pathname.split("/").pop() || "").replace(".html", "");
       drucken(esc(titel) + (gruppe ? " · " + esc(gruppe) : ""), "So sieht unser <mark>Tag</mark> aus", '<ul class="tb-liste">' + z + "</ul>" +

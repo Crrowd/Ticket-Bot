@@ -345,6 +345,13 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
           <li><button type="button" class="link-btn js-app">Als App aufs Handy</button></li>
           <li><button class="link-btn js-calm" type="button" role="switch" aria-checked="false">Bewegung aus</button></li>
+          <li class="ue-li"><button class="link-btn js-ue" type="button" aria-expanded="false" aria-controls="ue-hilfe" translate="no">Übersetzen · Translate</button>
+            <div class="ue-hilfe" id="ue-hilfe" hidden><p class="ue-titel">Seite übersetzen</p>
+              <div class="ue-tabs" role="tablist" aria-label="Gerät wählen"><button type="button" role="tab" aria-selected="true" data-ue="ios">iPhone</button><button type="button" role="tab" aria-selected="false" data-ue="android">Android</button><button type="button" role="tab" aria-selected="false" data-ue="pc">Computer</button></div>
+              <ol data-ue-p="ios"><li>Unten in der Adresszeile auf <kbd>aA</kbd> tippen.</li><li><kbd>In Sprache übersetzen</kbd> wählen.</li></ol>
+              <ol data-ue-p="android" hidden><li>In Chrome oben rechts auf <kbd>⋮</kbd> tippen.</li><li><kbd>Übersetzen …</kbd> wählen.</li></ol>
+              <ol data-ue-p="pc" hidden><li>Mit der rechten Maustaste auf die Seite klicken.</li><li><kbd>Übersetzen</kbd> wählen.</li></ol>
+            </div></li>
         </ul>
       </div>
     </div>
