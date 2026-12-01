@@ -177,6 +177,7 @@ def icon(name, size=24):
         "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
         "grid": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/>',
         "home": '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+        "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
         "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
         "route": '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
         "print": '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
@@ -574,6 +575,18 @@ def faq(items):
               '<p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p>')
     return '<div class="faq">' + search + "".join(out) + "</div>"
 
+def zk_karte(text, wort, wer, gross=False, kreis="“", k=0):
+    """Zitat-Karte im Stil des Leitsatzes: helle Karte, rosé Kreis, ein Wort mit Textmarker."""
+    worte = " ".join(f'<span class="ls-w">{w}</span>' for w in text.split(" "))
+    if wort: worte = worte.replace(f'>{wort}<', f'><mark class="ls-mark">{wort}</mark><', 1)
+    kr = f'<span class="ls-kreis zk-kreis" aria-hidden="true">{kreis}</span>'
+    return (f'<figure class="zk-karte zk-k{k}{" zk-gross" if gross else ""}">{kr}'
+            f'<blockquote class="zk-zitat"><p>{worte}</p></blockquote><figcaption class="ls-schild">{wer}</figcaption></figure>')
+
+def leitgedanke(text, wort):
+    return ('<section class="section tight zk-sec"><div class="container"><div class="zk-gruppe zk-einzeln">'
+            + zk_karte(text, wort, "Unser Leitgedanke", gross=True) + '</div></div></section>')
+
 def kurz(items):
     """Kasten „Das Wichtigste in Kürze“ oben auf den Bereichsseiten (Symbole statt Emojis)."""
     li = "".join(f'<li><span class="kurz-ic">{icon(ic, 20)}</span><span><b>{b}</b> {t}</span></li>' for i, (ic, b, t) in enumerate(items))
@@ -731,10 +744,10 @@ MARK_UNDER = '<svg class="mark-svg" viewBox="0 0 100 20" preserveAspectRatio="no
 # STARTSEITE
 # =====================================================================
 STIMMEN_DATEN = read_csv("elternstimmen.csv") if os.path.exists(os.path.join(W, "daten/elternstimmen.csv")) else []
-STIMMEN = "" if not STIMMEN_DATEN else ('<section class="section alt" id="stimmen"><div class="container"><div class="section-head center"><span class="kicker">Elternstimmen</span><h2>Das sagen Familien</h2></div>'
-    '<div class="quotes reveal" tabindex="0" aria-roledescription="Karussell" aria-label="Elternstimmen">' + "".join(
-    f'<figure class="quote{" on" if i == 0 else ""}"><blockquote><p>{e(r["Zitat"])}</p></blockquote><figcaption>{e(r["Von"])}</figcaption></figure>' for i, r in enumerate(STIMMEN_DATEN)) +
-    '<div class="q-dots">' + "".join(f'<button type="button" aria-label="Stimme {i + 1}"{" class=\"on\"" if i == 0 else ""}><i></i></button>' for i in range(len(STIMMEN_DATEN))) + '</div></div></div></section>')
+STIMMEN = "" if not STIMMEN_DATEN else ('<section class="lp-ab lp-stimmen" id="stimmen"><div class="container">'
+    '<div class="lp-kopf reveal"><h2 class="lp-h2">Das sagen Familien</h2></div>'
+    '<div class="zk-gruppe zk-raster">' + "".join(
+    zk_karte(e(r["Zitat"]), (r.get("Wort") or "").strip(), e(r["Von"]), k=i % 3) for i, r in enumerate(STIMMEN_DATEN)) + '</div></div></section>')
 
 WORDS = [('spielen', 1.9, 50, 48), ('lachen', 1.4, 22, 24), ('forschen', 1.25, 79, 22), ('singen', 1.05, 14, 70), ('basteln', 1.3, 82, 72), ('Freunde', 1.6, 46, 82), ('toben', 1.0, 30, 50), ('lesen', 1.1, 70, 50), ('kochen', 0.95, 56, 16), ('Natur', 1.15, 8, 30), ('Hausaufgaben', 0.9, 88, 94), ('Feste', 1.05, 12, 94), ('Musik', 0.95, 93, 47), ('Englisch', 0.9, 36, 12), ('Ausflüge', 1.0, 64, 92), ('turnen', 0.95, 4, 52)]
 WORDCLOUD = ('<div class="word-cloud reveal" role="img" aria-label="Was Kinder bei uns erleben: ' + ", ".join(w for w, *_ in WORDS) + '">' + "".join(
@@ -803,7 +816,7 @@ home = f'''
 <section class="lp-ab lp-papier">
   <div class="container lp-gruss reveal">
     {img("img/petra-lachnit.png", "Petra Lachnit, Einrichtungsleitung")}
-    <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2>
+    <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "Petra Lachnit, Einrichtungsleitung")}</div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
       <details class="read-more lp-gruss-mehr"><summary><span>Den ganzen Gruß lesen</span></summary>
         <p>Herzlich willkommen auf den Seiten des Kath. Kinder- und Jugendhortes Grombühl. Sicher fällt Ihnen gleich auf, dass wir eine vielfältige und große Kita sind, mit einem breit gefächerten Altersspektrum, das sich an Kinder von 11 Monaten bis hin zu 16 Jahren richtet. Vielfalt und Individualität sind uns wichtig und das praktizieren wir hier täglich in unserer Pädagogik.</p>
@@ -886,6 +899,7 @@ krippe += kurz([
     ("pot", "Frisch gekocht", "in der hauseigenen Küche"),
     ("phone", "Durchwahlen", "0931&nbsp;2789892&nbsp;14 und …&nbsp;15"),
 ])
+krippe += leitgedanke("Geborgen ankommen, spielen, entdecken.", "Geborgen")
 krippe += section("ueberblick", "Auf einen Blick", "Die Kinderkrippe", "", info_cards([
     ("users", "Zielgruppe", "ab 11 Monaten", "<p>Die Kinderkrippe besuchen Kinder ab dem Alter von 11 Monaten bis zum August des Jahres, in dem sie 3 Jahre alt werden.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Bringzeit von 6:45 bis 9:00 Uhr, Abholen ab 14:00 Uhr entsprechend der gebuchten Stunden. Um 16:30 Uhr schließt die Kinderkrippe.</p>"),
@@ -986,6 +1000,7 @@ kiga += kurz([
     ("book", "Projektarbeit, Englisch", "und Vorkurs Deutsch"),
     ("phone", "Durchwahlen", "0931&nbsp;2789892&nbsp;11, …&nbsp;12 und …&nbsp;13"),
 ])
+kiga += leitgedanke("Spielen, forschen, Freunde finden.", "Freunde")
 kiga += section("ueberblick", "Auf einen Blick", "Der Kindergarten", "", info_cards([
     ("users", "Zielgruppe", "3 Jahre bis Einschulung", "<p>Den Kindergarten besuchen Kinder im Alter von 3 Jahren bis zur Einschulung.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Der Kindergarten öffnet um 6:45 Uhr. Bis 8:00 Uhr wird die gruppenübergreifende Frühbetreuung angeboten. Um 16:30 Uhr schließt der Kindergarten. Es kann nach Bedarf der Spätdienst im Hort bis 17:30 Uhr dazugebucht werden.</p>"),
@@ -1179,6 +1194,7 @@ hort += kurz([
     ("book", "Hausaufgaben", "begleitet und korrigiert"),
     ("phone", "Telefon", "0931&nbsp;2789892&nbsp;0"),
 ])
+hort += leitgedanke("Nach der Schule ankommen und Freizeit selbst gestalten.", "ankommen")
 hort += section("ueberblick", "Auf einen Blick", "Der Kinderhort", "", info_cards([
     ("users", "Zielgruppe", "ab der Einschulung", "<p>Den Kinderhort besuchen Kinder ab der Einschulung. Gerne begleiten wir die Kinder über die Grundschulzeit hinaus. Wir sind offen für alle Schulformen, wie z. B. Mittelschulen, Realschulen, Gymnasien sowie auch Förderschulen. Jedes Kind darf den Kinderhort so lange besuchen, wie es möchte und es seiner Entwicklung angemessen ist.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 18:00 Uhr", "<p>Während der Schulzeit von 6:45 bis 8:00 Uhr und vom jeweiligen Unterrichtsende bis 18:00 Uhr. Während der Schulferien, in denen der Hort geöffnet ist, können die Kinder ganztags durchgängig von 6:45 bis 18:00 Uhr betreut werden. Eltern buchen die Zeiten, die sie für die Betreuung ihres Kindes benötigen.</p>"),
@@ -1216,10 +1232,10 @@ hort += section("auszeichnung", "", "Der Kath. Kinder- und Jugendhort Grombühl 
 <div class="split split-top">
   <div class="reveal"><p>Wir betrachten jedes Kind stärkenorientiert. Wir fördern die Selbstständigkeit der Schulkinder durch unser gruppenübergreifendes Konzept, das den Kindern die Möglichkeit gibt, selbst zu bestimmen, wo und mit wem sie spielen oder wie sie ihre Freizeit gestalten. Altersübergreifende Kontakte zu Jüngeren und Älteren stärken die Kinder in Verantwortungsübernahme, Rücksicht und Eigenverantwortlichkeit. Zahlreiche Partizipationsmöglichkeiten zeigen den Kindern, wie sie Einfluss auf ihren Alltag im Kinderhort nehmen und diesen selbst mitbestimmen können, z. B. in Kinderkonferenzen, Kinderbefragungen und Gruppengesprächen mit den Erziehern.</p></div>
   <div class="reveal"><p>Unsere Fachkraftquote beträgt <strong>100 Prozent</strong>, das heißt, dass die Hortkinder ausschließlich von ausgebildeten, staatlich anerkannten Erziehern betreut werden. Wir sind Ausbildungsstätte und beschäftigen regelmäßig Studierende, die sich in der Ausbildung zum Erzieher befinden.</p>
-  <div class="stats three">
-    <div class="stat"><b>100 %</b><span>Fachkraftquote</span></div>
-    <div class="stat"><b>75 %</b><span>Übertritt an weiterführende Schulen 2021</span></div>
-    <div class="stat"><b data-from="6">1,4</b><span>Zufriedenheitsnote in der Elternbefragung</span></div>
+  <div class="stats three zk-gruppe">
+    <div class="stat zk-stat zk-k0"><span class="ls-kreis zk-kreis zk-ic" aria-hidden="true">{icon("users", 26)}</span><b>100 %</b><span>Fachkraftquote</span></div>
+    <div class="stat zk-stat zk-k1"><span class="ls-kreis zk-kreis zk-ic" aria-hidden="true">{icon("book", 26)}</span><b>75 %</b><span>Übertritt an weiterführende Schulen 2021</span></div>
+    <div class="stat zk-stat zk-k2"><span class="ls-kreis zk-kreis zk-ic" aria-hidden="true">{icon("star", 26)}</span><b data-from="6">1,4</b><span>Zufriedenheitsnote in der Elternbefragung</span></div>
   </div></div>
 </div>''' + features([
     "Großzügige Räume zum Spielen und Lernen",

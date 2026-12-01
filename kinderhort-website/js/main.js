@@ -639,6 +639,18 @@
     searchBtns.forEach(function (b) { b.hidden = true; });
   }
 
+  /* ---------- Zitat-Karten (Gruß, Leitgedanken, Elternstimmen, Hort-Zahlen) erscheinen einmal ---------- */
+  (function () {
+    var gr = $$(".zk-gruppe");
+    if (!gr.length) return;
+    gr.forEach(function (g) { $$(".zk-zitat", g).forEach(function (z) { $$(".ls-w", z).forEach(function (w, i) { w.style.setProperty("--i", i); }); }); });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.remove("ls-warten"); e.target.classList.add("ls-lauf"); });
+    }, { threshold: .3 });
+    gr.forEach(function (g) { g.classList.add("ls-warten"); io.observe(g); });
+  })();
+
   /* ---------- Startseite: Leitsatz-Karte erscheint einmal (Karte, Kreis, Wörter, Marker, Schild) ---------- */
   (function () {
     var leit = $(".lp-leit[data-leitsatz]");

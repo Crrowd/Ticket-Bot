@@ -696,3 +696,10 @@ Entscheidung offen.
 - 01.12.: Struktur: feines Papierkorn über dem ganzen Hintergrund (body::before, SVG-Rauschen, nicht im Druck), Halbton-Punkte auf rosé Flächen (Leitsatz, Schluss „Lernen Sie uns kennen“, Kopf der Kontaktseite).
 - 01.12.: Kreis um „Qualität“ im Leitsatz entfernt. Entwürfe zur Schrift des Leitsatzes: Scratchpad ty.js / leitsatz.html.
 - 01.12.: Leitsatz als helle Karte mit rosé Zitat-Kreis, Wörter nacheinander, Textmarker auf „Qualität“, Schild „Unser Leitsatz“ (einmalige Animation beim Erscheinen; alte Wort-für-Wort-Färbung entfernt).
+
+## Zitat-Karten an weiteren Stellen (01.12.2026)
+- Stil wie der Leitsatz: helle Karte, rosé Kreis oben, ein Wort mit Textmarker, Schild darunter; erscheint einmal beim ersten Sichtbarwerden.
+- Startseite, Gruß: „Wir achten auf die Stärken jedes Kindes.“ (Petra Lachnit)
+- Krippe/Kindergarten/Hort: Leitgedanke nach „Das Wichtigste in Kürze“.
+- Hort-Zahlen als Karten mit Symbolen (Personen, Buch, Stern) statt Emojis; Zahl mit Marker, Hochzählen bleibt.
+- Elternstimmen: Karten-Raster, erscheint nur, wenn in daten/elternstimmen.csv echte Stimmen stehen (Spalten Zitat;Von, optional Wort = markiertes Wort). Keine erfundenen Stimmen verwenden.

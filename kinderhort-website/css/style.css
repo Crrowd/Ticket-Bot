@@ -3013,3 +3013,41 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 html.calm .ls-warten :is(.ls-karte, .ls-kreis, .ls-w, .ls-text, .ls-schild) { opacity: 1; }
 @media print { .ls-karte { box-shadow: none; border: 1px solid #999; } }
 .lp-leit .ls-zitat span { color: var(--ink); }
+
+/* ===== Zitat-Karten an weiteren Stellen (01.12.2026) ===== */
+.zk-karte { position: relative; margin: 0; display: grid; justify-items: center; text-align: center; padding: 52px clamp(18px, 4vw, 40px) 28px; border-radius: 28px; background: var(--paper); box-shadow: 0 24px 50px -28px rgb(var(--deep-rgb) / .45); }
+.zk-kreis { width: 64px; height: 64px; padding-top: 22px; font-size: 56px; }
+.zk-zitat { margin: 0 0 14px; }
+.zk-zitat p { margin: 0; font: 600 clamp(22px, 2.4vw, 30px)/1.25 var(--font-head); letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
+.zk-gross .zk-zitat p { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -.03em; }
+.zk-karte .ls-schild { margin: 0; }
+.zk-einzeln { max-width: 760px; margin: 36px auto 0; }
+.zk-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 20px; padding-top: 32px; }
+.zk-gruss { margin: 36px 0 8px; }
+.zk-gruss .zk-karte { justify-items: start; text-align: left; padding: 40px 28px 24px; }
+.zk-gruss .zk-kreis { left: 28px; translate: 0 -50%; }
+.lp-papier .zk-karte { background: #fff; box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / .08), 0 24px 50px -30px rgb(var(--deep-rgb) / .35); }
+.lp-papier .ls-kreis { box-shadow: 0 0 0 6px #fff; }
+.lp-stimmen { background-color: var(--rose); background-image: radial-gradient(circle, var(--rose-deep) 1.6px, transparent 1.8px); background-size: 14px 14px; }
+/* Hort-Zahlen */
+.stats.zk-gruppe { gap: 56px 20px; padding-top: 32px; }
+.zk-stat { position: relative; display: grid; justify-items: center; text-align: center; padding: 48px 20px 24px !important; border-radius: 28px; background: var(--paper); color: var(--ink); }
+.zk-ic { padding-top: 0; color: var(--ink); }
+.zk-ic svg { width: 26px; height: 26px; }
+.stats.three .zk-stat b { color: var(--ink); font: 700 clamp(40px, 4.4vw, 56px)/1 var(--font-head); letter-spacing: -.04em; margin: 0 0 10px; padding: 0 .12em; border-radius: .16em; background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 0 / 100% 100%; }
+.zk-stat span:last-child { color: var(--ink-soft); }
+/* Animation wie beim Leitsatz, Karten leicht versetzt */
+.zk-k1 { --k: 1; } .zk-k2 { --k: 2; }
+.ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-schild) { opacity: 0; }
+.ls-lauf :is(.zk-karte, .zk-stat) { animation: ls-heben .6s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 120ms); }
+.ls-lauf .zk-kreis { animation: ls-plopp .5s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 120ms + .35s); }
+.ls-lauf .zk-zitat .ls-w { animation: ls-ein .45s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 120ms + .45s + var(--i, 0) * 60ms); }
+.ls-lauf .zk-karte .ls-mark, .ls-lauf .zk-stat b { animation: ls-wisch .6s var(--ease-in-out-stark) both; animation-delay: calc(var(--k, 0) * 120ms + .95s); }
+.ls-lauf .zk-karte .ls-schild { animation: ls-ein .5s var(--ease-out) both; animation-delay: calc(var(--k, 0) * 120ms + 1.1s); }
+html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-schild) { opacity: 1; }
+@media (max-width: 760px) { .zk-raster, .stats.three.zk-gruppe { grid-template-columns: minmax(0, 1fr); } }
+@media print { .zk-karte, .zk-stat { box-shadow: none; border: 1px solid #999; } }
+.zk-karte .ls-schild { padding: 5px 14px; border-radius: 999px; background: var(--rose); font: 600 14px/20px var(--font-body); letter-spacing: .02em; color: var(--ink); }
+.zk-ic { font-size: 0; line-height: 0; }
+.stats.three .zk-stat b { white-space: nowrap; font-size: clamp(34px, 3.4vw, 48px); }
+.zk-stat .zk-ic { display: grid; place-items: center; padding: 0; color: var(--ink); }
