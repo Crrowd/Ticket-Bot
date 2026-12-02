@@ -857,3 +857,9 @@ Gewählt: überall mein Tipp.
 - Foto-Zoom beim Drüberfahren etwas schneller (0,3 s).
 - Bereichskarten am Computer: nach dem Einblenden heben und senken sie sich sofort und schnell, ohne Verzögerung.
 - Der Schatten beim Drüberfahren liegt als eigene Ebene darunter und wird nur eingeblendet (ruckelt nicht).
+
+## Unterseiten im Stil der neuen Startseite (02.12.2026)
+- Alle Geräte: getönte Karten (Auf einen Blick, Was uns besonders macht, Auch bei uns im Haus, Neu bei uns), Räume als weiße Karten mit runden Fotos, Fragen als runde Karten (offen rosé), ABC-Bänder rosé mit Punkten und dunklem Knopf, keine Salbei-Streifen mehr.
+- Computer und iPad: heller Papiergrund mit Samt, Wimpelkette über dem Kopf (hängt sich einmal pro Besuch auf), Text links und Foto rechts mit Aufklebern, Sprungmarken als Knöpfchen, große Überschriften.
+- Computer ab 901 px: Fragen mit Überschrift links und Fragekarten rechts.
+- Handy: Kopf bleibt wie bisher (Foto oben, Text darunter).
