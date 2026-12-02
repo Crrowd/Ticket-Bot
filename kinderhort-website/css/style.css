@@ -3268,3 +3268,91 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .dg-gruppe .dk-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 16px 16px; }
 @media (max-width: 760px) { .dg-gruppe .dk-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .dg-pl::before, .dg-pl::after { transition: none; } }
+
+/* ===== Startseite am Handy: Entwurf K „Weich und verspielt“ (02.12.2026) – Computer unverändert ===== */
+.k-wimpel, .k-sticker { display: none; }
+@media (max-width: 760px) {
+  body.start, .start main { background-color: var(--paper); }
+  .start .lp-ab { padding: 36px 0; }
+  .start .lp-kopf { margin-bottom: 18px; }
+  .start .lp-ab .lp-kopf .lp-lead { display: none; }
+  .start main .lp-h2 { font-size: 26px; line-height: 30px; letter-spacing: -.025em; }
+  .start .lp-papier, .start #platz.lp-papier { background: none; }
+  /* Kopf: Wimpel, Foto mit Aufklebern, weiche Kreise im Hintergrund */
+  .start .lp-hero { position: relative; overflow: clip; padding: 4px 0 28px; }
+  .start .lp-hero::before, .start .lp-hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .start .lp-hero::before { width: 240px; height: 240px; right: -90px; top: -30px; background: var(--rose-soft); }
+  .start .lp-hero::after { width: 170px; height: 170px; left: -70px; top: 300px; background: rgb(168 197 192 / .35); }
+  .start .lp-hero > .container { position: relative; z-index: 1; }
+  .start .lp-hero-grid { gap: 18px; }
+  .start .k-wimpel { display: block; height: 26px; }
+  .start .k-wimpel-hero { order: -2; width: 100vw; margin: 0 0 -10px calc(50% - 50vw); }
+  .start .lp-hero-bild { order: -1; }
+  .start .lp-hero-bild img { aspect-ratio: auto; height: 240px; border-radius: 30px; box-shadow: none; }
+  .start .lp-kreis, .start .lp-hero .eyebrow, .start .lp-hero .lp-weiter { display: none; }
+  .start .k-sticker { display: inline-block; position: absolute; padding: 5px 12px; border-radius: 999px; background: var(--rose); font-size: 12px; line-height: 16px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
+  .start .k-s1 { left: 12px; bottom: -12px; rotate: -6deg; }
+  .start .k-s2 { right: 12px; top: 14px; rotate: 5deg; background: #fff; }
+  .start main .lp-h1 { margin-top: 8px; font-size: 33px; line-height: 35px; font-weight: 700; letter-spacing: -.035em; }
+  .start .lp-h1 br { display: none; }
+  .start .lp-hero .lp-lead { font-size: 15.5px; line-height: 1.6; }
+  .start .lp-hero .lp-aktion { display: grid; width: 100%; }
+  .start .lp-hero .lp-aktion .lp-btn { width: 100%; justify-content: center; border-radius: 16px; box-shadow: 0 10px 24px -14px rgb(150 100 92 / .8); }
+  /* Schon bei uns? als helle Karte mit vier Symbolen */
+  .start .lp-eltern { margin-top: 26px; display: grid; gap: 12px; padding: 18px 12px; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px -28px rgb(var(--ink-rgb) / .5); }
+  .start .lp-eltern b { text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .start .lp-eltern-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .start .lp-eltern-links a { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 0; padding: 2px 0; border-radius: 12px; background: none; box-shadow: none; font-size: 12px; line-height: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+  .start .lp-eltern-links svg { display: block; width: 54px; height: 54px; padding: 16px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); }
+  /* Bereiche als leicht versetzt gestapelte Karten */
+  .start #bereiche .lp-karten { gap: 14px; }
+  .start #bereiche .lp-karte { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 24px; background: #fff; box-shadow: 0 16px 34px -24px rgb(var(--ink-rgb) / .55); }
+  .start #bereiche .lp-karte:nth-child(1) { rotate: -1.2deg; }
+  .start #bereiche .lp-karte:nth-child(2) { rotate: 1deg; margin-left: 10px; }
+  .start #bereiche .lp-karte:nth-child(3) { rotate: -.6deg; }
+  .start #bereiche .lp-bf, .start #bereiche .lp-karte img { border-radius: 18px; }
+  .start #bereiche .lp-karte img { aspect-ratio: auto; height: 120px; }
+  .start #bereiche .lp-in { padding: 0; gap: 4px; }
+  .start #bereiche .lp-in h3 { font-size: 19px; line-height: 24px; }
+  .start #bereiche .lp-in p { font-size: 13px; line-height: 1.45; }
+  .start #bereiche .lp-gruppen, .start #bereiche .lp-in .lp-link { display: none; }
+  .start #bereiche .lp-alter { padding: 4px 10px; font-size: 11.5px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
+  /* Leitsatz: rosé Karte, weißer Kreis, weißer Marker */
+  .start .lp-leit { padding: 40px 0 16px; background: none; }
+  .start .ls-karte { margin-top: 26px; padding: 40px 20px 24px; background: var(--rose); box-shadow: none; }
+  .start .ls-kreis { width: 52px; height: 52px; padding-top: 17px; font-size: 48px; background: #fff; color: var(--rose-deep); box-shadow: 0 0 0 6px var(--paper); }
+  .start .lp-leit .ls-zitat { margin-bottom: 10px; font-size: 32px; line-height: 1.05; font-weight: 700; }
+  .start .ls-mark { background-image: linear-gradient(#fff, #fff); }
+  .start .lp-leit .ls-text { font-size: 14.5px; line-height: 1.55; }
+  .start .lp-leit .ls-schild { margin-top: 14px; padding: 4px 12px; background: #fff; font-size: 12px; line-height: 16px; }
+  /* Platz: Weg mit gepunkteter Linie */
+  .start .lp-schritte { gap: 0; position: relative; }
+  .start .lp-schritte::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 44px; width: 2px; background: repeating-linear-gradient(var(--rose-deep) 0 6px, transparent 6px 12px); }
+  .start .lp-schritte li { position: relative; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; padding: 0 0 22px; border-radius: 0; background: none; box-shadow: none; }
+  .start .lp-schritte li::before { grid-column: 1; grid-row: 1 / span 3; border-radius: 50%; box-shadow: 0 0 0 5px var(--paper); }
+  .start .lp-schritte li > * { grid-column: 2; }
+  .start .lp-schritte h3 { margin-top: 8px; font-size: 18px; line-height: 24px; font-weight: 600; }
+  .start .lp-schritte p { font-size: 14px; line-height: 1.5; }
+  .start .lp-anfrage { display: none; }
+  /* Mehr als Betreuung: zwei Spalten, erstes Bild breit */
+  .start .lp-zwei.lp-drei { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .start .lp-drei .lp-karte { gap: 6px; padding: 8px 8px 12px; border-radius: 22px; background: #fff; }
+  .start .lp-drei .lp-karte:first-child { grid-column: 1 / -1; }
+  .start .lp-drei .lp-karte img { aspect-ratio: auto; height: 130px; }
+  .start .lp-drei .lp-in { padding: 0 4px; gap: 2px; }
+  .start .lp-drei .lp-in h3 { font-size: 15px; line-height: 20px; }
+  .start .lp-drei .lp-in p { font-size: 13px; line-height: 1.45; }
+  /* Häufige Fragen als ruhige Liste */
+  .start .faq.lp-fragen { gap: 0; border-top: 1px solid rgb(var(--ink-rgb) / .12); }
+  .start .lp-fragen details { border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid rgb(var(--ink-rgb) / .12); }
+  .start .lp-fragen summary { padding: 16px 2px; font-size: 15px; line-height: 22px; font-weight: 600; }
+  .start .lp-fragen details > div { padding: 0 2px 14px; }
+  .start .lp-pl { width: 24px; height: 24px; }
+  /* Kontakt mit Wimpelkette */
+  .start .lp-rosehell { padding: 0 0 36px; }
+  .start .k-wimpel-ko { width: 100%; margin-bottom: 26px; }
+  .start .lp-schluss { gap: 14px; }
+  .start .lp-schluss .lp-aktion { display: grid; width: 100%; gap: 8px; }
+  .start .lp-schluss .lp-btn { border-radius: 16px; }
+  .start .lp-schluss .lp-btn-tel { background: var(--ink); color: var(--paper); box-shadow: none; }
+}

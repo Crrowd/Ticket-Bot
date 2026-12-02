@@ -795,3 +795,14 @@ Entscheidung offen.
 - Wortvergleich: Ferienplan 286/286, Medikamente 91/91 identisch. HortABC: alle Wörter da; „Hort ABC Stand 2021“ steht als Fußzeile auf jeder der 6 Seiten (Original: 5 Textseiten). „Hort ABC Stand Mai 2011/Januar 2019“ (im Original allein auf Seite 6/7) stehen klein am Ende.
 - Bewusst NICHT korrigiert (Entscheidung Team): Ferienplan-Zeile 28.05.2027 heißt im Original „Pfingsten“; Buß- und Bettag-Hinweis; Wiederholungen im HortABC (Haftung/Kündigung/Medikamente doppelt), abgebrochener Satz bei „Zahlung“.
 - Downloads: „Zum Ausdrucken“ als 4 aufklappbare Gruppen (Tagesabläufe, Termine und Schließtage, Für neue Familien, Kontakt), Stil wie die Fragen.
+
+## Startseite am Handy: Entwurf K „Weich und verspielt“ (02.12.2026)
+- Nur bis 760 px Breite (body.start, CSS-Block am Ende von style.css). Computer pixelgenau unverändert (1280 px, alle Bildschirme verglichen).
+- Länge am Handy (390 px): etwa 8 statt 13 Bildschirme.
+- Heller Papier-Grund, Wimpelkette über dem Hausfoto und über „Lernen Sie uns kennen“ (k_wimpel() in build.py, am Computer ausgeblendet), Aufkleber „ab 11 Monaten“/„bis 16 Jahre“ am Foto, sanfte rosé/Salbei-Kreise im Hintergrund.
+- „Schon bei uns?“ als helle Karte mit vier Symbol-Kacheln. Bereiche als leicht schräg gestapelte Karten (Foto links), Gruppen und „Zur …“-Link am Handy ausgeblendet (ganze Karte ist der Link).
+- Leitsatz: rosé Karte mit weißem Kreis, weißem Marker und weißem Schild; Animation vom 01.12. unverändert.
+- Platz: Weg mit gepunkteter Linie; der doppelte Kasten „Platz anfragen“ am Handy ausgeblendet (Knöpfe stehen unten bei „Lernen Sie uns kennen“).
+- Mehr als Betreuung: zwei Spalten, erstes Bild breit. Häufige Fragen als ruhige Liste. Einleitungssätze unter den Abschnittsüberschriften am Handy ausgeblendet.
+- Am Handy ausgeblendet: Adresszeile über der Überschrift, „Unsere Bereiche ansehen“, Kreis „3 Bereiche“ (Adresse steht unten).
+- Nächster Schritt: Animationen der neuen Handy-Startseite.

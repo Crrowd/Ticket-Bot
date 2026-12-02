@@ -782,16 +782,29 @@ WORDS = [('spielen', 1.9, 50, 48), ('lachen', 1.4, 22, 24), ('forschen', 1.25, 7
 WORDCLOUD = ('<div class="word-cloud reveal" role="img" aria-label="Was Kinder bei uns erleben: ' + ", ".join(w for w, *_ in WORDS) + '">' + "".join(
     f'<span>{w}</span>' for i, (w, z, x, y) in enumerate(WORDS)) + "</div>")
 
+def k_wimpel(cls, n=11):
+    """Kleine Wimpelkette (Startseite am Handy, Entwurf K)."""
+    farben = ("#D4B5B0", "#F3F8F7", "#1E3B44")
+    y = lambda x: 3 + 30 * (x / 300) * (1 - x / 300)
+    st = 300 / n
+    ws = ""
+    for i in range(n):
+        x0 = i * st + 3; x1 = x0 + st - 6; xm = (x0 + x1) / 2
+        ws += f'<path d="M{x0:.1f} {y(x0):.1f} L{x1:.1f} {y(x1):.1f} L{xm:.1f} {(y(x0) + y(x1)) / 2 + 17:.1f}Z" fill="{farben[i % 3]}"/>'
+    return (f'<svg class="k-wimpel {cls}" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<path d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/>{ws}</svg>')
+
 home = f'''
 <section class="lp-hero">
   <div class="container lp-hero-grid">
+    {k_wimpel("k-wimpel-hero")}
     <div class="lp-hero-txt">
       <span class="eyebrow lp-e">{icon("pin", 16)} Lindleinstraße 20 · Würzburg-Grombühl</span>
-      <h1 class="lp-h1 lp-e">Eine Kita für Kinder<br>von 11 Monaten<br>bis 16 Jahren</h1>
+      <h1 class="lp-h1 lp-e">Eine Kita für Kinder<br> von 11 Monaten<br> bis 16 Jahren</h1>
       <p class="lp-lead lp-e">Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Ihr Kind kann bei uns bleiben, von der ersten Eingewöhnung bis weit in die Schulzeit.</p>
       <div class="lp-aktion lp-e"><a class="lp-btn" href="{PLATZ_MAIL}">{icon("mail", 20)} Platz anfragen</a><a class="lp-link lp-weiter" href="#bereiche">Unsere Bereiche ansehen {icon("right", 20)}</a></div>
     </div>
-    <figure class="lp-hero-bild"><a class="lp-hero-gross" href="img/haus-panorama.jpg" data-full="img/haus-panorama.jpg" data-group="haus" data-title="Unser Haus in der Lindleinstraße 20" data-text="Das Haus mit Garten, Treppe und Rutsche." aria-label="Foto vom Haus groß ansehen">{img("img/haus-panorama.jpg", "Das Haus des Kinder- und Jugendhorts Grombühl mit Garten und Rutsche", lazy=False, sizes="(max-width: 900px) 100vw, 580px")}</a><a class="lp-kreis" href="#bereiche"><span><b>3</b>Bereiche unter einem Dach</span></a></figure>
+    <figure class="lp-hero-bild"><a class="lp-hero-gross" href="img/haus-panorama.jpg" data-full="img/haus-panorama.jpg" data-group="haus" data-title="Unser Haus in der Lindleinstraße 20" data-text="Das Haus mit Garten, Treppe und Rutsche." aria-label="Foto vom Haus groß ansehen">{img("img/haus-panorama.jpg", "Das Haus des Kinder- und Jugendhorts Grombühl mit Garten und Rutsche", lazy=False, sizes="(max-width: 900px) 100vw, 580px")}</a><a class="lp-kreis" href="#bereiche"><span><b>3</b>Bereiche unter einem Dach</span></a><span class="k-sticker k-s1" aria-hidden="true">ab 11 Monaten</span><span class="k-sticker k-s2" aria-hidden="true">bis 16 Jahre</span></figure>
   </div>
   <div class="container"><nav class="lp-eltern" aria-label="Für Eltern, die schon bei uns sind"><b>Schon bei uns?</b><div class="lp-eltern-links"><a href="kontakt.html#krank">{icon("phone", 22)}<span>Kind krank&shy;melden</span></a><a href="aktuelles.html">{icon("list", 22)}<span>Termine</span></a><a href="aktuelles.html#ferienplan">{icon("calendar", 22)}<span>Schließ&shy;tage</span></a><a href="downloads.html">{icon("file", 22)}<span>Down&shy;loads</span></a></div></nav></div>
 </section>
@@ -872,6 +885,7 @@ home = f'''
 </section>
 
 <section class="lp-ab lp-rosehell">
+  {k_wimpel("k-wimpel-ko")}
   <div class="container lp-schluss reveal">
     <h2 class="lp-h2">Lernen Sie uns kennen</h2>
     <p class="lp-lead">Sie haben Fragen zu Krippe, Kindergarten oder Hort? Schreiben Sie uns oder rufen Sie an.</p>
@@ -890,7 +904,7 @@ JSONLD = {
     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:45", "closes": "18:00"}],
 }
-page("index.html", "", "Kath. Kinder- und Jugendhort Grombühl e. V. in Würzburg: Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Weil Qualität zählt!", "index.html", home,
+page("index.html", "", "Kath. Kinder- und Jugendhort Grombühl e. V. in Würzburg: Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Weil Qualität zählt!", "index.html", home, theme="start",
      head='\n<script type="application/ld+json">' + json.dumps(JSONLD, ensure_ascii=False) + '</script>')
 
 # =====================================================================
