@@ -23,7 +23,7 @@ Stand: 13.11.2026
 - [x] **Untere Handy-Leiste entfernen** (erledigt 15.11.: Lupe sitzt oben neben dem Menü-Knopf, der Name steht zweizeilig, der Zähler gemerkter Termine sitzt als Abzeichen am Menü-Knopf und das Datum fliegt dorthin; Kurzmeldungen und „Nach oben“ wieder unten am Rand) (Anrufen · Krankmelden · Termine · Suche, im Screenshot vom 15.11. markiert). Dabei mitdenken: Die Suche ist am Handy bisher nur unten erreichbar → Lupe wieder oben in die Kopfleiste; der Zähler für gemerkte Termine braucht ein neues Ziel (Menüpunkt „Aktuelles“); die Abstände unten (Kurzmeldungen, „Nach oben“-Knopf) wieder anpassen.
 
 ## 2. Inhalte – vom Hort benötigt
-- [ ] KrippenABC und KindergartenABC (PDF) – fehlen auch auf der alten Seite
+- [x] KrippenABC und KindergartenABC (PDF) – erstellt und am 02.12.2026 freigegeben
 - [ ] Abschnitt „Anmeldung & Platzanfrage“ (Ablauf, Ansprechpartner, Besichtigung)
 - [ ] Team-Seite (Gruppenleitungen, ggf. Fotos)
 - [ ] Öffnungszeiten der Krippe bestätigen (abgeleitet: 6:45–16:30 Uhr)
@@ -939,6 +939,7 @@ Gewählt: überall mein Tipp.
 - Team-Seite: nicht gewünscht.
 - 02.12.2026: PDFs erstellt (downloads/KrippenABC.pdf, downloads/KindergartenABC.pdf, je 4 Seiten, Aussehen wie HortABC). Neu bauen: python3 entwurf/pdf_neu/abc_krippe_kiga.py && node entwurf/pdf_neu/abc_krippe_kiga.js. Verlinkt: ABC-Kasten auf Krippe/Kiga/Hort (Knopf öffnet PDF direkt), Downloads (Gruppen „Nur Kinderkrippe“/„Nur Kindergarten“), Neu bei uns, Suche.
 - VOR DEM FREISCHALTEN: Leitung prüft die übernommenen (h) und neu formulierten (v) Stichwörter.
+- 02.12.2026: FREIGEGEBEN – „ABC passt so“ (Nutzerin). Keine Änderungen.
 
 ## Fixes 02.12.2026 (Handy-Bilder der Nutzerin)
 - Eingangsbereich (Raum ohne Foto) jetzt als kleine weiße Karte mit Haus-Symbol statt losem Text.
@@ -980,6 +981,7 @@ Gewählt: überall mein Tipp.
 - In jeder Fremdsprache am Ende: „Ganze Website in …“ öffnet die Website über den Google Übersetzer (Adresse …translate.goog). Funktioniert erst, wenn die Seite online unter kinderhort-grombuehl.de ist. Google bekommt die Seite erst beim Klick; Hinweis steht dabei. In der Datenschutzerklärung sollte ein Satz dazu stehen (mit Datenschutz-Text zusammen klären).
 - E-Mail-Vorlagen bleiben deutsch (damit das Team sie lesen kann); das steht in jeder Sprache dabei.
 - Übersetzungen von Claude, noch nicht von Muttersprachlern geprüft. Am besten Eltern oder Kolleginnen kurz drüberlesen lassen.
+- 02.12.2026: Übersetzungen freigegeben – „Übersetzungen auch“ (passen so, Nutzerin).
 - Fußbereich und Handy-Menü: „Leichte Sprache · Languages“.
 
 ## Übersetzen · Translate als Sprachliste (02.12.2026, ersetzt die Sprachknöpfe auf „Leichte Sprache“)

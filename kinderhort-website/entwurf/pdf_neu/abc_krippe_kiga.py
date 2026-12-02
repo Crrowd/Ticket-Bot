@@ -1,5 +1,5 @@
 # Erzeugt KrippenABC und KindergartenABC im gleichen Aussehen wie das KinderhortABC.
-# Texte: entwurf/abc_krippe_kiga_entwurf.json (Entwurf 02.12.2026, von der Leitung noch zu prüfen).
+# Texte: entwurf/abc_krippe_kiga_entwurf.json (02.12.2026, freigegeben).
 # Aufruf im Ordner kinderhort-website:
 #   python3 entwurf/pdf_neu/abc_krippe_kiga.py   → baut die HTML-Vorlagen
 #   node entwurf/pdf_neu/abc_krippe_kiga.js      → druckt sie als PDF nach downloads/
