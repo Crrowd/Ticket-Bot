@@ -3286,7 +3286,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-hero > .container { position: relative; z-index: 1; }
   .start .lp-hero-grid { gap: 18px; }
   .start .k-wimpel { display: block; height: 26px; }
-  .start .k-wimpel-hero { order: -2; width: 100vw; margin: 0 0 -10px calc(50% - 50vw); }
+  .start .k-wimpel-hero { order: -2; width: 100vw; margin: 0 0 -20px calc(50% - 50vw); }
   .start .lp-hero-bild { order: -1; }
   .start .lp-hero-bild img { aspect-ratio: auto; height: 240px; border-radius: 30px; box-shadow: none; }
   .start .lp-kreis, .start .lp-hero .eyebrow, .start .lp-hero .lp-weiter { display: none; }
@@ -3350,7 +3350,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-pl { width: 24px; height: 24px; }
   /* Kontakt mit Wimpelkette */
   .start .lp-rosehell { padding: 0 0 36px; overflow-x: clip; }
-  .start .k-wimpel-ko { width: 100%; margin-bottom: 26px; }
+  .start .k-wimpel-ko { width: 100%; margin-bottom: 16px; }
   .start .lp-schluss { gap: 14px; }
   .start .lp-schluss .lp-aktion { display: grid; width: 100%; gap: 8px; }
   .start .lp-schluss .lp-btn { border-radius: 16px; }
@@ -3405,4 +3405,23 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   html.js:not(.calm) .start .k-wimpel-hero .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 55ms); }
   html.js:not(.calm) .start .k-s1 { animation: k-plopp .45s var(--ease-out) both .95s; }
   html.js:not(.calm) .start .k-s2 { animation: k-plopp .45s var(--ease-out) both 1.05s; }
+}
+
+/* ===== Startseite am Handy: Antippen 1A, 2B, 3A, 4A, 5B, 7B und Gruß-Ring 6B (02.12.2026) ===== */
+@keyframes k-ring { from { box-shadow: 0 0 0 0 var(--rose); } }
+@media (max-width: 760px) {
+  /* größere Tippfläche für die Wimpel, ohne dass sich etwas verschiebt */
+  .start .k-wimpel { height: 36px; padding-bottom: 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .start .k-sticker { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .start .ls-karte { -webkit-tap-highlight-color: transparent; }
+  /* 3A Karte richtet sich beim Drücken gerade aus und drückt sich leicht ein */
+  .start #bereiche .lp-karte { transition: rotate .18s var(--ease-out), scale .18s var(--ease-out), translate .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+  .start #bereiche .lp-karte:active { rotate: 0deg; scale: .97; }
+  /* 4A Kachel drückt sich ein */
+  .start .lp-eltern-links svg { transition: scale .15s var(--ease-out); }
+  .start .lp-eltern-links a:active svg { scale: .9; }
+}
+/* 6B Ring um das Foto im Gruß wächst einmal, wenn der Gruß erscheint */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .start .lp-gruss.visible > img { animation: k-ring .6s var(--ease-out) both .15s; }
 }

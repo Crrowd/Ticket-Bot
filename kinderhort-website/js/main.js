@@ -682,9 +682,70 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return; io.unobserve(e.target);
         e.target.classList.remove("k-warte"); e.target.classList.add("k-los");
+        /* nach dem Auftritt Animationen entfernen, damit Antippen-Rückmeldungen frei wirken */
+        var z = e.target; setTimeout(function () { z.classList.remove("k-los"); z.classList.add("k-fertig"); }, 2600);
       });
     }, { rootMargin: "0px 0px -15% 0px" });
     ziele.forEach(function (z) { io.observe(z); });
+  })();
+
+  /* ---------- Startseite am Handy: kleine Rückmeldungen beim Antippen (1A, 2B, 4A, 5B, 7B) ---------- */
+  (function () {
+    if (!document.body.classList.contains("start") || !Element.prototype.animate) return;
+    function aus() { return reduced || root.classList.contains("calm") || !matchMedia("(max-width: 760px)").matches; }
+    function frei(el) { el.getAnimations().forEach(function (a) { if (!(typeof CSSAnimation !== "undefined" && a instanceof CSSAnimation)) a.cancel(); }); }
+    /* 1A Wimpel: der angetippte schwingt, die Nachbarn schwächer */
+    $$(".k-wimpel").forEach(function (svgEl) {
+      var ws = $$(".w", svgEl);
+      svgEl.addEventListener("pointerdown", function (e) {
+        if (aus()) return;
+        var best = 0, bd = 1e9;
+        ws.forEach(function (w, i) { var r = w.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - e.clientX); if (d < bd) { bd = d; best = i; } });
+        ws.forEach(function (w, i) {
+          var d = Math.abs(i - best); if (d > 2) return;
+          var a = 26 * Math.pow(.5, d); frei(w);
+          w.animate([{ rotate: "0deg" }, { rotate: a + "deg" }, { rotate: -a * .5 + "deg" }, { rotate: a * .2 + "deg" }, { rotate: "0deg" }], { duration: 800, delay: d * 30, easing: "ease-out" });
+        });
+      });
+    });
+    /* 2B Aufkleber lösen sich kurz und kleben wieder fest */
+    $$(".k-sticker").forEach(function (s) {
+      s.addEventListener("pointerdown", function () {
+        if (aus()) return; frei(s);
+        s.animate([{ transform: "none" }, { transform: "translateY(-6px) rotate(7deg) scale(1.08)", boxShadow: "0 14px 20px -10px rgb(0 0 0 / .4)", offset: .35 }, { transform: "none" }], { duration: 600, easing: EASE_OUT });
+      });
+    });
+    /* 4A Kacheln „Schon bei uns?“: jedes Symbol bewegt sich auf seine Art */
+    var SYM = [
+      [{ rotate: "0deg" }, { rotate: "-14deg" }, { rotate: "14deg" }, { rotate: "-14deg" }, { rotate: "14deg" }, { rotate: "-14deg" }, { rotate: "0deg" }],
+      [{ translate: "0 0" }, { translate: "5px 0", offset: .35 }, { translate: "-2px 0", offset: .7 }, { translate: "0 0" }],
+      [{ transform: "perspective(120px) rotateX(0deg)" }, { transform: "perspective(120px) rotateX(360deg)" }],
+      [{ translate: "0 0" }, { translate: "0 -6px", offset: .4 }, { translate: "0 1px", offset: .7 }, { translate: "0 0" }]];
+    $$(".lp-eltern-links a").forEach(function (a, i) {
+      a.addEventListener("pointerdown", function () {
+        if (aus()) return;
+        $$("svg > *", a).forEach(function (c) {
+          c.style.transformBox = "view-box"; c.style.transformOrigin = "center"; frei(c);
+          c.animate(SYM[i % 4], { duration: i === 0 ? 600 : 500, easing: i === 0 ? "ease-in-out" : EASE_OUT });
+        });
+      });
+    });
+    /* 5B Briefumschlag im Knopf „Platz anfragen“ hüpft */
+    var brief = $(".lp-hero .lp-btn svg");
+    if (brief) brief.parentNode.addEventListener("click", function () {
+      if (aus()) return; frei(brief);
+      brief.animate([{ translate: "0 0" }, { translate: "0 -6px", offset: .4 }, { translate: "0 1px", offset: .7 }, { translate: "0 0" }], { duration: 450, easing: EASE_OUT });
+    });
+    /* 7B Leitsatz: Wörter hüpfen nacheinander, der Marker wischt mit (erst nach dem ersten Auftritt) */
+    var karte = $(".lp-leit .ls-karte"), mark = karte && $(".ls-mark", karte);
+    if (karte && mark) karte.addEventListener("click", function () {
+      if (aus() || $(".lp-leit").classList.contains("ls-warten")) return;
+      if (mark.getAnimations().some(function (a) { return a.playState === "running"; })) return;
+      $$(".ls-w", karte).forEach(function (w, i) {
+        w.animate([{ transform: "none" }, { transform: "translateY(-6px)", offset: .4 }, { transform: "translateY(1px)", offset: .7 }, { transform: "none" }], { duration: 450, delay: i * 70, easing: EASE_OUT });
+      });
+      mark.animate([{ backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%" }], { duration: 600, easing: "cubic-bezier(.77, 0, .175, 1)" });
+    });
   })();
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */

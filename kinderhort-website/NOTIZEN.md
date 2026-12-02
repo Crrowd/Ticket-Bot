@@ -812,3 +812,9 @@ Entscheidung offen.
 - Technik: main.js-Block „Startseite am Handy (Entwurf K)“ läuft vor dem allgemeinen Einblenden; nimmt den betroffenen Abschnitten die Klasse „reveal“ und setzt k-warte → k-los per IntersectionObserver (einmal). Nur bei body.start, ≤ 760 px, ohne „Bewegung aus“/reduzierte Bewegung. CSS-Block am Ende von style.css (Keyframes k-*).
 - Prüfer probe.js: .k-wimpel wie .bunting ausgenommen (schwingende Wimpel ragen kurz über den Rand, sind aber abgeschnitten); Seitenbreite wird weiter geprüft (zusätzlich body.scrollWidth).
 - Computer pixelgenau unverändert.
+
+## Startseite am Handy: Antippen (02.12.2026)
+- Gewählt: 1A Wimpel (angetippter schwingt, je zwei Nachbarn schwächer; oben und beim Kontakt), 2B Aufkleber lösen sich kurz und kleben wieder fest, 3A Bereichs-Karte richtet sich beim Drücken gerade aus und drückt sich ein, 4A Kachel drückt sich ein + eigenes Symbol (Telefon klingelt, Liste rutscht, Kalender blättert, Blatt hüpft), 5B Briefumschlag im „Platz anfragen“ hüpft, 6B Ring um das Foto im Gruß wächst einmal beim Erscheinen, 7B Leitsatz antippen: Wörter hüpfen nacheinander, Marker wischt mit (erst nach dem ersten Auftritt).
+- Technik: main.js-Block „kleine Rückmeldungen beim Antippen“ (Web Animations, nur ≤ 760 px, nicht bei „Bewegung aus“/reduzierter Bewegung). Auftritts-Abschnitte wechseln 2,6 s nach k-los zu k-fertig, damit keine Auftritts-Animation mehr an den Elementen hängt.
+- Wimpel haben unten 10 px unsichtbare Tippfläche mehr (Abstände so ausgeglichen, dass nichts verrutscht).
+- Computer pixelgenau unverändert.
