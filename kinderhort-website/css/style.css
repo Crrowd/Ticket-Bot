@@ -4100,3 +4100,19 @@ html.calm .sp-tag.vorbei { opacity: .7; }
 .lsp .sz-status .sz-zaehler .roll, .lsp .sz-status .sz-zaehler .roll span { color: #D4B5B0; }
 .lsp .sz-status p { margin: 0; }
 .lsp .sz-status .sz-zaehler { margin-top: 14px; }
+/* Sprachwahl auf der Seite „Leichte Sprache“ */
+.lsp-wahl { margin: 0 0 28px; }
+.lsp-wahl-t { font-size: 1rem !important; font-weight: 600; margin: 0 0 10px; color: #1E3B44; }
+.lsp-wahl-k { display: flex; flex-wrap: wrap; gap: 8px; }
+.lsp-sw { font: inherit; font-size: 1rem; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #A8C5C0; background: #fff; color: #1E3B44; cursor: pointer; transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out); }
+.lsp-sw[aria-pressed="true"] { background: #1E3B44; border-color: #1E3B44; color: #F3F8F7; }
+@media (hover: hover) and (pointer: fine) { .lsp-sw:not([aria-pressed="true"]):hover { border-color: #2D6A6A; background: #E2EDEB; } }
+.lsp-sw:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 2px; }
+.lsp-zeit span { display: block; }
+.lsp-sprache h1:focus { outline: none; }
+.lsp [dir="rtl"] .lsp-block { direction: rtl; }
+.lsp [dir="rtl"] .lsp-liste { padding-left: 0; padding-right: 1.2em; }
+.lsp [dir="rtl"] .lsp-link svg, .lsp [dir="rtl"] .lsp-knoepfe svg.no-flip { transform: scaleX(-1); }
+@media print { .lsp-wahl { display: none; } }
+.lsp-block > div { min-width: 0; }
+.lsp-knoepfe .btn { white-space: normal; max-width: 100%; text-align: start; }

@@ -279,7 +279,7 @@ NAV_EXTRA = ('<li class="nav-extra">'
     + f'<a class="nav-quick" href="tel:+4993127898920"><span class="krank-ic">{icon("phone", 20)}</span><span class="krank-t"><b>0931&nbsp;2789892&nbsp;0</b><small>Anrufen, Mo–Fr ab 6:45 Uhr</small></span></a>'
     f'<a class="nav-quick" href="mailto:kinderhort.grombuehl@t-online.de"><span class="krank-ic">{icon("mail", 20)}</span><span class="krank-t"><b>E-Mail schreiben</b><small>kinderhort.grombuehl@t-online.de</small></span></a>'
     f'<p class="nav-addr">{icon("pin", 18)}<span>Lindleinstraße 20, 97080 Würzburg</span></p>'
-    f'<a class="nav-leicht" href="leichte-sprache.html">{icon("book", 18)}<span>Leichte Sprache</span></a>'
+    f'<a class="nav-leicht" href="leichte-sprache.html">{icon("book", 18)}<span>Leichte Sprache · <span lang="en">Languages</span></span></a>'
     '</li>')
 
 def header(active):
@@ -348,7 +348,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="aktuelles.html">Aktuelles</a></li>
           <li><a href="downloads.html">Downloads</a></li>
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
-          <li><a href="leichte-sprache.html">Leichte Sprache</a></li>
+          <li><a href="leichte-sprache.html">Leichte Sprache · <span lang="en">Languages</span></a></li>
           <li><button type="button" class="link-btn js-app">Als App aufs Handy</button></li>
           <li><button class="link-btn js-calm" type="button" role="switch" aria-checked="false">Bewegung aus</button></li>
           <li class="ue-li"><button class="link-btn js-ue" type="button" aria-expanded="false" aria-controls="ue-hilfe" translate="no">Übersetzen · Translate</button>
@@ -1668,66 +1668,10 @@ nf = f'''<section class="section e404">
 # =====================================================================
 # LEICHTE SPRACHE (02.12.2026) – nur Angaben, die auch auf den anderen Seiten stehen
 # =====================================================================
-def lsp_block(ic, titel, saetze, extra=""):
-    return (f'<section class="lsp-block reveal"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
-            f'<div><h2>{titel}</h2>' + "".join(f"<p>{x}</p>" for x in saetze) + extra + '</div></section>')
-
-leicht = f'''<div class="lsp">
-<div class="container lsp-in">
-  <header class="lsp-kopf">
-    <p class="lsp-marke">{icon("book", 22)} Leichte Sprache</p>
-    <h1>Unsere Kita in Leichter Sprache</h1>
-    <p>Hier erklären wir unsere Kita mit einfachen Worten.</p>
-  </header>
-''' + lsp_block("home", "Wer sind wir?", [
-    "Wir sind eine Kita in Würzburg.",
-    "Kita ist das kurze Wort für: Kinder·tages·stätte.",
-    "Unsere Kita heißt: Katholischer Kinder- und Jugend·hort Grombühl.",
-    "Bei uns gibt es 3 Bereiche:",
-], '<ul class="lsp-liste"><li><a href="#krippe">Kinder·krippe</a></li><li><a href="#kiga">Kinder·garten</a></li><li><a href="#hort">Kinder·hort</a></li></ul>') + f'''
-  <section class="lsp-block reveal" id="krippe"><span class="lsp-ic" aria-hidden="true">{icon("users", 30)}</span><div>
-    <h2>Die Kinder·krippe</h2>
-    <p>Die Kinder·krippe ist für kleine Kinder.</p>
-    <p>Die Kinder sind ab 11 Monate alt.</p>
-    <p>Die Kinder bleiben bis zum August in dem Jahr, in dem sie 3 Jahre alt werden.</p>
-    <p class="lsp-zeit">{icon("clock", 20)} Montag bis Freitag<br>von 6:45 Uhr bis 16:30 Uhr</p>
-    <p>Sie bringen Ihr Kind bis 9:00 Uhr.</p>
-  </div></section>
-  <section class="lsp-block reveal" id="kiga"><span class="lsp-ic" aria-hidden="true">{icon("star", 30)}</span><div>
-    <h2>Der Kinder·garten</h2>
-    <p>Der Kinder·garten ist für Kinder ab 3 Jahren.</p>
-    <p>Die Kinder bleiben, bis sie in die Schule kommen.</p>
-    <p class="lsp-zeit">{icon("clock", 20)} Montag bis Freitag<br>von 6:45 Uhr bis 16:30 Uhr</p>
-    <p>Sie brauchen eine längere Betreuung?<br>Dann können Sie bis 18:00 Uhr dazu·buchen.</p>
-  </div></section>
-  <section class="lsp-block reveal" id="hort"><span class="lsp-ic" aria-hidden="true">{icon("book", 30)}</span><div>
-    <h2>Der Kinder·hort</h2>
-    <p>Der Kinder·hort ist für Schul·kinder.</p>
-    <p>Die Kinder kommen nach der Schule zu uns.</p>
-    <p>Die Kinder machen bei uns ihre Haus·aufgaben.<br>Wir helfen dabei.</p>
-    <p>Auch in den Schul·ferien ist der Hort offen.</p>
-    <p class="lsp-zeit">{icon("clock", 20)} Montag bis Freitag<br>von 6:45 Uhr bis 18:00 Uhr</p>
-  </div></section>
-''' + lsp_block("pot", "Das Essen", [
-    "Wir haben eine eigene Küche.",
-    "2 Köchinnen kochen jeden Tag frisch.",
-], f'<p><a class="lsp-link" href="aktuelles.html#speiseplan">Hier sehen Sie das Essen von dieser Woche {icon("right", 18)}</a></p>') + lsp_block("calendar", "Wann ist die Kita zu?", [
-    "An manchen Tagen ist die Kita zu.",
-    "Diese Tage heißen: Schließ·tage.",
-    "Hier sehen Sie: Ist die Kita heute offen? Wann ist die Kita zu?",
-], '<div class="yearline lsp-tage" data-yearline data-liste></div>') + lsp_block("phone", "Ihr Kind ist krank?", [
-    "Dann bleibt Ihr Kind zu Hause.",
-    "Bitte sagen Sie uns früh am Morgen Bescheid.",
-    "Rufen Sie uns an.<br>Oder schreiben Sie uns eine E-Mail.",
-], f'<div class="lsp-knoepfe"><a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a><a class="btn btn-accent" href="{KRANK_MAIL}">{icon("mail", 20)} E-Mail schreiben</a></div>') + lsp_block("mail", "Sie möchten einen Platz für Ihr Kind?", [
-    "Dann rufen Sie uns an.<br>Oder schreiben Sie uns eine E-Mail.",
-    "Sie möchten die Kita vorher ansehen?<br>Das geht gern.<br>Bitte machen Sie vorher einen Termin mit uns aus.",
-], f'<div class="lsp-knoepfe"><a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a><a class="btn btn-accent" href="{PLATZ_MAIL}">{icon("mail", 20)} E-Mail schreiben</a></div>') + lsp_block("pin", "So finden Sie uns", [
-    "Katholischer Kinder- und Jugend·hort Grombühl<br>Lindlein·straße 20<br>97080 Würzburg",
-], f'<p><a class="lsp-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Weg auf der Karte zeigen {icon("right", 18)}</a></p>') + f'''
-  <p class="lsp-normal reveal">Sie möchten mehr wissen?<br>Hier gibt es alle Seiten in normaler Sprache: <a class="lsp-link" href="index.html">Zur Start·seite {icon("right", 18)}</a></p>
-</div>
-</div>'''
+import sys
+sys.path.insert(0, W)
+import leichte_sprache
+leicht = leichte_sprache.seite(icon, KRANK_MAIL, PLATZ_MAIL, SITE)
 page("leichte-sprache.html", "Leichte Sprache", "Der Kath. Kinder- und Jugendhort Grombühl in Würzburg in Leichter Sprache: Kinderkrippe, Kindergarten, Kinderhort, Öffnungszeiten, Krankmelden und Platz anfragen.", "leichte-sprache.html", leicht, theme="seite-leicht")
 
 page("404.html", "Seite nicht gefunden", "Diese Seite gibt es leider nicht.", "", nf, head='\n<meta name="robots" content="noindex">\n<base href="/">')
@@ -1817,7 +1761,7 @@ SUCHE += [
     ("Platz anfragen", "Vorbereitete E-Mail", "kontakt.html#platz", "anmeldung anmelden platz kitaplatz bewerbung aufnahme"),
     ("Impressum", "Rechtliches", "impressum.html", "impressum verein vorstand"),
     ("Datenschutz", "Rechtliches", "datenschutz.html", "datenschutz dsgvo kdg cookies"),
-    ("Leichte Sprache", "Einfach erklärt", "leichte-sprache.html", "leichte sprache einfache sprache einfach erklärt verstehen"),
+    ("Leichte Sprache", "Einfach erklärt", "leichte-sprache.html", "leichte sprache einfache sprache einfach erklärt verstehen sprachen languages english türkçe arabisch ukrainisch russisch rumänisch übersetzen translate"),
 ]
 
 # ---------- Daten für Status-Anzeige (js/daten.js) ----------

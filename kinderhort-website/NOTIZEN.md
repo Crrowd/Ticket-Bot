@@ -971,3 +971,13 @@ Gewählt: überall mein Tipp.
 - Zu finden: Fußbereich „Seiten“, Handy-Menü unter der Adresse, Suche („leichte sprache“, „einfach erklärt“).
 - Kein offizielles Leichte-Sprache-Logo verwendet (geschützt). Ideal wäre eine Prüfung durch eine Prüfgruppe (z. B. Lebenshilfe), bevor man es offiziell „geprüfte Leichte Sprache“ nennt.
 - Vorschau zeigt jetzt auch „Neu bei uns“ und „Leichte Sprache“.
+
+## Leichte Sprache mit Sprachwahl (02.12.2026)
+- Oben auf leichte-sprache.html: Knöpfe Deutsch (Leichte Sprache), English, Türkçe, العربية (von rechts nach links), Українська, Русский, Română.
+- Texte stehen in leichte_sprache.py (eine Liste pro Sprache, gleiche Abschnitte). Ändern: Satz anpassen, build.py laufen lassen.
+- Adresse mit Sprache teilen: leichte-sprache.html?sprache=tr (en, tr, ar, uk, ru, ro). Ist das Handy auf Türkisch, Arabisch, Ukrainisch, Russisch oder Rumänisch gestellt, öffnet sich die Seite gleich in dieser Sprache.
+- Schließtage-Karte spricht jede dieser Sprachen (Namen der Schließzeiten und Datumsformat übersetzt, Tage richtig gezählt).
+- In jeder Fremdsprache am Ende: „Ganze Website in …“ öffnet die Website über den Google Übersetzer (Adresse …translate.goog). Funktioniert erst, wenn die Seite online unter kinderhort-grombuehl.de ist. Google bekommt die Seite erst beim Klick; Hinweis steht dabei. In der Datenschutzerklärung sollte ein Satz dazu stehen (mit Datenschutz-Text zusammen klären).
+- E-Mail-Vorlagen bleiben deutsch (damit das Team sie lesen kann); das steht in jeder Sprache dabei.
+- Übersetzungen von Claude, noch nicht von Muttersprachlern geprüft. Am besten Eltern oder Kolleginnen kurz drüberlesen lassen.
+- Fußbereich und Handy-Menü: „Leichte Sprache · Languages“.

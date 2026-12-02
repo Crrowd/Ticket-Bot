@@ -435,7 +435,7 @@ window.KITA = {
    "t": "Leichte Sprache",
    "s": "Einfach erklärt",
    "u": "leichte-sprache.html",
-   "k": "leichte sprache einfache sprache einfach erklärt verstehen"
+   "k": "leichte sprache einfache sprache einfach erklärt verstehen sprachen languages english türkçe arabisch ukrainisch russisch rumänisch übersetzen translate"
   }
  ],
  "glossar": {

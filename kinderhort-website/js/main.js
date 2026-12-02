@@ -1033,37 +1033,81 @@
   });
 
   /* ---------- Schließtage: erst die Antwort (heute offen? wann als Nächstes zu?), dann die Liste (Entwurf 3, 02.12.2026) ---------- */
+  /* Mehrsprachig für die Seite „Leichte Sprache“: Sprache kommt vom nächsten lang-Attribut */
+  var SZ_T = {
+    en: { auf: "Open today", zu: "Closed today", jetzt: "Closed right now", next: "Next closure", wieder: "Open again: ", keine: "No more closures this Kita year.", vorbei: " (past)",
+          tage: { one: "day until then", other: "days until then" },
+          n: { Herbstferien: "Autumn holidays", Weihnachten: "Christmas", Fasching: "Carnival (Fasching)", Ostern: "Easter", Pfingsten: "Whitsun", "Brückentag nach Fronleichnam": "Bridge day after Corpus Christi", Sommerferien: "Summer holidays" } },
+    tr: { auf: "Bugün açık", zu: "Bugün kapalı", jetzt: "Şu an kapalı", next: "Bir sonraki kapalı dönem", wieder: "Tekrar açık: ", keine: "Bu Kita yılında başka kapalı gün yok.", vorbei: " (geçti)",
+          tage: { other: "gün kaldı" },
+          n: { Herbstferien: "Sonbahar tatili", Weihnachten: "Noel", Fasching: "Karnaval (Fasching)", Ostern: "Paskalya", Pfingsten: "Pentekost", "Brückentag nach Fronleichnam": "Fronleichnam bayramından sonraki köprü günü", Sommerferien: "Yaz tatili" } },
+    ar: { auf: "مفتوحة اليوم", zu: "مغلقة اليوم", jetzt: "مغلقة الآن", next: "الإغلاق القادم", wieder: "تفتح مجددًا: ", keine: "لا توجد أيام إغلاق أخرى في هذا العام.", vorbei: " (انتهى)",
+          tage: { one: "يوم متبقٍ", two: "يومان متبقيان", few: "أيام متبقية", many: "يومًا متبقيًا", other: "يوم متبقٍ" },
+          n: { Herbstferien: "عطلة الخريف", Weihnachten: "عيد الميلاد", Fasching: "الكرنفال (Fasching)", Ostern: "عيد الفصح", Pfingsten: "عيد العنصرة", "Brückentag nach Fronleichnam": "يوم عطلة بعد عيد الجسد (Fronleichnam)", Sommerferien: "العطلة الصيفية" } },
+    uk: { auf: "Сьогодні відкрито", zu: "Сьогодні зачинено", jetzt: "Зараз зачинено", next: "Наступного разу зачинено", wieder: "Знову відкрито: ", keine: "Цього року більше немає днів, коли Kita зачинена.", vorbei: " (минуло)",
+          tage: { one: "день до того", few: "дні до того", many: "днів до того", other: "дня до того" },
+          n: { Herbstferien: "Осінні канікули", Weihnachten: "Різдво", Fasching: "Карнавал (Fasching)", Ostern: "Великдень", Pfingsten: "Трійця", "Brückentag nach Fronleichnam": "Вихідний після свята Fronleichnam", Sommerferien: "Літні канікули" } },
+    ru: { auf: "Сегодня открыто", zu: "Сегодня закрыто", jetzt: "Сейчас закрыто", next: "Следующее закрытие", wieder: "Снова открыто: ", keine: "В этом году больше нет дней, когда Kita закрыта.", vorbei: " (прошло)",
+          tage: { one: "день до этого", few: "дня до этого", many: "дней до этого", other: "дня до этого" },
+          n: { Herbstferien: "Осенние каникулы", Weihnachten: "Рождество", Fasching: "Карнавал (Fasching)", Ostern: "Пасха", Pfingsten: "Троица", "Brückentag nach Fronleichnam": "Выходной после праздника Fronleichnam", Sommerferien: "Летние каникулы" } },
+    ro: { auf: "Azi deschis", zu: "Azi închis", jetzt: "Acum închis", next: "Următoarea închidere", wieder: "Din nou deschis: ", keine: "Anul acesta nu mai sunt zile de închidere.", vorbei: " (trecut)",
+          tage: { one: "zi până atunci", few: "zile până atunci", other: "de zile până atunci" },
+          n: { Herbstferien: "Vacanța de toamnă", Weihnachten: "Crăciunul", Fasching: "Carnavalul (Fasching)", Ostern: "Paștele", Pfingsten: "Rusaliile", "Brückentag nach Fronleichnam": "Zi liberă după sărbătoarea Fronleichnam", Sommerferien: "Vacanța de vară" } }
+  };
   if (K && K.schliesszeiten && K.schliesszeiten.length) {
     var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-    var kurzDat = function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
-    var zeitraum = function (z) { return z.von === z.bis ? kurzDat(parse(z.von)) : kurzDat(parse(z.von)) + " – " + kurzDat(parse(z.bis)); };
     var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     $$("[data-yearline]").forEach(function (box) {
+      var lw = box.closest("[lang]"), sp = ((lw && lw.getAttribute("lang")) || "de").slice(0, 2), T = SZ_T[sp];
+      var kurzDat = T ? function (d) { return d.toLocaleDateString(sp, { weekday: "short", day: "numeric", month: "numeric" }); }
+                      : function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
+      var langDat = T ? function (d) { return d.toLocaleDateString(sp, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } : fmtLong;
+      var nm = function (z) { return T && T.n[z.name] ? T.n[z.name] : z.name; };
+      var zeitraum = function (z) { var a = '<bdi>' + kurzDat(parse(z.von)) + '</bdi>'; return z.von === z.bis ? a : a + " – " + '<bdi>' + kurzDat(parse(z.bis)) + '</bdi>'; };
+      var tageWort = function (n) { if (!T) return n === 1 ? "Tag" : "Tage"; var f = "other"; try { f = new Intl.PluralRules(sp).select(n); } catch (e) {} return T.tage[f] || T.tage.other; };
       var jetzt = new Date(), h = iso(jetzt), grund = closedReason(jetzt);
       var laeuft = null, naechste = null;
       K.schliesszeiten.forEach(function (z) { if (h >= z.von && h <= z.bis) laeuft = z; if (!naechste && z.von > h) naechste = z; });
       var html = '<div class="sz-status"><p class="sz-heute"><i class="' + (grund ? "zu" : "offen") + '" aria-hidden="true"></i>' +
-        (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : "Heute geöffnet") + "</p>";
+        (T ? (grund ? T.zu : T.auf) : (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : "Heute geöffnet")) + "</p>";
       if (laeuft) {
-        html += '<div class="sz-naechst"><small>Gerade Schließzeit</small><b>' + escS(laeuft.name) + '</b><span class="nw">' + zeitraum(laeuft) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(laeuft.bis))) + "</span></div>";
+        html += '<div class="sz-naechst"><small>' + (T ? T.jetzt : "Gerade Schließzeit") + '</small><b>' + escS(nm(laeuft)) + '</b><span class="nw">' + zeitraum(laeuft) + "</span><br><span>" + (T ? T.wieder : "Wieder offen: ") + langDat(nextOpen(parse(laeuft.bis))) + "</span></div>";
       } else if (naechste) {
         var n = Math.round((parse(naechste.von) - parse(h)) / 864e5);
-        html += '<div class="sz-naechst"><small>Als Nächstes geschlossen</small><b>' + escS(naechste.name) + '</b><span class="nw">' + zeitraum(naechste) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(naechste.bis))) + "</span>" +
-          '<p class="sz-zaehler"><span class="roll"></span><span>' + (n === 1 ? "Tag" : "Tage") + " bis dahin</span></p></div>";
+        html += '<div class="sz-naechst"><small>' + (T ? T.next : "Als Nächstes geschlossen") + '</small><b>' + escS(nm(naechste)) + '</b><span class="nw">' + zeitraum(naechste) + "</span><br><span>" + (T ? T.wieder : "Wieder offen: ") + langDat(nextOpen(parse(naechste.bis))) + "</span>" +
+          '<p class="sz-zaehler"><span class="roll"></span><span>' + tageWort(n) + (T ? "" : " bis dahin") + "</span></p></div>";
       } else {
-        html += '<div class="sz-naechst"><span>In diesem Kita-Jahr stehen keine Schließzeiten mehr an. Danach gilt der neue Ferienplan.</span></div>';
+        html += '<div class="sz-naechst"><span>' + (T ? T.keine : "In diesem Kita-Jahr stehen keine Schließzeiten mehr an. Danach gilt der neue Ferienplan.") + "</span></div>";
       }
       html += "</div>";
       if (box.hasAttribute("data-liste")) {
         html += '<ul class="sz-liste">' + K.schliesszeiten.map(function (z) {
           var vorbei = z.bis < h;
-          return "<li" + (vorbei ? ' class="vorbei"' : "") + '><span class="sz-an">' + escS(z.name) + (vorbei ? '<span class="visually-hidden"> (vorbei)</span>' : "") + "</span><time>" + zeitraum(z) + "</time></li>";
+          return "<li" + (vorbei ? ' class="vorbei"' : "") + '><span class="sz-an">' + escS(nm(z)) + (vorbei ? '<span class="visually-hidden">' + (T ? T.vorbei : " (vorbei)") + "</span>" : "") + "</span><time>" + zeitraum(z) + "</time></li>";
         }).join("") + "</ul>";
       }
       box.innerHTML = html;
       var r = $(".roll", box); if (r && naechste && !laeuft) roll(r, Math.round((parse(naechste.von) - parse(h)) / 864e5));
     });
   }
+
+  /* ---------- Leichte Sprache: Sprache wählen (Knopf, Adresse ?sprache=xx, sonst Handy-Sprache) ---------- */
+  (function () {
+    var btns = $$("[data-lsp-btn]"); if (!btns.length) return;
+    var codes = btns.map(function (b) { return b.getAttribute("data-lsp-btn"); });
+    function zeige(c, scrollen) {
+      if (codes.indexOf(c) < 0) c = "de";
+      $$("[data-lsp]").forEach(function (d) { d.hidden = d.getAttribute("data-lsp") !== c; });
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lsp-btn") === c ? "true" : "false"); });
+      try { var u = new URL(location.href); if (c === "de") u.searchParams.delete("sprache"); else u.searchParams.set("sprache", c); history.replaceState(history.state, "", u); } catch (e) {}
+      if (scrollen) { var k = $("[data-lsp='" + c + "'] h1"); if (k) { k.setAttribute("tabindex", "-1"); k.focus({ preventScroll: true }); } }
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { zeige(b.getAttribute("data-lsp-btn"), true); }); });
+    var start = null;
+    try { start = new URLSearchParams(location.search).get("sprache"); } catch (e) {}
+    if (!start) { var nav = (navigator.language || "").slice(0, 2); if (nav !== "de" && nav !== "en" && codes.indexOf(nav) > -1) start = nav; }
+    if (start && start !== "de") zeige(start, false);
+  })();
 
   /* ---------- Fragen durchsuchen: Treffer rücken weich zusammen ---------- */
   $$(".faq").forEach(function (faqBox) {
