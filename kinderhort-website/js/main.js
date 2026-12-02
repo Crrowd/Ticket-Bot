@@ -2828,10 +2828,10 @@
     if (calm) reduced = true;
     $$(".js-calm").forEach(function (b) {
       b.setAttribute("aria-checked", calm);
-      b.textContent = calm ? "Bewegung an" : "Bewegung aus";
+      ($(".fs-t", b) || b).textContent = calm ? "Bewegung an" : "Bewegung aus";
       b.addEventListener("click", function () {
         calm = !calm; store("ruhig", calm ? "1" : null); root.classList.toggle("calm", calm); reduced = calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
-        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); x.textContent = calm ? "Bewegung an" : "Bewegung aus"; });
+        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); ($(".fs-t", x) || x).textContent = calm ? "Bewegung an" : "Bewegung aus"; });
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });

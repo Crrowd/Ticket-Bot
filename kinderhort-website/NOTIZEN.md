@@ -990,3 +990,8 @@ Gewählt: überall mein Tipp.
 - Polnisch und Persisch neu. Persisch und Arabisch von rechts nach links; Datum dort im westlichen Kalender mit westlichen Ziffern.
 - Die alte Anleitung „Seite im Browser übersetzen“ ist ersetzt.
 - Vorschau-Fehler behoben: Seiten mit Bindestrich (leichte-sprache, neu-bei-uns) öffneten in der Vorschau die Startseite.
+
+## Fußbereich „Seiten“ aufgeräumt (02.12.2026, nach Handy-Bildern der Nutzerin)
+- „Übersetzen · Translate“ aus dem Handy-Menü wieder entfernt (nur noch im Fußbereich).
+- Oben 6 Seiten in zwei gleichen Spalten (am Computer eine Spalte), darunter durch eine Linie getrennt 4 gleiche Zeilen mit Symbol: Leichte Sprache, Übersetzen · Translate (klappt die Sprachliste auf), Als App aufs Handy, Bewegung aus.
+- Keine Unterstreichungen mehr, alles im selben Stil.

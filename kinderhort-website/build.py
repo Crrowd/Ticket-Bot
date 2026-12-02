@@ -171,6 +171,7 @@ def icon(name, size=24):
         "down": '<path d="M6 9l6 6 6-6"/>',
         "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
         "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        "pause": '<rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/>',
         "play": '<path d="M8 5.5v13l10.5-6.5z"/>',
         "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>',
         "copy": '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
@@ -309,7 +310,6 @@ def header(active):
       {k_wimpel("k-wimpel-menu")}
       <ul>
         {"".join(items)}
-        <li class="nav-ue">{leichte_sprache.sprach_menue(icon, "ue-menu", "ue-im-menu")}</li>
       </ul>
       <button type="button" class="nav-zu" aria-label="Menü schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
@@ -345,17 +345,19 @@ FOOTER = f'''<footer class="site-footer">
       </div>
       <div>
         <h2 class="foot-title">Seiten</h2>
-        <ul>
+        <ul class="fs-links">
           <li><a href="kinderkrippe.html">Kinderkrippe</a></li>
           <li><a href="kindergarten.html">Kindergarten</a></li>
           <li><a href="kinderhort.html">Kinderhort</a></li>
           <li><a href="aktuelles.html">Aktuelles</a></li>
           <li><a href="downloads.html">Downloads</a></li>
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
-          <li><a href="leichte-sprache.html">Leichte Sprache</a></li>
-          <li><button type="button" class="link-btn js-app">Als App aufs Handy</button></li>
-          <li><button class="link-btn js-calm" type="button" role="switch" aria-checked="false">Bewegung aus</button></li>
-          <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss")}</li>
+        </ul>
+        <ul class="fs-hilfen">
+          <li><a class="fs-z" href="leichte-sprache.html">{icon("book", 20)}<span class="fs-t">Leichte Sprache</span></a></li>
+          <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
+          <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t">Als App aufs Handy</span></button></li>
+          <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t">Bewegung aus</span></button></li>
         </ul>
       </div>
     </div>
