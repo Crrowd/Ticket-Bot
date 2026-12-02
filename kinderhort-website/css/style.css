@@ -3516,3 +3516,74 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 @media (max-width: 760px) {
   .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
 }
+
+/* ===== Startseite am Computer und iPad im Stil K „Weich und verspielt“ (02.12.2026) – ab 761 px, Handy unverändert ===== */
+@media (min-width: 761px) {
+  body.start, .start main { background-color: var(--paper); }
+  .start main { --paper: #fff; --paper-rgb: 255 255 255; }
+  .start .lp-papier, .start #platz.lp-papier { background: none; }
+  .start main .lp-h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+  .start .lp-hero { position: relative; overflow: clip; padding-top: 0; }
+  .start .lp-hero::before, .start .lp-hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+  .start .lp-hero::before { width: 560px; height: 560px; right: -160px; top: -120px; background: var(--rose-soft); }
+  .start .lp-hero::after { width: 380px; height: 380px; left: -190px; top: 380px; background: rgb(168 197 192 / .35); }
+  .start .lp-hero > .container { position: relative; z-index: 1; }
+  .start .k-wimpel:not(.k-wimpel-menu) { display: block; }
+  .start .k-wimpel-hero { order: -2; grid-column: 1 / -1; width: 100vw; height: 40px; margin: 22px 0 8px calc(50% - 50vw); }
+  .start .lp-hero .eyebrow { background: #fff; box-shadow: 0 8px 18px -12px rgb(var(--ink-rgb) / .5); }
+  .start main .lp-h1 { font-size: 60px; line-height: 1.02; font-weight: 700; letter-spacing: -.04em; }
+  .start .lp-hero-bild img { border-radius: 40px; box-shadow: 0 34px 60px -36px rgb(var(--deep-rgb) / .6); }
+  .start .lp-hero-bild { position: relative; }
+  .start .lp-kreis { display: none; }
+  .start .k-sticker { display: inline-block; position: absolute; z-index: 3; padding: 9px 18px; border-radius: 999px; background: var(--rose); font-size: 16px; line-height: 20px; font-weight: 700; box-shadow: 0 10px 22px -12px rgb(0 0 0 / .4); }
+  .start .k-s1 { left: -18px; bottom: 34px; rotate: -6deg; }
+  .start .k-s2 { right: 22px; top: -14px; rotate: 5deg; background: #fff; }
+  .start .lp-hero .lp-btn { border-radius: 16px; box-shadow: 0 12px 26px -14px rgb(150 100 92 / .8); }
+  .start .lp-eltern { display: flex; align-items: center; gap: 28px; padding: 18px 28px; border-radius: 28px; background: #fff; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
+  .start .lp-eltern b { font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .start .lp-eltern-links { display: flex; flex: 1; justify-content: space-between; gap: 12px; }
+  .start .lp-eltern-links a { display: flex; align-items: center; gap: 12px; padding: 4px 8px 4px 4px; border-radius: 16px; background: none; box-shadow: none; font-size: 16px; font-weight: 600; text-decoration: none; }
+  .start .lp-eltern-links svg { display: block; width: 48px; height: 48px; padding: 13px; border-radius: 16px; background: var(--rose-soft); color: var(--ink); }
+  .start #bereiche .lp-karten { gap: 28px; }
+  .start #bereiche .lp-karte { padding: 12px 12px 20px; border-radius: 30px; background: #fff; box-shadow: 0 24px 48px -30px rgb(var(--ink-rgb) / .55); }
+  .start #bereiche .lp-karte:nth-child(1) { rotate: -1.4deg; }
+  .start #bereiche .lp-karte:nth-child(2) { rotate: 1deg; translate: 0 14px; }
+  .start #bereiche .lp-karte:nth-child(3) { rotate: -.8deg; }
+  .start #bereiche .lp-bf, .start #bereiche .lp-karte img { border-radius: 22px; }
+  .start #bereiche .lp-alter { box-shadow: 0 8px 16px -10px rgb(0 0 0 / .4); font-weight: 700; }
+  .start .lp-leit { background: none; }
+  .start .ls-karte { background: var(--rose); box-shadow: none; border-radius: 40px; }
+  .start .ls-kreis { background: #fff; color: var(--rose-deep); box-shadow: 0 0 0 8px var(--paper); }
+  .start .ls-mark { background-image: linear-gradient(#fff, #fff); }
+  .start .lp-leit .ls-schild { background: #fff; }
+  .start .lp-schritte { position: relative; }
+  .start .lp-schritte::before { content: ""; position: absolute; left: 8%; right: 8%; top: 46px; height: 2px; background: repeating-linear-gradient(90deg, var(--rose-deep) 0 8px, transparent 8px 16px); }
+  .start .lp-schritte li { position: relative; border-radius: 28px; background: #fff; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
+  .start .lp-schritte li::before { border-radius: 50%; box-shadow: 0 0 0 6px #fff; }
+  .start .lp-schritte li:nth-child(2) { translate: 0 18px; }
+  .start .lp-anfrage { border-radius: 28px; }
+  .start .lp-anfrage .lp-btn { border-radius: 16px; }
+  .start .lp-drei .lp-karte { padding: 12px 12px 18px; border-radius: 28px; background: #fff; box-shadow: 0 24px 48px -30px rgb(var(--ink-rgb) / .55); }
+  .start .lp-drei .lp-karte:nth-child(1) { rotate: 1.2deg; }
+  .start .lp-drei .lp-karte:nth-child(2) { rotate: -1deg; translate: 0 12px; }
+  .start .lp-drei .lp-karte:nth-child(3) { rotate: .8deg; }
+  .start .lp-drei .lp-karte img { border-radius: 20px; }
+  .start .lp-gruss { padding: 40px 48px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px -32px rgb(var(--ink-rgb) / .5); }
+  .start .lp-gruss .zk-karte { background: var(--rose-soft); box-shadow: none; }
+  .start .lp-gruss .zk-kreis { box-shadow: 0 0 0 6px #fff; }
+  .start .faq.lp-fragen { gap: 0; border-top: 1px solid rgb(var(--ink-rgb) / .12); }
+  .start .lp-fragen details { border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid rgb(var(--ink-rgb) / .12); }
+  .start .lp-fragen summary { padding: 20px 4px; font-size: 18px; font-weight: 600; }
+  .start .lp-rosehell { padding-top: 0; overflow-x: clip; }
+  .start .k-wimpel-ko { width: 100%; height: 40px; margin-bottom: 40px; }
+  .start .lp-schluss .lp-btn { border-radius: 16px; }
+  .start .lp-schluss .lp-btn-tel { background: var(--ink); color: #fff; box-shadow: none; }
+}
+/* iPad (761–900 px): Abschnitte stehen untereinander */
+@media (min-width: 761px) and (max-width: 900px) {
+  .start .lp-eltern { display: grid; gap: 14px; justify-items: center; }
+  .start .lp-eltern-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .start .lp-eltern-links a { display: grid; justify-items: center; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 18px; text-align: center; }
+  .start .lp-schritte::before { display: none; }
+  .start .lp-schritte li:nth-child(2), .start #bereiche .lp-karte:nth-child(2), .start .lp-drei .lp-karte:nth-child(2) { translate: none; }
+}

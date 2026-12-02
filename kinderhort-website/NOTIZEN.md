@@ -826,3 +826,6 @@ Nur bis 760 px Breite, am Computer und iPad bleibt alles wie es war.
 - **Gruß kürzer:** Foto und Name nebeneinander, darunter der Zitat-Satz. Der Einleitungssatz steht am Handy im aufklappbaren „Den ganzen Gruß lesen“ (es fehlt nichts).
 - **Fotos laden A:** die unscharfe Vorschau beim Laden gab es schon auf allen Seiten.
 - **Unterseiten:** heller Grund, weiße Karten, Wimpelkette über dem Kopf, Foto mit runden Ecken, Kicker als Aufkleber, Überschrift und Text unter dem Foto, Sprungmarken als Knöpfchen, Leitgedanke als rosé Karte. Die langsame Kamerafahrt im Kopfbild gleitet am Handy seitlich statt zu zoomen (wegen der runden Ecken).
+
+## Startseite am Computer und iPad im Stil K (02.12.2026)
+Vom Entwurf übernommen (ab 761 px): heller Papiergrund, weiße Karten, Wimpelkette oben und über dem Kontakt, weiche Kreise, Hausfoto mit runden Ecken und den Aufklebern „ab 11 Monaten“ / „bis 16 Jahre“ (der rosé Kreis „3 Bereiche“ entfällt dafür), „Schon bei uns?“ als Karte mit Symbol-Kacheln, Bereiche und „Mehr als Betreuung“ als leicht gedrehte Karten, Leitsatz auf rosé Karte, drei Schritte auf gepunktetem Weg, Gruß als weiße Karte, Fragen als Liste. Am iPad (761–900 px) stehen die Abkürzungen als vier Kacheln und die Schritte ohne Linie untereinander. Texte und Inhalte unverändert.
