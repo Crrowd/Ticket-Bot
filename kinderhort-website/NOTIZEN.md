@@ -995,3 +995,8 @@ Gewählt: überall mein Tipp.
 - „Übersetzen · Translate“ aus dem Handy-Menü wieder entfernt (nur noch im Fußbereich).
 - Oben 6 Seiten in zwei gleichen Spalten (am Computer eine Spalte), darunter durch eine Linie getrennt 4 gleiche Zeilen mit Symbol: Leichte Sprache, Übersetzen · Translate (klappt die Sprachliste auf), Als App aufs Handy, Bewegung aus.
 - Keine Unterstreichungen mehr, alles im selben Stil.
+
+## Tastatur verdeckt nichts mehr (02.12.2026, Handy-Bild der Nutzerin)
+- Suche: auf Handy und iPad (alle Touch-Geräte) oben im sichtbaren Bereich verankert, Höhe = sichtbarer Bereich über der Tastatur (visualViewport → --vvh, --vvt). Treffer scrollen innerhalb des Fensters. Am Computer unverändert.
+- Suchfelder auf den Seiten (Fragen durchsuchen, Elternbriefe, Fragefeld, Durchwahl): beim Antippen rückt das Feld nach oben (unter die Kopfleiste), damit die Treffer darunter über der Tastatur sichtbar sind; gilt jetzt auch fürs iPad.
+- Test: iPhone 13 und iPad nachgestellt (Tastatur 336 bzw. 400 px) – Fenster endet über der Tastatur.

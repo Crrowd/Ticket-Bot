@@ -97,12 +97,19 @@
     var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)), h = Math.round(vv.height);
     if (kb !== lastKb) { lastKb = kb; root.style.setProperty("--kb", kb + "px"); root.classList.toggle("kb-open", kb > 80); }
     if (h !== lastVvh) { lastVvh = h; root.style.setProperty("--vvh", h + "px"); }
+    root.style.setProperty("--vvt", Math.max(0, Math.round(vv.offsetTop)) + "px");
   }
   if (vv) { vv.addEventListener("resize", onViewport); vv.addEventListener("scroll", onViewport); onViewport(); }
-  /* Eingabefeld beim Antippen in den sichtbaren Bereich holen */
+  /* Handy und iPad: Eingabefeld beim Antippen nach oben holen, damit Feld UND Treffer darunter über der Tastatur stehen */
+  var touch = matchMedia("(pointer: coarse)");
   document.addEventListener("focusin", function (e) {
-    if (!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || window.innerWidth > 700) return;
-    setTimeout(function () { e.target.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); }, 300);
+    var el = e.target;
+    if (!touch.matches || !/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.closest("dialog")) return;
+    setTimeout(function () {
+      var oben = (vv ? vv.offsetTop : 0) + 72, y = el.getBoundingClientRect().top + window.scrollY - oben - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+      if (header) kopf(true);
+    }, 320);
   });
 
   var toggle = $(".nav-toggle");

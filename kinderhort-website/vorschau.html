@@ -4180,6 +4180,17 @@ html.calm .ue-liste.ue-neu { animation: none; }
 @media (min-width: 901px) { .fs-z, .fs-ue .ue-knopf { font-size: .9rem; gap: 10px; padding: 8px 12px; min-height: 44px; white-space: nowrap; } .fs-z svg, .fs-ue .ue-knopf svg { width: 18px; height: 18px; } }
 @media (min-width: 901px) and (max-width: 1199px) { .fs-z, .fs-ue .ue-knopf { white-space: normal; } }
 
+/* ---------- Tastatur darf nichts verdecken (02.12.2026): Suche auf Handy und iPad oben im sichtbaren Bereich ---------- */
+@media (pointer: coarse) {
+  .search-panel { position: fixed; inset: auto; top: calc(var(--vvt, 0px) + 8px); left: 0; right: 0; margin: 0 auto; width: min(620px, calc(100% - 16px)); max-width: none;
+    max-height: calc(var(--vvh, 100dvh) - 16px); border-radius: var(--r-lg); translate: 0 0; padding-bottom: 0; }
+  .search-panel[open] { translate: 0 0; }
+  @starting-style { .search-panel[open] { opacity: 0; translate: 0 -12px; scale: 1; } }
+  .search-grip { display: none; }
+  .search-foot, .search-head kbd { display: none; }
+  .search-list { flex: 1 1 auto; min-height: 0; }
+}
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -5731,12 +5742,19 @@ window.KITA = {
     var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)), h = Math.round(vv.height);
     if (kb !== lastKb) { lastKb = kb; root.style.setProperty("--kb", kb + "px"); root.classList.toggle("kb-open", kb > 80); }
     if (h !== lastVvh) { lastVvh = h; root.style.setProperty("--vvh", h + "px"); }
+    root.style.setProperty("--vvt", Math.max(0, Math.round(vv.offsetTop)) + "px");
   }
   if (vv) { vv.addEventListener("resize", onViewport); vv.addEventListener("scroll", onViewport); onViewport(); }
-  /* Eingabefeld beim Antippen in den sichtbaren Bereich holen */
+  /* Handy und iPad: Eingabefeld beim Antippen nach oben holen, damit Feld UND Treffer darunter über der Tastatur stehen */
+  var touch = matchMedia("(pointer: coarse)");
   document.addEventListener("focusin", function (e) {
-    if (!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || window.innerWidth > 700) return;
-    setTimeout(function () { e.target.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); }, 300);
+    var el = e.target;
+    if (!touch.matches || !/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.closest("dialog")) return;
+    setTimeout(function () {
+      var oben = (vv ? vv.offsetTop : 0) + 72, y = el.getBoundingClientRect().top + window.scrollY - oben - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+      if (header) kopf(true);
+    }, 320);
   });
 
   var toggle = $(".nav-toggle");
