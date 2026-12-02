@@ -8091,6 +8091,10 @@ window.KITA = {
     var cur;
     pages.forEach(function (p) { var on = p.dataset.page === name; p.classList.toggle('active', on); if (on) cur = p; });
     document.title = cur.dataset.title;
+    /* Seitenklasse (z. B. start, theme-krippe) wie auf der echten Seite an den body hängen */
+    var alt = (document.body.dataset.seite || '').split(' ').filter(Boolean), neu = cur.className.split(' ').filter(function (c) { return c && c !== 'spa-page' && c !== 'active'; });
+    alt.forEach(function (c) { document.body.classList.remove(c); }); neu.forEach(function (c) { document.body.classList.add(c); });
+    document.body.dataset.seite = neu.join(' ');
     document.querySelectorAll('.main-nav a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
