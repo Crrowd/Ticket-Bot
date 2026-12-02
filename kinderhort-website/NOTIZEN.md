@@ -956,3 +956,4 @@ Gewählt: überall mein Tipp.
 - Alles kommt automatisch aus daten/schliesszeiten.csv. Code: js/main.js („Schließtage: erst die Antwort“), CSS-Block „Schließtage: Antwort-Karte + Liste“.
 - Vergangene Einträge (Schließtage, Speiseplan) sind gedämpft, aber gut lesbar (Kontrast geprüft).
 - Weihnachten 24.12.–08.01.: 7 Schließtage laut Kita bestätigt (02.12.2026). Tabelle bleibt so.
+- Speiseplan: Schreibweise „Chili con Carne“ und „Kartoffel-Wirsing-Gratin“ von der Kita bestätigt (02.12.2026).
