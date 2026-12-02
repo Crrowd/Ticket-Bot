@@ -957,3 +957,9 @@ Gewählt: überall mein Tipp.
 - Vergangene Einträge (Schließtage, Speiseplan) sind gedämpft, aber gut lesbar (Kontrast geprüft).
 - Weihnachten 24.12.–08.01.: 7 Schließtage laut Kita bestätigt (02.12.2026). Tabelle bleibt so.
 - Speiseplan: Schreibweise „Chili con Carne“ und „Kartoffel-Wirsing-Gratin“ von der Kita bestätigt (02.12.2026).
+
+## Google-Auftritt (02.12.2026)
+- Jede Unterseite hat „Brotkrumen“ für Google (Startseite › Seite).
+- Krippe, Kindergarten und Hort haben je einen eigenen Google-Eintrag als Kinderbetreuung (nur Angaben, die schon auf der Seite stehen), verknüpft mit dem Träger.
+- Google-Beschreibungen von Aktuelles (jetzt mit Speiseplan) und Downloads (jetzt mit Krippen- und KindergartenABC) aktualisiert.
+- Nach dem Hochladen: in der Google Search Console die sitemap.xml einreichen; Google-Unternehmensprofil prüfen (Öffnungszeiten 6:45–18:00, Fotos, Link auf die Website).

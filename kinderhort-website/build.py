@@ -417,6 +417,10 @@ CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(S
        "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
 
 def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
+    if title and fname not in ("404.html",):
+        head += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Startseite", "item": SITE},
+            {"@type": "ListItem", "position": 2, "name": title, "item": SITE + fname}]}, ensure_ascii=False) + '</script>'
     body = glossar(body)
     full_title = f"{title} – {ORG}" if title else f"{ORG} – Weil Qualität zählt!"
     bcls = f' class="{theme}"' if theme else ""
@@ -909,6 +913,13 @@ home = f'''
   </div>
 </section>
 '''
+def bereich_ld(name, fname, beschreibung, bild):
+    return '\n<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "ChildCare", "name": f"{name} – {ORG}", "url": SITE + fname,
+        "description": beschreibung, "image": SITE + "img/" + bild, "telephone": JSONLD["telephone"],
+        "address": JSONLD["address"], "openingHoursSpecification": JSONLD["openingHoursSpecification"],
+        "parentOrganization": {"@type": "Organization", "name": ORG, "url": SITE}}, ensure_ascii=False) + '</script>'
+
 JSONLD = {
     "@context": "https://schema.org", "@type": "ChildCare", "name": ORG, "url": SITE,
     "description": "Kinderkrippe, Kindergarten und Kinderhort unter einem Dach in Würzburg-Grombühl.",
@@ -1020,7 +1031,7 @@ def auch_bei_uns(eigene):
 krippe += anmeldung_section("Kinderkrippe")
 krippe += auch_bei_uns("kinderkrippe.html")
 krippe += ferienplan_section(cls="", kurz=True, kicker="")
-page("kinderkrippe.html", "Kinderkrippe", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "kinderkrippe.html", krippe, "theme-krippe", og="og-krippe.jpg")
+page("kinderkrippe.html", "Kinderkrippe", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "kinderkrippe.html", krippe, "theme-krippe", og="og-krippe.jpg", head=bereich_ld("Kinderkrippe", "kinderkrippe.html", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "og-krippe.jpg"))
 
 # =====================================================================
 # KINDERGARTEN
@@ -1123,7 +1134,7 @@ kiga += abc_section("KindergartenABC", "KindergartenABC herunterladen", "downloa
 kiga += anmeldung_section("Kindergarten")
 kiga += auch_bei_uns("kindergarten.html")
 kiga += ferienplan_section(cls="", kurz=True, kicker="")
-page("kindergarten.html", "Kindergarten", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "kindergarten.html", kiga, "theme-kiga", og="og-kindergarten.jpg")
+page("kindergarten.html", "Kindergarten", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "kindergarten.html", kiga, "theme-kiga", og="og-kindergarten.jpg", head=bereich_ld("Kindergarten", "kindergarten.html", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "og-kindergarten.jpg"))
 
 # =====================================================================
 # KINDERHORT
@@ -1332,7 +1343,7 @@ hort += abc_section("KinderhortABC", "KinderhortABC herunterladen", "downloads/H
 hort += anmeldung_section("Kinderhort")
 hort += auch_bei_uns("kinderhort.html")
 hort += ferienplan_section(cls="", kurz=True, kicker="")
-page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg")
+page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg", head=bereich_ld("Kinderhort", "kinderhort.html", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "og-kinderhort.jpg"))
 
 # =====================================================================
 # AKTUELLES
@@ -1382,7 +1393,7 @@ if BRIEFE: akt += section("elternbrief", "Elternbriefe", "Liebe Eltern!", "Alle 
   <p class="brief-empty muted" hidden>Kein Elternbrief gefunden.</p>
 </div>''', cls="alt")
 akt += ferienplan_section(cls="", kicker="")
-page("aktuelles.html", "Aktuelles", "Aktuelle Termine, Vormerktermine und Schließtage des Kath. Kinder- und Jugendhorts Grombühl in Würzburg.", "aktuelles.html", akt)
+page("aktuelles.html", "Aktuelles", "Aktuelle Termine, Speiseplan der Woche und Schließtage des Kath. Kinder- und Jugendhorts Grombühl in Würzburg.", "aktuelles.html", akt)
 
 # =====================================================================
 # DOWNLOADS
@@ -1456,7 +1467,7 @@ downl += section("kalender", "", "Termine direkt ins Handy übernehmen", "Die Ka
     <a class="btn btn-ghost" href="webcal://{SITE.split("//", 1)[1].rstrip("/")}/downloads/schliesstage.ics">{icon("calendar", 20)} Schließtage abonnieren</a>{copy_btn(SITE + "downloads/schliesstage.ics", "Abo-Adresse Schließtage")}
   </div>
 </div>''', cls="alt")
-page("downloads.html", "Downloads", "Downloads des Kath. Kinder- und Jugendhorts Grombühl: Ferienplan, KinderhortABC und Medikamentenvereinbarung.", "downloads.html", downl)
+page("downloads.html", "Downloads", "Downloads des Kath. Kinder- und Jugendhorts Grombühl: Ferienplan, KrippenABC, KindergartenABC, KinderhortABC und Medikamentenvereinbarung.", "downloads.html", downl)
 # =====================================================================
 # NEU BEI UNS
 # =====================================================================
