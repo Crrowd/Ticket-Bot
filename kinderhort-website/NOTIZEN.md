@@ -885,3 +885,9 @@ Gewählt: überall mein Tipp.
 - Fußbereich: Überschriften als rosé Aufkleber, Anschrift/Kontakt/Seiten als weiche runde Karten; am Handy stehen die Seiten zweispaltig (kürzer).
 - 404-Seite: weiße Karte auf Papiergrund mit weichen Kreisen, die „0“ ist ein rosé Auge, „Zur Startseite“ als dunkler Knopf.
 - Das Auge schaut nur noch einmal umher (vorher endlos).
+
+## Tablet-Check (02.12.2026)
+- Alle Seiten in 600, 700, 768, 820, 900, 1024 und 1180 px geprüft (Überbreite, abgeschnittener Text, Überlappungen, Tippflächen, Kopfzeile) und die Seitenanfänge bei 820 und 1024 px angesehen.
+- Behoben: Kinderhort „mehr als Betreuung“ – die drei Zahlen-Kärtchen waren zwischen 861 und 1180 px zu schmal (Text ragte heraus, Seite wurde breiter). Sie stehen dort jetzt in voller Breite unter beiden Texten.
+- Behoben: Knöpfe in Knopfreihen dürfen umbrechen statt abgeschnitten zu werden („Kontakt aufs Handy speichern“ bei ca. 900 px).
+- Kein Fehler: „Hinweis ausblenden“ und die Kopier-Knöpfe sind kleiner als 44 px, haben aber eine unsichtbar vergrößerte Tippfläche.

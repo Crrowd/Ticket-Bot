@@ -3933,6 +3933,15 @@ html.calm .auch-karten.k-pop .lp-alter, html.calm .timeline li.tl-jetzt.ring::af
 .e404-card .btn-row .btn:first-child { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none; }
 @media (max-width: 560px) { .e404-card { padding: 26px 18px 32px; border-radius: 32px; } }
 
+/* ===== Tablet-Check (02.12.2026) ===== */
+/* Kinderhort „mehr als Betreuung“: auf Tablets stehen die drei Zahlen-Kärtchen in voller Breite unter beiden Texten (vorher zu schmal, Text ragte heraus) */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .split-top > div:has(> .stats.three) { display: contents; }
+  .split-top > div > .stats.three, .split-top > .stats.three { grid-column: 1 / -1; width: 100%; max-width: 820px; margin-inline: auto; }
+}
+/* Knöpfe dürfen umbrechen statt abgeschnitten zu werden (z. B. „Kontakt aufs Handy speichern“) */
+main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
