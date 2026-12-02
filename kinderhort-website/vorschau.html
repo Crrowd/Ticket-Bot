@@ -4016,6 +4016,62 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
   .teaser:hover img, .room:hover img { scale: none; }
 }
 
+/* Räume ohne Foto (z. B. Eingangsbereich): kleine Karte statt loser Text (02.12.2026) */
+html body .rooms-text .room.no-img { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 18px 22px; border: 0; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+html body .rooms-text .room.no-img .txt { padding: 0; }
+.rooms-text .room.no-img h3 { margin: 0 0 2px; }
+.rooms-text .room.no-img p { margin: 0; }
+.room-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #F1E5E3; color: var(--ink); }
+.room-ic svg { width: 22px; height: 22px; }
+.rooms-text { margin-top: 20px; }
+@media (max-width: 760px) { .wisch-punkte + .rooms-text { margin-top: 16px; } html body .rooms-text .room.no-img { padding: 16px 18px; gap: 14px; } }
+
+/* ===== Speiseplan der Woche (Aktuelles, 02.12.2026) ===== */
+.sp-woche { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sp-tag { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: var(--shadow); }
+.sp-wann { margin: 0; font-size: 14px; line-height: 1.35; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.sp-wann b { display: block; font-size: 16px; color: var(--ink); }
+.sp-essen { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
+.sp-heute { display: inline-block; margin: 6px 0 0 6px; padding: 2px 10px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; }
+.sp-tag.ist-heute { background: var(--rose-soft, #F1E5E3); box-shadow: 0 0 0 2px var(--rose); }
+.sp-tag.vorbei { opacity: .55; }
+@media (min-width: 761px) {
+  .sp-woche { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .sp-tag { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px 22px; align-content: start; }
+  .sp-tag .sp-wann { padding-bottom: 10px; border-bottom: 2px dotted var(--rose); }
+}
+html.calm .sp-tag.vorbei { opacity: .7; }
+@media print { .sp-tag { box-shadow: none; border: 1px solid #999; } .sp-tag.vorbei { opacity: 1; } }
+
+/* ---------- Schließtage: Antwort-Karte + Liste (Entwurf 3, 02.12.2026) ---------- */
+.yearline:has(.sz-status) { background: none; box-shadow: none; padding: 0; border: 0; }
+.sz-status { background: #1E3B44; color: #F3F8F7; border-radius: 24px; padding: 22px 24px; display: grid; gap: 14px; }
+.sz-heute { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+.sz-heute i { width: 12px; height: 12px; border-radius: 50%; flex: none; background: #A8C5C0; box-shadow: 0 0 0 4px rgba(168,197,192,.25); }
+.sz-heute i.zu { background: #D4B5B0; box-shadow: 0 0 0 4px rgba(212,181,176,.25); }
+.sz-naechst { border-top: 1px solid rgba(243,248,247,.18); padding-top: 14px; line-height: 1.5; }
+.sz-naechst small { display: block; font-size: .85rem; color: #A8C5C0; font-weight: 600; margin-bottom: 2px; }
+.sz-naechst b { display: block; font-size: 1.35rem; margin-bottom: 2px; }
+.sz-naechst .nw { white-space: nowrap; }
+.sz-zaehler { margin: 14px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sz-zaehler .roll { font-size: 2.6rem; font-weight: 700; color: #D4B5B0; line-height: 1.2; }
+.sz-liste { list-style: none; margin: 14px 0 0; padding: 6px 20px; background: #fff; border-radius: 24px; box-shadow: 0 1px 2px rgba(30,59,68,.06), 0 6px 18px rgba(30,59,68,.06); }
+.sz-liste li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px dotted #D4B5B0; color: #1E3B44; }
+.sz-liste li:last-child { border-bottom: 0; }
+.sz-liste .sz-an { font-weight: 600; }
+.sz-liste time { white-space: nowrap; }
+.sz-liste li.vorbei { opacity: .55; }
+.sz-liste li.vorbei .sz-an, .sz-liste li.vorbei time { text-decoration: line-through; text-decoration-color: rgba(30,59,68,.4); }
+@media (min-width: 761px) {
+  .sz-naechst { position: relative; padding-right: 200px; }
+  .sz-zaehler { position: absolute; right: 0; bottom: 0; margin: 0; flex-direction: column; align-items: flex-end; gap: 0; }
+  .sz-zaehler .roll { font-size: 3.2rem; }
+}
+/* Vorbei: gedämpft, aber gut lesbar (Kontrast über 4.5:1) */
+.sz-liste li.vorbei, .sp-woche .sp-tag.vorbei { opacity: 1; }
+.sz-liste li.vorbei .sz-an, .sz-liste li.vorbei time { color: #5A6E74; font-weight: 400; }
+.sp-woche .sp-tag.vorbei, .sp-woche .sp-tag.vorbei * { color: #5A6E74; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -4251,7 +4307,7 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
     </div>
   </div>
 </section>
-<nav class="subnav no-print" aria-label="Auf dieser Seite"><div class="container"><ul><li><a href="#aktuelles:termine">Termine</a></li><li><a href="#aktuelles:elternbrief">Liebe Eltern</a></li><li><a href="#aktuelles:ferienplan">Schließtage</a></li></ul></div></nav><section class="section " id="termine">
+<nav class="subnav no-print" aria-label="Auf dieser Seite"><div class="container"><ul><li><a href="#aktuelles:termine">Termine</a></li><li><a href="#aktuelles:speiseplan">Speiseplan</a></li><li><a href="#aktuelles:elternbrief">Liebe Eltern</a></li><li><a href="#aktuelles:ferienplan">Schließtage</a></li></ul></div></nav><section class="section " id="termine">
   <div class="container">
     <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
 
@@ -4278,6 +4334,11 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
     <a class="btn btn-primary" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> So geht’s</a>
   </div>
 </div>
+  </div>
+</section><section class="section speiseplan-sec" id="speiseplan">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Küche</span><h2>Speiseplan der Woche</h2><p>Frisch gekocht in unserer hauseigenen Küche, vom 30.11. bis 4.12.2026.</p></div>
+    <ul class="sp-woche reveal" data-bis="2026-12-04"><li class="sp-tag" data-datum="2026-11-30"><p class="sp-wann"><b>Montag</b> 30.11.<span class="sp-heute" hidden>Heute</span></p><p class="sp-essen">Chili con Carne mit Baguette und Sauerrahm</p></li><li class="sp-tag" data-datum="2026-12-01"><p class="sp-wann"><b>Dienstag</b> 1.12.<span class="sp-heute" hidden>Heute</span></p><p class="sp-essen">Gemüsebratlinge mit Salat und Dip</p></li><li class="sp-tag" data-datum="2026-12-02"><p class="sp-wann"><b>Mittwoch</b> 2.12.<span class="sp-heute" hidden>Heute</span></p><p class="sp-essen">Gemüsesuppe<br>Hirseauflauf</p></li><li class="sp-tag" data-datum="2026-12-03"><p class="sp-wann"><b>Donnerstag</b> 3.12.<span class="sp-heute" hidden>Heute</span></p><p class="sp-essen">Kartoffel-Wirsing-Gratin mit Salat</p></li><li class="sp-tag" data-datum="2026-12-04"><p class="sp-wann"><b>Freitag</b> 4.12.<span class="sp-heute" hidden>Heute</span></p><p class="sp-essen">Linseneintopf mit Spätzle</p></li></ul>
   </div>
 </section><section class="section alt" id="elternbrief">
   <div class="container">
@@ -4337,7 +4398,7 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
     <div class="section-head"><span class="kicker">Räumlichkeiten</span><h2>Viel Platz für die Kleinsten</h2></div>
     <div class="groups"><span class="muted">Die Kinderkrippe umfasst zwei Gruppen:</span>
 <span class="group-chip"><span class="group-ic gi-sonne" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonnengruppe</span>
-<span class="group-chip"><span class="group-ic gi-stern" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sternengruppe</span></div><div class="rooms wisch" data-wisch="Räume"><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="Gruppenraum" width="1600" height="1200" class="ph lq-p2160110" decoding="async"><div class="txt"><h3>Gruppenraum</h3><p>Unterteilt in verschiedene Bereiche: wie z. B. Bauecke, Puppenwohnung, Bücherecke und mit dem großen Tisch für die gemeinsamen Mahlzeiten. Die bodentiefen Fenster fluten die Räume mit viel Licht und bieten eine schöne Aussicht in den Garten. Das Spielen auf dem Boden ist durch die Fußbodenheizung besonders einladend.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i48" alt="Nebenraum" width="1600" height="1200" class="ph lq-nebenraum" decoding="async"><div class="txt"><h3>Nebenraum</h3><p>Der Nebenraum ist dem Gruppenraum direkt angegliedert. Er wird täglich zum Freispiel genutzt mit wechselndem Spielmaterial (Polsterbausteine, Parkhaus, kleines Bällebad, …) oder auch zur angeleiteten Kleingruppenarbeit.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i70" alt="Schlafraum" width="1200" height="1600" class="ph lq-schlafen" decoding="async"><div class="txt"><h3>Schlafraum</h3><p>Ausgestattet mit einem Bett für jedes Kind zum täglichen Mittagsschlaf. Das Zimmer kann durch ein Rollo bzw. einen Vorhang angenehm abgedunkelt werden, um eine gemütliche Schlafatmosphäre zu ermöglichen.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i30" alt="Flur" width="1200" height="1600" class="ph lq-img-6768" decoding="async"><div class="txt"><h3>Flur</h3><p>Der Flurbereich mit den Kindergarderoben wird ebenfalls als Spielbereich angeboten. Hier laden Bobbycars, kleine Räder und mehr zum Fahren ein. Der täglich ausgelegte Teppich ist der Platz von Morgen- und Mittagskreis, zum Singen und Musizieren.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i31" alt="Wickelraum" width="1200" height="1600" class="ph lq-img-6791" decoding="async"><div class="txt"><h3>Wickelraum</h3><p>In geschützter Atmosphäre bieten der Wickeltisch, eine auf Kleinkindgröße ausgerichtete, sehr niedrige Kindertoilette sowie Töpfchen und ein Waschbecken angemessene Möglichkeit zur Körperhygiene und -pflege.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i74" alt="Turnraum" width="1600" height="1200" class="ph lq-turnraum" decoding="async"><div class="txt"><h3>Turnraum</h3><p>Die wöchentliche Bewegungseinheit findet im gut ausgestatteten Turnraum statt. In Kleingruppen werden spielerisch Balance, Reaktion und Kraft gefördert.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i79" alt="Weißer Raum mit leuchtenden Wassersäulen, Spiegeln und weißen Sitzpolstern" width="901" height="1600" class="ph lq-weisser-raum-wassersaeulen-2" decoding="async"><div class="txt"><h3>Weißer Raum</h3><p>Dieser Raum steht ganz im Zeichen der Ruhe und Entspannung. Hier können die Kinder auf dem Wasserbett träumen, unter dem Lichtwasserfall entspannen und auf einer Sofalandschaft die Farbreflexe der Wassersäulen beobachten. Regelmäßig können Kinder in diesem Raum bei Traumreisen und autogenem Training mitmachen.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i18" alt="Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus" width="1600" height="1200" class="ph lq-garten" decoding="async"><div class="txt"><h3>Außenbereich</h3><p>Die Kinderkrippe hat direkt vor dem Eingang einen eigenen Außenspielbereich mit Sandkasten, Nestschaukel, Tipi, Terrasse und Rasenfläche. Am Vormittag nutzt die Kinderkrippe gerne auch die restliche, sehr weitläufige Spielfläche mit dem großen, teils überdachten Sandkasten, der Ruheinsel und dem Fußballhof.</p></div></article></div><div class="rooms rooms-text n1"><article class="room no-img reveal"><div class="txt"><h3>Eingangsbereich</h3><p>Der Eingangsbereich bietet tagsüber Möglichkeit zum Abstellen des Kinderwagens.</p></div></article></div>
+<span class="group-chip"><span class="group-ic gi-stern" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sternengruppe</span></div><div class="rooms wisch" data-wisch="Räume"><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="Gruppenraum" width="1600" height="1200" class="ph lq-p2160110" decoding="async"><div class="txt"><h3>Gruppenraum</h3><p>Unterteilt in verschiedene Bereiche: wie z. B. Bauecke, Puppenwohnung, Bücherecke und mit dem großen Tisch für die gemeinsamen Mahlzeiten. Die bodentiefen Fenster fluten die Räume mit viel Licht und bieten eine schöne Aussicht in den Garten. Das Spielen auf dem Boden ist durch die Fußbodenheizung besonders einladend.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i48" alt="Nebenraum" width="1600" height="1200" class="ph lq-nebenraum" decoding="async"><div class="txt"><h3>Nebenraum</h3><p>Der Nebenraum ist dem Gruppenraum direkt angegliedert. Er wird täglich zum Freispiel genutzt mit wechselndem Spielmaterial (Polsterbausteine, Parkhaus, kleines Bällebad, …) oder auch zur angeleiteten Kleingruppenarbeit.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i70" alt="Schlafraum" width="1200" height="1600" class="ph lq-schlafen" decoding="async"><div class="txt"><h3>Schlafraum</h3><p>Ausgestattet mit einem Bett für jedes Kind zum täglichen Mittagsschlaf. Das Zimmer kann durch ein Rollo bzw. einen Vorhang angenehm abgedunkelt werden, um eine gemütliche Schlafatmosphäre zu ermöglichen.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i30" alt="Flur" width="1200" height="1600" class="ph lq-img-6768" decoding="async"><div class="txt"><h3>Flur</h3><p>Der Flurbereich mit den Kindergarderoben wird ebenfalls als Spielbereich angeboten. Hier laden Bobbycars, kleine Räder und mehr zum Fahren ein. Der täglich ausgelegte Teppich ist der Platz von Morgen- und Mittagskreis, zum Singen und Musizieren.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i31" alt="Wickelraum" width="1200" height="1600" class="ph lq-img-6791" decoding="async"><div class="txt"><h3>Wickelraum</h3><p>In geschützter Atmosphäre bieten der Wickeltisch, eine auf Kleinkindgröße ausgerichtete, sehr niedrige Kindertoilette sowie Töpfchen und ein Waschbecken angemessene Möglichkeit zur Körperhygiene und -pflege.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i74" alt="Turnraum" width="1600" height="1200" class="ph lq-turnraum" decoding="async"><div class="txt"><h3>Turnraum</h3><p>Die wöchentliche Bewegungseinheit findet im gut ausgestatteten Turnraum statt. In Kleingruppen werden spielerisch Balance, Reaktion und Kraft gefördert.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i79" alt="Weißer Raum mit leuchtenden Wassersäulen, Spiegeln und weißen Sitzpolstern" width="901" height="1600" class="ph lq-weisser-raum-wassersaeulen-2" decoding="async"><div class="txt"><h3>Weißer Raum</h3><p>Dieser Raum steht ganz im Zeichen der Ruhe und Entspannung. Hier können die Kinder auf dem Wasserbett träumen, unter dem Lichtwasserfall entspannen und auf einer Sofalandschaft die Farbreflexe der Wassersäulen beobachten. Regelmäßig können Kinder in diesem Raum bei Traumreisen und autogenem Training mitmachen.</p></div></article><article class="room reveal"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i18" alt="Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus" width="1600" height="1200" class="ph lq-garten" decoding="async"><div class="txt"><h3>Außenbereich</h3><p>Die Kinderkrippe hat direkt vor dem Eingang einen eigenen Außenspielbereich mit Sandkasten, Nestschaukel, Tipi, Terrasse und Rasenfläche. Am Vormittag nutzt die Kinderkrippe gerne auch die restliche, sehr weitläufige Spielfläche mit dem großen, teils überdachten Sandkasten, der Ruheinsel und dem Fußballhof.</p></div></article></div><div class="rooms rooms-text n1"><article class="room no-img reveal"><span class="room-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></span><div class="txt"><h3>Eingangsbereich</h3><p>Der Eingangsbereich bietet tagsüber Möglichkeit zum Abstellen des Kinderwagens.</p></div></article></div>
   </div>
 </section><section class="section " id="rundgang">
   <div class="container">
@@ -4389,7 +4450,7 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
 </section><section class="section " id="ferienplan">
   <div class="container">
     <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
-    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
+    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
 </div>
@@ -4476,7 +4537,7 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
 </section><section class="section " id="ferienplan">
   <div class="container">
     <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
-    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
+    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
 </div>
@@ -4582,7 +4643,7 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
 </section><section class="section " id="ferienplan">
   <div class="container">
     <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
-    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
+    <div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
 </div>
@@ -5201,6 +5262,12 @@ window.KITA = {
    "s": "Kontakt · Schnelle Antwort",
    "u": "#kontakt:frag",
    "k": "frage antwort hilfe chat"
+  },
+  {
+   "t": "Speiseplan",
+   "s": "Aktuelles · Küche",
+   "u": "#aktuelles:speiseplan",
+   "k": "speiseplan essen mittagessen menü küche kochen heute gibt es"
   },
   {
    "t": "Schließtage",
@@ -6445,70 +6512,36 @@ window.KITA = {
     });
   });
 
-  /* ---------- Kita-Jahr als Zeitstrahl ---------- */
+  /* ---------- Schließtage: erst die Antwort (heute offen? wann als Nächstes zu?), dann die Liste (Entwurf 3, 02.12.2026) ---------- */
   if (K && K.schliesszeiten && K.schliesszeiten.length) {
-    var first = parse(K.schliesszeiten[0].von), y0 = first.getMonth() >= 8 ? first.getFullYear() : first.getFullYear() - 1;
-    var DAYMS = 864e5, ystart = Date.UTC(y0, 8, 1), ylen = Math.round((Date.UTC(y0 + 1, 8, 1) - ystart) / DAYMS);
-    var dayIdx = function (dt) { return Math.round((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - ystart) / DAYMS); };
-    var MON = ["Sep", "Okt", "Nov", "Dez", "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug"];
+    var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    var kurzDat = function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
+    var zeitraum = function (z) { return z.von === z.bis ? kurzDat(parse(z.von)) : kurzDat(parse(z.von)) + " – " + kurzDat(parse(z.bis)); };
+    var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     $$("[data-yearline]").forEach(function (box) {
-      box.innerHTML = '<div class="yl-head"><strong>Das Kita-Jahr ' + y0 + "/" + (y0 + 1) + '</strong><span class="yl-legend"><i class="lg-closed"></i>geschlossen <i class="lg-today"></i>heute</span></div>' +
-        '<div class="yl-bar" role="slider" tabindex="0" aria-label="Tag im Kita-Jahr wählen" aria-valuemin="0" aria-valuemax="' + (ylen - 1) + '"><span class="yl-pin"></span></div>' +
-        '<div class="yl-months" aria-hidden="true">' + MON.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
-        '<p class="yl-info" aria-live="polite"></p>';
-      var bar = $(".yl-bar", box), pin = $(".yl-pin", box), info = $(".yl-info", box);
-      var nextLine = document.createElement("span"), noneLine = document.createElement("span");
-      nextLine.innerHTML = 'Nächste Schließzeit: <span class="yl-next"></span> in <span class="roll"></span><span class="yl-unit"></span>';
-      noneLine.textContent = "Danach gilt der neue Ferienplan.";
-      var nextName = $(".yl-next", nextLine), rollEl = $(".roll", nextLine), unit = $(".yl-unit", nextLine);
-      K.schliesszeiten.forEach(function (z) {
-        var s = dayIdx(parse(z.von)), e = dayIdx(parse(z.bis)) + 1, el = document.createElement("span");
-        el.className = "yl-closed"; el.title = z.name;
-        el.style.left = (s / ylen * 100) + "%"; el.style.width = Math.max(.5, (e - s) / ylen * 100) + "%";
-        bar.appendChild(el);
-      });
-      var ti = dayIdx(new Date());
-      if (ti >= 0 && ti < ylen) { var tm = document.createElement("span"); tm.className = "yl-today"; tm.style.left = (ti / ylen * 100) + "%"; bar.appendChild(tm); }
-      var cur = Math.min(ylen - 1, Math.max(0, ti)), dragging = false, pinAnteil = null;
-      /* Nadel per translate (Grafikkarte) statt „left“; Pixel aus der Breite des Bands */
-      function pinSetzen(x) { pin.style.translate = (x !== undefined ? x : pinAnteil * bar.clientWidth + "px") + " 0"; }
-      if (window.ResizeObserver) new ResizeObserver(function () { if (pinAnteil === null || dragging) return; pin.style.transition = "none"; pinSetzen(); void pin.offsetWidth; pin.style.transition = ""; }).observe(bar);
-      function showDay(i, x) {
-        cur = i;
-        if (x === undefined) pinAnteil = (i + .5) / ylen;
-        pinSetzen(x);
-        var dt = new Date(y0, 8, 1 + i), s = iso(dt), hit = null, next = null;
-        K.schliesszeiten.forEach(function (z) { if (s >= z.von && s <= z.bis) hit = z; if (!next && z.von > s) next = z; });
-        var reason = closedReason(dt), label = fmtLong(dt);
-        bar.setAttribute("aria-valuenow", i);
-        bar.setAttribute("aria-valuetext", label);
-        var b = $("strong", info);
-        if (!b) { b = document.createElement("strong"); info.appendChild(b); }
-        b.textContent = label + (hit ? " – geschlossen (" + hit.name + ")" : reason ? " – geschlossen (" + reason + ")" : " – geöffnet");
-        nextLine.hidden = !next; noneLine.hidden = !!next;
-        if (next) {
-          var n = dayIdx(parse(next.von)) - i;
-          nextName.textContent = next.name; roll(rollEl, n); unit.textContent = n === 1 ? " Tag" : " Tagen";
-          box.classList.toggle("dragging", dragging);
-        }
-        if (!nextLine.parentNode) { info.appendChild(nextLine); info.appendChild(noneLine); }
+      var jetzt = new Date(), h = iso(jetzt), grund = closedReason(jetzt);
+      var laeuft = null, naechste = null;
+      K.schliesszeiten.forEach(function (z) { if (h >= z.von && h <= z.bis) laeuft = z; if (!naechste && z.von > h) naechste = z; });
+      var html = '<div class="sz-status"><p class="sz-heute"><i class="' + (grund ? "zu" : "offen") + '" aria-hidden="true"></i>' +
+        (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : "Heute geöffnet") + "</p>";
+      if (laeuft) {
+        html += '<div class="sz-naechst"><small>Gerade Schließzeit</small><b>' + escS(laeuft.name) + '</b><span class="nw">' + zeitraum(laeuft) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(laeuft.bis))) + "</span></div>";
+      } else if (naechste) {
+        var n = Math.round((parse(naechste.von) - parse(h)) / 864e5);
+        html += '<div class="sz-naechst"><small>Als Nächstes geschlossen</small><b>' + escS(naechste.name) + '</b><span class="nw">' + zeitraum(naechste) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(naechste.bis))) + "</span>" +
+          '<p class="sz-zaehler"><span class="roll"></span><span>' + (n === 1 ? "Tag" : "Tage") + " bis dahin</span></p></div>";
+      } else {
+        html += '<div class="sz-naechst"><span>In diesem Kita-Jahr stehen keine Schließzeiten mehr an. Danach gilt der neue Ferienplan.</span></div>';
       }
-      function at(e) {
-        var r = bar.getBoundingClientRect(), x = e.clientX - r.left, inside = Math.min(r.width, Math.max(0, x));
-        showDay(Math.min(ylen - 1, Math.floor(inside / r.width * ylen)), (inside + rubber(x - inside, 24)) + "px");
+      html += "</div>";
+      if (box.hasAttribute("data-liste")) {
+        html += '<ul class="sz-liste">' + K.schliesszeiten.map(function (z) {
+          var vorbei = z.bis < h;
+          return "<li" + (vorbei ? ' class="vorbei"' : "") + '><span class="sz-an">' + escS(z.name) + (vorbei ? '<span class="visually-hidden"> (vorbei)</span>' : "") + "</span><time>" + zeitraum(z) + "</time></li>";
+        }).join("") + "</ul>";
       }
-      bar.addEventListener("pointerdown", function (e) { dragging = true; bar.setPointerCapture(e.pointerId); pin.style.transition = "none"; at(e); });
-      bar.addEventListener("pointermove", function (e) { if (dragging) at(e); });
-      function release() { if (!dragging) return; dragging = false; pin.style.transition = ""; showDay(cur); }
-      bar.addEventListener("pointerup", release);
-      bar.addEventListener("pointercancel", release);
-      bar.addEventListener("keydown", function (e) {
-        var k = { ArrowRight: 1, ArrowLeft: -1, PageUp: 7, PageDown: -7, Home: -999, End: 999 }[e.key];
-        if (!k) return;
-        e.preventDefault();
-        showDay(Math.min(ylen - 1, Math.max(0, cur + k)));
-      });
-      showDay(cur);
+      box.innerHTML = html;
+      var r = $(".roll", box); if (r && naechste && !laeuft) roll(r, Math.round((parse(naechste.von) - parse(h)) / 864e5));
     });
   }
 
@@ -6589,10 +6622,12 @@ window.KITA = {
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname) || (url.pathname === location.pathname && url.hash)) return;
       reset();
-      t1 = setTimeout(function () { document.body.classList.add("nav-loading"); }, 1000);
-      t2 = setTimeout(function () { toast("Die Verbindung ist gerade langsam – die Seite lädt noch."); }, 10000);
+      /* nur wenn der Klick wirklich eine neue Seite lädt (kein anderer Teil der Seite hat ihn abgefangen) */
+      t1 = setTimeout(function () { if (!e.defaultPrevented) document.body.classList.add("nav-loading"); }, 1000);
+      t2 = setTimeout(function () { if (e.defaultPrevented) return; toast("Die Verbindung ist gerade langsam – die Seite lädt noch."); }, 10000);
+      setTimeout(function () { document.body.classList.remove("nav-loading"); }, 15000);   /* spätestens dann wieder weg */
     });
-    addEventListener("pageshow", reset);
+    addEventListener("pageshow", reset); addEventListener("hashchange", reset); addEventListener("popstate", reset);
     addEventListener("pagehide", function () { clearTimeout(t2); });
   })();
 
@@ -7100,6 +7135,24 @@ window.KITA = {
       });
     }, { threshold: .6 });
     reihen.forEach(function (r) { io.observe(r); });
+  })();
+
+  /* ---------- Speiseplan: heute hervorheben, alte Woche ausblenden (02.12.2026) ---------- */
+  (function () {
+    var woche = $(".sp-woche"); if (!woche) return;
+    var jetzt = new Date(), h = jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0") + "-" + String(jetzt.getDate()).padStart(2, "0");
+    /* Ist die Woche vorbei (ab Montag danach), verschwindet der Abschnitt samt Eintrag im Untermenü */
+    var bis = new Date(woche.getAttribute("data-bis") + "T00:00:00"); bis.setDate(bis.getDate() + 3);
+    if (jetzt >= bis) {
+      var sec = woche.closest("section"); if (sec) sec.hidden = true;
+      $$('a[href="#speiseplan"]').forEach(function (a) { var li = a.closest("li"); (li || a).hidden = true; });
+      return;
+    }
+    $$(".sp-tag", woche).forEach(function (t) {
+      var dd = t.getAttribute("data-datum");
+      if (dd === h) { t.classList.add("ist-heute"); $(".sp-heute", t).hidden = false; t.setAttribute("aria-current", "date"); }
+      else if (dd < h) t.classList.add("vorbei");
+    });
   })();
 
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */

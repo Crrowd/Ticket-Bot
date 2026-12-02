@@ -1032,70 +1032,36 @@
     });
   });
 
-  /* ---------- Kita-Jahr als Zeitstrahl ---------- */
+  /* ---------- Schließtage: erst die Antwort (heute offen? wann als Nächstes zu?), dann die Liste (Entwurf 3, 02.12.2026) ---------- */
   if (K && K.schliesszeiten && K.schliesszeiten.length) {
-    var first = parse(K.schliesszeiten[0].von), y0 = first.getMonth() >= 8 ? first.getFullYear() : first.getFullYear() - 1;
-    var DAYMS = 864e5, ystart = Date.UTC(y0, 8, 1), ylen = Math.round((Date.UTC(y0 + 1, 8, 1) - ystart) / DAYMS);
-    var dayIdx = function (dt) { return Math.round((Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) - ystart) / DAYMS); };
-    var MON = ["Sep", "Okt", "Nov", "Dez", "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug"];
+    var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+    var kurzDat = function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
+    var zeitraum = function (z) { return z.von === z.bis ? kurzDat(parse(z.von)) : kurzDat(parse(z.von)) + " – " + kurzDat(parse(z.bis)); };
+    var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     $$("[data-yearline]").forEach(function (box) {
-      box.innerHTML = '<div class="yl-head"><strong>Das Kita-Jahr ' + y0 + "/" + (y0 + 1) + '</strong><span class="yl-legend"><i class="lg-closed"></i>geschlossen <i class="lg-today"></i>heute</span></div>' +
-        '<div class="yl-bar" role="slider" tabindex="0" aria-label="Tag im Kita-Jahr wählen" aria-valuemin="0" aria-valuemax="' + (ylen - 1) + '"><span class="yl-pin"></span></div>' +
-        '<div class="yl-months" aria-hidden="true">' + MON.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>" +
-        '<p class="yl-info" aria-live="polite"></p>';
-      var bar = $(".yl-bar", box), pin = $(".yl-pin", box), info = $(".yl-info", box);
-      var nextLine = document.createElement("span"), noneLine = document.createElement("span");
-      nextLine.innerHTML = 'Nächste Schließzeit: <span class="yl-next"></span> in <span class="roll"></span><span class="yl-unit"></span>';
-      noneLine.textContent = "Danach gilt der neue Ferienplan.";
-      var nextName = $(".yl-next", nextLine), rollEl = $(".roll", nextLine), unit = $(".yl-unit", nextLine);
-      K.schliesszeiten.forEach(function (z) {
-        var s = dayIdx(parse(z.von)), e = dayIdx(parse(z.bis)) + 1, el = document.createElement("span");
-        el.className = "yl-closed"; el.title = z.name;
-        el.style.left = (s / ylen * 100) + "%"; el.style.width = Math.max(.5, (e - s) / ylen * 100) + "%";
-        bar.appendChild(el);
-      });
-      var ti = dayIdx(new Date());
-      if (ti >= 0 && ti < ylen) { var tm = document.createElement("span"); tm.className = "yl-today"; tm.style.left = (ti / ylen * 100) + "%"; bar.appendChild(tm); }
-      var cur = Math.min(ylen - 1, Math.max(0, ti)), dragging = false, pinAnteil = null;
-      /* Nadel per translate (Grafikkarte) statt „left“; Pixel aus der Breite des Bands */
-      function pinSetzen(x) { pin.style.translate = (x !== undefined ? x : pinAnteil * bar.clientWidth + "px") + " 0"; }
-      if (window.ResizeObserver) new ResizeObserver(function () { if (pinAnteil === null || dragging) return; pin.style.transition = "none"; pinSetzen(); void pin.offsetWidth; pin.style.transition = ""; }).observe(bar);
-      function showDay(i, x) {
-        cur = i;
-        if (x === undefined) pinAnteil = (i + .5) / ylen;
-        pinSetzen(x);
-        var dt = new Date(y0, 8, 1 + i), s = iso(dt), hit = null, next = null;
-        K.schliesszeiten.forEach(function (z) { if (s >= z.von && s <= z.bis) hit = z; if (!next && z.von > s) next = z; });
-        var reason = closedReason(dt), label = fmtLong(dt);
-        bar.setAttribute("aria-valuenow", i);
-        bar.setAttribute("aria-valuetext", label);
-        var b = $("strong", info);
-        if (!b) { b = document.createElement("strong"); info.appendChild(b); }
-        b.textContent = label + (hit ? " – geschlossen (" + hit.name + ")" : reason ? " – geschlossen (" + reason + ")" : " – geöffnet");
-        nextLine.hidden = !next; noneLine.hidden = !!next;
-        if (next) {
-          var n = dayIdx(parse(next.von)) - i;
-          nextName.textContent = next.name; roll(rollEl, n); unit.textContent = n === 1 ? " Tag" : " Tagen";
-          box.classList.toggle("dragging", dragging);
-        }
-        if (!nextLine.parentNode) { info.appendChild(nextLine); info.appendChild(noneLine); }
+      var jetzt = new Date(), h = iso(jetzt), grund = closedReason(jetzt);
+      var laeuft = null, naechste = null;
+      K.schliesszeiten.forEach(function (z) { if (h >= z.von && h <= z.bis) laeuft = z; if (!naechste && z.von > h) naechste = z; });
+      var html = '<div class="sz-status"><p class="sz-heute"><i class="' + (grund ? "zu" : "offen") + '" aria-hidden="true"></i>' +
+        (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : "Heute geöffnet") + "</p>";
+      if (laeuft) {
+        html += '<div class="sz-naechst"><small>Gerade Schließzeit</small><b>' + escS(laeuft.name) + '</b><span class="nw">' + zeitraum(laeuft) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(laeuft.bis))) + "</span></div>";
+      } else if (naechste) {
+        var n = Math.round((parse(naechste.von) - parse(h)) / 864e5);
+        html += '<div class="sz-naechst"><small>Als Nächstes geschlossen</small><b>' + escS(naechste.name) + '</b><span class="nw">' + zeitraum(naechste) + "</span><br><span>Wieder offen: " + fmtLong(nextOpen(parse(naechste.bis))) + "</span>" +
+          '<p class="sz-zaehler"><span class="roll"></span><span>' + (n === 1 ? "Tag" : "Tage") + " bis dahin</span></p></div>";
+      } else {
+        html += '<div class="sz-naechst"><span>In diesem Kita-Jahr stehen keine Schließzeiten mehr an. Danach gilt der neue Ferienplan.</span></div>';
       }
-      function at(e) {
-        var r = bar.getBoundingClientRect(), x = e.clientX - r.left, inside = Math.min(r.width, Math.max(0, x));
-        showDay(Math.min(ylen - 1, Math.floor(inside / r.width * ylen)), (inside + rubber(x - inside, 24)) + "px");
+      html += "</div>";
+      if (box.hasAttribute("data-liste")) {
+        html += '<ul class="sz-liste">' + K.schliesszeiten.map(function (z) {
+          var vorbei = z.bis < h;
+          return "<li" + (vorbei ? ' class="vorbei"' : "") + '><span class="sz-an">' + escS(z.name) + (vorbei ? '<span class="visually-hidden"> (vorbei)</span>' : "") + "</span><time>" + zeitraum(z) + "</time></li>";
+        }).join("") + "</ul>";
       }
-      bar.addEventListener("pointerdown", function (e) { dragging = true; bar.setPointerCapture(e.pointerId); pin.style.transition = "none"; at(e); });
-      bar.addEventListener("pointermove", function (e) { if (dragging) at(e); });
-      function release() { if (!dragging) return; dragging = false; pin.style.transition = ""; showDay(cur); }
-      bar.addEventListener("pointerup", release);
-      bar.addEventListener("pointercancel", release);
-      bar.addEventListener("keydown", function (e) {
-        var k = { ArrowRight: 1, ArrowLeft: -1, PageUp: 7, PageDown: -7, Home: -999, End: 999 }[e.key];
-        if (!k) return;
-        e.preventDefault();
-        showDay(Math.min(ylen - 1, Math.max(0, cur + k)));
-      });
-      showDay(cur);
+      box.innerHTML = html;
+      var r = $(".roll", box); if (r && naechste && !laeuft) roll(r, Math.round((parse(naechste.von) - parse(h)) / 864e5));
     });
   }
 

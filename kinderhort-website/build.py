@@ -674,7 +674,7 @@ def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
                        f'<div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
                        f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>'
                        f'<button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button></div>'
-                       '<div class="yearline reveal" data-yearline></div>'
+                       '<div class="yearline reveal" data-yearline data-liste></div>'
                        f'<table class="plan plan-druck" hidden><tbody>{"".join(plan_rows())}</tbody></table>', cls=cls)
     return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                    "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),

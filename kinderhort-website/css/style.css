@@ -4035,3 +4035,32 @@ html body .rooms-text .room.no-img .txt { padding: 0; }
 }
 html.calm .sp-tag.vorbei { opacity: .7; }
 @media print { .sp-tag { box-shadow: none; border: 1px solid #999; } .sp-tag.vorbei { opacity: 1; } }
+
+/* ---------- Schließtage: Antwort-Karte + Liste (Entwurf 3, 02.12.2026) ---------- */
+.yearline:has(.sz-status) { background: none; box-shadow: none; padding: 0; border: 0; }
+.sz-status { background: #1E3B44; color: #F3F8F7; border-radius: 24px; padding: 22px 24px; display: grid; gap: 14px; }
+.sz-heute { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+.sz-heute i { width: 12px; height: 12px; border-radius: 50%; flex: none; background: #A8C5C0; box-shadow: 0 0 0 4px rgba(168,197,192,.25); }
+.sz-heute i.zu { background: #D4B5B0; box-shadow: 0 0 0 4px rgba(212,181,176,.25); }
+.sz-naechst { border-top: 1px solid rgba(243,248,247,.18); padding-top: 14px; line-height: 1.5; }
+.sz-naechst small { display: block; font-size: .85rem; color: #A8C5C0; font-weight: 600; margin-bottom: 2px; }
+.sz-naechst b { display: block; font-size: 1.35rem; margin-bottom: 2px; }
+.sz-naechst .nw { white-space: nowrap; }
+.sz-zaehler { margin: 14px 0 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sz-zaehler .roll { font-size: 2.6rem; font-weight: 700; color: #D4B5B0; line-height: 1.2; }
+.sz-liste { list-style: none; margin: 14px 0 0; padding: 6px 20px; background: #fff; border-radius: 24px; box-shadow: 0 1px 2px rgba(30,59,68,.06), 0 6px 18px rgba(30,59,68,.06); }
+.sz-liste li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px dotted #D4B5B0; color: #1E3B44; }
+.sz-liste li:last-child { border-bottom: 0; }
+.sz-liste .sz-an { font-weight: 600; }
+.sz-liste time { white-space: nowrap; }
+.sz-liste li.vorbei { opacity: .55; }
+.sz-liste li.vorbei .sz-an, .sz-liste li.vorbei time { text-decoration: line-through; text-decoration-color: rgba(30,59,68,.4); }
+@media (min-width: 761px) {
+  .sz-naechst { position: relative; padding-right: 200px; }
+  .sz-zaehler { position: absolute; right: 0; bottom: 0; margin: 0; flex-direction: column; align-items: flex-end; gap: 0; }
+  .sz-zaehler .roll { font-size: 3.2rem; }
+}
+/* Vorbei: gedämpft, aber gut lesbar (Kontrast über 4.5:1) */
+.sz-liste li.vorbei, .sp-woche .sp-tag.vorbei { opacity: 1; }
+.sz-liste li.vorbei .sz-an, .sz-liste li.vorbei time { color: #5A6E74; font-weight: 400; }
+.sp-woche .sp-tag.vorbei, .sp-woche .sp-tag.vorbei * { color: #5A6E74; }

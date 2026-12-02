@@ -948,3 +948,10 @@ Gewählt: überall mein Tipp.
 - daten/speiseplan.csv (Datum;Gericht, Gänge mit ||). Abschnitt „Speiseplan der Woche“ auf Aktuelles nach den Terminen, Eintrag im Untermenü und in der Suche.
 - Heute hervorgehoben, vergangene Tage blass; ab Montag nach der Woche verschwindet der Abschnitt von selbst.
 - Beispiel KW 49 übernommen; Schreibweise korrigiert: „Cili“ → „Chili“, „Kartoffel-Wirsing Gratin“ → „Kartoffel-Wirsing-Gratin“.
+
+## Schließtage einfacher (Entwurf 3, 02.12.2026)
+- Statt des Jahresbalkens („Das Kita-Jahr“) zeigt die Seite zuerst die Antwort: dunkle Karte „Heute geöffnet / geschlossen“, die nächste Schließzeit mit Wochentagen, „Wieder offen: …“ und „N Tage bis dahin“.
+- Auf Krippe, Kindergarten und Hort steht darunter die einfache Liste aller Schließzeiten; vergangene sind durchgestrichen.
+- Auf „Aktuelles“ steht nur die Karte, weil dort die volle Tabelle folgt.
+- Alles kommt automatisch aus daten/schliesszeiten.csv. Code: js/main.js („Schließtage: erst die Antwort“), CSS-Block „Schließtage: Antwort-Karte + Liste“.
+- Vergangene Einträge (Schließtage, Speiseplan) sind gedämpft, aber gut lesbar (Kontrast geprüft).
