@@ -4064,3 +4064,39 @@ html.calm .sp-tag.vorbei { opacity: .7; }
 .sz-liste li.vorbei, .sp-woche .sp-tag.vorbei { opacity: 1; }
 .sz-liste li.vorbei .sz-an, .sz-liste li.vorbei time { color: #5A6E74; font-weight: 400; }
 .sp-woche .sp-tag.vorbei, .sp-woche .sp-tag.vorbei * { color: #5A6E74; }
+
+/* ---------- Leichte Sprache (02.12.2026): große Schrift, kurze Zeilen, viel Luft ---------- */
+.lsp { background: #F3F8F7; padding: 120px 0 72px; }
+.lsp-in { max-width: 760px; }
+.lsp-kopf { margin-bottom: 32px; }
+.lsp-marke { display: inline-flex; align-items: center; gap: 8px; background: #F1E5E3; color: #1E3B44; font-weight: 600; border-radius: 999px; padding: 6px 16px; margin: 0 0 16px; }
+.lsp h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; color: #1E3B44; }
+.lsp p, .lsp li { font-size: 1.25rem; line-height: 1.6; color: #1E3B44; }
+.lsp-block { display: grid; grid-template-columns: 56px 1fr; gap: 18px; background: #fff; border-radius: 24px; padding: 26px 24px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(30,59,68,.06), 0 6px 18px rgba(30,59,68,.06); scroll-margin-top: 96px; }
+.lsp-block > div > :first-child { margin-top: 0; }
+.lsp-block h2 { font-size: 1.6rem; line-height: 1.3; margin: 4px 0 12px; color: #1E3B44; }
+.lsp-block p { margin: 0 0 12px; }
+.lsp-ic { width: 56px; height: 56px; border-radius: 50%; background: #E2EDEB; color: #2D6A6A; display: grid; place-items: center; }
+.lsp-liste { margin: 0; padding-left: 1.2em; }
+.lsp-liste li { margin-bottom: 6px; }
+.lsp-liste a, .lsp-link { color: #2D6A6A; font-weight: 600; text-underline-offset: 4px; }
+.lsp-link { display: inline-flex; align-items: center; gap: 6px; }
+.lsp-zeit { display: flex; gap: 10px; align-items: flex-start; background: #F1E5E3; border-radius: 16px; padding: 12px 16px; font-weight: 600; }
+.lsp-zeit svg { flex: none; margin-top: 6px; }
+.lsp-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.lsp-knoepfe .btn { font-size: 1.1rem; }
+.lsp-tage { margin: 8px 0 0; }
+.lsp-tage .sz-liste li { font-size: 1.1rem; }
+.lsp-normal { margin-top: 28px; text-align: center; }
+.nav-leicht { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: #2D6A6A; font-weight: 600; font-size: .95rem; text-decoration: none; }
+@media (max-width: 760px) {
+  .lsp { padding-top: 96px; }
+  .lsp-block { grid-template-columns: 1fr; gap: 10px; padding: 22px 18px; }
+  .lsp-ic { width: 48px; height: 48px; }
+  .lsp p, .lsp li { font-size: 1.15rem; }
+}
+@media print { .lsp-block { box-shadow: none; border: 1px solid #999; break-inside: avoid; } .lsp-knoepfe { display: none; } }
+.lsp .sz-status p, .lsp .sz-status span { color: #F3F8F7; }
+.lsp .sz-status .sz-zaehler .roll, .lsp .sz-status .sz-zaehler .roll span { color: #D4B5B0; }
+.lsp .sz-status p { margin: 0; }
+.lsp .sz-status .sz-zaehler { margin-top: 14px; }

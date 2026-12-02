@@ -5,7 +5,7 @@ import os, re, io, base64
 from PIL import Image
 
 W = os.path.dirname(os.path.abspath(__file__))
-PAGES = ["index", "aktuelles", "kinderkrippe", "kindergarten", "kinderhort", "downloads", "kontakt", "impressum", "datenschutz"]
+PAGES = ["index", "aktuelles", "kinderkrippe", "kindergarten", "kinderhort", "downloads", "kontakt", "impressum", "datenschutz", "neu-bei-uns", "leichte-sprache"]
 ORIG = "https://kinderhort-grombuehl.de/wp-content/uploads/"
 PDFS = {
     "downloads/Ferienplan_2026_27.pdf": ORIG + "2026/10/Ferienplan_2026_27.pdf",
@@ -63,8 +63,8 @@ for name in PAGES:
 doc = "\n".join([header, "<main id=\"inhalt\">", *mains, "</main>", footer])
 
 # Links zwischen Seiten -> Hash-Navigation
-doc = re.sub(r'href="([a-z]+)\.html#([\w-]+)"', r'href="#\1:\2"', doc)
-doc = re.sub(r'href="([a-z]+)\.html"', r'href="#\1"', doc)
+doc = re.sub(r'href="([a-z-]+)\.html#([\w-]+)"', r'href="#\1:\2"', doc)
+doc = re.sub(r'href="([a-z-]+)\.html"', r'href="#\1"', doc)
 # PDFs -> Original-Downloads
 for k, v in PDFS.items():
     doc = doc.replace(f'href="{k}" download', f'href="{v}" target="_blank" rel="noopener"').replace(f'href="{k}"', f'href="{v}" target="_blank" rel="noopener"')
@@ -109,8 +109,8 @@ router = """
 })();
 """
 
-daten = re.sub(r'"u": "([a-z]+)\.html#([\w-]+)"', r'"u": "#\1:\2"', read("js/daten.js"))
-daten = re.sub(r'"u": "([a-z]+)\.html"', r'"u": "#\1"', daten)
+daten = re.sub(r'"u": "([a-z-]+)\.html#([\w-]+)"', r'"u": "#\1:\2"', read("js/daten.js"))
+daten = re.sub(r'"u": "([a-z-]+)\.html"', r'"u": "#\1"', daten)
 for k, v in PDFS.items():
     daten = daten.replace(f'"u": "{k}"', f'"u": "{v}"')
 js = js.replace('"aktuelles.html#termine"', '"#aktuelles:termine"')

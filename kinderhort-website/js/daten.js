@@ -430,6 +430,12 @@ window.KITA = {
    "s": "Rechtliches",
    "u": "datenschutz.html",
    "k": "datenschutz dsgvo kdg cookies"
+  },
+  {
+   "t": "Leichte Sprache",
+   "s": "Einfach erklärt",
+   "u": "leichte-sprache.html",
+   "k": "leichte sprache einfache sprache einfach erklärt verstehen"
   }
  ],
  "glossar": {

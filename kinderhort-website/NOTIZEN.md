@@ -963,3 +963,11 @@ Gewählt: überall mein Tipp.
 - Krippe, Kindergarten und Hort haben je einen eigenen Google-Eintrag als Kinderbetreuung (nur Angaben, die schon auf der Seite stehen), verknüpft mit dem Träger.
 - Google-Beschreibungen von Aktuelles (jetzt mit Speiseplan) und Downloads (jetzt mit Krippen- und KindergartenABC) aktualisiert.
 - Nach dem Hochladen: in der Google Search Console die sitemap.xml einreichen; Google-Unternehmensprofil prüfen (Öffnungszeiten 6:45–18:00, Fotos, Link auf die Website).
+
+## Leichte Sprache (02.12.2026)
+- Neue Seite leichte-sprache.html (im Bauskript Abschnitt „LEICHTE SPRACHE“). Nur Angaben, die auch auf den anderen Seiten stehen; Öffnungszeiten je Bereich (Krippe/Kiga 6:45–16:30, Hort 6:45–18:00).
+- Regeln: kurze Sätze, ein Gedanke pro Satz, lange Wörter mit Mediopunkt (Kinder·krippe), große Schrift, ein Symbol pro Abschnitt, keine Abkürzungen.
+- Schließtage dort live (gleiche Karte + Liste wie auf den Bereichsseiten).
+- Zu finden: Fußbereich „Seiten“, Handy-Menü unter der Adresse, Suche („leichte sprache“, „einfach erklärt“).
+- Kein offizielles Leichte-Sprache-Logo verwendet (geschützt). Ideal wäre eine Prüfung durch eine Prüfgruppe (z. B. Lebenshilfe), bevor man es offiziell „geprüfte Leichte Sprache“ nennt.
+- Vorschau zeigt jetzt auch „Neu bei uns“ und „Leichte Sprache“.
