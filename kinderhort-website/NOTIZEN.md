@@ -1013,3 +1013,4 @@ Gewählt: überall mein Tipp.
 - Handy: Außenbereich groß oben, darunter Weißer Raum und Küche als breite Karten (Bild links, Text rechts) – größer und besser lesbar als die zwei schmalen Kästchen.
 - iPad hochkant: oben breit, darunter zwei nebeneinander (vorher drei sehr hohe Karten untereinander).
 - Tippen auf den Text einer Karte öffnet jetzt auch die Fotos (vorher nur das Bild).
+- Handy: Karten jetzt getönt wie am großen Bildschirm (Salbei-hell, Rosé-hell, Salbei-hell) statt weiß.

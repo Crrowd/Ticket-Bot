@@ -4235,3 +4235,8 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
   .start .lp-drei .lp-karte:first-child img { aspect-ratio: 16 / 7; }
 }
 .lp-drei .lp-karte { cursor: zoom-in; }
+/* Handy: Karten getönt wie am großen Bildschirm (Salbei-hell / Rosé-hell) statt weiß */
+@media (max-width: 760px) {
+  .start .lp-drei .lp-karte:nth-child(1), .start .lp-drei .lp-karte:nth-child(3) { background: #E2EDEB; }
+  .start .lp-drei .lp-karte:nth-child(2) { background: var(--rose-soft); }
+}
