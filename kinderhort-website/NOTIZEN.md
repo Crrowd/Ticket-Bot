@@ -870,3 +870,8 @@ Gewählt: überall mein Tipp.
 - Dunkle Knöpfe „Zum …“: mit der Maus türkis, Pfeil rückt 3 px nach rechts (auch auf der Startseite).
 - Tagesablauf: vom Punkt der Zeile „Jetzt“ geht einmal ein sanfter rosé Ring aus.
 - Alles aus bei „Bewegung aus“ und bei reduzierter Bewegung.
+
+## Handy-Check (02.12.2026)
+- Alle Seiten bei 320, 360, 375 und 390 px geprüft: nichts ragt über den Rand, alle Tippflächen groß genug.
+- Kopf: Der Schriftzug „Kath. Kinder- und Jugendhort“ lief bei 375–400 px unter die Suche, jetzt etwas kleiner mit Abstand.
+- Downloads: Kopierknopf steht neben dem Abo-Knopf statt allein darunter (größer, rosé). Reiter iPhone/Android/Outlook ohne Umbruch, auch bei 320 px.

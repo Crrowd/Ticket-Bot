@@ -3852,3 +3852,16 @@ body:not(.start) .auch-karten .lp-link::after, .start #bereiche .lp-link::after 
 @keyframes tl-ring { 0% { opacity: .9; scale: .6; } 100% { opacity: 0; scale: 2.2; } }
 @media (prefers-reduced-motion: reduce) { .auch-karten.k-pop .lp-alter, .timeline li.tl-jetzt.ring::after { animation: none; } }
 html.calm .auch-karten.k-pop .lp-alter, html.calm .timeline li.tl-jetzt.ring::after { animation: none; }
+
+/* ===== Handy-Check (02.12.2026) ===== */
+/* Schriftzug im Kopf darf bei 375–400 px nicht unter die Suche laufen */
+@media (min-width: 371px) and (max-width: 400px) { .brand-text .b-pre { font-size: .68em; } }
+/* Downloads: Kopierknopf neben dem Abo-Knopf statt allein darunter, Reiter ohne Umbruch */
+@media (max-width: 600px) {
+  .abo-links { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+  .abo-links .btn { width: 100%; min-height: 48px; justify-content: flex-start; text-align: left; padding-inline: 16px; gap: 10px; }
+  .abo-links .btn svg { flex: none; }
+  .abo-links .copy-btn { width: 44px; height: 44px; border-radius: 14px; background: var(--rose-soft); color: var(--ink); }
+  .abo-tabs button { white-space: nowrap; padding: 0 12px; }
+}
+@media (max-width: 360px) { .abo-tabs button { padding: 0 9px; font-size: .9rem; } }
