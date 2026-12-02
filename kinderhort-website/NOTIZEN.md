@@ -931,3 +931,9 @@ Gewählt: überall mein Tipp.
 - Elternstimmen: Zitat erscheint als Ganzes statt Wort für Wort; Markierung danach.
 - Anheben beim Darüberfahren: alle Karten 4 px, Knöpfe 2 px; auf Touch kein Anheben.
 - Leitsatz-Karte bewusst unverändert (Vergleich zeigte: mittig wirkt stärker).
+
+## Krippen-/Kindergarten-ABC (Entwurf 02.12.2026)
+- Entwurf in entwurf/abc_krippe_kiga_entwurf.json, Quelle je Stichwort: w = Webseite, h = aus HortABC übernommen (prüfen), v = neu formuliert (prüfen).
+- Bewusst weggelassen: Beiträge, Buchungszeiten, Kündigung, Elternabend/-beirat, Geburtstagsablauf.
+- Wartet auf Prüfung durch die Leitung, danach PDFs wie HortABC und Downloads verlinken.
+- Team-Seite: nicht gewünscht.
