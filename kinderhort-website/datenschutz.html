@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mie68Q9MP0hSG5rlTBt8NJjx2RQKfnVTlTHi63gSCkg=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<script>(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} document.documentElement.className = c; })("js");</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MJYRq6OUsFl1wd38miUUILpoOjeFLjs15WxPRWToWEo=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");</script>
 <title>Datenschutz – Kath. Kinder- und Jugendhort Grombühl e. V.</title>
 <meta name="description" content="Datenschutzerklärung des Kath. Kinder- und Jugendhorts Grombühl e. V., Würzburg.">
 <meta name="theme-color" content="#A8C5C0">
@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Kinderhort">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=71c5c206">
+<link rel="stylesheet" href="css/style.css?v=35534f6a">
 <link rel="stylesheet" href="css/erzeugt.css?v=a99e8c06">
 </head>
 <body>
@@ -140,6 +140,6 @@
 </footer>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
 <script src="js/daten.js?v=bf7798ee" defer></script>
-<script src="js/main.js?v=a984d148" defer></script>
+<script src="js/main.js?v=91f42cc7" defer></script>
 </body>
 </html>

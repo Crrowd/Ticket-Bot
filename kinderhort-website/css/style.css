@@ -3456,8 +3456,8 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 }
 @keyframes k-menu-haengen { 0% { opacity: 0; rotate: -35deg; } 55% { opacity: 1; rotate: 10deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; } }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  html.js:not(.calm) .nav-open .k-wimpel-menu .schnur { animation: k-schnur .45s var(--ease-out) both .1s; }
-  html.js:not(.calm) .nav-open .k-wimpel-menu .w { animation: k-menu-haengen .6s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 45ms); }
+  html.js:not(.calm) .nav-open .k-wimpel-menu.k-spiel .schnur { animation: k-schnur .45s var(--ease-out) both .1s; }
+  html.js:not(.calm) .nav-open .k-wimpel-menu.k-spiel .w { animation: k-menu-haengen .6s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 45ms); }
 }
 @media (max-width: 760px) {
   .k-wimpel-menu .w:nth-child(2) { --k-i: 0; } .k-wimpel-menu .w:nth-child(3) { --k-i: 1; } .k-wimpel-menu .w:nth-child(4) { --k-i: 2; } .k-wimpel-menu .w:nth-child(5) { --k-i: 3; } .k-wimpel-menu .w:nth-child(6) { --k-i: 4; } .k-wimpel-menu .w:nth-child(7) { --k-i: 5; } .k-wimpel-menu .w:nth-child(8) { --k-i: 6; } .k-wimpel-menu .w:nth-child(9) { --k-i: 7; } .k-wimpel-menu .w:nth-child(10) { --k-i: 8; } .k-wimpel-menu .w:nth-child(11) { --k-i: 9; } .k-wimpel-menu .w:nth-child(12) { --k-i: 10; }
@@ -3510,8 +3510,8 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .page-hero:not(.simple) .page-hero-card .kb.on, .page-hero:not(.simple) .page-hero-card > img.cam { animation: cam-handy 7s linear both; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  html.js:not(.calm) .k-wimpel-ph .schnur { animation: k-schnur .5s var(--ease-out) both; }
-  html.js:not(.calm) .k-wimpel-ph .w { animation: k-menu-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 55ms); }
+  html.js:not(.calm):not(.wimpel-da) .k-wimpel-ph .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm):not(.wimpel-da) .k-wimpel-ph .w { animation: k-menu-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 55ms); }
 }
 @media (max-width: 760px) {
   .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
@@ -3587,3 +3587,31 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-schritte::before { display: none; }
   .start .lp-schritte li:nth-child(2), .start #bereiche .lp-karte:nth-child(2), .start .lp-drei .lp-karte:nth-child(2) { translate: none; }
 }
+
+/* ===== Animationen nach Durchsicht mit den transitions.dev-Regeln (02.12.2026) ===== */
+/* 3A Startseite am Computer: Wimpelkette hängt sich beim Laden auf, dann ploppen die Aufkleber (wie am Handy) */
+@media (min-width: 761px) {
+  .start .k-wimpel-hero .w, .start .k-wimpel-ko .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .start .k-wimpel-hero .schnur { stroke-dasharray: 1; }
+  .start .k-wimpel .w:nth-child(2) { --k-i: 0; } .start .k-wimpel .w:nth-child(3) { --k-i: 1; } .start .k-wimpel .w:nth-child(4) { --k-i: 2; } .start .k-wimpel .w:nth-child(5) { --k-i: 3; } .start .k-wimpel .w:nth-child(6) { --k-i: 4; } .start .k-wimpel .w:nth-child(7) { --k-i: 5; } .start .k-wimpel .w:nth-child(8) { --k-i: 6; } .start .k-wimpel .w:nth-child(9) { --k-i: 7; } .start .k-wimpel .w:nth-child(10) { --k-i: 8; } .start .k-wimpel .w:nth-child(11) { --k-i: 9; } .start .k-wimpel .w:nth-child(12) { --k-i: 10; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .start .k-wimpel-hero .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm) .start .k-wimpel-hero .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 45ms); }
+  html.js:not(.calm) .start .k-s1 { animation: k-plopp .45s var(--ease-out) both .9s; }
+  html.js:not(.calm) .start .k-s2 { animation: k-plopp .45s var(--ease-out) both 1s; }
+}
+/* 4A Bereichskarten am Computer: richten sich beim Darüberfahren gerade auf und heben sich leicht */
+@media (min-width: 761px) {
+  /* Einblenden wie bisher (mit Versatz), Aufrichten ohne Wartezeit */
+  .js .start #bereiche .lp-karten .lp-karte-link { transition: opacity .55s var(--ease-out), translate .55s var(--ease-out), rotate .3s var(--ease-out), box-shadow .3s var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger)), 0s, 0s; }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .js .start #bereiche .lp-karten .lp-karte-link:hover { transition: translate .3s var(--ease-out), rotate .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+  .start #bereiche .lp-karten .lp-karte-link:hover { rotate: 0deg; translate: 0 -5px; box-shadow: 0 30px 54px -30px rgb(var(--ink-rgb) / .6); }
+  .start #bereiche .lp-karten .lp-karte-link:nth-child(2):hover { translate: 0 9px; }
+}
+/* 5A Fotos zoomen beim Darüberfahren überall gleich flott */
+.area-card .thumb img, .room img, .tour-item img, .teaser img, .gal-item img, .lp-bf img { transition-duration: .4s; }
+/* 6A Plus bei den Fragen dreht sich flotter */
+.faq:not(.lp-fragen) summary::after { transition-duration: .25s; }

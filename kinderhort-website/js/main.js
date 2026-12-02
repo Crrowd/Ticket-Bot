@@ -109,6 +109,9 @@
   function setMenu(open) {
     /* Menü beginnt immer unter dem Schließen-Knopf, egal wie viel Platz das Handy oben braucht */
     if (open) { var tb = toggle.getBoundingClientRect().bottom; if (tb > 0) root.style.setProperty("--nav-top", Math.round(tb + 24) + "px"); }
+    /* Wimpelkette im Menü hängt sich nur beim ersten Öffnen pro Besuch auf */
+    var mw = $(".k-wimpel-menu");
+    if (mw) { if (open) { var erst = true; try { erst = !sessionStorage.getItem("menue-wimpel"); sessionStorage.setItem("menue-wimpel", "1"); } catch (e) {} mw.classList.toggle("k-spiel", erst); } else mw.classList.remove("k-spiel"); }
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");

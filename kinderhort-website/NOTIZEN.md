@@ -829,3 +829,12 @@ Nur bis 760 px Breite, am Computer und iPad bleibt alles wie es war.
 
 ## Startseite am Computer und iPad im Stil K (02.12.2026)
 Vom Entwurf übernommen (ab 761 px): heller Papiergrund, weiße Karten, Wimpelkette oben und über dem Kontakt, weiche Kreise, Hausfoto mit runden Ecken und den Aufklebern „ab 11 Monaten“ / „bis 16 Jahre“ (der rosé Kreis „3 Bereiche“ entfällt dafür), „Schon bei uns?“ als Karte mit Symbol-Kacheln, Bereiche und „Mehr als Betreuung“ als leicht gedrehte Karten, Leitsatz auf rosé Karte, drei Schritte auf gepunktetem Weg, Gruß als weiße Karte, Fragen als Liste. Am iPad (761–900 px) stehen die Abkürzungen als vier Kacheln und die Schritte ohne Linie untereinander. Texte und Inhalte unverändert.
+
+## Animationen nach Durchsicht mit den transitions.dev-Regeln (02.12.2026)
+Gewählt: überall mein Tipp.
+- **1A Menü:** Die Wimpelkette hängt sich nur beim ersten Öffnen pro Besuch auf (Merker `menue-wimpel` im Sitzungsspeicher), danach ist sie einfach da.
+- **2A Unterseiten:** Die Kette hängt sich nur auf der ersten Seite eines Besuchs auf. Das frühe Skript im Kopf setzt ab der zweiten Seite die Klasse `wimpel-da`.
+- **3A Startseite am Computer:** Die Wimpelkette hängt sich beim Laden auf, dann ploppen die Aufkleber. Nicht bei „Bewegung aus“ oder weniger Bewegung.
+- **4A Bereichskarten am Computer:** Beim Darüberfahren richten sie sich gerade auf und heben sich leicht. Das Einblenden beim Scrollen bleibt wie bisher.
+- **5A Fotos beim Darüberfahren:** einheitlich 0,4 s. Der heutige Stand war schon 0,45 bis 0,5 s, nicht 0,8 s wie im Entwurf angegeben.
+- **6A Aufräumen:** Das meiste war schon erledigt (Bereiche-Menü, Lotse, Rundgang-Texte). Übrig war nur das Plus bei den Fragen, das jetzt 0,25 s statt 0,3 s braucht.

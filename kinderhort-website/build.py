@@ -408,7 +408,7 @@ def glossar(body):
 # Die Prüfsummen gehören zu den zwei eingebetteten Skripten in page() – ändert sich eines, rechnet build.py neu.
 import hashlib as _hl
 def _sha(t): return "'sha256-" + base64.b64encode(_hl.sha256(t.encode("utf-8")).digest()).decode() + "'"
-INLINE_JS = '(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} document.documentElement.className = c; })("js");'
+INLINE_JS = '(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");'
 SPEC_RULES = """{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}"""
 CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(SPEC_RULES) + "; "
        "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
