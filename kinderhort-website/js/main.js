@@ -1176,10 +1176,12 @@
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname) || (url.pathname === location.pathname && url.hash)) return;
       reset();
-      t1 = setTimeout(function () { document.body.classList.add("nav-loading"); }, 1000);
-      t2 = setTimeout(function () { toast("Die Verbindung ist gerade langsam – die Seite lädt noch."); }, 10000);
+      /* nur wenn der Klick wirklich eine neue Seite lädt (kein anderer Teil der Seite hat ihn abgefangen) */
+      t1 = setTimeout(function () { if (!e.defaultPrevented) document.body.classList.add("nav-loading"); }, 1000);
+      t2 = setTimeout(function () { if (e.defaultPrevented) return; toast("Die Verbindung ist gerade langsam – die Seite lädt noch."); }, 10000);
+      setTimeout(function () { document.body.classList.remove("nav-loading"); }, 15000);   /* spätestens dann wieder weg */
     });
-    addEventListener("pageshow", reset);
+    addEventListener("pageshow", reset); addEventListener("hashchange", reset); addEventListener("popstate", reset);
     addEventListener("pagehide", function () { clearTimeout(t2); });
   })();
 

@@ -939,3 +939,7 @@ Gewählt: überall mein Tipp.
 - Team-Seite: nicht gewünscht.
 - 02.12.2026: PDFs erstellt (downloads/KrippenABC.pdf, downloads/KindergartenABC.pdf, je 4 Seiten, Aussehen wie HortABC). Neu bauen: python3 entwurf/pdf_neu/abc_krippe_kiga.py && node entwurf/pdf_neu/abc_krippe_kiga.js. Verlinkt: ABC-Kasten auf Krippe/Kiga/Hort (Knopf öffnet PDF direkt), Downloads (Gruppen „Nur Kinderkrippe“/„Nur Kindergarten“), Neu bei uns, Suche.
 - VOR DEM FREISCHALTEN: Leitung prüft die übernommenen (h) und neu formulierten (v) Stichwörter.
+
+## Fixes 02.12.2026 (Handy-Bilder der Nutzerin)
+- Eingangsbereich (Raum ohne Foto) jetzt als kleine weiße Karte mit Haus-Symbol statt losem Text.
+- Wimpel-Ladeanzeige blieb stehen: zeigt sich nur noch, wenn der Klick wirklich eine neue Seite lädt; weg bei hashchange/popstate/pageshow, spätestens nach 15 s.

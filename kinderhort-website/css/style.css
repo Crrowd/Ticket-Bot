@@ -4008,3 +4008,13 @@ html.calm .ls-warten.zk-raster .zk-zitat { opacity: 1; }
   .teaser:hover, .room:not(.no-img):hover { translate: none; }
   .teaser:hover img, .room:hover img { scale: none; }
 }
+
+/* Räume ohne Foto (z. B. Eingangsbereich): kleine Karte statt loser Text (02.12.2026) */
+html body .rooms-text .room.no-img { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 18px 22px; border: 0; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+html body .rooms-text .room.no-img .txt { padding: 0; }
+.rooms-text .room.no-img h3 { margin: 0 0 2px; }
+.rooms-text .room.no-img p { margin: 0; }
+.room-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #F1E5E3; color: var(--ink); }
+.room-ic svg { width: 22px; height: 22px; }
+.rooms-text { margin-top: 20px; }
+@media (max-width: 760px) { .wisch-punkte + .rooms-text { margin-top: 16px; } html body .rooms-text .room.no-img { padding: 16px 18px; gap: 14px; } }

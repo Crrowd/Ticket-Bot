@@ -519,7 +519,7 @@ def rooms(items):
     html = '<div class="rooms wisch" data-wisch="Räume">' + "".join(out) + "</div>"
     if texts:
         html += f'<div class="rooms rooms-text n{len(texts)}">' + "".join(
-            f'<article class="room no-img reveal"><div class="txt"><h3>{name}</h3><p>{text}</p></div></article>' for name, text, *_ in texts) + "</div>"
+            f'<article class="room no-img reveal"><span class="room-ic" aria-hidden="true">{icon("home", 22)}</span><div class="txt"><h3>{name}</h3><p>{text}</p></div></article>' for name, text, *_ in texts) + "</div>"
     return html
 
 TOUR_ORT = {"Unser Gruppenraum": "im Gruppenraum", "Unser Kreativraum": "im Kreativraum", "Unser Spielflur": "im Spielflur", "Unser Flur": "im Flur"}
