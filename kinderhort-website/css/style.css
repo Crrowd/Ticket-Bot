@@ -3947,3 +3947,19 @@ main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; }
 /* „Nach oben“ ist nur erreichbar, wenn er sichtbar ist */
 .to-top { visibility: hidden; transition-property: opacity, scale, translate, bottom, visibility; }
 .to-top.show { visibility: visible; }
+
+/* ===== Druckblätter im Stil K (02.12.2026) ===== */
+/* heller Papiergrund mit zwei weichen Kreisen statt Salbei-Rahmen, weiße Karte, Überzeile als rosé Aufkleber */
+.tagesblatt { position: relative; overflow: hidden; background: #F3F8F7; }
+.tagesblatt::before, .tagesblatt::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; }
+.tagesblatt::before { width: 120mm; height: 120mm; right: -45mm; top: -50mm; background: #F1E5E3; }
+.tagesblatt::after { width: 90mm; height: 90mm; left: -40mm; bottom: -35mm; background: #E2EDEB; }
+.tb-innen { position: relative; z-index: 1; border-radius: 10mm; box-shadow: 0 0 0 .3mm rgb(30 59 68 / .07); }
+.tb-ueber { display: table; margin: 0 auto; padding: 1.1mm 3.6mm; border-radius: 99px; background: #D4B5B0; color: #1E3B44; font-weight: 700; transform: rotate(-2deg); }
+.tb-titel { font-weight: 700; margin-top: 3mm; }
+.tb-fuss { border-top: .5mm dotted #D4B5B0; }
+@media print {
+  /* Elternbrief: Kopf mit rosé Aufkleber und gepunkteter Linie wie auf den Blättern */
+  .brief-print .bp-org { display: inline-block; border: 0; padding: 1.2mm 3.6mm; border-radius: 99px; background: #F1E5E3; font-weight: 600; margin: 0 0 8pt; }
+  .brief-print h1 { padding-bottom: 6pt; border-bottom: 1.5pt dotted #D4B5B0; margin-bottom: 6pt; }
+}

@@ -917,3 +917,7 @@ Gewählt: überall mein Tipp.
 
 ## Knopf-Symbole (02.12.2026)
 - „Platz anfragen“: Das Telefon-Symbol hüpft beim Drüberfahren jetzt wie das E-Mail-Symbol um 2 px. Vorher war das Klingeln vorgesehen, aber durch die Regel „Telefon-Symbole wackeln nicht mehr“ (Animations-Audit Runde 4) abgeschaltet; dadurch bewegte sich nur das E-Mail-Symbol.
+
+## Druckblätter im Stil K (02.12.2026)
+- Alle Druckblätter (.tagesblatt): heller Papiergrund mit zwei weichen Kreisen (rosé oben rechts, Salbei unten links) statt Salbei-Rahmen, weiße Karte mit 10 mm Rundung, Überzeile als schräger rosé Aufkleber, Überschrift 700, Fußzeile mit gepunkteter rosé Linie. Elternbrief: Absender als rosé Aufkleber, gepunktete Linie unter dem Titel.
+- Alle 8 Blätter weiter genau 1 Seite. Vorschaubilder img/druck-*.webp neu erzeugt (Skript druck_vorschau.js im Arbeitsordner, erste PDF-Seite, 300 × 424 px).
