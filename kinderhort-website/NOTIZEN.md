@@ -14,7 +14,7 @@ Stand: 13.11.2026
 - [ ] **Impressum vom Träger bestätigen lassen:** (1) Vertretung des Vereins – steht nur Helmut Burmester im Vereinsregister, oder vertreten mehrere Vorstandsmitglieder gemeinsam? Dann alle nennen. (2) Aufsichtsbehörde eingetragen: Stadt Würzburg, Fachbereich Jugend und Familie, Karmelitenstraße 43, 97070 Würzburg (Anschrift aus einem städtischen Formular – beim Livegang kurz gegenprüfen).
 - [ ] **Nur das Upload-Paket hochladen** (`kinderhort-webseite.zip`, entsteht bei `python3 build.py`), nicht den ganzen Projektordner.
 - [ ] **Sicherheit beim Umzug (.htaccess):** HTTPS-Weiterleitung und Strict-Transport-Security einschalten, sobald das SSL-Zertifikat läuft (Zeilen sind vorbereitet, nur # entfernen). Falls der Hoster „Options -Indexes“ nicht erlaubt (Fehler 500), diese Zeile auskommentieren. Nach dem Umzug einmal prüfen: https://securityheaders.com
-- [ ] PDFs vor dem Hochladen: Autor-Feld in den Dateieigenschaften prüfen (Medikamentenvereinbarung enthält einen Personennamen).
+- [x] PDFs vor dem Hochladen: Autor-Feld geprüft (02.12.2026) – die neu erzeugten PDFs enthalten keinen Personennamen mehr.
 - [x] Datenschutzerklärung anlegen – Vorlage steht; **offen: Hoster und Datum ergänzen, Speicherdauer der Server-Protokolle beim Hoster auf 7 Tage stellen, prüfen lassen**
 - [x] Impressum: TMG-Verweise auf DDG (Digitale-Dienste-Gesetz, seit Mai 2024) umstellen
 - [x] Weiterleitungen alter URLs (`/kinderkrippe/`, `/kindergarten/`, `/kinderhort/`, `/aktuelles/`, `/downloads/`, `/kontakt/`, `/impressum/`, `?page_id=…`) auf die neuen Seiten
@@ -246,7 +246,7 @@ Auswahl gespeichert im Katalog (Datenbank `auswahl`): 23× Ja, 20× Merken, 15×
 - [x] 60 Fotos mit Tiefe – große Kopfbilder und Teaser bewegen sich beim Scrollen leicht.
 
 **Vorbereitet, wartet auf Inhalte**
-- [ ] 18 Elternstimmen – erscheint automatisch, sobald `daten/elternstimmen.csv` echte Zitate enthält (nur mit Einverständnis, ohne Namen).
+- [x] 18 Elternstimmen – 6 echte Zitate (je 2 Krippe, Kindergarten, Hort) vom Hort geliefert am 02.12.2026, in `daten/elternstimmen.csv`.
 
 **Nicht umgesetzt (braucht einen Server)**
 - [ ] 62 Reaktionen auf Neuigkeiten – gemeinsame Zähler für alle Besucher brauchen einen kleinen Dienst auf dem Server; außerdem gibt es noch keine Neuigkeiten-Beiträge.
@@ -891,3 +891,9 @@ Gewählt: überall mein Tipp.
 - Behoben: Kinderhort „mehr als Betreuung“ – die drei Zahlen-Kärtchen waren zwischen 861 und 1180 px zu schmal (Text ragte heraus, Seite wurde breiter). Sie stehen dort jetzt in voller Breite unter beiden Texten.
 - Behoben: Knöpfe in Knopfreihen dürfen umbrechen statt abgeschnitten zu werden („Kontakt aufs Handy speichern“ bei ca. 900 px).
 - Kein Fehler: „Hinweis ausblenden“ und die Kopier-Knöpfe sind kleiner als 44 px, haben aber eine unsichtbar vergrößerte Tippfläche.
+
+## Elternstimmen eingebaut (02.12.2026)
+- 6 Zitate wörtlich vom Hort (je 2 aus Krippe, Kindergarten, Hort), Unterschrift nur „Eltern, Bereich“ (keine Namen). Reihenfolge abwechselnd Krippe, Kindergarten, Hort.
+- Je ein markiertes Wort (Spalte Wort): Geduld, Neugier, Ruhe, entspannte, Freunde, Bewegung.
+- Darstellung: Zitate in normaler Textschrift 17–19 px statt großer Überschrift (lange Texte), Marker auf weißer Karte rosé, Namensschild immer unten; 761–1000 px zwei Spalten, darunter eine.
+- Vor dem Livegang: Einverständnis der Eltern zur Veröffentlichung sicherstellen.
