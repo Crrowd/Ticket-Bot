@@ -842,3 +842,10 @@ Gewählt: überall mein Tipp.
 - Liste aus dem Video (Hover-Rückmeldung, Aufklapp-Menüs, weiches Scrollen, „Nach oben“-Knopf) ist schon vorhanden. Einen eigenen Mauszeiger bauen wir bewusst nicht ein, weil er die Bedienung erschwert.
 - **Samt und Punkte überall (Wunsch):** Das feine Korn liegt wieder unter allen Seiten. Am hellen Papiergrund ist es schwächer (0,16), damit der Grund hell bleibt. Halbton-Punkte gibt es jetzt auf: Leitsatz-Karte, Leitgedanken-Karten der Unterseiten, den rosé Kreisen im Kopf (Startseite und Unterseiten am Handy, Startseite am Computer) und wie bisher auf der Kontakt-Fläche.
 - **„Schon bei uns?“ am Computer:** Fährt man mit der Maus darüber, bekommt der Eintrag einen zarten rosé Grund, die Kachel wird kräftig rosé und neigt sich leicht (bei weniger Bewegung ohne Neigen).
+
+## Startseite am Computer: größere, lebendigere Karten und Fragen (02.12.2026)
+- **Ein Haus für jedes Alter:** größere Fotos (4:3) und Schrift, Karten in Rosé und Salbei getönt, Alter als weißer Aufkleber auf dem Foto, „Zur …“ als dunkler Knopf, alle Knöpfe auf einer Höhe.
+- **So bekommen Sie einen Platz:** große rosé Zahlen (64 px) auf dem gepunkteten Weg, Links als rosé Knöpfe, „Platz anfragen“ als rosé Leiste mit Punkten.
+- **Mehr als Betreuung:** größere Fotos und Schrift, Karten abwechselnd Salbei und Rosé.
+- **Häufige Fragen:** links Überschrift und rosé Karte zum Fragefeld (bleibt beim Scrollen stehen), rechts weiße Fragekarten, geöffnet zart rosé. Am iPad untereinander.
+- **Vorschau-Fehler behoben:** In vorschau.html hing die Seitenklasse (z. B. `start`) nicht am body, deshalb zeigte die Vorschau am Computer noch den Salbei-Grund.
