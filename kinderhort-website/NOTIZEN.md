@@ -880,3 +880,8 @@ Gewählt: überall mein Tipp.
 - Druckknöpfe (Tagesablauf, Ferienplan, Telefonliste, Termine, Jahresposter, Elternbrief, Neu bei uns) unverändert, alle 12 geprüft und pixelgleich.
 - Ganze Seite drucken (Strg+P): schlichte Lesefassung nur mit Text, ohne Fotos und Knöpfe; Fragen werden beim Drucken mit allen Antworten gedruckt und danach wieder geschlossen. Startseite 3 statt 11 Seiten, Krippe 5 statt 7, Hort 7 statt 11, Kontakt 2 statt 3.
 - Fehler behoben: Der Tagesablauf war auf Papier leer, wenn man vor dem Scrollen gedruckt hat.
+
+## Fußbereich und 404-Seite im neuen Stil (02.12.2026)
+- Fußbereich: Überschriften als rosé Aufkleber, Anschrift/Kontakt/Seiten als weiche runde Karten; am Handy stehen die Seiten zweispaltig (kürzer).
+- 404-Seite: weiße Karte auf Papiergrund mit weichen Kreisen, die „0“ ist ein rosé Auge, „Zur Startseite“ als dunkler Knopf.
+- Das Auge schaut nur noch einmal umher (vorher endlos).
