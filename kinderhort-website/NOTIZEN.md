@@ -955,3 +955,4 @@ Gewählt: überall mein Tipp.
 - Auf „Aktuelles“ steht nur die Karte, weil dort die volle Tabelle folgt.
 - Alles kommt automatisch aus daten/schliesszeiten.csv. Code: js/main.js („Schließtage: erst die Antwort“), CSS-Block „Schließtage: Antwort-Karte + Liste“.
 - Vergangene Einträge (Schließtage, Speiseplan) sind gedämpft, aber gut lesbar (Kontrast geprüft).
+- Weihnachten 24.12.–08.01.: 7 Schließtage laut Kita bestätigt (02.12.2026). Tabelle bleibt so.
