@@ -1593,6 +1593,8 @@
       if (body) body.insertAdjacentHTML("afterbegin", '<span class="jetzt-chip"><i aria-hidden="true"></i>Jetzt</span>');
     }
     markieren(); setInterval(markieren, 60000);
+    /* einmal ein sanfter Ring um den Punkt „Jetzt“, wenn die Zeile ins Bild kommt */
+    if (!reduced && !root.classList.contains("calm")) { var jl = $(".tl-jetzt", sec); if (jl) seen([jl], function (li) { li.classList.add("ring"); }); }
   })();
 
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
@@ -2471,6 +2473,9 @@
     setTimeout(function () { $$(".ch", ls).forEach(function (c) { c.replaceWith(c.textContent); }); ls.normalize(); ls.classList.remove("typing"); ls.removeAttribute("aria-label"); }, n * 22 + 400);
   })();
 
+
+  /* „Auch bei uns im Haus“: Altersaufkleber ploppen einmal beim Erscheinen */
+  if (!reduced && !root.classList.contains("calm")) seen($$(".auch-karten"), function (k) { k.classList.add("k-pop"); });
 
   /* „Das zeichnet uns aus“: weitere Punkte auf Wunsch */
   $$(".fx-more").forEach(function (b) {

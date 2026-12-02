@@ -863,3 +863,10 @@ Gewählt: überall mein Tipp.
 - Computer und iPad: heller Papiergrund mit Samt, Wimpelkette über dem Kopf (hängt sich einmal pro Besuch auf), Text links und Foto rechts mit Aufklebern, Sprungmarken als Knöpfchen, große Überschriften.
 - Computer ab 901 px: Fragen mit Überschrift links und Fragekarten rechts.
 - Handy: Kopf bleibt wie bisher (Foto oben, Text darunter).
+
+## Vier neue Bewegungen (02.12.2026)
+- Kopf der Unterseiten: nach der Wimpelkette ploppen Gruppen-Aufkleber und rosé Kreis auf, nur beim ersten Aufruf pro Besuch.
+- „Auch bei uns im Haus“: Altersaufkleber ploppen nacheinander auf, wenn die Karten erscheinen (einmal).
+- Dunkle Knöpfe „Zum …“: mit der Maus türkis, Pfeil rückt 3 px nach rechts (auch auf der Startseite).
+- Tagesablauf: vom Punkt der Zeile „Jetzt“ geht einmal ein sanfter rosé Ring aus.
+- Alles aus bei „Bewegung aus“ und bei reduzierter Bewegung.

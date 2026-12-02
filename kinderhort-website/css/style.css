@@ -3827,3 +3827,28 @@ body:not(.start) .lotse-item { border-radius: 18px; }
 @media (min-width: 761px) {
   .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
 }
+
+/* ===== Vier neue Bewegungen (02.12.2026) ===== */
+/* 1 Kopf der Unterseiten: nach der Wimpelkette ploppen Aufkleber und Kreis – nur beim ersten Aufruf pro Besuch */
+.ph-kreis { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm):not(.wimpel-da) .page-hero .page-hero-content .eyebrow { animation: k-plopp .45s var(--ease-out) both .9s; }
+  html.js:not(.calm):not(.wimpel-da) .page-hero .ph-kreis { animation: k-plopp .45s var(--ease-out) both 1s; }
+}
+/* 2 Auch bei uns im Haus: Altersaufkleber ploppen nacheinander, wenn die Karten erscheinen (Klasse k-pop setzt main.js) */
+.auch-karten.k-pop .lp-karte .lp-alter { animation: k-plopp .4s var(--ease-out) both .3s; }
+.auch-karten.k-pop .lp-karte:nth-child(2) .lp-alter { animation-delay: .42s; }
+.auch-karten.k-pop .lp-karte:nth-child(3) .lp-alter { animation-delay: .54s; }
+/* 3 Dunkle Knöpfe: türkis, Pfeil rückt ein Stück (nur mit Maus) */
+body:not(.start) .auch-karten .lp-link { transition: background-color .2s var(--ease-out); }
+body:not(.start) .auch-karten .lp-link::after, .start #bereiche .lp-link::after { display: inline-block; transition: translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  body:not(.start) .auch-karten .lp-link:hover { background: var(--surface); }
+  body:not(.start) .auch-karten .lp-link:hover::after, .start #bereiche .lp-karte-link:hover .lp-link::after { translate: 3px 0; }
+}
+/* 4 Tagesablauf: vom Punkt der Zeile „Jetzt“ geht einmal ein Ring aus (Klasse ring setzt main.js) */
+.timeline li.tl-jetzt.ring::after { content: ""; position: absolute; left: 121px; top: 24px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--rose-deep); opacity: 0; pointer-events: none; animation: tl-ring .6s var(--ease-out) .2s; }
+@media (max-width: 600px) { .timeline li.tl-jetzt.ring::after { left: 0; top: 13px; } }
+@keyframes tl-ring { 0% { opacity: .9; scale: .6; } 100% { opacity: 0; scale: 2.2; } }
+@media (prefers-reduced-motion: reduce) { .auch-karten.k-pop .lp-alter, .timeline li.tl-jetzt.ring::after { animation: none; } }
+html.calm .auch-karten.k-pop .lp-alter, html.calm .timeline li.tl-jetzt.ring::after { animation: none; }
