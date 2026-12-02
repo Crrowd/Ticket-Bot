@@ -831,7 +831,7 @@
     var open = !reason && hm >= K.oeffnung && hm < K.schluss, today, sub;
     if (open) {
       today = "Jetzt geöffnet – heute bis " + K.schluss + " Uhr";
-      sub = "Krippe und Kindergarten bis 16:30 Uhr, Spätdienst bis 17:30 Uhr, Hort bis 18:00 Uhr.";
+      sub = "Krippe und Kindergarten bis 16:30 Uhr, Hort und Spätdienst bis 18:00 Uhr.";
     } else if (!reason && hm < K.oeffnung) {
       today = "Heute geöffnet ab " + K.oeffnung + " Uhr";
       sub = "Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr.";

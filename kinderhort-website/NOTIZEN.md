@@ -897,3 +897,7 @@ Gewählt: überall mein Tipp.
 - Je ein markiertes Wort (Spalte Wort): Geduld, Neugier, Ruhe, entspannte, Freunde, Bewegung.
 - Darstellung: Zitate in normaler Textschrift 17–19 px statt großer Überschrift (lange Texte), Marker auf weißer Karte rosé, Namensschild immer unten; 761–1000 px zwei Spalten, darunter eine.
 - Vor dem Livegang: Einverständnis der Eltern zur Veröffentlichung sicherstellen.
+
+## Zeiten bestätigt (02.12.2026)
+- Der Hort hat die Uhrzeiten weitestgehend bestätigt. Korrektur: Spätdienst 16:30–18:00 Uhr (vorher 17:30). Geändert auf der Kindergarten-Seite (Öffnungszeiten-Karte und Tagesablauf) und im Hinweis „Jetzt geöffnet“.
+- Offen: Das HortABC (PDF, wörtlich aus dem Original 2021) nennt noch „16.30 Uhr bis 17:30 Uhr für die Kindergartenkinder“.

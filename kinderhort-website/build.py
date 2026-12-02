@@ -1048,7 +1048,7 @@ kiga += kurz([
 kiga += leitgedanke("Spielen, forschen, Freunde finden.", "Freunde")
 kiga += section("ueberblick", "Auf einen Blick", "Der Kindergarten", "", info_cards([
     ("users", "Zielgruppe", "3 Jahre bis Einschulung", "<p>Den Kindergarten besuchen Kinder im Alter von 3 Jahren bis zur Einschulung.</p>"),
-    ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Der Kindergarten öffnet um 6:45 Uhr. Bis 8:00 Uhr wird die gruppenübergreifende Frühbetreuung angeboten. Um 16:30 Uhr schließt der Kindergarten. Es kann nach Bedarf der Spätdienst im Hort bis 17:30 Uhr dazugebucht werden.</p>"),
+    ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Der Kindergarten öffnet um 6:45 Uhr. Bis 8:00 Uhr wird die gruppenübergreifende Frühbetreuung angeboten. Um 16:30 Uhr schließt der Kindergarten. Es kann nach Bedarf der Spätdienst im Hort bis 18:00 Uhr dazugebucht werden.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
 ]))
 kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "", '''<div class="groups"><span class="muted">Es gibt drei Kindergartengruppen:</span>
@@ -1076,7 +1076,7 @@ kiga += section("tagesablauf", "", "Der Tagesablauf des Kindergartens", "", time
     ("13:30 – 15:30 Uhr", "Freispielzeit im Garten oder im Gruppenraum"),
     ("15:30 Uhr", "Brotzeit"),
     ("16:00 – 16:30 Uhr", "Freispiel, Abholzeit"),
-    ("16:30 – 17:30 Uhr", "Spätdienst – gruppenübergreifende Betreuung von Hort und Kindergarten"),
+    ("16:30 – 18:00 Uhr", "Spätdienst – gruppenübergreifende Betreuung von Hort und Kindergarten"),
 ]), cls="alt")
 kiga += section("auszeichnung", "", "Was unseren Kindergarten besonders macht", "", features([
     "Mit langen Öffnungszeiten entlasten wir vor allem berufstätige Eltern, auch in den Ferien",
