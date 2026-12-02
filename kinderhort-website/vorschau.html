@@ -3433,6 +3433,97 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   html.js:not(.calm) .start .lp-gruss.visible > img { animation: k-ring .6s var(--ease-out) both .15s; }
 }
 
+/* ===== Handy-Tipps: Menü A, Nach oben A, Gruß kürzer (02.12.2026) – nur bis 760 px, Computer unverändert ===== */
+.lp-lead-handy { display: none; }
+@media (max-width: 760px) {
+  /* Menü A: heller Papiergrund, Wimpelkette oben, zwei sanfte Kreise */
+  .main-nav { background: var(--paper); }
+  .main-nav::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 100% 12%, var(--rose-soft) 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .35) 0 140px, transparent 141px); }
+  .main-nav > * { position: relative; }
+  .main-nav .k-wimpel-menu { display: block; flex: none; width: calc(100% + 32px); height: 30px; margin: -24px -16px 0; }
+  .k-wimpel-menu .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .k-wimpel-menu .schnur { stroke-dasharray: 1; }
+  /* Nach oben A: rosé Kreis mit Petrol-Pfeil */
+  .to-top { background: var(--rose); color: var(--ink); box-shadow: 0 10px 22px -12px rgb(var(--deep-rgb) / .6); }
+  .to-top .ring circle { stroke: rgb(var(--ink-rgb) / .35); }
+  .to-top.ueber { background: rgb(212 181 176 / .7); }
+  /* Gruß kürzer: Foto und Name nebeneinander, Zitat darunter, der Einleitungssatz steht im aufklappbaren Gruß */
+  .start .lp-gruss { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; }
+  .start .lp-gruss > img { grid-row: 1 / 4; width: 84px; height: 84px; margin: 6px; box-shadow: 0 0 0 6px var(--rose); }
+  .start .lp-gruss-txt { display: contents; }
+  .start .lp-gruss-txt > h2 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 6px; font-size: 22px; line-height: 1.2; }
+  .start .lp-gruss-txt > .lp-name { grid-column: 2; grid-row: 2; margin: 0; }
+  .start .lp-gruss-txt > .lp-rolle { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
+  .start .lp-gruss-txt > .zk-gruppe { grid-column: 1 / -1; grid-row: 4; margin-top: 28px; }
+  .start .lp-gruss-txt > .lp-lead { display: none; }
+  .start .lp-gruss-txt > details { grid-column: 1 / -1; grid-row: 5; margin-top: 16px; }
+  .start .lp-gruss .zk-karte .ls-schild { display: none; }
+  .start .lp-lead-handy { display: block; }
+}
+@keyframes k-menu-haengen { 0% { opacity: 0; rotate: -35deg; } 55% { opacity: 1; rotate: 10deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .nav-open .k-wimpel-menu .schnur { animation: k-schnur .45s var(--ease-out) both .1s; }
+  html.js:not(.calm) .nav-open .k-wimpel-menu .w { animation: k-menu-haengen .6s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 45ms); }
+}
+@media (max-width: 760px) {
+  .k-wimpel-menu .w:nth-child(2) { --k-i: 0; } .k-wimpel-menu .w:nth-child(3) { --k-i: 1; } .k-wimpel-menu .w:nth-child(4) { --k-i: 2; } .k-wimpel-menu .w:nth-child(5) { --k-i: 3; } .k-wimpel-menu .w:nth-child(6) { --k-i: 4; } .k-wimpel-menu .w:nth-child(7) { --k-i: 5; } .k-wimpel-menu .w:nth-child(8) { --k-i: 6; } .k-wimpel-menu .w:nth-child(9) { --k-i: 7; } .k-wimpel-menu .w:nth-child(10) { --k-i: 8; } .k-wimpel-menu .w:nth-child(11) { --k-i: 9; } .k-wimpel-menu .w:nth-child(12) { --k-i: 10; }
+}
+
+/* ===== Unterseiten am Handy im Stil der Startseite (Entwurf K, 02.12.2026) – nur bis 760 px =====
+   Heller Papiergrund, weiße Karten, Wimpelkette über dem Kopf, Foto mit runden Ecken und Aufklebern,
+   Überschrift und Text unter dem Foto, Sprungmarken als Knöpfchen. */
+@media (max-width: 760px) {
+  body:not(.start), body:not(.start) main { background-color: var(--paper); }
+  body:not(.start) main { --paper: #fff; --paper-rgb: 255 255 255; }
+  .page-hero { position: relative; overflow-x: clip; padding-top: 4px; }
+  .page-hero::before, .page-hero::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; }
+  .page-hero::before { width: 220px; height: 220px; right: -70px; top: 20px; background: var(--rose-soft); }
+  .page-hero::after { width: 180px; height: 180px; left: -80px; top: 250px; background: rgb(168 197 192 / .35); }
+  .page-hero > .container { position: relative; z-index: 1; }
+  .page-hero .k-wimpel-ph { display: block; position: relative; z-index: 3; width: 100vw; height: 26px; margin: 0 0 -14px calc(50% - 50vw); }
+  .k-wimpel-ph .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .k-wimpel-ph .schnur { stroke-dasharray: 1; }
+  /* Foto oben, Text darunter */
+  .page-hero:not(.simple) .page-hero-card { display: block; min-height: 0; padding-top: 240px; overflow: visible; border-radius: 0; background: none; box-shadow: none !important; color: var(--ink); }
+  .page-hero:not(.simple) .page-hero-card::after { display: none; }
+  .page-hero:not(.simple) .page-hero-card > img { inset: 0 0 auto; height: 240px; border-radius: 30px; box-shadow: 0 22px 44px -26px rgb(var(--deep-rgb) / .55); }
+  .page-hero-content { position: relative; padding: 22px 2px 0; }
+  .page-hero:not(.simple) .page-hero-content p { text-shadow: none; font-size: 16px; line-height: 1.55; }
+  .page-hero-content h1 { font-size: 34px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; color: var(--ink); }
+  /* Kicker als Aufkleber auf dem Foto */
+  .page-hero:not(.simple) .page-hero-content .eyebrow { position: absolute; left: 12px; top: -20px; z-index: 2; rotate: -4deg; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; line-height: 18px; box-shadow: 0 10px 20px -12px rgb(var(--deep-rgb) / .55); }
+  .page-hero:not(.simple) .page-hero-content > :first-child + * { margin-top: 6px; }
+  .ph-kreis { right: 8px; top: 120px; width: 86px; height: 86px; rotate: 8deg; }
+  .page-hero.mit-rahmen .page-hero-card, .page-hero.mit-kreis .page-hero-card { box-shadow: none; }
+  /* Seiten ohne Foto: rosé Karte unter der Wimpelkette */
+  .page-hero.simple .page-hero-card { border-radius: 30px; box-shadow: none; }
+  /* Sprungmarken als Knöpfchen */
+  .subnav { background: rgb(243 248 247 / .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .subnav ul { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 2px 0 !important; gap: 6px; }
+  .subnav a { min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+  .subnav a:not([aria-current="true"]) { background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .1); }
+  .subnav-knob { border-radius: 999px; }
+  /* Leitgedanke als rosé Karte mit weißem Kreis */
+  .zk-einzeln .zk-karte { background: var(--rose); box-shadow: none; }
+  .zk-einzeln .zk-kreis { background: #fff; color: var(--rose-deep); box-shadow: 0 0 0 6px var(--paper); }
+  .zk-einzeln .ls-mark { background-image: linear-gradient(#fff, #fff); background-color: #fff; }
+  .zk-einzeln .zk-karte .ls-schild { background: #fff; }
+}
+/* Ohne Kamerafahrt-Zoom am Handy (das Foto hat jetzt runde Ecken), stattdessen gleitet der Ausschnitt langsam */
+@keyframes cam-handy { from { object-position: 35% 50%; } to { object-position: 65% 50%; } }
+@media (max-width: 760px) {
+  .page-hero:not(.simple) .page-hero-card > img { animation-name: none; }
+  .page-hero:not(.simple) .page-hero-card .kb.on, .page-hero:not(.simple) .page-hero-card > img.cam { animation: cam-handy 7s linear both; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .k-wimpel-ph .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm) .k-wimpel-ph .w { animation: k-menu-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 55ms); }
+}
+@media (max-width: 760px) {
+  .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
+}
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -3543,6 +3634,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
       <span class="brand-text"><span class="b-pre">Kath. Kinder- und Jugendhort</span> <span class="b-name" translate="no">Grombühl e. V.</span></span>
     </a>
     <nav class="main-nav" id="hauptmenue" aria-label="Hauptnavigation">
+      <svg class="k-wimpel k-wimpel-menu" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
       <ul>
         <li><a href="#index" aria-current="page">Startseite</a></li><li class="has-drop"><button class="drop-toggle" type="button" aria-expanded="false" aria-haspopup="true">Bereiche <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega"><div class="mega-cols"><div class="mega-col c-krippe"><a class="mm-bild" href="#kinderkrippe" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="" width="1600" height="1200" class="ph lq-p2160110" decoding="async"></a><a class="mega-title" href="#kinderkrippe">Kinderkrippe<small>ab 11 Monaten · Sonnen- &amp; Sternengruppe</small></a><ul><li><a href="#kinderkrippe:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kinderkrippe:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kinderkrippe:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kinderkrippe:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kinderkrippe:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div><div class="mega-col c-kiga"><a class="mm-bild" href="#kindergarten" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i6" alt="" width="1600" height="1200" class="ph lq-blick-vom-fenster-in-den-raum" decoding="async"></a><a class="mega-title" href="#kindergarten">Kindergarten<small>3 Jahre bis Einschulung · Bären, Bienen, Spatzen</small></a><ul><li><a href="#kindergarten:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kindergarten:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kindergarten:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kindergarten:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kindergarten:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div><div class="mega-col c-hort"><a class="mm-bild" href="#kinderhort" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i36" alt="" width="1600" height="1164" class="ph lq-kreatviraum-5-1" decoding="async"></a><a class="mega-title" href="#kinderhort">Kinderhort<small>ab der Einschulung · alle Schulformen</small></a><ul><li><a href="#kinderhort:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kinderhort:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kinderhort:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kinderhort:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kinderhort:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div></div><div class="mega-visual" aria-hidden="true"><figure class="v-krippe def"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="" width="1600" height="1200" class="ph lq-p2160110" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i69" alt="" width="1600" height="1200" class="mv-x ph lq-puppenecke3" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i56" alt="" width="1600" height="1200" class="mv-x ph lq-p2160131" decoding="async"><figcaption>Kinderkrippe<small>ab 11 Monaten · Sonnen- &amp; Sternengruppe</small></figcaption></figure><figure class="v-kiga"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i6" alt="" width="1600" height="1200" class="ph lq-blick-vom-fenster-in-den-raum" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i7" alt="" width="1600" height="1200" class="mv-x ph lq-blick-vom-nebenraum-in-den-gruppenraum" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i65" alt="" width="1600" height="1200" class="mv-x ph lq-p2170270" decoding="async"><figcaption>Kindergarten<small>3 Jahre bis Einschulung · Bären, Bienen, Spatzen</small></figcaption></figure><figure class="v-hort"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i36" alt="" width="1600" height="1164" class="ph lq-kreatviraum-5-1" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i35" alt="" width="1200" height="1600" class="mv-x ph lq-kreatviraum-4" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i29" alt="" width="1600" height="1200" class="mv-x ph lq-img-4956" decoding="async"><figcaption>Kinderhort<small>ab der Einschulung · alle Schulformen</small></figcaption></figure></div></div></li><li><a href="#aktuelles">Aktuelles<span class="nav-badge" aria-hidden="true"></span></a></li><li><a href="#downloads">Downloads</a></li><li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
       </ul>
@@ -3621,6 +3713,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
     <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss"><figure class="zk-karte zk-k0"><span class="ls-kreis zk-kreis" aria-hidden="true">“</span><blockquote class="zk-zitat"><p><span class="ls-w">Wir</span> <span class="ls-w">achten</span> <span class="ls-w">auf</span> <span class="ls-w">die</span> <span class="ls-w"><mark class="ls-mark">Stärken</mark></span> <span class="ls-w">jedes</span> <span class="ls-w">Kindes.</span></p></blockquote><figcaption class="ls-schild">Petra Lachnit, Einrichtungsleitung</figcaption></figure></div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
       <details class="read-more lp-gruss-mehr"><summary><span>Den ganzen Gruß lesen</span></summary>
+        <p class="lp-lead-handy">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
         <p>Herzlich willkommen auf den Seiten des Kath. Kinder- und Jugendhortes Grombühl. Sicher fällt Ihnen gleich auf, dass wir eine vielfältige und große Kita sind, mit einem breit gefächerten Altersspektrum, das sich an Kinder von 11 Monaten bis hin zu 16 Jahren richtet. Vielfalt und Individualität sind uns wichtig und das praktizieren wir hier täglich in unserer Pädagogik.</p>
         <p>Wir achten auf die Stärken jedes Kindes und wollen allen Kindern – ob Krippen-, Kindergarten- oder Hortkindern – vielfältige Möglichkeiten bieten, diese Stärken in sich zu entdecken und immer weiter zu entwickeln. Dazu braucht es vielfältige Angebote, Projekte und ein ausgewogenes Maß an Begleitung und Freiheit. Daran arbeiten wir täglich!</p>
         <p>Gerne informieren wir Sie, wenn Sie mehr wissen möchten. Wir freuen uns auf Sie und Ihr Kind.</p>
@@ -3657,7 +3750,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page " id="seite-aktuelles" data-page="aktuelles" data-title="Aktuelles – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero mit-rahmen">
-  <div class="container">
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="page-hero-card">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i1" alt="Bauecke im Kinderhort" width="1600" height="1200" class="ph lq-bauecke-2" fetchpriority="high">
       <div class="page-hero-content">
@@ -3731,7 +3824,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page theme-krippe" id="seite-kinderkrippe" data-page="kinderkrippe" data-title="Kinderkrippe – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero mit-kreis">
-  <div class="container"><a class="ph-kreis" href="#kinderkrippe:ueberblick" title="Zum Überblick"><span>ab</span><b>11</b><span>Monaten</span></a>
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg><a class="ph-kreis" href="#kinderkrippe:ueberblick" title="Zum Überblick"><span>ab</span><b>11</b><span>Monaten</span></a>
     <div class="page-hero-card">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="Gruppenraum der Kinderkrippe" width="1600" height="1200" class="ph lq-p2160110" fetchpriority="high">
       <div class="page-hero-content">
@@ -3812,7 +3905,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page theme-kiga" id="seite-kindergarten" data-page="kindergarten" data-title="Kindergarten – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero mit-kreis">
-  <div class="container"><a class="ph-kreis" href="#kindergarten:ueberblick" title="Zum Überblick"><span>ab</span><b>3</b><span>Jahren</span></a>
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg><a class="ph-kreis" href="#kindergarten:ueberblick" title="Zum Überblick"><span>ab</span><b>3</b><span>Jahren</span></a>
     <div class="page-hero-card">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i6" alt="Gruppenraum im Kindergarten" width="1600" height="1200" class="ph lq-blick-vom-fenster-in-den-raum" fetchpriority="high">
       <div class="page-hero-content">
@@ -3899,7 +3992,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page theme-hort" id="seite-kinderhort" data-page="kinderhort" data-title="Kinderhort – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero mit-kreis">
-  <div class="container"><a class="ph-kreis" href="#kinderhort:ueberblick" title="Zum Überblick"><span>ab der</span><b>1.</b><span>Klasse</span></a>
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg><a class="ph-kreis" href="#kinderhort:ueberblick" title="Zum Überblick"><span>ab der</span><b>1.</b><span>Klasse</span></a>
     <div class="page-hero-card">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i36" alt="Kreativraum im Kinderhort" width="1600" height="1164" class="ph lq-kreatviraum-5-1" fetchpriority="high">
       <div class="page-hero-content">
@@ -4005,7 +4098,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page " id="seite-downloads" data-page="downloads" data-title="Downloads – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero mit-rahmen">
-  <div class="container">
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="page-hero-card">
       <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i61" alt="Spielbereich" width="1600" height="1200" class="ph lq-p2160170" fetchpriority="high">
       <div class="page-hero-content">
@@ -4059,7 +4152,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page " id="seite-kontakt" data-page="kontakt" data-title="Kontakt – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero simple">
-  <div class="container">
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="page-hero-card">
       <div class="page-hero-content">
         <span class="eyebrow">So erreichen Sie uns</span>
@@ -4144,7 +4237,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page " id="seite-impressum" data-page="impressum" data-title="Impressum – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero simple">
-  <div class="container">
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="page-hero-card">
       <div class="page-hero-content">
         <span class="eyebrow">Rechtliches</span>
@@ -4178,7 +4271,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </div>
 <div class="spa-page " id="seite-datenschutz" data-page="datenschutz" data-title="Datenschutz – Kath. Kinder- und Jugendhort Grombühl e. V.">
 <section class="page-hero simple">
-  <div class="container">
+  <div class="container"><svg class="k-wimpel k-wimpel-ph" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="page-hero-card">
       <div class="page-hero-content">
         <span class="eyebrow">Rechtliches</span>
