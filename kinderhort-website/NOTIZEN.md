@@ -937,3 +937,5 @@ Gewählt: überall mein Tipp.
 - Bewusst weggelassen: Beiträge, Buchungszeiten, Kündigung, Elternabend/-beirat, Geburtstagsablauf.
 - Wartet auf Prüfung durch die Leitung, danach PDFs wie HortABC und Downloads verlinken.
 - Team-Seite: nicht gewünscht.
+- 02.12.2026: PDFs erstellt (downloads/KrippenABC.pdf, downloads/KindergartenABC.pdf, je 4 Seiten, Aussehen wie HortABC). Neu bauen: python3 entwurf/pdf_neu/abc_krippe_kiga.py && node entwurf/pdf_neu/abc_krippe_kiga.js. Verlinkt: ABC-Kasten auf Krippe/Kiga/Hort (Knopf öffnet PDF direkt), Downloads (Gruppen „Nur Kinderkrippe“/„Nur Kindergarten“), Neu bei uns, Suche.
+- VOR DEM FREISCHALTEN: Leitung prüft die übernommenen (h) und neu formulierten (v) Stichwörter.

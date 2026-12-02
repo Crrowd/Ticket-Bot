@@ -360,6 +360,18 @@ window.KITA = {
    "k": "hort abc infos a bis z"
   },
   {
+   "t": "KrippenABC",
+   "s": "Download · PDF",
+   "u": "downloads/KrippenABC.pdf",
+   "k": "krippe krippen abc infos a bis z"
+  },
+  {
+   "t": "KindergartenABC",
+   "s": "Download · PDF",
+   "u": "downloads/KindergartenABC.pdf",
+   "k": "kindergarten kiga abc infos a bis z"
+  },
+  {
    "t": "Medikamentenvereinbarung",
    "s": "Download · PDF",
    "u": "downloads/Medikamentenvereinbarung.pdf",

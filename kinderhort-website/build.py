@@ -695,12 +695,12 @@ def anmeldung_section(bereich):
                    f'<div class="anm-grid">{cards}</div><p class="anm-tel">Lieber telefonisch? <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>'
                    f'<p class="anm-neu reveal"><b>Platz bekommen?</b> Was in den ersten Wochen wichtig ist: <a class="lp-link lp-weiter" href="neu-bei-uns.html">Neu bei uns {icon("right", 18)}</a></p>')
 
-def abc_section(name, link_text):
+def abc_section(name, link_text, pdf):
     return f'''<section class="section tight">
   <div class="container">
     <div class="cta-band reveal">
-      <div><h2>{name}</h2><p>Das {name} finden Sie in unserem Downloadbereich – mit allen wichtigen Infos von A bis Z.</p></div>
-      <div class="actions"><a class="btn btn-accent" href="downloads.html">{icon("file", 20)} {link_text}</a></div>
+      <div><h2>{name}</h2><p>Alles Wichtige von A bis Z zum Nachlesen und Ausdrucken. Sie finden es auch in unserem Downloadbereich.</p></div>
+      <div class="actions"><a class="btn btn-accent" href="{pdf}" download>{icon("file", 20)} {link_text}</a></div>
     </div>
   </div>
 </section>'''
@@ -994,7 +994,7 @@ krippe += section("fragen", "", "Häufige Fragen zur Kinderkrippe", "", faq([
     ("Ist die Zugehörigkeit zur katholischen Kirche notwendig?", "Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, sind aber weltoffen für alle Religionen und Kulturen."),
     ("Gibt es eine Eingewöhnungszeit?", "Einfühlsame, mit den Eltern gemeinsam geplante Eingewöhnungszeit des Kindes. Dauer der vollständigen Eingewöhnung etwa vier Wochen."),
 ]), cls="alt")
-krippe += abc_section("KrippenABC", "Zum Downloadbereich")
+krippe += abc_section("KrippenABC", "KrippenABC herunterladen", "downloads/KrippenABC.pdf")
 def auch_bei_uns(eigene):
     karten = re.findall(r'<a class="lp-karte lp-karte-link reveal" href="([a-z]+\.html)">.*?</a></div></a>', home, re.S)
     bloecke = [m.group(0) for m in re.finditer(r'<a class="lp-karte lp-karte-link reveal" href="[a-z]+\.html">.*?<span class="lp-link">[^<]*</span></div></a>', home, re.S)]
@@ -1104,7 +1104,7 @@ kiga += section("fragen", "", "Häufige Fragen zum Kindergarten", "", faq([
     ("Ist die Zugehörigkeit zur katholischen Kirche notwendig?", "Nein. Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, beten vor dem Mittagessen, sind aber weltoffen für alle Religionen und Kulturen."),
     ("Sind die Schließtage in allen Abteilungen des Kinder- und Jugendhorts Grombühl gleich?", "Ja, wir haben in allen Abteilungen des Hauses an maximal 30 gleichen Tagen geschlossen."),
 ]), cls="alt")
-kiga += abc_section("KindergartenABC", "Zum Downloadbereich")
+kiga += abc_section("KindergartenABC", "KindergartenABC herunterladen", "downloads/KindergartenABC.pdf")
 kiga += anmeldung_section("Kindergarten")
 kiga += auch_bei_uns("kindergarten.html")
 kiga += ferienplan_section(cls="", kurz=True, kicker="")
@@ -1313,7 +1313,7 @@ hort += section("fragen", "", "Häufige Fragen zum Kinderhort", "", faq([
     ("Mein Kind kann nicht in die Einrichtung kommen (z. B. wegen Krankheit). Was muss ich tun?", f'Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten mit unserer <a href="{KRANK_MAIL}">vorbereiteten Krankmeldung per E-Mail</a>.'),
     ("Sie arbeiten mit einem gruppenübergreifenden Konzept. Was bedeutet das?", "Bei uns im Hort gibt es, abgesehen von der Hausaufgabenzeit, keine festen Gruppen. Die Kinder suchen sich ihre Spielbereiche und -partner selbst. Jeder Bereich ist mit einem Erzieher besetzt. So stehen den Kindern jederzeit alle Bereiche, wie etwa Garten oder Kreativraum, zur Verfügung."),
 ]))
-hort += abc_section("KinderhortABC", "KinderhortABC herunterladen")
+hort += abc_section("KinderhortABC", "KinderhortABC herunterladen", "downloads/HortABC.pdf")
 hort += anmeldung_section("Kinderhort")
 hort += auch_bei_uns("kinderhort.html")
 hort += ferienplan_section(cls="", kurz=True, kicker="")
@@ -1417,6 +1417,8 @@ downl += section("ausdrucken", "", "Zum Ausdrucken", "Schöne A4-Blätter für d
 downl += section("dateien", "", "Informationsblätter zum Herunterladen", "", f'''
 <div class="downloads two">
   <div class="dl-group reveal"><h3>Für alle Bereiche</h3><ul>{plan_dl}{medi_dl}</ul></div>
+  <div class="dl-group theme-krippe reveal"><h3>Nur Kinderkrippe</h3><ul>{dl("downloads/KrippenABC.pdf", "KrippenABC", "Alles Wichtige von A bis Z")}</ul></div>
+  <div class="dl-group theme-kiga reveal"><h3>Nur Kindergarten</h3><ul>{dl("downloads/KindergartenABC.pdf", "KindergartenABC", "Alles Wichtige von A bis Z")}</ul></div>
   <div class="dl-group theme-hort reveal"><h3>Nur Kinderhort</h3><ul>{dl("downloads/HortABC.pdf", "KinderhortABC", "Alles Wichtige von A bis Z")}</ul></div>
 </div>''')
 def ics_dl(href, title, sub):
@@ -1452,11 +1454,11 @@ neu += section("bereiche-neu", "", "Je nach Bereich", "", '<div class="nb-druck-
     nb_karte("Kinderkrippe", ["Die Eingewöhnung planen wir gemeinsam mit Ihnen. Sie dauert etwa vier Wochen.",
                               "Bitte Windeln, Feuchttücher und ggf. Wundschutzcreme für Ihr Kind mitbringen.",
                               "Nach dem Mittagessen gibt es jeden Tag eine Ruhezeit."],
-             [("kinderkrippe.html#fragen", "Alle Fragen zur Kinderkrippe")]) +
+             [("downloads/KrippenABC.pdf", "KrippenABC (PDF)"), ("kinderkrippe.html#fragen", "Alle Fragen zur Kinderkrippe")]) +
     nb_karte("Kindergarten", ["Die Eingewöhnung verläuft für jedes Kind anders. Bitte nehmen Sie sich am Anfang Zeit.",
                               "Für Frühstück und Nachmittag: Brotzeit und eine Trinkflasche mit Wasser.",
                               "Das warme Mittagessen kocht unsere hauseigene Küche."],
-             [("kindergarten.html#fragen", "Alle Fragen zum Kindergarten")]) +
+             [("downloads/KindergartenABC.pdf", "KindergartenABC (PDF)"), ("kindergarten.html#fragen", "Alle Fragen zum Kindergarten")]) +
     nb_karte("Kinderhort", ["Das Wichtigste von A bis Z steht im KinderhortABC.",
                             "Nach der Schule gibt es ein warmes Mittagessen im Bistro und Unterstützung bei den Hausaufgaben."],
              [("downloads/HortABC.pdf", "KinderhortABC (PDF)"), ("kinderhort.html#fragen", "Alle Fragen zum Kinderhort")]) +
@@ -1709,6 +1711,8 @@ SUCHE += [
     ("Schließtage", "Aktuelles", "aktuelles.html#ferienplan", "ferien ferienplan schließtage urlaub geschlossen weihnachten ostern pfingsten sommer"),
     ("Downloads", "Unterlagen", "downloads.html", "pdf formulare unterlagen herunterladen"),
     ("KinderhortABC", "Download · PDF", "downloads/HortABC.pdf", "hort abc infos a bis z"),
+    ("KrippenABC", "Download · PDF", "downloads/KrippenABC.pdf", "krippe krippen abc infos a bis z"),
+    ("KindergartenABC", "Download · PDF", "downloads/KindergartenABC.pdf", "kindergarten kiga abc infos a bis z"),
     ("Medikamentenvereinbarung", "Download · PDF", "downloads/Medikamentenvereinbarung.pdf", "medikamente formular arznei"),
     ("Schließtage als PDF", "Download · PDF", "downloads/Ferienplan_2026_27.pdf", "ferien ferienplan schließtage aushang"),
     ("Kalenderdateien", "Downloads", "downloads.html#kalender", "ics kalender handy termine schließtage"),
