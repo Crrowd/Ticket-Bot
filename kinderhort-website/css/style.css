@@ -3425,3 +3425,94 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   html.js:not(.calm) .start .lp-gruss.visible > img { animation: k-ring .6s var(--ease-out) both .15s; }
 }
+
+/* ===== Handy-Tipps: Menü A, Nach oben A, Gruß kürzer (02.12.2026) – nur bis 760 px, Computer unverändert ===== */
+.lp-lead-handy { display: none; }
+@media (max-width: 760px) {
+  /* Menü A: heller Papiergrund, Wimpelkette oben, zwei sanfte Kreise */
+  .main-nav { background: var(--paper); }
+  .main-nav::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 100% 12%, var(--rose-soft) 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .35) 0 140px, transparent 141px); }
+  .main-nav > * { position: relative; }
+  .main-nav .k-wimpel-menu { display: block; flex: none; width: calc(100% + 32px); height: 30px; margin: -24px -16px 0; }
+  .k-wimpel-menu .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .k-wimpel-menu .schnur { stroke-dasharray: 1; }
+  /* Nach oben A: rosé Kreis mit Petrol-Pfeil */
+  .to-top { background: var(--rose); color: var(--ink); box-shadow: 0 10px 22px -12px rgb(var(--deep-rgb) / .6); }
+  .to-top .ring circle { stroke: rgb(var(--ink-rgb) / .35); }
+  .to-top.ueber { background: rgb(212 181 176 / .7); }
+  /* Gruß kürzer: Foto und Name nebeneinander, Zitat darunter, der Einleitungssatz steht im aufklappbaren Gruß */
+  .start .lp-gruss { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; }
+  .start .lp-gruss > img { grid-row: 1 / 4; width: 84px; height: 84px; margin: 6px; box-shadow: 0 0 0 6px var(--rose); }
+  .start .lp-gruss-txt { display: contents; }
+  .start .lp-gruss-txt > h2 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 6px; font-size: 22px; line-height: 1.2; }
+  .start .lp-gruss-txt > .lp-name { grid-column: 2; grid-row: 2; margin: 0; }
+  .start .lp-gruss-txt > .lp-rolle { grid-column: 2; grid-row: 3; align-self: start; margin: 0; }
+  .start .lp-gruss-txt > .zk-gruppe { grid-column: 1 / -1; grid-row: 4; margin-top: 28px; }
+  .start .lp-gruss-txt > .lp-lead { display: none; }
+  .start .lp-gruss-txt > details { grid-column: 1 / -1; grid-row: 5; margin-top: 16px; }
+  .start .lp-gruss .zk-karte .ls-schild { display: none; }
+  .start .lp-lead-handy { display: block; }
+}
+@keyframes k-menu-haengen { 0% { opacity: 0; rotate: -35deg; } 55% { opacity: 1; rotate: 10deg; } 80% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .nav-open .k-wimpel-menu .schnur { animation: k-schnur .45s var(--ease-out) both .1s; }
+  html.js:not(.calm) .nav-open .k-wimpel-menu .w { animation: k-menu-haengen .6s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 45ms); }
+}
+@media (max-width: 760px) {
+  .k-wimpel-menu .w:nth-child(2) { --k-i: 0; } .k-wimpel-menu .w:nth-child(3) { --k-i: 1; } .k-wimpel-menu .w:nth-child(4) { --k-i: 2; } .k-wimpel-menu .w:nth-child(5) { --k-i: 3; } .k-wimpel-menu .w:nth-child(6) { --k-i: 4; } .k-wimpel-menu .w:nth-child(7) { --k-i: 5; } .k-wimpel-menu .w:nth-child(8) { --k-i: 6; } .k-wimpel-menu .w:nth-child(9) { --k-i: 7; } .k-wimpel-menu .w:nth-child(10) { --k-i: 8; } .k-wimpel-menu .w:nth-child(11) { --k-i: 9; } .k-wimpel-menu .w:nth-child(12) { --k-i: 10; }
+}
+
+/* ===== Unterseiten am Handy im Stil der Startseite (Entwurf K, 02.12.2026) – nur bis 760 px =====
+   Heller Papiergrund, weiße Karten, Wimpelkette über dem Kopf, Foto mit runden Ecken und Aufklebern,
+   Überschrift und Text unter dem Foto, Sprungmarken als Knöpfchen. */
+@media (max-width: 760px) {
+  body:not(.start), body:not(.start) main { background-color: var(--paper); }
+  body:not(.start) main { --paper: #fff; --paper-rgb: 255 255 255; }
+  .page-hero { position: relative; overflow-x: clip; padding-top: 4px; }
+  .page-hero::before, .page-hero::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; }
+  .page-hero::before { width: 220px; height: 220px; right: -70px; top: 20px; background: var(--rose-soft); }
+  .page-hero::after { width: 180px; height: 180px; left: -80px; top: 250px; background: rgb(168 197 192 / .35); }
+  .page-hero > .container { position: relative; z-index: 1; }
+  .page-hero .k-wimpel-ph { display: block; position: relative; z-index: 3; width: 100vw; height: 26px; margin: 0 0 -14px calc(50% - 50vw); }
+  .k-wimpel-ph .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .k-wimpel-ph .schnur { stroke-dasharray: 1; }
+  /* Foto oben, Text darunter */
+  .page-hero:not(.simple) .page-hero-card { display: block; min-height: 0; padding-top: 240px; overflow: visible; border-radius: 0; background: none; box-shadow: none !important; color: var(--ink); }
+  .page-hero:not(.simple) .page-hero-card::after { display: none; }
+  .page-hero:not(.simple) .page-hero-card > img { inset: 0 0 auto; height: 240px; border-radius: 30px; box-shadow: 0 22px 44px -26px rgb(var(--deep-rgb) / .55); }
+  .page-hero-content { position: relative; padding: 22px 2px 0; }
+  .page-hero:not(.simple) .page-hero-content p { text-shadow: none; font-size: 16px; line-height: 1.55; }
+  .page-hero-content h1 { font-size: 34px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; color: var(--ink); }
+  /* Kicker als Aufkleber auf dem Foto */
+  .page-hero:not(.simple) .page-hero-content .eyebrow { position: absolute; left: 12px; top: -20px; z-index: 2; rotate: -4deg; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; line-height: 18px; box-shadow: 0 10px 20px -12px rgb(var(--deep-rgb) / .55); }
+  .page-hero:not(.simple) .page-hero-content > :first-child + * { margin-top: 6px; }
+  .ph-kreis { right: 8px; top: 120px; width: 86px; height: 86px; rotate: 8deg; }
+  .page-hero.mit-rahmen .page-hero-card, .page-hero.mit-kreis .page-hero-card { box-shadow: none; }
+  /* Seiten ohne Foto: rosé Karte unter der Wimpelkette */
+  .page-hero.simple .page-hero-card { border-radius: 30px; box-shadow: none; }
+  /* Sprungmarken als Knöpfchen */
+  .subnav { background: rgb(243 248 247 / .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .subnav ul { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 2px 0 !important; gap: 6px; }
+  .subnav a { min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+  .subnav a:not([aria-current="true"]) { background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .1); }
+  .subnav-knob { border-radius: 999px; }
+  /* Leitgedanke als rosé Karte mit weißem Kreis */
+  .zk-einzeln .zk-karte { background: var(--rose); box-shadow: none; }
+  .zk-einzeln .zk-kreis { background: #fff; color: var(--rose-deep); box-shadow: 0 0 0 6px var(--paper); }
+  .zk-einzeln .ls-mark { background-image: linear-gradient(#fff, #fff); background-color: #fff; }
+  .zk-einzeln .zk-karte .ls-schild { background: #fff; }
+}
+/* Ohne Kamerafahrt-Zoom am Handy (das Foto hat jetzt runde Ecken), stattdessen gleitet der Ausschnitt langsam */
+@keyframes cam-handy { from { object-position: 35% 50%; } to { object-position: 65% 50%; } }
+@media (max-width: 760px) {
+  .page-hero:not(.simple) .page-hero-card > img { animation-name: none; }
+  .page-hero:not(.simple) .page-hero-card .kb.on, .page-hero:not(.simple) .page-hero-card > img.cam { animation: cam-handy 7s linear both; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .k-wimpel-ph .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm) .k-wimpel-ph .w { animation: k-menu-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 55ms); }
+}
+@media (max-width: 760px) {
+  .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
+}

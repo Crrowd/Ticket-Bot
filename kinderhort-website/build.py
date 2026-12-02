@@ -300,6 +300,7 @@ def header(active):
       <span class="brand-text"><span class="b-pre">Kath. Kinder- und Jugendhort</span> <span class="b-name" translate="no">Grombühl e. V.</span></span>
     </a>
     <nav class="main-nav" id="hauptmenue" aria-label="Hauptnavigation">
+      {k_wimpel("k-wimpel-menu")}
       <ul>
         {"".join(items)}
       </ul>
@@ -473,7 +474,7 @@ def page_hero(title, sub, image, kicker, links=None, alt="", kreis=None, rahmen=
             f'<li><a href="#{a}">{l}</a></li>' for a, l in links) + "</ul></div></nav>"
     kr = (f'<a class="ph-kreis" href="#ueberblick" title="Zum Überblick"><span>{kreis[0]}</span><b>{kreis[1]}</b><span>{kreis[2]}</span></a>') if kreis else ""
     return f'''<section class="page-hero{" mit-kreis" if kreis else ""}{" mit-rahmen" if rahmen else ""}">
-  <div class="container">{kr}
+  <div class="container">{k_wimpel("k-wimpel-ph")}{kr}
     <div class="page-hero-card">
       {img(image, alt or title, lazy=False, sizes="100vw")}
       <div class="page-hero-content">
@@ -487,7 +488,7 @@ def page_hero(title, sub, image, kicker, links=None, alt="", kreis=None, rahmen=
 
 def simple_hero(title, sub, kicker):
     return f'''<section class="page-hero simple">
-  <div class="container">
+  <div class="container">{k_wimpel("k-wimpel-ph")}
     <div class="page-hero-card">
       <div class="page-hero-content">
         <span class="eyebrow">{kicker}</span>
@@ -861,6 +862,7 @@ home = f'''
     <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "Petra Lachnit, Einrichtungsleitung")}</div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
       <details class="read-more lp-gruss-mehr"><summary><span>Den ganzen Gruß lesen</span></summary>
+        <p class="lp-lead-handy">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
         <p>Herzlich willkommen auf den Seiten des Kath. Kinder- und Jugendhortes Grombühl. Sicher fällt Ihnen gleich auf, dass wir eine vielfältige und große Kita sind, mit einem breit gefächerten Altersspektrum, das sich an Kinder von 11 Monaten bis hin zu 16 Jahren richtet. Vielfalt und Individualität sind uns wichtig und das praktizieren wir hier täglich in unserer Pädagogik.</p>
         <p>Wir achten auf die Stärken jedes Kindes und wollen allen Kindern – ob Krippen-, Kindergarten- oder Hortkindern – vielfältige Möglichkeiten bieten, diese Stärken in sich zu entdecken und immer weiter zu entwickeln. Dazu braucht es vielfältige Angebote, Projekte und ein ausgewogenes Maß an Begleitung und Freiheit. Daran arbeiten wir täglich!</p>
         <p>Gerne informieren wir Sie, wenn Sie mehr wissen möchten. Wir freuen uns auf Sie und Ihr Kind.</p>

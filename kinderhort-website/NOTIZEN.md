@@ -818,3 +818,11 @@ Entscheidung offen.
 - Technik: main.js-Block „kleine Rückmeldungen beim Antippen“ (Web Animations, nur ≤ 760 px, nicht bei „Bewegung aus“/reduzierter Bewegung). Auftritts-Abschnitte wechseln 2,6 s nach k-los zu k-fertig, damit keine Auftritts-Animation mehr an den Elementen hängt.
 - Wimpel haben unten 10 px unsichtbare Tippfläche mehr (Abstände so ausgeglichen, dass nichts verrutscht).
 - Computer pixelgenau unverändert.
+
+## Handy: Menü, „Nach oben“, Gruß und Unterseiten im Stil der Startseite (02.12.2026)
+Nur bis 760 px Breite, am Computer und iPad bleibt alles wie es war.
+- **Menü A:** heller Papiergrund, Wimpelkette oben (hängt sich beim Öffnen auf), zwei sanfte Kreise im Hintergrund.
+- **Nach oben A:** rosé Kreis mit Petrol-Pfeil, über Text halbdurchsichtig.
+- **Gruß kürzer:** Foto und Name nebeneinander, darunter der Zitat-Satz. Der Einleitungssatz steht am Handy im aufklappbaren „Den ganzen Gruß lesen“ (es fehlt nichts).
+- **Fotos laden A:** die unscharfe Vorschau beim Laden gab es schon auf allen Seiten.
+- **Unterseiten:** heller Grund, weiße Karten, Wimpelkette über dem Kopf, Foto mit runden Ecken, Kicker als Aufkleber, Überschrift und Text unter dem Foto, Sprungmarken als Knöpfchen, Leitgedanke als rosé Karte. Die langsame Kamerafahrt im Kopfbild gleitet am Handy seitlich statt zu zoomen (wegen der runden Ecken).
