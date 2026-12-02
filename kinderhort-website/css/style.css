@@ -4018,3 +4018,20 @@ html body .rooms-text .room.no-img .txt { padding: 0; }
 .room-ic svg { width: 22px; height: 22px; }
 .rooms-text { margin-top: 20px; }
 @media (max-width: 760px) { .wisch-punkte + .rooms-text { margin-top: 16px; } html body .rooms-text .room.no-img { padding: 16px 18px; gap: 14px; } }
+
+/* ===== Speiseplan der Woche (Aktuelles, 02.12.2026) ===== */
+.sp-woche { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sp-tag { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: start; background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: var(--shadow); }
+.sp-wann { margin: 0; font-size: 14px; line-height: 1.35; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.sp-wann b { display: block; font-size: 16px; color: var(--ink); }
+.sp-essen { margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; text-wrap: pretty; }
+.sp-heute { display: inline-block; margin: 6px 0 0 6px; padding: 2px 10px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; }
+.sp-tag.ist-heute { background: var(--rose-soft, #F1E5E3); box-shadow: 0 0 0 2px var(--rose); }
+.sp-tag.vorbei { opacity: .55; }
+@media (min-width: 761px) {
+  .sp-woche { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .sp-tag { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 18px 22px; align-content: start; }
+  .sp-tag .sp-wann { padding-bottom: 10px; border-bottom: 2px dotted var(--rose); }
+}
+html.calm .sp-tag.vorbei { opacity: .7; }
+@media print { .sp-tag { box-shadow: none; border: 1px solid #999; } .sp-tag.vorbei { opacity: 1; } }

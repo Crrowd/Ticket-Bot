@@ -342,6 +342,12 @@ window.KITA = {
    "k": "frage antwort hilfe chat"
   },
   {
+   "t": "Speiseplan",
+   "s": "Aktuelles · Küche",
+   "u": "aktuelles.html#speiseplan",
+   "k": "speiseplan essen mittagessen menü küche kochen heute gibt es"
+  },
+  {
    "t": "Schließtage",
    "s": "Aktuelles",
    "u": "aktuelles.html#ferienplan",

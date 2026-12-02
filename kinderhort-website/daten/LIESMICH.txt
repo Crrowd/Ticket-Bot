@@ -18,6 +18,11 @@ dringend.csv      – Wichtiger Hinweis bei kurzfristigen Änderungen (Streik, K
                     Spalten: von; bis; Text. Erscheint vom ersten bis zum letzten Tag oben auf allen Seiten
                     und in der Anzeige „Heute geöffnet/geschlossen“. Danach verschwindet er von selbst.
                     Beispiel: 25.11.2026;25.11.2026;Wegen eines Wasserschadens bleibt die Krippe heute geschlossen.
+speiseplan.csv    – Speiseplan der Woche auf „Aktuelles“ (Spalten: Datum; Gericht).
+                    Eine Zeile pro Tag, z. B. 02.12.2026;Gemüsesuppe || Hirseauflauf
+                    Mehrere Gänge mit || trennen. Jede Woche die alten Zeilen durch die neuen ersetzen.
+                    Der heutige Tag wird hervorgehoben. Ist die Woche vorbei, verschwindet der Abschnitt
+                    von selbst, bis ein neuer Plan eingetragen ist.
 elternstimmen.csv – Zitate von Eltern für die Startseite (Spalten: Zitat; Von, z. B. "Mutter, Kindergarten").
                     Nur echte Zitate mit Einverständnis der Eltern, ohne Namen.
                     Solange die Datei leer ist, erscheint der Abschnitt nicht.

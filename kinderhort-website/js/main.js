@@ -1691,6 +1691,24 @@
     reihen.forEach(function (r) { io.observe(r); });
   })();
 
+  /* ---------- Speiseplan: heute hervorheben, alte Woche ausblenden (02.12.2026) ---------- */
+  (function () {
+    var woche = $(".sp-woche"); if (!woche) return;
+    var jetzt = new Date(), h = jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0") + "-" + String(jetzt.getDate()).padStart(2, "0");
+    /* Ist die Woche vorbei (ab Montag danach), verschwindet der Abschnitt samt Eintrag im Untermenü */
+    var bis = new Date(woche.getAttribute("data-bis") + "T00:00:00"); bis.setDate(bis.getDate() + 3);
+    if (jetzt >= bis) {
+      var sec = woche.closest("section"); if (sec) sec.hidden = true;
+      $$('a[href="#speiseplan"]').forEach(function (a) { var li = a.closest("li"); (li || a).hidden = true; });
+      return;
+    }
+    $$(".sp-tag", woche).forEach(function (t) {
+      var dd = t.getAttribute("data-datum");
+      if (dd === h) { t.classList.add("ist-heute"); $(".sp-heute", t).hidden = false; t.setAttribute("aria-current", "date"); }
+      else if (dd < h) t.classList.add("vorbei");
+    });
+  })();
+
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;

@@ -943,3 +943,8 @@ Gewählt: überall mein Tipp.
 ## Fixes 02.12.2026 (Handy-Bilder der Nutzerin)
 - Eingangsbereich (Raum ohne Foto) jetzt als kleine weiße Karte mit Haus-Symbol statt losem Text.
 - Wimpel-Ladeanzeige blieb stehen: zeigt sich nur noch, wenn der Klick wirklich eine neue Seite lädt; weg bei hashchange/popstate/pageshow, spätestens nach 15 s.
+
+## Speiseplan (02.12.2026)
+- daten/speiseplan.csv (Datum;Gericht, Gänge mit ||). Abschnitt „Speiseplan der Woche“ auf Aktuelles nach den Terminen, Eintrag im Untermenü und in der Suche.
+- Heute hervorgehoben, vergangene Tage blass; ab Montag nach der Woche verschwindet der Abschnitt von selbst.
+- Beispiel KW 49 übernommen; Schreibweise korrigiert: „Cili“ → „Chili“, „Kartoffel-Wirsing Gratin“ → „Kartoffel-Wirsing-Gratin“.

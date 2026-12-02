@@ -65,6 +65,8 @@ def bereiche(r, n=None):
 for _n, _r in enumerate(TERMINE, start=2): _r["_b"] = bereiche(_r, _n)
 FEIERTAGE = gueltig("feiertage.csv", read_csv("feiertage.csv"), ["Datum"], ["Datum", "Feiertag"])
 HINWEISE = gueltig("hinweise.csv", read_csv("hinweise.csv"), ["Datum"], ["Datum", "Titel"])
+# Speiseplan der Woche (Spalten: Datum; Gericht). Mehrere Gänge mit || trennen.
+SPEISEPLAN = sorted(gueltig("speiseplan.csv", read_csv("speiseplan.csv"), ["Datum"], ["Datum", "Gericht"]), key=lambda r: d(r["Datum"])) if os.path.exists(os.path.join(W, "daten/speiseplan.csv")) else []
 # Wichtiger Hinweis (kurzfristige Schließung, Streik …): erscheint von–bis oben auf allen Seiten und in der Status-Anzeige
 DRINGEND = gueltig("dringend.csv", read_csv("dringend.csv"), ["von", "bis"], ["von", "Text"]) if os.path.exists(os.path.join(W, "daten/dringend.csv")) else []
 for _n, _r in enumerate(DRINGEND, start=2):
@@ -736,6 +738,19 @@ def erstmals(key):
 
 MONATE = ["Jan", "Feb", "März", "Apr", "Mai", "Juni", "Juli", "Aug", "Sep", "Okt", "Nov", "Dez"]
 WOCHENTAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+WOTAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+def speiseplan_section():
+    """Speiseplan der Woche auf „Aktuelles“. Heute wird hervorgehoben; ist die Woche vorbei, blendet das Skript den Abschnitt aus."""
+    if not SPEISEPLAN: return ""
+    erster, letzter = d(SPEISEPLAN[0]["Datum"]), d(SPEISEPLAN[-1]["Datum"])
+    tage = "".join(
+        f'<li class="sp-tag" data-datum="{d(r["Datum"]).isoformat()}"><p class="sp-wann"><b>{WOTAG[d(r["Datum"]).weekday()]}</b> {d(r["Datum"]).day}.{d(r["Datum"]).month}.<span class="sp-heute" hidden>Heute</span></p>'
+        f'<p class="sp-essen">{"<br>".join(e(t.strip()) for t in r["Gericht"].split("||") if t.strip())}</p></li>' for r in SPEISEPLAN)
+    wann = f"{erster.day}.{erster.month}. bis {letzter.day}.{letzter.month}.{letzter.year}"
+    return section("speiseplan", "Küche", "Speiseplan der Woche",
+        f"Frisch gekocht in unserer hauseigenen Küche, vom {wann}.",
+        f'<ul class="sp-woche reveal" data-bis="{letzter.isoformat()}">{tage}</ul>', cls="speiseplan-sec")
+
 def hinweise_html():
     """Hinweis-Karten mit Datum; vergangene erscheinen gar nicht (die Seite blendet sie zusätzlich am Tag danach aus)."""
     out = []
@@ -1323,7 +1338,7 @@ page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhor
 # AKTUELLES
 # =====================================================================
 akt = page_hero("Aktuelles", "Hier finden Sie aktuelle Termine und Informationen.", "img/bauecke-2.jpg", "Termine &amp; Infos",
-                [("termine", "Termine")] + ([("elternbrief", "Liebe Eltern")] if read_csv("elternbriefe.csv") else []) + [("ferienplan", "Schließtage")], alt="Bauecke im Kinderhort", rahmen=True)
+                [("termine", "Termine")] + ([("speiseplan", "Speiseplan")] if SPEISEPLAN else []) + ([("elternbrief", "Liebe Eltern")] if read_csv("elternbriefe.csv") else []) + [("ferienplan", "Schließtage")], alt="Bauecke im Kinderhort", rahmen=True)
 EV_FILTER = ('<div class="ev-filter no-print" role="group" aria-label="Termine nach Bereich">' + "".join(
     f'<button type="button" data-b="{k}" aria-pressed="{"true" if k == "alle" else "false"}">{t}</button>' for k, t in [("alle", "Alle"), ("krippe", "Krippe"), ("kiga", "Kindergarten"), ("hort", "Hort")]) + "</div>") if any(r.get("_b") for r in TERMINE) else ""
 akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern: " + stand("termine.csv") + f'</p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck">{icon("print", 18)}<span>Termine drucken</span></button>', f'''
@@ -1350,6 +1365,7 @@ akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, lieb
     <a class="btn btn-primary" href="downloads.html#abo">{icon("calendar", 20)} So geht’s</a>
   </div>
 </div>''')
+akt += speiseplan_section()
 BRIEFE = read_csv("elternbriefe.csv")
 def brief(i, r):
     paras = "".join(f"<p>{rich(p.strip())}</p>" for p in r["Text"].split("||") if p.strip())
@@ -1708,6 +1724,7 @@ SUCHE += [
     ("Neu bei uns", "Die ersten Wochen", "neu-bei-uns.html", "neu erster tag eingewöhnung mitbringen platz bekommen anfang start"),
     ("Kalender abonnieren", "Downloads", "downloads.html#abo", "abo abonnieren webcal kalender automatisch outlook google iphone"),
     ("Fragen Sie einfach", "Kontakt · Schnelle Antwort", "kontakt.html#frag", "frage antwort hilfe chat"),
+    ("Speiseplan", "Aktuelles · Küche", "aktuelles.html#speiseplan", "speiseplan essen mittagessen menü küche kochen heute gibt es"),
     ("Schließtage", "Aktuelles", "aktuelles.html#ferienplan", "ferien ferienplan schließtage urlaub geschlossen weihnachten ostern pfingsten sommer"),
     ("Downloads", "Unterlagen", "downloads.html", "pdf formulare unterlagen herunterladen"),
     ("KinderhortABC", "Download · PDF", "downloads/HortABC.pdf", "hort abc infos a bis z"),
