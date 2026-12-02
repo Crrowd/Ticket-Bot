@@ -3724,6 +3724,117 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start #bereiche .lp-karten .lp-karte-link::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 30px 54px -30px rgb(var(--ink-rgb) / .6); opacity: 0; transition: opacity .25s var(--ease-out); pointer-events: none; }
 }
 
+/* ===== Unterseiten im Stil der neuen Startseite (Entwurf U, 02.12.2026) =====
+   Teil 1: auf allen Geräten – getönte Karten, rosé Bänder mit Punkten, runde Fragekarten */
+body:not(.start) main { --r-lg: 32px; --r: 24px; }
+body:not(.start) .section.alt { background: none; }
+body:not(.start) .section-head::after { display: none; }
+body:not(.start) .section-head .kicker { padding: 5px 12px; border-radius: 999px; background: var(--rose-soft); }
+body:not(.start) .info-card { border-radius: 30px; box-shadow: none; }
+body:not(.start) .info-card:nth-child(3n+1), body:not(.start) .info-card:nth-child(3n) { background: var(--rose-soft); }
+body:not(.start) .info-card:nth-child(3n+2) { background: #E2EDEB; }
+body:not(.start) .info-card .icon { width: 52px; height: 52px; border-radius: 18px; background: #fff; }
+body:not(.start) .info-card .big { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; font-weight: 700; }
+body:not(.start) .room { padding: 12px; border-radius: 28px; background: #fff; box-shadow: 0 24px 48px -32px rgb(var(--ink-rgb) / .55); }
+body:not(.start) .room img { border-radius: 20px; }
+body:not(.start) .room h3 { font-weight: 700; letter-spacing: -.01em; }
+body:not(.start) .room.no-img { padding: 20px 24px; }
+body:not(.start) .tour-item, body:not(.start) .tour-item img { border-radius: 24px; }
+body:not(.start) .timeline .tl-body { border-radius: 18px; box-shadow: 0 14px 30px -26px rgb(var(--ink-rgb) / .6); }
+body:not(.start) .feature-group { padding: 18px; border-radius: 30px; background: #E2EDEB; }
+body:not(.start) .feature-group:nth-child(2) { background: var(--rose-soft); }
+body:not(.start) .feature-group .features li { border-radius: 18px; background: #fff; box-shadow: none; }
+body:not(.start) #fragen .faq details { border: 0; border-radius: 22px; background: #fff; box-shadow: 0 18px 40px -30px rgb(var(--ink-rgb) / .55); transition: background-color .2s var(--ease-out); }
+body:not(.start) #fragen .faq details[open] { background: var(--rose-soft); }
+body:not(.start) .cta-band { border-radius: 30px; background: var(--rose) radial-gradient(circle, rgb(201 164 158 / .9) 1.4px, transparent 1.6px) 0 0 / 14px 14px; }
+body:not(.start) .cta-band .btn { border: 0; border-radius: 16px; background: var(--ink); color: #fff; }
+body:not(.start) .anm-card { border-radius: 30px; background: #fff; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
+body:not(.start) .anm-card h3 { font-weight: 700; letter-spacing: -.02em; }
+body:not(.start) .anm-card .btn { border-radius: 16px; }
+body:not(.start) .auch-karten .lp-karte { position: relative; display: flex; flex-direction: column; padding: 12px 12px 22px; border-radius: 34px; background: var(--rose-soft); box-shadow: 0 26px 50px -32px rgb(var(--ink-rgb) / .55); }
+body:not(.start) .auch-karten .lp-karte:nth-child(2) { background: #E2EDEB; }
+body:not(.start) .auch-karten .lp-karte img, body:not(.start) .auch-karten .lp-bf { aspect-ratio: 4 / 3; border-radius: 24px; }
+body:not(.start) .auch-karten .lp-in { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 10px 0; }
+body:not(.start) .auch-karten .lp-alter { position: absolute; left: 26px; top: 26px; z-index: 2; rotate: -4deg; padding: 7px 14px; border-radius: 999px; background: #fff; font-size: 14px; line-height: 18px; font-weight: 700; box-shadow: 0 10px 20px -12px rgb(0 0 0 / .45); }
+body:not(.start) .auch-karten .lp-in h3 { font-size: 26px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; }
+body:not(.start) .auch-karten .lp-in p { margin-bottom: 12px; }
+body:not(.start) .auch-karten .lp-gruppen li { background: #fff; }
+body:not(.start) .auch-karten .lp-link { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+body:not(.start) .auch-karten .lp-link::after { content: "→"; }
+body:not(.start) .yearline { border-radius: 30px; }
+body:not(.start) .quick-card, body:not(.start) .phone-card, body:not(.start) .nb-karte, body:not(.start) .event, body:not(.start) .dl-group, body:not(.start) .abo-panel { border-radius: 28px; }
+body:not(.start) .nb-karte:nth-child(1), body:not(.start) .nb-karte:nth-child(3) { background: var(--rose-soft); }
+body:not(.start) .nb-karte:nth-child(2) { background: #E2EDEB; }
+body:not(.start) .lotse-item { border-radius: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  body:not(.start) #fragen .faq details:not([open]):hover { background: #FBF6F5; }
+}
+
+/* Teil 2: Computer und iPad (ab 761 px) – Papiergrund, Kopf mit Text links und Foto rechts, Fragen zweispaltig */
+@media (min-width: 761px) {
+  body:not(.start) { background-color: var(--paper); }
+  body:not(.start)::before { opacity: .16; }
+  body:not(.start) main { --paper: #fff; --paper-rgb: 255 255 255; }
+  body:not(.start) .section-head h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+  .page-hero { position: relative; overflow: clip; padding-top: 0; }
+  .page-hero::before, .page-hero::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; }
+  .page-hero::before { width: 520px; height: 520px; right: -160px; top: -120px; background: var(--rose-soft); }
+  .page-hero::after { width: 300px; height: 300px; left: -170px; top: 200px; background: rgb(168 197 192 / .35); }
+  .page-hero > .container { position: relative; z-index: 1; }
+  .page-hero .k-wimpel-ph { display: block; position: relative; z-index: 3; width: 100vw; height: 40px; margin: 22px 0 26px calc(50% - 50vw); }
+  .k-wimpel-ph .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .k-wimpel-ph .schnur { stroke-dasharray: 1; }
+  .page-hero:not(.simple) .page-hero-card { min-height: 420px; padding-right: calc(50% + 24px); align-items: center; overflow: visible; border-radius: 0; background: none; box-shadow: none !important; color: var(--ink); }
+  .page-hero:not(.simple) .page-hero-card::after { display: none; }
+  .page-hero:not(.simple) .page-hero-card > img, .page-hero:not(.simple) .page-hero-card .kb { left: auto; width: 50%; border-radius: 40px; box-shadow: 0 34px 60px -36px rgb(var(--deep-rgb) / .6); animation: none; }
+  .page-hero:not(.simple) .page-hero-content { padding: 0; }
+  .page-hero-content h1 { font-size: 60px; line-height: 1.02; letter-spacing: -.04em; font-weight: 700; color: var(--ink); }
+  .page-hero:not(.simple) .page-hero-content p { text-shadow: none; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .page-hero .eyebrow { display: inline-block; padding: 7px 14px; border-radius: 999px; background: #fff; color: var(--ink); rotate: -3deg; box-shadow: 0 8px 18px -12px rgb(var(--ink-rgb) / .5); }
+  .ph-kreis { right: -10px; top: 74px; rotate: 8deg; }
+  .page-hero.simple .page-hero-card { padding: 8px 0; border-radius: 36px; background: var(--rose) radial-gradient(circle, rgb(201 164 158 / .9) 1.4px, transparent 1.6px) 0 0 / 14px 14px; box-shadow: none; }
+  .page-hero.simple .page-hero-content h1 { font-size: 56px; }
+  .subnav ul { background: none; border: 0; box-shadow: none; gap: 6px; }
+  .subnav a { padding: 7px 15px; border-radius: 999px; }
+  .subnav a:not([aria-current="true"]) { background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .1); }
+  .subnav-knob { border-radius: 999px; }
+  .kurz { border-radius: 28px; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
+  .zk-einzeln .zk-karte { background: var(--rose) radial-gradient(circle, rgb(201 164 158 / .9) 1.4px, transparent 1.6px) 0 0 / 14px 14px; box-shadow: none; border-radius: 40px; }
+  .zk-einzeln .zk-kreis { background: #fff; color: var(--rose-deep); box-shadow: 0 0 0 8px var(--paper); }
+  .zk-einzeln .ls-mark { background-image: linear-gradient(#fff, #fff); background-color: #fff; }
+  .zk-einzeln .zk-karte .ls-schild { background: #fff; }
+  body:not(.start) .info-grid, body:not(.start) .auch-karten { gap: 28px; }
+  body:not(.start) .info-card { padding: 30px; }
+  body:not(.start) .info-card .big { font-size: 28px; }
+  body:not(.start) .rooms, body:not(.start) .anm-grid { gap: 24px; }
+  body:not(.start) .room h3 { font-size: 22px; }
+  body:not(.start) .feature-group { padding: 22px; }
+  body:not(.start) .anm-card { padding: 30px; }
+  body:not(.start) .anm-card h3 { font-size: 24px; }
+  body:not(.start) .auch-karten .lp-karte { padding: 14px 14px 26px; border-radius: 36px; }
+  body:not(.start) .auch-karten .lp-in h3 { font-size: 30px; }
+  body:not(.start) .auch-karten .lp-in p { font-size: 17px; line-height: 1.55; }
+}
+/* Computer ab 901 px: Fragen mit Überschrift links und Fragekarten rechts */
+@media (min-width: 901px) {
+  body:not(.start) #fragen .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); column-gap: 56px; align-items: start; }
+  body:not(.start) #fragen .section-head { position: sticky; top: 130px; margin: 0; }
+  body:not(.start) #fragen .faq { max-width: none; margin: 0; }
+}
+/* iPad (761–900 px): etwas kleinere Kopfzeile neben dem Foto */
+@media (min-width: 761px) and (max-width: 900px) {
+  .page-hero-content h1 { font-size: 44px; }
+  .page-hero:not(.simple) .page-hero-card { min-height: 340px; }
+  body:not(.start) .section-head h2 { font-size: 38px; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm):not(.wimpel-da) .k-wimpel-ph .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm):not(.wimpel-da) .k-wimpel-ph .w { animation: k-menu-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i, 0) * 45ms); }
+}
+@media (min-width: 761px) {
+  .k-wimpel-ph .w:nth-child(2) { --k-i: 0; } .k-wimpel-ph .w:nth-child(3) { --k-i: 1; } .k-wimpel-ph .w:nth-child(4) { --k-i: 2; } .k-wimpel-ph .w:nth-child(5) { --k-i: 3; } .k-wimpel-ph .w:nth-child(6) { --k-i: 4; } .k-wimpel-ph .w:nth-child(7) { --k-i: 5; } .k-wimpel-ph .w:nth-child(8) { --k-i: 6; } .k-wimpel-ph .w:nth-child(9) { --k-i: 7; } .k-wimpel-ph .w:nth-child(10) { --k-i: 8; } .k-wimpel-ph .w:nth-child(11) { --k-i: 9; } .k-wimpel-ph .w:nth-child(12) { --k-i: 10; }
+}
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
