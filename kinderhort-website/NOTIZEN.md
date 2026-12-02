@@ -900,4 +900,4 @@ Gewählt: überall mein Tipp.
 
 ## Zeiten bestätigt (02.12.2026)
 - Der Hort hat die Uhrzeiten weitestgehend bestätigt. Korrektur: Spätdienst 16:30–18:00 Uhr (vorher 17:30). Geändert auf der Kindergarten-Seite (Öffnungszeiten-Karte und Tagesablauf) und im Hinweis „Jetzt geöffnet“.
-- Offen: Das HortABC (PDF, wörtlich aus dem Original 2021) nennt noch „16.30 Uhr bis 17:30 Uhr für die Kindergartenkinder“.
+- HortABC (PDF): auf Wunsch des Hortes geändert zu „Den Spätdienst übernimmt das Hortpersonal von 16.30 Uhr bis 18.00 Uhr für die Kindergarten- und Schulkinder.“ (in entwurf/pdf_neu/inhalte.json, PDF neu erzeugt, weiter 6 Seiten). Der Wortvergleich mit dem Original zeigt hier deshalb eine gewollte Abweichung.
