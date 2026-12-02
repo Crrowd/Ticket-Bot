@@ -1014,3 +1014,7 @@ Gewählt: überall mein Tipp.
 - iPad hochkant: oben breit, darunter zwei nebeneinander (vorher drei sehr hohe Karten untereinander).
 - Tippen auf den Text einer Karte öffnet jetzt auch die Fotos (vorher nur das Bild).
 - Handy: Karten jetzt getönt wie am großen Bildschirm (Salbei-hell, Rosé-hell, Salbei-hell) statt weiß.
+
+## Zurück zur Originalversion + Elternstimmen im Blocksatz (02.12.2026)
+- Leichte Sprache und Sprachen-Seite: dunkler Knopf ganz oben „Zurück zur Originalversion“ → Startseite (immer Deutsch, wird nicht mitübersetzt).
+- Das sagen Familien: Zitate im Blocksatz mit Silbentrennung (sonst große Lücken); das markierte Wort wird nie getrennt. Die Wörter blenden dort nur noch ein, ohne Hochrutschen (nötig für die Trennung).

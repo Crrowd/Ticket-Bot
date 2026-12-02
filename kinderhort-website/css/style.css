@@ -4240,3 +4240,17 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
   .start .lp-drei .lp-karte:nth-child(1), .start .lp-drei .lp-karte:nth-child(3) { background: #E2EDEB; }
   .start .lp-drei .lp-karte:nth-child(2) { background: var(--rose-soft); }
 }
+
+/* ---------- Zurück zur Originalversion (Leichte Sprache, Sprachen) 02.12.2026 ---------- */
+.lsp-zurueck { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 0 0 20px; padding: 10px 20px 10px 14px; border-radius: 999px; background: #1E3B44; color: #fff !important; font-weight: 700; font-size: 1rem; text-decoration: none; }
+.lsp-zurueck svg { flex: none; }
+.lsp-zurueck:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .lsp-zurueck:hover { background: #2D6A6A; } }
+@media print { .lsp-zurueck { display: none; } }
+.lsp-zurueck + .lsp-wahl { margin-top: 0; }
+/* Das sagen Familien: Elternstimmen im Blocksatz */
+.lp-stimmen .zk-zitat p { text-align: justify; text-wrap: wrap; }
+/* Blocksatz ohne große Lücken: Wörter dürfen getrennt werden (Wörter blenden dann nur ein, ohne Hochrutschen) */
+.lp-stimmen .zk-zitat p { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+.lp-stimmen .zk-zitat .ls-w { display: inline; }
+.lp-stimmen .zk-zitat .ls-mark { hyphens: manual; -webkit-hyphens: manual; }
