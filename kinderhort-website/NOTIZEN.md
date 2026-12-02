@@ -921,3 +921,13 @@ Gewählt: überall mein Tipp.
 ## Druckblätter im Stil K (02.12.2026)
 - Alle Druckblätter (.tagesblatt): heller Papiergrund mit zwei weichen Kreisen (rosé oben rechts, Salbei unten links) statt Salbei-Rahmen, weiße Karte mit 10 mm Rundung, Überzeile als schräger rosé Aufkleber, Überschrift 700, Fußzeile mit gepunkteter rosé Linie. Elternbrief: Absender als rosé Aufkleber, gepunktete Linie unter dem Titel.
 - Alle 8 Blätter weiter genau 1 Seite. Vorschaubilder img/druck-*.webp neu erzeugt (Skript druck_vorschau.js im Arbeitsordner, erste PDF-Seite, 300 × 424 px).
+
+## Durchsicht 02.12.2026 (eingebaut nach Vorschau)
+- Gruß Startseite: Namensschild unter dem Zitat entfernt, Unterschrift bleibt (zk_karte ohne „wer“ = kein Schild).
+- Handy: Räume (Bereichsseiten) und Elternstimmen (Startseite) als Wischreihe (`.wisch`), Punkte darunter, Bedienhilfe nur wenn wischbar. Hort 35 → 29,5 Bildschirme, Startseite 12 → 10.
+- Wischreihe rutscht beim ersten Erscheinen einmal kurz an (nicht bei weniger Bewegung / ruhiger Ansicht).
+- Hort „So arbeiten wir im Hort“ am Computer in zwei Spalten.
+- Startseite: Streifen „Platz anfragen“ unter den drei Schritten entfernt (E-Mail/Telefon stehen unten in „Lernen Sie uns kennen“).
+- Elternstimmen: Zitat erscheint als Ganzes statt Wort für Wort; Markierung danach.
+- Anheben beim Darüberfahren: alle Karten 4 px, Knöpfe 2 px; auf Touch kein Anheben.
+- Leitsatz-Karte bewusst unverändert (Vergleich zeigte: mittig wirkt stärker).

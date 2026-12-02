@@ -1654,6 +1654,41 @@
     if (lb) document.addEventListener("keydown", function (e) { if (lb.classList.contains("open")) fangen(e, lb); });
   })();
 
+  /* ---------- Wischreihen auf dem Handy: Punkte, Bedienhilfe, einmaliger Hinweis (Durchsicht 02.12.2026) ---------- */
+  (function () {
+    var reihen = $$(".wisch");
+    if (!reihen.length) return;
+    var mq = matchMedia("(max-width: 760px)");
+    reihen.forEach(function (r) {
+      var karten = [].slice.call(r.children), punkte = document.createElement("div");
+      punkte.className = "wisch-punkte"; punkte.setAttribute("aria-hidden", "true");
+      punkte.innerHTML = karten.map(function (_, i) { return '<i' + (i ? "" : ' class="an"') + '></i>'; }).join("");
+      r.after(punkte);
+      var ps = [].slice.call(punkte.children), offen = false;
+      function welche() {
+        var mitte = r.scrollLeft + r.clientWidth / 2, best = 0, abst = Infinity;
+        karten.forEach(function (k, i) { var d = Math.abs(k.offsetLeft - r.offsetLeft + k.offsetWidth / 2 - mitte); if (d < abst) { abst = d; best = i; } });
+        ps.forEach(function (p, i) { p.classList.toggle("an", i === best); });
+      }
+      function modus() {
+        if (mq.matches) { r.setAttribute("role", "region"); r.setAttribute("aria-label", r.dataset.wisch + ", zum Weiterwischen"); r.tabIndex = 0; welche(); }
+        else { r.removeAttribute("role"); r.removeAttribute("aria-label"); r.removeAttribute("tabindex"); }
+      }
+      r.addEventListener("scroll", function () { if (!offen) { offen = true; requestAnimationFrame(function () { offen = false; welche(); }); } }, { passive: true });
+      r.addEventListener("animationend", function (e) { if (e.target === r) r.classList.remove("stups"); });
+      if (mq.addEventListener) mq.addEventListener("change", modus); else mq.addListener(modus);
+      modus();
+    });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        if (mq.matches && !root.classList.contains("calm") && e.target.scrollLeft < 4) e.target.classList.add("stups");
+      });
+    }, { threshold: .6 });
+    reihen.forEach(function (r) { io.observe(r); });
+  })();
+
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;

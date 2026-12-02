@@ -516,7 +516,7 @@ def rooms(items):
         name, text, image = r[:3]; alt = r[3] if len(r) > 3 else name
         wide = " wide" if len(pics) % 2 and n == len(pics) - 1 else ""
         out.append(f'<article class="room{wide} reveal">{img(image, alt)}<div class="txt"><h3>{name}</h3><p>{text}</p></div></article>')
-    html = '<div class="rooms">' + "".join(out) + "</div>"
+    html = '<div class="rooms wisch" data-wisch="Räume">' + "".join(out) + "</div>"
     if texts:
         html += f'<div class="rooms rooms-text n{len(texts)}">' + "".join(
             f'<article class="room no-img reveal"><div class="txt"><h3>{name}</h3><p>{text}</p></div></article>' for name, text, *_ in texts) + "</div>"
@@ -590,7 +590,7 @@ def zk_karte(text, wort, wer, gross=False, kreis="“", k=0):
     if wort: worte = worte.replace(f'>{wort}<', f'><mark class="ls-mark">{wort}</mark><', 1)
     kr = f'<span class="ls-kreis zk-kreis" aria-hidden="true">{kreis}</span>'
     return (f'<figure class="zk-karte zk-k{k}{" zk-gross" if gross else ""}">{kr}'
-            f'<blockquote class="zk-zitat"><p>{worte}</p></blockquote><figcaption class="ls-schild">{wer}</figcaption></figure>')
+            f'<blockquote class="zk-zitat"><p>{worte}</p></blockquote>' + (f'<figcaption class="ls-schild">{wer}</figcaption>' if wer else "") + '</figure>')
 
 def leitgedanke(text, wort):
     return ('<section class="section tight zk-sec"><div class="container"><div class="zk-gruppe zk-einzeln">'
@@ -776,7 +776,7 @@ MARK_UNDER = '<svg class="mark-svg" viewBox="0 0 100 20" preserveAspectRatio="no
 STIMMEN_DATEN = read_csv("elternstimmen.csv") if os.path.exists(os.path.join(W, "daten/elternstimmen.csv")) else []
 STIMMEN = "" if not STIMMEN_DATEN else ('<section class="lp-ab lp-stimmen" id="stimmen"><div class="container">'
     '<div class="lp-kopf reveal"><h2 class="lp-h2">Das sagen Familien</h2></div>'
-    '<div class="zk-gruppe zk-raster">' + "".join(
+    '<div class="zk-gruppe zk-raster wisch" data-wisch="Stimmen von Familien">' + "".join(
     zk_karte(e(r["Zitat"]), (r.get("Wort") or "").strip(), e(r["Von"]), k=i % 3) for i, r in enumerate(STIMMEN_DATEN)) + '</div></div></section>')
 
 WORDS = [('spielen', 1.9, 50, 48), ('lachen', 1.4, 22, 24), ('forschen', 1.25, 79, 22), ('singen', 1.05, 14, 70), ('basteln', 1.3, 82, 72), ('Freunde', 1.6, 46, 82), ('toben', 1.0, 30, 50), ('lesen', 1.1, 70, 50), ('kochen', 0.95, 56, 16), ('Natur', 1.15, 8, 30), ('Hausaufgaben', 0.9, 88, 94), ('Feste', 1.05, 12, 94), ('Musik', 0.95, 93, 47), ('Englisch', 0.9, 36, 12), ('Ausflüge', 1.0, 64, 92), ('turnen', 0.95, 4, 52)]
@@ -833,8 +833,6 @@ home = f'''
       <li class="reveal"><h3>Kennenlernen</h3><p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p><a class="lp-link lp-schritt-link" href="{KENNEN_MAIL}">Termin vorschlagen {icon("right", 18)}</a></li>
       <li class="reveal"><h3>Eingewöhnung</h3><p>Die Eingewöhnung planen wir gemeinsam mit Ihnen, ganz nach den Bedürfnissen Ihres Kindes.</p><a class="lp-link lp-schritt-link" href="#fragen">Fragen zur Eingewöhnung {icon("right", 18)}</a></li>
     </ol>
-    <div class="lp-anfrage reveal"><h3>Platz anfragen</h3>
-      <div class="lp-aktion"><a class="lp-btn" href="{PLATZ_MAIL}">{icon("mail", 20)} Per E-Mail anfragen</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div></div>
   </div>
 </section>
 
@@ -859,7 +857,7 @@ home = f'''
 <section class="lp-ab lp-papier">
   <div class="container lp-gruss reveal">
     {img("img/petra-lachnit.png", "Petra Lachnit, Einrichtungsleitung", extra=' srcset="img/petra-lachnit.webp 407w" sizes="200px"')}
-    <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "Petra Lachnit, Einrichtungsleitung")}</div>
+    <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "")}</div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
       <details class="read-more lp-gruss-mehr"><summary><span>Den ganzen Gruß lesen</span></summary>
         <p class="lp-lead-handy">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
