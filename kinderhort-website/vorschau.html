@@ -3279,7 +3279,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 /* ===== Startseite am Handy: Entwurf K „Weich und verspielt“ (02.12.2026) – Computer unverändert ===== */
 .k-wimpel, .k-sticker { display: none; }
 @media (max-width: 760px) {
-  body.start, .start main { background-color: var(--paper); }
+  body.start { background-color: var(--paper); }
   .start .lp-ab { padding: 36px 0; }
   .start .lp-kopf { margin-bottom: 18px; }
   .start .lp-ab .lp-kopf .lp-lead { display: none; }
@@ -3474,7 +3474,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
    Heller Papiergrund, weiße Karten, Wimpelkette über dem Kopf, Foto mit runden Ecken und Aufklebern,
    Überschrift und Text unter dem Foto, Sprungmarken als Knöpfchen. */
 @media (max-width: 760px) {
-  body:not(.start), body:not(.start) main { background-color: var(--paper); }
+  body:not(.start) { background-color: var(--paper); }
   body:not(.start) main { --paper: #fff; --paper-rgb: 255 255 255; }
   .page-hero { position: relative; overflow-x: clip; padding-top: 4px; }
   .page-hero::before, .page-hero::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; }
@@ -3526,7 +3526,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 
 /* ===== Startseite am Computer und iPad im Stil K „Weich und verspielt“ (02.12.2026) – ab 761 px, Handy unverändert ===== */
 @media (min-width: 761px) {
-  body.start, .start main { background-color: var(--paper); }
+  body.start { background-color: var(--paper); }
   .start main { --paper: #fff; --paper-rgb: 255 255 255; }
   .start .lp-papier, .start #platz.lp-papier { background: none; }
   .start main .lp-h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
@@ -3613,6 +3613,38 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .area-card .thumb img, .room img, .tour-item img, .teaser img, .gal-item img, .lp-bf img { transition-duration: .4s; }
 /* 6A Plus bei den Fragen dreht sich flotter */
 .faq:not(.lp-fragen) summary::after { transition-duration: .25s; }
+
+/* ===== Samtiger Grund und Halbton-Punkte im neuen hellen Stil (02.12.2026) =====
+   Das feine Korn liegt wieder sichtbar unter allen Seiten (main ist durchsichtig),
+   rosé Flächen bekommen die Punkte wie die Kontakt-Fläche. */
+.start .ls-karte, .zk-einzeln .zk-karte { background-image: radial-gradient(circle, rgb(201 164 158 / .9) 1.4px, transparent 1.6px); background-size: 14px 14px; }
+@media (max-width: 760px) {
+  .start .ls-karte { background-color: var(--rose); }
+  .zk-einzeln .zk-karte { background-color: var(--rose); }
+  .start .lp-hero::before, .page-hero::before { background-image: radial-gradient(circle, rgb(212 181 176 / .55) 1.4px, transparent 1.6px); background-size: 14px 14px; }
+}
+@media (min-width: 761px) {
+  .start .ls-karte { background-color: var(--rose); }
+  .start .lp-hero::before { background-image: radial-gradient(circle, rgb(212 181 176 / .55) 1.4px, transparent 1.6px); background-size: 14px 14px; }
+}
+@media print { .start .ls-karte, .zk-einzeln .zk-karte, .start .lp-hero::before, .page-hero::before { background-image: none; } }
+
+/* ===== „Schon bei uns?“ am Computer: kleine Rückmeldung beim Darüberfahren (02.12.2026) ===== */
+@media (min-width: 761px) {
+  .start .lp-eltern-links a { transition: background-color .2s var(--ease-out); }
+  .start .lp-eltern-links svg { transition: background-color .2s var(--ease-out), scale .2s var(--ease-out), rotate .2s var(--ease-out); }
+  .start .lp-eltern-links a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .start .lp-eltern-links a:hover { background-color: rgb(241 229 227 / .7); }
+  .start .lp-eltern-links a:hover svg { background-color: var(--rose); scale: 1.08; rotate: -6deg; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .start .lp-eltern-links a:hover svg { scale: 1; rotate: 0deg; }
+}
+/* Auf dem hellen Papiergrund nur ein Hauch Korn, damit er hell bleibt */
+@media (max-width: 760px) { body::before { opacity: .16; } }
+@media (min-width: 761px) { body.start::before { opacity: .16; } }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
