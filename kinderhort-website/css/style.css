@@ -3942,3 +3942,8 @@ main .btn-row .btn { max-width: 100%; white-space: normal; text-align: center; }
 /* auf der weißen Karte ist das markierte Wort rosé (sonst unsichtbar) */
 .lp-stimmen .zk-karte .ls-mark { background-image: linear-gradient(var(--rose), var(--rose)); background-color: transparent; }
 @media (min-width: 761px) and (max-width: 1000px) { .zk-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== Tastatur-Check (02.12.2026) ===== */
+/* „Nach oben“ ist nur erreichbar, wenn er sichtbar ist */
+.to-top { visibility: hidden; transition-property: opacity, scale, translate, bottom, visibility; }
+.to-top.show { visibility: visible; }

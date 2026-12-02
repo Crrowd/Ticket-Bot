@@ -906,3 +906,11 @@ Gewählt: überall mein Tipp.
 - Gemessen mit dem Upload-Paket, gzip, Handy (Moto G4), langsames 4G (1,6 Mbit/s, 150 ms) und 4-fach gedrosselte CPU. Größtes Element (LCP) auf allen Hauptseiten nach 1,5–2,1 s (Google: bis 2,5 s „gut“), kein Verrutschen (CLS 0). Startseite lädt anfangs ca. 520 KB, Unterseiten 140–260 KB.
 - Verbessert: Kopfbild der Unterseiten hat ab 761 px `sizes="50vw"` statt `100vw` (am Computer wurde das größte Bild geladen). Startseite Weißer Raum/Küche: 380 px statt 580 px. Foto Frau Lachnit zusätzlich als WebP (229 KB → 19 KB, PNG bleibt als Rückfall). Aushang-Vorschau auf Aktuelles als kleines WebP (104 KB → 14 KB), beim Antippen weiter das Original.
 - Messskript: lade.js im Arbeitsordner (Node-Server mit gzip auf Port 8799).
+
+## Tastatur-Check (02.12.2026)
+- Alle 11 Seiten mit Tab durchgegangen (Computer 1280 px, mit und ohne „Bewegung reduzieren“): „Zum Inhalt springen“ ist überall der erste Stopp, jeder Stopp hat einen sichtbaren Fokusrahmen, nichts landet unter der Kopfleiste oder auf unsichtbaren Teilen. Skripte: tastatur.js, tastatur2.js im Arbeitsordner.
+- Behoben: Handy-Menü – beim Öffnen springt der Fokus auf den ersten Eintrag (der Menü-Knopf wird dabei unsichtbar), Tab bleibt im Menü, Esc schließt und setzt den Fokus zurück auf den Menü-Knopf.
+- Behoben: Bereiche-Menü am Computer – Esc schließt und setzt den Fokus auf „Bereiche“; wer mit Tab hinausgeht, schließt es ebenfalls.
+- Behoben: Fotoansicht – Tab bleibt in der Ansicht (vorher lief der Fokus auf die Seite dahinter).
+- Behoben: „Nach oben“ ist unsichtbar (visibility), solange er nicht eingeblendet ist; vorher bekam er auf kurzen Seiten den Fokus.
+- Kein Fehler: „Durchwahl finden“ zeigt den Fokusrahmen am umgebenden Feld.

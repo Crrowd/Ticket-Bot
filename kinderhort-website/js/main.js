@@ -1604,6 +1604,56 @@
     addEventListener("afterprint", function () { auf.forEach(function (d) { d.open = false; }); auf = []; });
   })();
 
+  /* ---------- Tastatur: Fokus bleibt in offenen Fenstern, Esc schließt (Tastatur-Check 02.12.2026) ---------- */
+  (function () {
+    function fokusbar(box) {
+      return $$('a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, summary, [tabindex]:not([tabindex="-1"])', box)
+        .filter(function (x) { if (!x.getClientRects().length) return false; var c = getComputedStyle(x); return c.visibility !== "hidden" && !x.closest("[hidden], [inert]"); });
+    }
+    /* Tab und Umschalt+Tab laufen innerhalb von box im Kreis */
+    function fangen(e, box) {
+      if (e.key !== "Tab") return;
+      var f = fokusbar(box); if (!f.length) return;
+      var erst = f[0], letzt = f[f.length - 1], a = document.activeElement;
+      if (!box.contains(a)) { e.preventDefault(); (e.shiftKey ? letzt : erst).focus(); return; }
+      if (e.shiftKey && a === erst) { e.preventDefault(); letzt.focus(); }
+      else if (!e.shiftKey && a === letzt) { e.preventDefault(); erst.focus(); }
+    }
+    /* Menü am Handy: der Menü-Knopf verschwindet beim Öffnen, also Fokus auf den ersten Eintrag */
+    var nav = $(".main-nav"), knopf = $(".nav-toggle");
+    if (nav && knopf) {
+      knopf.addEventListener("click", function () {
+        if (!document.body.classList.contains("nav-open")) return;
+        setTimeout(function () { var f = fokusbar(nav); if (f.length && !nav.contains(document.activeElement)) f[0].focus({ preventScroll: true }); }, 30);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!document.body.classList.contains("nav-open")) return;
+        if (e.key === "Escape") {
+          setMenu(false); overlayClosed();
+          setTimeout(function () { knopf.focus({ preventScroll: true }); }, 30);
+          return;
+        }
+        fangen(e, nav);
+      });
+    }
+    /* Bereiche-Menü am Computer: Esc schließt, Fokus zurück auf „Bereiche“; Verlassen mit Tab schließt es auch */
+    $$(".has-drop").forEach(function (li) {
+      var btn = $(".drop-toggle", li); if (!btn) return;
+      function zu() { li.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+      li.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || document.body.classList.contains("nav-open") || !li.classList.contains("open")) return;
+        e.stopPropagation(); zu(); btn.focus({ preventScroll: true });
+      });
+      li.addEventListener("focusout", function (e) {
+        if (document.body.classList.contains("nav-open")) return;
+        if (e.relatedTarget && !li.contains(e.relatedTarget) && li.classList.contains("open")) zu();
+      });
+    });
+    /* Fotoansicht: Tab bleibt in der Ansicht */
+    var lb = $(".lightbox");
+    if (lb) document.addEventListener("keydown", function (e) { if (lb.classList.contains("open")) fangen(e, lb); });
+  })();
+
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
