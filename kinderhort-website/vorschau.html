@@ -3218,6 +3218,49 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 /* ===== „So bekommen Sie einen Platz“: heller Salbei-Grund, damit die weißen Karten nicht auf Weiß liegen (01.12.2026) ===== */
 #platz.lp-papier { background: var(--bg-alt); }
 
+/* ===== Handy-Menü Entwurf G „Ganz schlicht, mittig“ (02.12.2026) =====
+   Nur am Handy: große Wörter mittig, keine Linien, Logo oben mittig, Schließen-Knopf unten in Daumennähe.
+   iPad und Computer behalten ihr Menü. */
+.nav-zu { display: none; }
+@media (max-width: 760px) {
+  .main-nav { display: flex; flex-direction: column; align-items: center; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .main-nav > ul { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+  .main-nav > ul > li:not(.nav-extra, :has(.nav-cta)) { border-bottom: 0; }
+  .main-nav > ul > li { width: 100%; display: grid; justify-items: center; }
+  .main-nav > ul > li:not(.nav-extra) > a, .main-nav .drop-toggle { width: auto; justify-content: center; min-height: 56px; padding: 6px 12px; background: none; box-shadow: none; border-radius: 0; font: 600 clamp(1.9rem, 1.2rem + 3.2vw, 2.3rem)/1.15 var(--font-head); letter-spacing: -.03em; color: var(--ink); }
+  .main-nav > ul > li:not(.nav-extra) > a:not(.nav-cta)::after, .main-nav .drop-toggle::after { display: none; }
+  .main-nav > ul > li > a[aria-current="page"], .main-nav .drop-toggle.current { box-shadow: none; background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 82% / 100% 36%; }
+  .main-nav > ul > li > a.nav-cta { margin: 0; background: none; color: var(--ink); box-shadow: none; }
+  .main-nav > ul > li > a.nav-cta[aria-current="page"] { background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 82% / 100% 36%; }
+  /* Bereiche klappen als drei schlichte Zeilen auf */
+  .main-nav .mega { padding: 0 0 10px; }
+  .main-nav .mega-cols { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; }
+  .main-nav .mega-col { background: none; padding: 0; text-align: center; }
+  .main-nav .mega .mm-bild, .main-nav .mega-col > ul { display: none; }
+  .main-nav .mega-title { padding: 6px 12px; font-size: 1.15rem; box-shadow: none; }
+  .main-nav .mega-title small { font-size: .8rem; }
+  .main-nav .mega-title[aria-current="page"] { box-shadow: none; background: linear-gradient(var(--rose), var(--rose)) no-repeat 50% 60% / 70% 30%; }
+  /* Logo oben mittig sichtbar, oberer Menü-Knopf weicht dem unteren */
+  .nav-open .header-inner { justify-content: center; }
+  .nav-open .header-inner > .brand { opacity: 1; visibility: visible; pointer-events: auto; margin: 0 auto; }
+  .nav-open .nav-toggle { visibility: hidden; }
+  .nav-open .nav-zu { display: grid; place-items: center; flex: none; width: 60px; height: 60px; margin-top: 24px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; animation: menu-in .3s var(--ease-out) both; animation-delay: 120ms; }
+  .nav-zu:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .nav-open .nav-zu { animation: none; } }
+@media (max-width: 760px) {
+  .main-nav > ul > li:not(.nav-extra) > a, .main-nav .drop-toggle { gap: 0; position: relative; background-origin: content-box; background-clip: content-box; }
+  .main-nav > ul > li:not(.nav-extra) > a::before, .main-nav .drop-toggle::before { display: none; }
+  .main-nav > ul > li > a .nav-badge { position: absolute; top: 12px; right: 2px; margin: 0; }
+  .main-nav .mega { border: 0; box-shadow: none; outline: 0; background: none; }
+  .main-nav .mega-title[aria-current="page"] { background: none; color: var(--surface); }
+  .nav-open .header-inner { position: relative; }
+  .nav-open .header-inner > .brand { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; }
+}
+@media (max-width: 760px) {
+  .main-nav > ul > li > a[aria-current="page"], .main-nav .drop-toggle.current, .main-nav > ul > li > a.nav-cta[aria-current="page"] { background-clip: content-box; background-origin: content-box; }
+}
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -3331,6 +3374,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
       <ul>
         <li><a href="#index" aria-current="page">Startseite</a></li><li class="has-drop"><button class="drop-toggle" type="button" aria-expanded="false" aria-haspopup="true">Bereiche <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega"><div class="mega-cols"><div class="mega-col c-krippe"><a class="mm-bild" href="#kinderkrippe" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="" width="1600" height="1200" class="ph lq-p2160110" decoding="async"></a><a class="mega-title" href="#kinderkrippe">Kinderkrippe<small>ab 11 Monaten · Sonnen- &amp; Sternengruppe</small></a><ul><li><a href="#kinderkrippe:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kinderkrippe:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kinderkrippe:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kinderkrippe:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kinderkrippe:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div><div class="mega-col c-kiga"><a class="mm-bild" href="#kindergarten" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i6" alt="" width="1600" height="1200" class="ph lq-blick-vom-fenster-in-den-raum" decoding="async"></a><a class="mega-title" href="#kindergarten">Kindergarten<small>3 Jahre bis Einschulung · Bären, Bienen, Spatzen</small></a><ul><li><a href="#kindergarten:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kindergarten:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kindergarten:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kindergarten:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kindergarten:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div><div class="mega-col c-hort"><a class="mm-bild" href="#kinderhort" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i36" alt="" width="1600" height="1164" class="ph lq-kreatviraum-5-1" decoding="async"></a><a class="mega-title" href="#kinderhort">Kinderhort<small>ab der Einschulung · alle Schulformen</small></a><ul><li><a href="#kinderhort:ueberblick"><span class="ml">Zielgruppe &amp; Öffnungszeiten</span></a></li><li><a href="#kinderhort:raeume"><span class="ml">Räumlichkeiten</span></a></li><li><a href="#kinderhort:rundgang"><span class="ml">Virtueller Rundgang</span></a></li><li><a href="#kinderhort:tagesablauf"><span class="ml">Tagesablauf</span></a></li><li><a href="#kinderhort:fragen"><span class="ml">Häufige Fragen</span></a></li></ul></div></div><div class="mega-visual" aria-hidden="true"><figure class="v-krippe def"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i55" alt="" width="1600" height="1200" class="ph lq-p2160110" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i69" alt="" width="1600" height="1200" class="mv-x ph lq-puppenecke3" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i56" alt="" width="1600" height="1200" class="mv-x ph lq-p2160131" decoding="async"><figcaption>Kinderkrippe<small>ab 11 Monaten · Sonnen- &amp; Sternengruppe</small></figcaption></figure><figure class="v-kiga"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i6" alt="" width="1600" height="1200" class="ph lq-blick-vom-fenster-in-den-raum" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i7" alt="" width="1600" height="1200" class="mv-x ph lq-blick-vom-nebenraum-in-den-gruppenraum" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i65" alt="" width="1600" height="1200" class="mv-x ph lq-p2170270" decoding="async"><figcaption>Kindergarten<small>3 Jahre bis Einschulung · Bären, Bienen, Spatzen</small></figcaption></figure><figure class="v-hort"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i36" alt="" width="1600" height="1164" class="ph lq-kreatviraum-5-1" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i35" alt="" width="1200" height="1600" class="mv-x ph lq-kreatviraum-4" decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i29" alt="" width="1600" height="1200" class="mv-x ph lq-img-4956" decoding="async"><figcaption>Kinderhort<small>ab der Einschulung · alle Schulformen</small></figcaption></figure></div></div></li><li><a href="#aktuelles">Aktuelles<span class="nav-badge" aria-hidden="true"></span></a></li><li><a href="#downloads">Downloads</a></li><li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
       </ul>
+      <button type="button" class="nav-zu" aria-label="Menü schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
     <button class="search-btn js-search" type="button" aria-keyshortcuts="Control+K"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><span>Suche</span></button>
     <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span class="nav-badge toggle-badge" aria-hidden="true"></span></button>
@@ -4710,7 +4754,9 @@ window.KITA = {
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
-  }
+  }  /* Handy: Schließen-Knopf unten in Daumennähe */
+  $$(".nav-zu").forEach(function (z) { z.addEventListener("click", function () { setMenu(false); closeTop = null; toggle.focus({ preventScroll: true }); }); });
+
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = !document.body.classList.contains("nav-open");

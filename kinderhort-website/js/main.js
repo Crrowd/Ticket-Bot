@@ -112,7 +112,9 @@
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
-  }
+  }  /* Handy: Schließen-Knopf unten in Daumennähe */
+  $$(".nav-zu").forEach(function (z) { z.addEventListener("click", function () { setMenu(false); closeTop = null; toggle.focus({ preventScroll: true }); }); });
+
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = !document.body.classList.contains("nav-open");

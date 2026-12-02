@@ -779,3 +779,8 @@ Entscheidung offen.
 ## Handy-Menü + Platz-Abschnitt (01.12.2026)
 - Handy-Menü: Die Liste beginnt jetzt immer 24 px unter dem Schließen-Knopf (Position wird beim Öffnen gemessen). Vorher konnte das X auf Geräten/Apps mit großem oberem Rand über „Startseite“ liegen.
 - Startseite „So bekommen Sie einen Platz“: Hintergrund heller Salbei statt Papier, damit die weißen Karten nicht auf Weiß liegen.
+
+## Handy-Menü Entwurf G (02.12.2026)
+- Nur Handy (bis 760 px): große Wörter mittig, keine Linien, aktuelle Seite mit rosé Marker, Logo oben mittig, Schließen-Knopf rund unten in Daumennähe (.nav-zu, in build.py im Menü). Bereiche klappen als drei schlichte Zeilen auf.
+- iPad/Computer unverändert (Fotokarten-Menü bzw. Leiste).
+- Abgelehnt: Menü-Entwürfe A–F, H.

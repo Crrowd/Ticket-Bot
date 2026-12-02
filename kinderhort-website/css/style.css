@@ -3210,3 +3210,46 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 
 /* ===== „So bekommen Sie einen Platz“: heller Salbei-Grund, damit die weißen Karten nicht auf Weiß liegen (01.12.2026) ===== */
 #platz.lp-papier { background: var(--bg-alt); }
+
+/* ===== Handy-Menü Entwurf G „Ganz schlicht, mittig“ (02.12.2026) =====
+   Nur am Handy: große Wörter mittig, keine Linien, Logo oben mittig, Schließen-Knopf unten in Daumennähe.
+   iPad und Computer behalten ihr Menü. */
+.nav-zu { display: none; }
+@media (max-width: 760px) {
+  .main-nav { display: flex; flex-direction: column; align-items: center; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .main-nav > ul { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+  .main-nav > ul > li:not(.nav-extra, :has(.nav-cta)) { border-bottom: 0; }
+  .main-nav > ul > li { width: 100%; display: grid; justify-items: center; }
+  .main-nav > ul > li:not(.nav-extra) > a, .main-nav .drop-toggle { width: auto; justify-content: center; min-height: 56px; padding: 6px 12px; background: none; box-shadow: none; border-radius: 0; font: 600 clamp(1.9rem, 1.2rem + 3.2vw, 2.3rem)/1.15 var(--font-head); letter-spacing: -.03em; color: var(--ink); }
+  .main-nav > ul > li:not(.nav-extra) > a:not(.nav-cta)::after, .main-nav .drop-toggle::after { display: none; }
+  .main-nav > ul > li > a[aria-current="page"], .main-nav .drop-toggle.current { box-shadow: none; background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 82% / 100% 36%; }
+  .main-nav > ul > li > a.nav-cta { margin: 0; background: none; color: var(--ink); box-shadow: none; }
+  .main-nav > ul > li > a.nav-cta[aria-current="page"] { background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 82% / 100% 36%; }
+  /* Bereiche klappen als drei schlichte Zeilen auf */
+  .main-nav .mega { padding: 0 0 10px; }
+  .main-nav .mega-cols { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; }
+  .main-nav .mega-col { background: none; padding: 0; text-align: center; }
+  .main-nav .mega .mm-bild, .main-nav .mega-col > ul { display: none; }
+  .main-nav .mega-title { padding: 6px 12px; font-size: 1.15rem; box-shadow: none; }
+  .main-nav .mega-title small { font-size: .8rem; }
+  .main-nav .mega-title[aria-current="page"] { box-shadow: none; background: linear-gradient(var(--rose), var(--rose)) no-repeat 50% 60% / 70% 30%; }
+  /* Logo oben mittig sichtbar, oberer Menü-Knopf weicht dem unteren */
+  .nav-open .header-inner { justify-content: center; }
+  .nav-open .header-inner > .brand { opacity: 1; visibility: visible; pointer-events: auto; margin: 0 auto; }
+  .nav-open .nav-toggle { visibility: hidden; }
+  .nav-open .nav-zu { display: grid; place-items: center; flex: none; width: 60px; height: 60px; margin-top: 24px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; animation: menu-in .3s var(--ease-out) both; animation-delay: 120ms; }
+  .nav-zu:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .nav-open .nav-zu { animation: none; } }
+@media (max-width: 760px) {
+  .main-nav > ul > li:not(.nav-extra) > a, .main-nav .drop-toggle { gap: 0; position: relative; background-origin: content-box; background-clip: content-box; }
+  .main-nav > ul > li:not(.nav-extra) > a::before, .main-nav .drop-toggle::before { display: none; }
+  .main-nav > ul > li > a .nav-badge { position: absolute; top: 12px; right: 2px; margin: 0; }
+  .main-nav .mega { border: 0; box-shadow: none; outline: 0; background: none; }
+  .main-nav .mega-title[aria-current="page"] { background: none; color: var(--surface); }
+  .nav-open .header-inner { position: relative; }
+  .nav-open .header-inner > .brand { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; }
+}
+@media (max-width: 760px) {
+  .main-nav > ul > li > a[aria-current="page"], .main-nav .drop-toggle.current, .main-nav > ul > li > a.nav-cta[aria-current="page"] { background-clip: content-box; background-origin: content-box; }
+}
