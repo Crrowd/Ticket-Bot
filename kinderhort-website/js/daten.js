@@ -432,10 +432,16 @@ window.KITA = {
    "k": "datenschutz dsgvo kdg cookies"
   },
   {
+   "t": "Sprachen · Languages",
+   "s": "Übersetzen · Translate",
+   "u": "sprachen.html",
+   "k": "sprachen languages english türkçe arabisch ukrainisch russisch rumänisch polnisch persisch farsi übersetzen translate"
+  },
+  {
    "t": "Leichte Sprache",
    "s": "Einfach erklärt",
    "u": "leichte-sprache.html",
-   "k": "leichte sprache einfache sprache einfach erklärt verstehen sprachen languages english türkçe arabisch ukrainisch russisch rumänisch übersetzen translate"
+   "k": "leichte sprache einfache sprache einfach erklärt verstehen"
   }
  ],
  "glossar": {

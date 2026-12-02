@@ -43,7 +43,7 @@ SPRACHEN = {
   ],
   "schluss": 'Sie möchten mehr wissen?<br>Hier gibt es alle Seiten in normaler Sprache: <a class="lsp-link" href="index.html">Zur Start·seite {pfeil}</a>'},
 
-"en": {"knopf": "English", "dir": "ltr", "marke": "Simply explained",
+"en": {"knopf": "English", "dt": "Englisch", "dir": "ltr", "marke": "Simply explained",
   "h1": "Our Kita – simply explained", "intro": "Here we explain our Kita in simple words.",
   "bloecke": [
     ("wer", "home", "Who are we?", ["We are a Kita in Würzburg.", "Kita means: day care for children.",
@@ -73,7 +73,7 @@ SPRACHEN = {
         ("google", "Open the website in English (Google Translate)")]),
   ]},
 
-"tr": {"knopf": "Türkçe", "dir": "ltr", "marke": "Basit anlatım",
+"tr": {"knopf": "Türkçe", "dt": "Türkisch", "dir": "ltr", "marke": "Basit anlatım",
   "h1": "Kita’mız – basit anlatım", "intro": "Burada Kita’mızı basit kelimelerle anlatıyoruz.",
   "bloecke": [
     ("wer", "home", "Biz kimiz?", ["Würzburg’da bir Kita’yız.", "Kita: çocuklar için gündüz bakım yeri demektir.",
@@ -103,7 +103,7 @@ SPRACHEN = {
         ("google", "Web sitesini Türkçe aç (Google Çeviri)")]),
   ]},
 
-"ar": {"knopf": "العربية", "dir": "rtl", "marke": "شرح بسيط",
+"ar": {"knopf": "العربية", "dt": "Arabisch", "dir": "rtl", "marke": "شرح بسيط",
   "h1": "الـ Kita عندنا – شرح بسيط", "intro": "هنا نشرح الـ Kita عندنا بكلمات بسيطة.",
   "bloecke": [
     ("wer", "home", "من نحن؟", ["نحن Kita في مدينة فورتسبورغ (Würzburg).", "Kita تعني: مكان لرعاية الأطفال خلال النهار.",
@@ -133,7 +133,7 @@ SPRACHEN = {
         ("google", "افتح الموقع بالعربية (ترجمة Google)")]),
   ]},
 
-"uk": {"knopf": "Українська", "dir": "ltr", "marke": "Простими словами",
+"uk": {"knopf": "Українська", "dt": "Ukrainisch", "dir": "ltr", "marke": "Простими словами",
   "h1": "Наша Kita – простими словами", "intro": "Тут ми пояснюємо нашу Kita простими словами.",
   "bloecke": [
     ("wer", "home", "Хто ми?", ["Ми – Kita у Вюрцбурзі (Würzburg).", "Kita означає: місце, де вдень доглядають за дітьми.",
@@ -163,7 +163,7 @@ SPRACHEN = {
         ("google", "Відкрити сайт українською (Google Перекладач)")]),
   ]},
 
-"ru": {"knopf": "Русский", "dir": "ltr", "marke": "Простыми словами",
+"ru": {"knopf": "Русский", "dt": "Russisch", "dir": "ltr", "marke": "Простыми словами",
   "h1": "Наша Kita – простыми словами", "intro": "Здесь мы объясняем нашу Kita простыми словами.",
   "bloecke": [
     ("wer", "home", "Кто мы?", ["Мы – Kita в Вюрцбурге (Würzburg).", "Kita означает: место, где днём присматривают за детьми.",
@@ -193,7 +193,7 @@ SPRACHEN = {
         ("google", "Открыть сайт на русском (Google Переводчик)")]),
   ]},
 
-"ro": {"knopf": "Română", "dir": "ltr", "marke": "Explicat simplu",
+"ro": {"knopf": "Română", "dt": "Rumänisch", "dir": "ltr", "marke": "Explicat simplu",
   "h1": "Kita noastră – explicată simplu", "intro": "Aici explicăm Kita noastră în cuvinte simple.",
   "bloecke": [
     ("wer", "home", "Cine suntem?", ["Suntem o Kita în Würzburg.", "Kita înseamnă: un loc unde copiii sunt îngrijiți în timpul zilei.",
@@ -222,6 +222,65 @@ SPRACHEN = {
         "Traducerea este automată. Pot apărea greșeli.", "Când apăsați, pagina se deschide la Google.",
         ("google", "Deschide site-ul în română (Google Traducere)")]),
   ]},
+"pl": {"knopf": "Polski", "dt": "Polnisch", "dir": "ltr", "marke": "Prosto wyjaśnione",
+  "h1": "Nasza Kita – prosto wyjaśnione", "intro": "Tutaj wyjaśniamy naszą Kitę prostymi słowami.",
+  "bloecke": [
+    ("wer", "home", "Kim jesteśmy?", ["Jesteśmy Kitą w Würzburgu.", "Kita oznacza: miejsce, gdzie dzieci są pod opieką w ciągu dnia.",
+        f"Nasza Kita nazywa się: {NAME}.", "Mamy 3 działy:",
+        ("liste", [("krippe", "Kinderkrippe (żłobek dla małych dzieci)"), ("kiga", "Kindergarten (przedszkole od 3 lat)"), ("hort", "Kinderhort (opieka po szkole)")])]),
+    ("krippe", "users", "Kinderkrippe (żłobek)", ["Żłobek jest dla małych dzieci.", "Dzieci mają co najmniej 11 miesięcy.",
+        "Dzieci zostają do sierpnia roku, w którym kończą 3 lata.",
+        ("zeit", "Od poniedziałku do piątku<br>od 6:45 do 16:30"), "Prosimy przyprowadzić dziecko do 9:00."]),
+    ("kiga", "star", "Kindergarten (przedszkole)", ["Przedszkole jest dla dzieci od 3 lat.", "Dzieci zostają, aż pójdą do szkoły.",
+        ("zeit", "Od poniedziałku do piątku<br>od 6:45 do 16:30"), "Potrzebują Państwo dłuższej opieki?<br>Można dodatkowo zarezerwować opiekę do 18:00."]),
+    ("hort", "book", "Kinderhort (po szkole)", ["Hort jest dla dzieci w wieku szkolnym.", "Dzieci przychodzą do nas po szkole.",
+        "Dzieci odrabiają u nas lekcje.<br>Pomagamy im.", "Hort jest otwarty także w ferie szkolne.",
+        ("zeit", "Od poniedziałku do piątku<br>od 6:45 do 18:00")]),
+    ("essen", "pot", "Jedzenie", ["Mamy własną kuchnię.", "2 kucharki codziennie gotują świeże jedzenie.",
+        ("link", "aktuelles.html#speiseplan", "Jadłospis na ten tydzień (po niemiecku)")]),
+    ("zu", "calendar", "Kiedy Kita jest zamknięta?", ["W niektóre dni Kita jest zamknięta.",
+        "Tutaj widać: czy Kita jest dziś otwarta? Kiedy jest zamknięta?", ("tage",)]),
+    ("krank", "phone", "Dziecko jest chore?", ["Wtedy dziecko zostaje w domu.", "Prosimy dać nam znać wcześnie rano.",
+        "Prosimy do nas zadzwonić.<br>Albo napisać e-mail.", "E-mail jest już przygotowany po niemiecku. Wystarczy uzupełnić puste wiersze.",
+        ("knoepfe", "krank", "Zadzwoń", "Napisz e-mail")]),
+    ("platz", "mail", "Szukają Państwo miejsca dla dziecka?", ["Prosimy do nas zadzwonić.<br>Albo napisać e-mail.",
+        "Chcą Państwo najpierw zobaczyć Kitę?<br>Zapraszamy.<br>Prosimy wcześniej umówić się z nami na termin.",
+        ("knoepfe", "platz", "Zadzwoń", "Napisz e-mail")]),
+    ("weg", "pin", "Jak nas znaleźć", [ADRESSE_X, ("link", "KARTE", "Pokaż drogę na mapie")]),
+    ("ganz", "search", "Cała strona po polsku", ["Google może przetłumaczyć całą naszą stronę.",
+        "Tłumaczenie jest automatyczne. Mogą być błędy.", "Po kliknięciu strona otworzy się w Google.",
+        ("google", "Otwórz stronę po polsku (Tłumacz Google)")]),
+  ]},
+
+"fa": {"knopf": "فارسی", "dt": "Persisch", "dir": "rtl", "marke": "به زبان ساده",
+  "h1": "Kita ما – به زبان ساده", "intro": "اینجا Kita خود را با کلمات ساده توضیح می‌دهیم.",
+  "bloecke": [
+    ("wer", "home", "ما چه کسی هستیم؟", ["ما یک Kita در شهر وورتسبورگ (Würzburg) هستیم.", "Kita یعنی: جایی که در طول روز از کودکان مراقبت می‌شود.",
+        f"نام Kita ما: <bdi>{NAME}</bdi>.", "ما ۳ بخش داریم:",
+        ("liste", [("krippe", "Kinderkrippe (مهدکودک برای نوزادان و کودکان خردسال)"), ("kiga", "Kindergarten (کودکستان برای کودکان از ۳ سالگی)"), ("hort", "Kinderhort (مراقبت بعد از مدرسه)")])]),
+    ("krippe", "users", "Kinderkrippe (مهدکودک)", ["مهدکودک برای کودکان کوچک است.", "کودکان دست‌کم ۱۱ ماهه هستند.",
+        "کودکان تا ماه اوت سالی که ۳ ساله می‌شوند، می‌مانند.",
+        ("zeit", "دوشنبه تا جمعه<br>از <bdi dir=\"ltr\">6:45</bdi> تا <bdi dir=\"ltr\">16:30</bdi>"), "لطفاً کودک خود را تا ساعت <bdi dir=\"ltr\">9:00</bdi> بیاورید."]),
+    ("kiga", "star", "Kindergarten (کودکستان)", ["کودکستان برای کودکان از ۳ سالگی است.", "کودکان تا شروع مدرسه می‌مانند.",
+        ("zeit", "دوشنبه تا جمعه<br>از <bdi dir=\"ltr\">6:45</bdi> تا <bdi dir=\"ltr\">16:30</bdi>"), "به مراقبت طولانی‌تر نیاز دارید؟<br>می‌توانید مراقبت اضافه تا ساعت <bdi dir=\"ltr\">18:00</bdi> رزرو کنید."]),
+    ("hort", "book", "Kinderhort (بعد از مدرسه)", ["Hort برای کودکان مدرسه‌ای است.", "کودکان بعد از مدرسه نزد ما می‌آیند.",
+        "کودکان تکالیف مدرسه را اینجا انجام می‌دهند.<br>ما کمکشان می‌کنیم.", "Hort در تعطیلات مدرسه هم باز است.",
+        ("zeit", "دوشنبه تا جمعه<br>از <bdi dir=\"ltr\">6:45</bdi> تا <bdi dir=\"ltr\">18:00</bdi>")]),
+    ("essen", "pot", "غذا", ["ما آشپزخانهٔ خودمان را داریم.", "۲ آشپز هر روز غذای تازه می‌پزند.",
+        ("link", "aktuelles.html#speiseplan", "برنامهٔ غذایی این هفته (به آلمانی)")]),
+    ("zu", "calendar", "Kita چه زمانی بسته است؟", ["Kita در بعضی روزها بسته است.",
+        "اینجا می‌بینید: آیا Kita امروز باز است؟ چه زمانی بسته است؟", ("tage",)]),
+    ("krank", "phone", "کودک شما بیمار است؟", ["پس کودک در خانه می‌ماند.", "لطفاً صبح زود به ما خبر دهید.",
+        "به ما زنگ بزنید.<br>یا برای ما ایمیل بنویسید.", "ایمیل از قبل به زبان آلمانی آماده است. فقط خط‌های خالی را پر کنید.",
+        ("knoepfe", "krank", "تماس", "نوشتن ایمیل")]),
+    ("platz", "mail", "برای کودک خود جا می‌خواهید؟", ["به ما زنگ بزنید.<br>یا برای ما ایمیل بنویسید.",
+        "می‌خواهید اول Kita را ببینید؟<br>خوشحال می‌شویم.<br>لطفاً از قبل با ما وقت بگذارید.",
+        ("knoepfe", "platz", "تماس", "نوشتن ایمیل")]),
+    ("weg", "pin", "چطور ما را پیدا کنید", [f'<bdi dir="ltr">{ADRESSE_X}</bdi>', ("link", "KARTE", "نشان دادن راه روی نقشه")]),
+    ("ganz", "search", "کل وب‌سایت به فارسی", ["Google می‌تواند کل وب‌سایت ما را ترجمه کند.",
+        "ترجمه خودکار است. ممکن است اشتباه داشته باشد.", "با کلیک، صفحه در Google باز می‌شود.",
+        ("google", "باز کردن وب‌سایت به فارسی (Google Translate)")]),
+  ]},
 }
 
 KARTE = "https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg"
@@ -234,43 +293,62 @@ def google_link(site, code):
     return f"https://{proxy}/?_x_tr_sl=de&amp;_x_tr_tl={code}&amp;_x_tr_hl={code}"
 
 
-def seite(icon, krank_mail, platz_mail, site):
+def _bloecke(code, t, icon, krank_mail, platz_mail, site):
     pfeil = icon("right", 18)
-    knoepfe_bar = "".join(
-        f'<button type="button" class="lsp-sw" data-lsp-btn="{c}" lang="{c}" aria-pressed="{"true" if c == "de" else "false"}">{t["knopf"]}</button>'
-        for c, t in SPRACHEN.items())
-    teile = []
-    for code, t in SPRACHEN.items():
-        suf = "" if code == "de" else "-" + code
-        bl = []
-        for bid, ic, titel, inhalt in t["bloecke"]:
-            h = []
-            for x in inhalt:
-                if isinstance(x, str):
-                    h.append(f"<p>{x}</p>")
-                elif x[0] == "zeit":
-                    h.append(f'<p class="lsp-zeit">{icon("clock", 20)}<span>{x[1]}</span></p>')
-                elif x[0] == "liste":
-                    h.append('<ul class="lsp-liste">' + "".join(f'<li><a href="#{a}{suf}">{txt}</a></li>' for a, txt in x[1]) + "</ul>")
-                elif x[0] == "link":
-                    ziel = KARTE if x[1] == "KARTE" else x[1]
-                    ext = ' target="_blank" rel="noopener noreferrer"' if x[1] == "KARTE" else ""
-                    h.append(f'<p><a class="lsp-link" href="{ziel}"{ext}>{x[2]} {pfeil}</a></p>')
-                elif x[0] == "tage":
-                    h.append('<div class="yearline lsp-tage" data-yearline data-liste></div>')
-                elif x[0] == "knoepfe":
-                    mail = krank_mail if x[1] == "krank" else platz_mail
-                    h.append(f'<div class="lsp-knoepfe"><a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 20)} {x[2]}: {TEL}</a>'
-                             f'<a class="btn btn-accent" href="{mail}">{icon("mail", 20)} {x[3]}</a></div>')
-                elif x[0] == "google":
-                    h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]} {pfeil}</a></p>')
-            bl.append(f'<section class="lsp-block reveal" id="{bid}{suf}"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
-                      f'<div><h2>{titel}</h2>{"".join(h)}</div></section>')
-        schluss = f'<p class="lsp-normal reveal">{t["schluss"].format(pfeil=pfeil)}</p>' if "schluss" in t else ""
-        teile.append(f'<div class="lsp-sprache" data-lsp="{code}" lang="{code}" dir="{t["dir"]}"{"" if code == "de" else " hidden"}>'
-                     f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p></header>'
-                     + "".join(bl) + schluss + "</div>")
+    suf = "" if code == "de" else "-" + code
+    bl = []
+    for bid, ic, titel, inhalt in t["bloecke"]:
+        h = []
+        for x in inhalt:
+            if isinstance(x, str):
+                h.append(f"<p>{x}</p>")
+            elif x[0] == "zeit":
+                h.append(f'<p class="lsp-zeit">{icon("clock", 20)}<span>{x[1]}</span></p>')
+            elif x[0] == "liste":
+                h.append('<ul class="lsp-liste">' + "".join(f'<li><a href="#{a}{suf}">{txt}</a></li>' for a, txt in x[1]) + "</ul>")
+            elif x[0] == "link":
+                ziel = KARTE if x[1] == "KARTE" else x[1]
+                ext = ' target="_blank" rel="noopener noreferrer"' if x[1] == "KARTE" else ""
+                h.append(f'<p><a class="lsp-link" href="{ziel}"{ext}>{x[2]} {pfeil}</a></p>')
+            elif x[0] == "tage":
+                h.append('<div class="yearline lsp-tage" data-yearline data-liste></div>')
+            elif x[0] == "knoepfe":
+                mail = krank_mail if x[1] == "krank" else platz_mail
+                h.append(f'<div class="lsp-knoepfe"><a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 20)} {x[2]}: {TEL}</a>'
+                         f'<a class="btn btn-accent" href="{mail}">{icon("mail", 20)} {x[3]}</a></div>')
+            elif x[0] == "google":
+                h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]} {pfeil}</a></p>')
+        bl.append(f'<section class="lsp-block reveal" id="{bid}{suf}"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
+                  f'<div><h2>{titel}</h2>{"".join(h)}</div></section>')
+    kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p></header>'
+    schluss = f'<p class="lsp-normal reveal">{t["schluss"].format(pfeil=pfeil)}</p>' if "schluss" in t else ""
+    return kopf + "".join(bl) + schluss
+
+
+def leicht_seite(icon, krank_mail, platz_mail, site):
+    """Leichte Sprache: nur Deutsch."""
+    return (f'<div class="lsp"><div class="container lsp-in" lang="de">'
+            + _bloecke("de", SPRACHEN["de"], icon, krank_mail, platz_mail, site) + "</div></div>")
+
+
+FREMD = [c for c in SPRACHEN if c != "de"]
+
+
+def sprach_menue(icon, mid, cls=""):
+    """Knopf „Übersetzen · Translate“ mit aufklappender Sprachliste im Stil des Handy-Menüs."""
+    zeilen = "".join(
+        f'<li><a href="sprachen.html#{c}" data-sprache="{c}" lang="{c}" dir="{SPRACHEN[c]["dir"]}" hreflang="{c}">'
+        f'<span class="ue-n">{SPRACHEN[c]["knopf"]}</span><span class="ue-dt" lang="de" dir="ltr">{SPRACHEN[c]["dt"]}</span></a></li>' for c in FREMD)
+    return (f'<div class="ue-menue {cls}"><button class="ue-knopf js-ue" type="button" aria-expanded="false" aria-controls="{mid}" translate="no">'
+            f'{icon("globe", 20)}<span>Übersetzen · <span lang="en">Translate</span></span></button>'
+            f'<ul class="ue-liste" id="{mid}" hidden translate="no">{zeilen}</ul></div>')
+
+
+def sprachen_seite(icon, krank_mail, platz_mail, site):
+    """sprachen.html: Kurzinfos in allen Fremdsprachen; die Sprache kommt aus der Adresse (#tr) oder der Handy-Sprache."""
+    teile = "".join(
+        f'<div class="lsp-sprache" id="{c}" data-lsp="{c}" lang="{c}" dir="{SPRACHEN[c]["dir"]}">'
+        + _bloecke(c, SPRACHEN[c], icon, krank_mail, platz_mail, site) + "</div>" for c in FREMD)
     return (f'<div class="lsp"><div class="container lsp-in">'
-            f'<nav class="lsp-wahl" aria-label="Sprache wählen · Choose language"><p class="lsp-wahl-t" lang="de">Sprache wählen · <span lang="en">Choose language</span></p>'
-            f'<div class="lsp-wahl-k">{knoepfe_bar}</div></nav>'
-            + "".join(teile) + "</div></div>")
+            f'<div class="lsp-wahl">{sprach_menue(icon, "ue-seite", "ue-auf-seite")}</div>'
+            + teile + "</div></div>")

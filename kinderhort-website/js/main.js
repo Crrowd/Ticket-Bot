@@ -1052,16 +1052,24 @@
           n: { Herbstferien: "Осенние каникулы", Weihnachten: "Рождество", Fasching: "Карнавал (Fasching)", Ostern: "Пасха", Pfingsten: "Троица", "Brückentag nach Fronleichnam": "Выходной после праздника Fronleichnam", Sommerferien: "Летние каникулы" } },
     ro: { auf: "Azi deschis", zu: "Azi închis", jetzt: "Acum închis", next: "Următoarea închidere", wieder: "Din nou deschis: ", keine: "Anul acesta nu mai sunt zile de închidere.", vorbei: " (trecut)",
           tage: { one: "zi până atunci", few: "zile până atunci", other: "de zile până atunci" },
-          n: { Herbstferien: "Vacanța de toamnă", Weihnachten: "Crăciunul", Fasching: "Carnavalul (Fasching)", Ostern: "Paștele", Pfingsten: "Rusaliile", "Brückentag nach Fronleichnam": "Zi liberă după sărbătoarea Fronleichnam", Sommerferien: "Vacanța de vară" } }
+          n: { Herbstferien: "Vacanța de toamnă", Weihnachten: "Crăciunul", Fasching: "Carnavalul (Fasching)", Ostern: "Paștele", Pfingsten: "Rusaliile", "Brückentag nach Fronleichnam": "Zi liberă după sărbătoarea Fronleichnam", Sommerferien: "Vacanța de vară" } },
+    pl: { auf: "Dziś otwarte", zu: "Dziś zamknięte", jetzt: "Teraz zamknięte", next: "Następne zamknięcie", wieder: "Znów otwarte: ", keine: "W tym roku nie ma już dni zamknięcia.", vorbei: " (minęło)",
+          tage: { one: "dzień do tego czasu", few: "dni do tego czasu", many: "dni do tego czasu", other: "dnia do tego czasu" },
+          n: { Herbstferien: "Ferie jesienne", Weihnachten: "Boże Narodzenie", Fasching: "Karnawał (Fasching)", Ostern: "Wielkanoc", Pfingsten: "Zielone Świątki", "Brückentag nach Fronleichnam": "Dzień wolny po Bożym Ciele", Sommerferien: "Wakacje letnie" } },
+    fa: { auf: "امروز باز است", zu: "امروز بسته است", jetzt: "الان بسته است", next: "تعطیلی بعدی", wieder: "دوباره باز: ", keine: "امسال دیگر روز تعطیلی نداریم.", vorbei: " (گذشته)",
+          tage: { other: "روز مانده" },
+          n: { Herbstferien: "تعطیلات پاییزی", Weihnachten: "کریسمس", Fasching: "کارناوال (Fasching)", Ostern: "عید پاک", Pfingsten: "عید پنجاهه (Pfingsten)", "Brückentag nach Fronleichnam": "روز تعطیل بعد از Fronleichnam", Sommerferien: "تعطیلات تابستانی" } }
   };
+  /* Datumsformat: immer westlicher Kalender und westliche Ziffern, damit die Daten zum Ferienplan passen */
+  var SZ_LOC = { ar: "ar-u-ca-gregory-nu-latn", fa: "fa-u-ca-gregory-nu-latn" };
   if (K && K.schliesszeiten && K.schliesszeiten.length) {
     var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     $$("[data-yearline]").forEach(function (box) {
       var lw = box.closest("[lang]"), sp = ((lw && lw.getAttribute("lang")) || "de").slice(0, 2), T = SZ_T[sp];
-      var kurzDat = T ? function (d) { return d.toLocaleDateString(sp, { weekday: "short", day: "numeric", month: "numeric" }); }
+      var kurzDat = T ? function (d) { return d.toLocaleDateString(SZ_LOC[sp] || sp, { weekday: "short", day: "numeric", month: "numeric" }); }
                       : function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
-      var langDat = T ? function (d) { return d.toLocaleDateString(sp, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } : fmtLong;
+      var langDat = T ? function (d) { return d.toLocaleDateString(SZ_LOC[sp] || sp, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } : fmtLong;
       var nm = function (z) { return T && T.n[z.name] ? T.n[z.name] : z.name; };
       var zeitraum = function (z) { var a = '<bdi>' + kurzDat(parse(z.von)) + '</bdi>'; return z.von === z.bis ? a : a + " – " + '<bdi>' + kurzDat(parse(z.bis)) + '</bdi>'; };
       var tageWort = function (n) { if (!T) return n === 1 ? "Tag" : "Tage"; var f = "other"; try { f = new Intl.PluralRules(sp).select(n); } catch (e) {} return T.tage[f] || T.tage.other; };
@@ -1091,22 +1099,26 @@
     });
   }
 
-  /* ---------- Leichte Sprache: Sprache wählen (Knopf, Adresse ?sprache=xx, sonst Handy-Sprache) ---------- */
+  /* ---------- Sprachen-Seite: eine Sprache zeigen (Adresse #tr, sonst Handy-Sprache, sonst Englisch) ---------- */
   (function () {
-    var btns = $$("[data-lsp-btn]"); if (!btns.length) return;
-    var codes = btns.map(function (b) { return b.getAttribute("data-lsp-btn"); });
-    function zeige(c, scrollen) {
-      if (codes.indexOf(c) < 0) c = "de";
-      $$("[data-lsp]").forEach(function (d) { d.hidden = d.getAttribute("data-lsp") !== c; });
-      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lsp-btn") === c ? "true" : "false"); });
-      try { var u = new URL(location.href); if (c === "de") u.searchParams.delete("sprache"); else u.searchParams.set("sprache", c); history.replaceState(history.state, "", u); } catch (e) {}
-      if (scrollen) { var k = $("[data-lsp='" + c + "'] h1"); if (k) { k.setAttribute("tabindex", "-1"); k.focus({ preventScroll: true }); } }
+    var teile = $$("[data-lsp]"); if (!teile.length) return;
+    var codes = teile.map(function (d) { return d.getAttribute("data-lsp"); });
+    function wahl() {
+      var h = decodeURIComponent(location.hash.slice(1)).replace(/^sprachen[:-]/, "");
+      if (codes.indexOf(h) > -1) return h;
+      if (aktuell) return aktuell;
+      var nav = (navigator.language || "").slice(0, 2);
+      return codes.indexOf(nav) > -1 ? nav : "en";
     }
-    btns.forEach(function (b) { b.addEventListener("click", function () { zeige(b.getAttribute("data-lsp-btn"), true); }); });
-    var start = null;
-    try { start = new URLSearchParams(location.search).get("sprache"); } catch (e) {}
-    if (!start) { var nav = (navigator.language || "").slice(0, 2); if (nav !== "de" && nav !== "en" && codes.indexOf(nav) > -1) start = nav; }
-    if (start && start !== "de") zeige(start, false);
+    var aktuell = null;
+    function zeige() {
+      var c = aktuell = wahl();
+      teile.forEach(function (d) { d.hidden = d.getAttribute("data-lsp") !== c; });
+      $$(".ue-auf-seite a[data-sprache]").forEach(function (a) { if (a.getAttribute("data-sprache") === c) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      var knopf = $(".ue-auf-seite .ue-knopf span"); if (knopf) knopf.innerHTML = "Übersetzen · <span lang=\"en\">Translate</span> · <b lang=\"" + c + "\">" + $("[data-sprache='" + c + "'] .ue-n").textContent + "</b>";
+    }
+    zeige();
+    addEventListener("hashchange", function () { var h = decodeURIComponent(location.hash.slice(1)).replace(/^sprachen[:-]/, ""); if (codes.indexOf(h) > -1 && h !== aktuell) { zeige(); scrollTo(0, 0); } });
   })();
 
   /* ---------- Fragen durchsuchen: Treffer rücken weich zusammen ---------- */
@@ -1719,16 +1731,15 @@
     });
   })();
 
-  /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
+  /* ---------- Übersetzen · Translate: Sprachliste im Stil des Handy-Menüs ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
-    b.addEventListener("click", function () { var auf = p.hidden; p.hidden = !auf; b.setAttribute("aria-expanded", auf); });
-    $$("[data-ue]", p).forEach(function (t) {
-      t.addEventListener("click", function () {
-        $$("[data-ue]", p).forEach(function (x) { x.setAttribute("aria-selected", x === t); });
-        $$("[data-ue-p]", p).forEach(function (o) { o.hidden = o.getAttribute("data-ue-p") !== t.getAttribute("data-ue"); });
-      });
-    });
+    function zu() { p.hidden = true; b.setAttribute("aria-expanded", "false"); }
+    b.addEventListener("click", function () { var auf = p.hidden; p.hidden = !auf; b.setAttribute("aria-expanded", auf ? "true" : "false"); if (auf) p.classList.add("ue-neu"); });
+    p.addEventListener("animationend", function () { p.classList.remove("ue-neu"); });
+    $$("a", p).forEach(function (a) { a.addEventListener("click", zu); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { zu(); b.focus(); } });
+    document.addEventListener("click", function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) zu(); });
   });
 
   /* ---------- Druckblätter im Salbei-Stil (Tagesablauf, Ferienplan, Neu bei uns, Telefonliste) ---------- */

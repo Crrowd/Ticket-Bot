@@ -8,8 +8,8 @@ h = open(os.path.join(W, "vorschau.html"), encoding="utf-8").read()
 style = h[h.index("<style>"):h.index("</style>") + 8]
 body = h[h.index("<body>") + 6:h.index("</body>")]
 
-body = re.sub(r'(href="#[a-z]+):([\w-]+")', r"\1-\2", body)
-body = re.sub(r'("u": "#[a-z]+):([\w-]+")', r"\1-\2", body)
+body = re.sub(r'(href="#[a-z-]+):([\w-]+")', r"\1-\2", body)
+body = re.sub(r'("u": "#[a-z-]+):([\w-]+")', r"\1-\2", body)
 body = body.replace('"#aktuelles:termine"', '"#aktuelles-termine"')
 
 def swap(a, b):
@@ -18,7 +18,7 @@ def swap(a, b):
     body = body.replace(a, b)
 
 swap("var parts = h.split(':'); if (document.getElementById('seite-' + parts[0])) { name = parts[0]; anchor = parts[1] || ''; }",
-     "var cut = h.indexOf('-'), pg = cut < 0 ? h : h.slice(0, cut); if (document.getElementById('seite-' + pg)) { name = pg; anchor = cut < 0 ? '' : h.slice(cut + 1); }")
+     "var pg = ''; Array.prototype.forEach.call(pages, function (x) { var n = x.dataset.page; if ((h === n || h.indexOf(n + '-') === 0) && n.length > pg.length) pg = n; }); if (pg) { name = pg; anchor = h.slice(pg.length + 1); }")
 swap('a.getAttribute("href").split("#").pop().split(":").pop()', 'a.getAttribute("href").split("#").pop().replace(/^[a-z]+-/, "")')
 # „downloads“ ist dort als Sprungmarke reserviert
 body = body.replace('href="#downloads', 'href="#unterlagen').replace('"u": "#downloads', '"u": "#unterlagen')

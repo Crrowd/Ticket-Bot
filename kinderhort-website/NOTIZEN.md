@@ -981,3 +981,12 @@ Gewählt: überall mein Tipp.
 - E-Mail-Vorlagen bleiben deutsch (damit das Team sie lesen kann); das steht in jeder Sprache dabei.
 - Übersetzungen von Claude, noch nicht von Muttersprachlern geprüft. Am besten Eltern oder Kolleginnen kurz drüberlesen lassen.
 - Fußbereich und Handy-Menü: „Leichte Sprache · Languages“.
+
+## Übersetzen · Translate als Sprachliste (02.12.2026, ersetzt die Sprachknöpfe auf „Leichte Sprache“)
+- „Leichte Sprache“ ist wieder nur Deutsch.
+- Knopf „Übersetzen · Translate“ (Fußbereich und als eigene Zeile im Handy-Menü) klappt eine Liste im Stil des Handy-Menüs auf: English, Türkçe, العربية, Українська, Русский, Română, Polski, فارسی (jeweils mit deutschem Namen daneben).
+- Ein Tipp öffnet sprachen.html#xx mit den Kurzinfos in dieser Sprache. Oben auf der Seite derselbe Knopf zum Wechseln. Ohne #xx: Handy-Sprache, sonst Englisch.
+- Texte aller Sprachen: leichte_sprache.py (SPRACHEN). Neue Sprache = Block kopieren, „dt“ (deutscher Name) setzen; für die Schließtage-Karte in js/main.js (SZ_T) die Wörter ergänzen.
+- Polnisch und Persisch neu. Persisch und Arabisch von rechts nach links; Datum dort im westlichen Kalender mit westlichen Ziffern.
+- Die alte Anleitung „Seite im Browser übersetzen“ ist ersetzt.
+- Vorschau-Fehler behoben: Seiten mit Bindestrich (leichte-sprache, neu-bei-uns) öffneten in der Vorschau die Startseite.

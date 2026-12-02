@@ -178,6 +178,7 @@ def icon(name, size=24):
         "share": '<path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
         "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
         "grid": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/>',
+        "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/>',
         "home": '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
         "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
         "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
@@ -273,13 +274,15 @@ def krank_block(cls=""):
             f'<div class="krank-groups">{groups}</div>'
             f'<a class="btn btn-primary" href="{KRANK_MAIL}">{icon("mail", 20)} E-Mail mit Vorlage schreiben</a></div></details>')
 
+import sys
+sys.path.insert(0, W)
+import leichte_sprache
 NAV_EXTRA = ('<li class="nav-extra">'
     f'<figure class="nav-photo">{img("img/p2160110.jpg", "", sizes="360px")}</figure>'
     '<p class="nav-extra-title">Wir sind für Sie da</p>'
     + f'<a class="nav-quick" href="tel:+4993127898920"><span class="krank-ic">{icon("phone", 20)}</span><span class="krank-t"><b>0931&nbsp;2789892&nbsp;0</b><small>Anrufen, Mo–Fr ab 6:45 Uhr</small></span></a>'
     f'<a class="nav-quick" href="mailto:kinderhort.grombuehl@t-online.de"><span class="krank-ic">{icon("mail", 20)}</span><span class="krank-t"><b>E-Mail schreiben</b><small>kinderhort.grombuehl@t-online.de</small></span></a>'
     f'<p class="nav-addr">{icon("pin", 18)}<span>Lindleinstraße 20, 97080 Würzburg</span></p>'
-    f'<a class="nav-leicht" href="leichte-sprache.html">{icon("book", 18)}<span>Leichte Sprache · <span lang="en">Languages</span></span></a>'
     '</li>')
 
 def header(active):
@@ -306,6 +309,7 @@ def header(active):
       {k_wimpel("k-wimpel-menu")}
       <ul>
         {"".join(items)}
+        <li class="nav-ue">{leichte_sprache.sprach_menue(icon, "ue-menu", "ue-im-menu")}</li>
       </ul>
       <button type="button" class="nav-zu" aria-label="Menü schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </nav>
@@ -348,16 +352,10 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="aktuelles.html">Aktuelles</a></li>
           <li><a href="downloads.html">Downloads</a></li>
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
-          <li><a href="leichte-sprache.html">Leichte Sprache · <span lang="en">Languages</span></a></li>
+          <li><a href="leichte-sprache.html">Leichte Sprache</a></li>
           <li><button type="button" class="link-btn js-app">Als App aufs Handy</button></li>
           <li><button class="link-btn js-calm" type="button" role="switch" aria-checked="false">Bewegung aus</button></li>
-          <li class="ue-li"><button class="link-btn js-ue" type="button" aria-expanded="false" aria-controls="ue-hilfe" translate="no">Übersetzen · Translate</button>
-            <div class="ue-hilfe" id="ue-hilfe" hidden><p class="ue-titel">Seite übersetzen</p>
-              <div class="ue-tabs" role="tablist" aria-label="Gerät wählen"><button type="button" role="tab" aria-selected="true" data-ue="ios">iPhone</button><button type="button" role="tab" aria-selected="false" data-ue="android">Android</button><button type="button" role="tab" aria-selected="false" data-ue="pc">Computer</button></div>
-              <ol data-ue-p="ios"><li>Unten in der Adresszeile auf <kbd>aA</kbd> tippen.</li><li><kbd>In Sprache übersetzen</kbd> wählen.</li></ol>
-              <ol data-ue-p="android" hidden><li>In Chrome oben rechts auf <kbd>⋮</kbd> tippen.</li><li><kbd>Übersetzen …</kbd> wählen.</li></ol>
-              <ol data-ue-p="pc" hidden><li>Mit der rechten Maustaste auf die Seite klicken.</li><li><kbd>Übersetzen</kbd> wählen.</li></ol>
-            </div></li>
+          <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss")}</li>
         </ul>
       </div>
     </div>
@@ -1668,11 +1666,9 @@ nf = f'''<section class="section e404">
 # =====================================================================
 # LEICHTE SPRACHE (02.12.2026) – nur Angaben, die auch auf den anderen Seiten stehen
 # =====================================================================
-import sys
-sys.path.insert(0, W)
-import leichte_sprache
-leicht = leichte_sprache.seite(icon, KRANK_MAIL, PLATZ_MAIL, SITE)
+leicht = leichte_sprache.leicht_seite(icon, KRANK_MAIL, PLATZ_MAIL, SITE)
 page("leichte-sprache.html", "Leichte Sprache", "Der Kath. Kinder- und Jugendhort Grombühl in Würzburg in Leichter Sprache: Kinderkrippe, Kindergarten, Kinderhort, Öffnungszeiten, Krankmelden und Platz anfragen.", "leichte-sprache.html", leicht, theme="seite-leicht")
+page("sprachen.html", "Sprachen · Languages", "Kath. Kinder- und Jugendhort Grombühl, Würzburg: short information in English, Türkçe, العربية, Українська, Русский, Română, Polski, فارسی.", "sprachen.html", leichte_sprache.sprachen_seite(icon, KRANK_MAIL, PLATZ_MAIL, SITE), theme="seite-leicht")
 
 page("404.html", "Seite nicht gefunden", "Diese Seite gibt es leider nicht.", "", nf, head='\n<meta name="robots" content="noindex">\n<base href="/">')
 PAGES_WRITTEN.remove("404.html")
@@ -1761,7 +1757,8 @@ SUCHE += [
     ("Platz anfragen", "Vorbereitete E-Mail", "kontakt.html#platz", "anmeldung anmelden platz kitaplatz bewerbung aufnahme"),
     ("Impressum", "Rechtliches", "impressum.html", "impressum verein vorstand"),
     ("Datenschutz", "Rechtliches", "datenschutz.html", "datenschutz dsgvo kdg cookies"),
-    ("Leichte Sprache", "Einfach erklärt", "leichte-sprache.html", "leichte sprache einfache sprache einfach erklärt verstehen sprachen languages english türkçe arabisch ukrainisch russisch rumänisch übersetzen translate"),
+    ("Sprachen · Languages", "Übersetzen · Translate", "sprachen.html", "sprachen languages english türkçe arabisch ukrainisch russisch rumänisch polnisch persisch farsi übersetzen translate"),
+    ("Leichte Sprache", "Einfach erklärt", "leichte-sprache.html", "leichte sprache einfache sprache einfach erklärt verstehen"),
 ]
 
 # ---------- Daten für Status-Anzeige (js/daten.js) ----------
