@@ -328,12 +328,12 @@ def _bloecke(code, t, icon, krank_mail, platz_mail, site):
 def zurueck(icon):
     """Knopf ganz oben: zurück zur normalen Startseite."""
     return (f'<a class="lsp-zurueck" href="index.html" lang="de" dir="ltr" translate="no">'
-            f'{icon("left", 20)}<span>Zurück zur Originalversion</span></a>')
+            f'<span class="lsp-zk" aria-hidden="true">{icon("left", 18)}</span><span>Zurück zur Originalversion</span></a>')
 
 
 def leicht_seite(icon, krank_mail, platz_mail, site):
     """Leichte Sprache: nur Deutsch."""
-    return (f'<div class="lsp"><div class="container lsp-in" lang="de">' + zurueck(icon)
+    return (f'<div class="lsp"><div class="container lsp-in" lang="de"><div class="lsp-leiste">' + zurueck(icon) + '</div>'
             + _bloecke("de", SPRACHEN["de"], icon, krank_mail, platz_mail, site) + "</div></div>")
 
 
@@ -356,5 +356,5 @@ def sprachen_seite(icon, krank_mail, platz_mail, site):
         f'<div class="lsp-sprache" id="{c}" data-lsp="{c}" lang="{c}" dir="{SPRACHEN[c]["dir"]}">'
         + _bloecke(c, SPRACHEN[c], icon, krank_mail, platz_mail, site) + "</div>" for c in FREMD)
     return (f'<div class="lsp"><div class="container lsp-in">'
-            + zurueck(icon) + f'<div class="lsp-wahl">{sprach_menue(icon, "ue-seite", "ue-auf-seite")}</div>'
+            + '<div class="lsp-leiste">' + zurueck(icon) + f'<div class="lsp-wahl">{sprach_menue(icon, "ue-seite", "ue-auf-seite")}</div></div>'
             + teile + "</div></div>")

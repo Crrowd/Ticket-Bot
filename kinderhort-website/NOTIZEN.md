@@ -1018,3 +1018,4 @@ Gewählt: überall mein Tipp.
 ## Zurück zur Originalversion + Elternstimmen im Blocksatz (02.12.2026)
 - Leichte Sprache und Sprachen-Seite: dunkler Knopf ganz oben „Zurück zur Originalversion“ → Startseite (immer Deutsch, wird nicht mitübersetzt).
 - Das sagen Familien: Zitate im Blocksatz mit Silbentrennung (sonst große Lücken); das markierte Wort wird nie getrennt. Die Wörter blenden dort nur noch ein, ohne Hochrutschen (nötig für die Trennung).
+- Knopf eingebettet: helle Leiste ganz oben (weiß, runde Ecken), links „Zurück zur Originalversion“ mit Pfeil im hellgrünen Kreis; auf der Sprachen-Seite rechts daneben „Übersetzen · Translate“ (am Handy darunter, durch eine feine Linie getrennt).
