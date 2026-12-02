@@ -849,3 +849,11 @@ Gewählt: überall mein Tipp.
 - **Mehr als Betreuung:** größere Fotos und Schrift, Karten abwechselnd Salbei und Rosé.
 - **Häufige Fragen:** links Überschrift und rosé Karte zum Fragefeld (bleibt beim Scrollen stehen), rechts weiße Fragekarten, geöffnet zart rosé. Am iPad untereinander.
 - **Vorschau-Fehler behoben:** In vorschau.html hing die Seitenklasse (z. B. `start`) nicht am body, deshalb zeigte die Vorschau am Computer noch den Salbei-Grund.
+
+## Animationen nach dem Review (02.12.2026)
+- Handy, Unterseiten: keine Kamerafahrt mehr im Kopfbild (die Fotos wechseln weiter weich).
+- Aufkleber auf der Startseite wachsen sanfter auf (von 85 % statt aus fast nichts).
+- Wimpel und Aufkleber auf der Startseite laufen nur beim ersten Aufruf pro Besuch ab, wie auf den Unterseiten.
+- Foto-Zoom beim Drüberfahren etwas schneller (0,3 s).
+- Bereichskarten am Computer: nach dem Einblenden heben und senken sie sich sofort und schnell, ohne Verzögerung.
+- Der Schatten beim Drüberfahren liegt als eigene Ebene darunter und wird nur eingeblendet (ruckelt nicht).

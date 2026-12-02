@@ -751,6 +751,12 @@
     });
   })();
 
+  /* Bereichskarten der Startseite: nach dem Einblenden schnelle Rückmeldung ohne Versatz */
+  $$(".start #bereiche .lp-karte-link").forEach(function (k) {
+    if (reduced || root.classList.contains("calm")) { k.classList.add("k-da"); return; }
+    k.addEventListener("transitionend", function (e) { if (e.target === k && e.propertyName === "opacity") k.classList.add("k-da"); });
+  });
+
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */
   var reveals = $$(".reveal");
   function shown(el) {
