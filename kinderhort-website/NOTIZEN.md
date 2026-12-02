@@ -838,3 +838,5 @@ Gewählt: überall mein Tipp.
 - **4A Bereichskarten am Computer:** Beim Darüberfahren richten sie sich gerade auf und heben sich leicht. Das Einblenden beim Scrollen bleibt wie bisher.
 - **5A Fotos beim Darüberfahren:** einheitlich 0,4 s. Der heutige Stand war schon 0,45 bis 0,5 s, nicht 0,8 s wie im Entwurf angegeben.
 - **6A Aufräumen:** Das meiste war schon erledigt (Bereiche-Menü, Lotse, Rundgang-Texte). Übrig war nur das Plus bei den Fragen, das jetzt 0,25 s statt 0,3 s braucht.
+- **Nachtrag (Wunsch):** Am Computer stehen die Karten bei „Ein Haus für jedes Alter“, „So bekommen Sie einen Platz“ und „Mehr als Betreuung“ jetzt gerade und beginnen auf einer Linie. Beim Darüberfahren heben sich die Bereichskarten nur leicht an. Das Handy bleibt unverändert.
+- Liste aus dem Video (Hover-Rückmeldung, Aufklapp-Menüs, weiches Scrollen, „Nach oben“-Knopf) ist schon vorhanden. Einen eigenen Mauszeiger bauen wir bewusst nicht ein, weil er die Bedienung erschwert.

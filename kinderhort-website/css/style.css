@@ -3546,9 +3546,6 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-eltern-links svg { display: block; width: 48px; height: 48px; padding: 13px; border-radius: 16px; background: var(--rose-soft); color: var(--ink); }
   .start #bereiche .lp-karten { gap: 28px; }
   .start #bereiche .lp-karte { padding: 12px 12px 20px; border-radius: 30px; background: #fff; box-shadow: 0 24px 48px -30px rgb(var(--ink-rgb) / .55); }
-  .start #bereiche .lp-karte:nth-child(1) { rotate: -1.4deg; }
-  .start #bereiche .lp-karte:nth-child(2) { rotate: 1deg; translate: 0 14px; }
-  .start #bereiche .lp-karte:nth-child(3) { rotate: -.8deg; }
   .start #bereiche .lp-bf, .start #bereiche .lp-karte img { border-radius: 22px; }
   .start #bereiche .lp-alter { box-shadow: 0 8px 16px -10px rgb(0 0 0 / .4); font-weight: 700; }
   .start .lp-leit { background: none; }
@@ -3560,13 +3557,9 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-schritte::before { content: ""; position: absolute; left: 8%; right: 8%; top: 46px; height: 2px; background: repeating-linear-gradient(90deg, var(--rose-deep) 0 8px, transparent 8px 16px); }
   .start .lp-schritte li { position: relative; border-radius: 28px; background: #fff; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
   .start .lp-schritte li::before { border-radius: 50%; box-shadow: 0 0 0 6px #fff; }
-  .start .lp-schritte li:nth-child(2) { translate: 0 18px; }
   .start .lp-anfrage { border-radius: 28px; }
   .start .lp-anfrage .lp-btn { border-radius: 16px; }
   .start .lp-drei .lp-karte { padding: 12px 12px 18px; border-radius: 28px; background: #fff; box-shadow: 0 24px 48px -30px rgb(var(--ink-rgb) / .55); }
-  .start .lp-drei .lp-karte:nth-child(1) { rotate: 1.2deg; }
-  .start .lp-drei .lp-karte:nth-child(2) { rotate: -1deg; translate: 0 12px; }
-  .start .lp-drei .lp-karte:nth-child(3) { rotate: .8deg; }
   .start .lp-drei .lp-karte img { border-radius: 20px; }
   .start .lp-gruss { padding: 40px 48px; border-radius: 36px; background: #fff; box-shadow: 0 24px 50px -32px rgb(var(--ink-rgb) / .5); }
   .start .lp-gruss .zk-karte { background: var(--rose-soft); box-shadow: none; }
@@ -3585,7 +3578,6 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-eltern-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   .start .lp-eltern-links a { display: grid; justify-items: center; gap: 8px; padding: 4px 0; font-size: 14px; line-height: 18px; text-align: center; }
   .start .lp-schritte::before { display: none; }
-  .start .lp-schritte li:nth-child(2), .start #bereiche .lp-karte:nth-child(2), .start .lp-drei .lp-karte:nth-child(2) { translate: none; }
 }
 
 /* ===== Animationen nach Durchsicht mit den transitions.dev-Regeln (02.12.2026) ===== */
@@ -3601,15 +3593,14 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   html.js:not(.calm) .start .k-s1 { animation: k-plopp .45s var(--ease-out) both .9s; }
   html.js:not(.calm) .start .k-s2 { animation: k-plopp .45s var(--ease-out) both 1s; }
 }
-/* 4A Bereichskarten am Computer: richten sich beim Darüberfahren gerade auf und heben sich leicht */
+/* Bereichskarten am Computer: stehen gerade auf einer Linie (Wunsch 02.12.2026), heben sich beim Darüberfahren leicht */
 @media (min-width: 761px) {
   /* Einblenden wie bisher (mit Versatz), Aufrichten ohne Wartezeit */
   .js .start #bereiche .lp-karten .lp-karte-link { transition: opacity .55s var(--ease-out), translate .55s var(--ease-out), rotate .3s var(--ease-out), box-shadow .3s var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger)), 0s, 0s; }
 }
 @media (min-width: 761px) and (hover: hover) and (pointer: fine) {
   .js .start #bereiche .lp-karten .lp-karte-link:hover { transition: translate .3s var(--ease-out), rotate .3s var(--ease-out), box-shadow .3s var(--ease-out); }
-  .start #bereiche .lp-karten .lp-karte-link:hover { rotate: 0deg; translate: 0 -5px; box-shadow: 0 30px 54px -30px rgb(var(--ink-rgb) / .6); }
-  .start #bereiche .lp-karten .lp-karte-link:nth-child(2):hover { translate: 0 9px; }
+  .start #bereiche .lp-karten .lp-karte-link:hover { translate: 0 -5px; box-shadow: 0 30px 54px -30px rgb(var(--ink-rgb) / .6); }
 }
 /* 5A Fotos zoomen beim Darüberfahren überall gleich flott */
 .area-card .thumb img, .room img, .tour-item img, .teaser img, .gal-item img, .lp-bf img { transition-duration: .4s; }
