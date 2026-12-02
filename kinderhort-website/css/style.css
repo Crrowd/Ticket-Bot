@@ -3865,3 +3865,37 @@ html.calm .auch-karten.k-pop .lp-alter, html.calm .timeline li.tl-jetzt.ring::af
   .abo-tabs button { white-space: nowrap; padding: 0 12px; }
 }
 @media (max-width: 360px) { .abo-tabs button { padding: 0 9px; font-size: .9rem; } }
+
+/* ===== Ganze Seite drucken (Strg+P), 02.12.2026 =====
+   Schlichte Lesefassung: nur Text, keine Fotos und Bedienelemente, kompakt; für schöne Blätter gibt es die Druckknöpfe */
+@media print {
+  body:not(.print-brief):not(.print-tagesblatt) { font-size: 10pt !important; line-height: 1.4 !important; }
+  body::before, .page-hero::before, .page-hero::after, .lp-hero::before, .lp-hero::after { display: none !important; }
+  main img, main svg, main picture, .k-wimpel, .k-sticker, .lp-kreis, .ph-kreis, .to-top, .read-progress, .announce, .lp-eltern, .lp-lupe, .lp-bf, .lp-hero-bild,
+  .faq-search, .faq-topics, .faq-count, .fx-more, .tour, #rundgang, .ask, .sugg, .frag-weiter, .view-switch, .ev-filter, .ev-acts, .icon, .kurz-ic,
+  .lp-mehrfragen, .lp-rosehell, .btn, .lp-btn, .lp-link, .lp-schritt-link, .lp-anfrage, .cta-band .actions, .copy-btn, .yearline, .lp-leit, .zk-sec, .group-chip, .groups, .jetzt-chip { display: none !important; }
+  main, main section, .section, .lp-ab, .lp-papier, main .container { background: none !important; padding-block: 4pt !important; min-height: 0 !important; }
+  main * { box-shadow: none !important; text-shadow: none !important; rotate: none !important; translate: none !important; scale: none !important; animation: none !important; }
+  main h1, main h2, main h3 { break-after: avoid; color: #000 !important; letter-spacing: 0 !important; }
+  main h1, .lp-hero .lp-h1 { font-size: 20pt !important; line-height: 1.15 !important; margin: 0 0 4pt !important; }
+  main h2, .section-head h2, .lp-h2 { font-size: 14pt !important; line-height: 1.2 !important; margin: 10pt 0 4pt !important; }
+  main h3 { font-size: 11pt !important; margin: 6pt 0 2pt !important; }
+  main p { margin: 0 0 4pt !important; max-width: none !important; }
+  .section-head .kicker, .eyebrow, .lp-alter, .section-head p { display: none !important; }
+  /* Karten werden zu schlichten Absätzen */
+  .info-grid, .rooms, .lp-karten, .lp-drei, .feature-groups, .anm-grid, .auch-karten, .lp-schritte, .nb-links { display: block !important; }
+  .info-card, .room, .room .txt, .lp-karte, .lp-in, .feature-group, .anm-card, .kurz, .quick-card, .phone-card, .nb-karte, .event, .dl-group, .tl-body, .faq details, .lp-schritte li {
+    display: block !important; min-height: 0 !important; padding: 0 !important; margin: 0 0 6pt !important; border: 0 !important; border-radius: 0 !important; background: none !important; break-inside: avoid; }
+  .lp-schritte li::before, .lp-schritte::before { display: none !important; }
+  .features li { padding: 0 !important; background: none !important; break-inside: avoid; }
+  .faq details > div { display: block !important; padding: 2pt 0 0 !important; background: none !important; }
+  .faq summary { padding: 0 !important; font-weight: 700; }
+  .lp-pl { display: none !important; }
+  .timeline li { break-inside: avoid; padding: 2pt 0 !important; }
+  /* Fehler behoben: noch nicht eingeblendete Teile (Tagesablauf, Startseite am Handy) erscheinen im Druck trotzdem */
+  .timeline.tl-warte li::before, .timeline.tl-warte li > *, .k-warte, .k-warte * { opacity: 1 !important; }
+  .kurz ul, .kurz li { display: block !important; }
+  .kurz li { margin: 0 0 2pt !important; }
+  .features li::before, .faq-search, .faq label { display: none !important; }
+  .info-card .big, .info-card .ic-t { color: #000 !important; font-size: 12pt !important; }
+}

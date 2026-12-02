@@ -875,3 +875,8 @@ Gewählt: überall mein Tipp.
 - Alle Seiten bei 320, 360, 375 und 390 px geprüft: nichts ragt über den Rand, alle Tippflächen groß genug.
 - Kopf: Der Schriftzug „Kath. Kinder- und Jugendhort“ lief bei 375–400 px unter die Suche, jetzt etwas kleiner mit Abstand.
 - Downloads: Kopierknopf steht neben dem Abo-Knopf statt allein darunter (größer, rosé). Reiter iPhone/Android/Outlook ohne Umbruch, auch bei 320 px.
+
+## Druckansicht (02.12.2026)
+- Druckknöpfe (Tagesablauf, Ferienplan, Telefonliste, Termine, Jahresposter, Elternbrief, Neu bei uns) unverändert, alle 12 geprüft und pixelgleich.
+- Ganze Seite drucken (Strg+P): schlichte Lesefassung nur mit Text, ohne Fotos und Knöpfe; Fragen werden beim Drucken mit allen Antworten gedruckt und danach wieder geschlossen. Startseite 3 statt 11 Seiten, Krippe 5 statt 7, Hort 7 statt 11, Kontakt 2 statt 3.
+- Fehler behoben: Der Tagesablauf war auf Papier leer, wenn man vor dem Scrollen gedruckt hat.

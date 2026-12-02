@@ -1597,6 +1597,13 @@
     if (!reduced && !root.classList.contains("calm")) { var jl = $(".tl-jetzt", sec); if (jl) seen([jl], function (li) { li.classList.add("ring"); }); }
   })();
 
+  /* ---------- Ganze Seite drucken: alle Antworten bei den Fragen mitdrucken, danach wieder schließen ---------- */
+  (function () {
+    var auf = [];
+    addEventListener("beforeprint", function () { auf = $$(".faq details:not([open])"); auf.forEach(function (d) { d.open = true; }); });
+    addEventListener("afterprint", function () { auf.forEach(function (d) { d.open = false; }); auf = []; });
+  })();
+
   /* ---------- Fußbereich: Hilfe zum Übersetzen ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
