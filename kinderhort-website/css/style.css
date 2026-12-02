@@ -2738,7 +2738,7 @@ a.lp-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 /* Platz anfragen: Überschrift und zwei gleiche Knöpfe */
 .lp-anfrage { margin-top: 40px; display: grid; gap: 16px; justify-items: start; }
 .lp-anfrage h3 { margin: 0; font: 600 24px/32px var(--font-head); }
-@media (hover: hover) and (pointer: fine) { .lp-btn-tel:hover svg { animation: lp-klingeln .4s var(--ease-out); translate: none; } }
+/* Telefon-Symbol hüpft wie das E-Mail-Symbol (Wackeln ist seit Runde 4 aus, 02.12.2026) */
 /* C Adresse und Route */
 .lp-adresse { margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; font-size: 18px; line-height: 28px; }
 .lp-adresse > span { display: inline-flex; align-items: center; gap: 8px; }

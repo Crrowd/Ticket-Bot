@@ -914,3 +914,6 @@ Gewählt: überall mein Tipp.
 - Behoben: Fotoansicht – Tab bleibt in der Ansicht (vorher lief der Fokus auf die Seite dahinter).
 - Behoben: „Nach oben“ ist unsichtbar (visibility), solange er nicht eingeblendet ist; vorher bekam er auf kurzen Seiten den Fokus.
 - Kein Fehler: „Durchwahl finden“ zeigt den Fokusrahmen am umgebenden Feld.
+
+## Knopf-Symbole (02.12.2026)
+- „Platz anfragen“: Das Telefon-Symbol hüpft beim Drüberfahren jetzt wie das E-Mail-Symbol um 2 px. Vorher war das Klingeln vorgesehen, aber durch die Regel „Telefon-Symbole wackeln nicht mehr“ (Animations-Audit Runde 4) abgeschaltet; dadurch bewegte sich nur das E-Mail-Symbol.
