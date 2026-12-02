@@ -11,7 +11,7 @@ Stand: 13.11.2026
 
 
 ## 1. Vor dem Livegang (Pflicht)
-- [ ] **Impressum vom Träger bestätigen lassen:** (1) Vertretung des Vereins – steht nur Helmut Burmester im Vereinsregister, oder vertreten mehrere Vorstandsmitglieder gemeinsam? Dann alle nennen. (2) Aufsichtsbehörde eingetragen: Stadt Würzburg, Fachbereich Jugend und Familie, Karmelitenstraße 43, 97070 Würzburg (Anschrift aus einem städtischen Formular – beim Livegang kurz gegenprüfen).
+- [x] **Impressum vom Träger bestätigt (02.12.2026):** Helmut Burmester vertritt den Verein allein. Noch offen: Anschrift der Aufsichtsbehörde (Stadt Würzburg, Fachbereich Jugend und Familie, Karmelitenstraße 43, 97070 Würzburg) beim Livegang kurz gegenprüfen.
 - [ ] **Nur das Upload-Paket hochladen** (`kinderhort-webseite.zip`, entsteht bei `python3 build.py`), nicht den ganzen Projektordner.
 - [ ] **Sicherheit beim Umzug (.htaccess):** HTTPS-Weiterleitung und Strict-Transport-Security einschalten, sobald das SSL-Zertifikat läuft (Zeilen sind vorbereitet, nur # entfernen). Falls der Hoster „Options -Indexes“ nicht erlaubt (Fehler 500), diese Zeile auskommentieren. Nach dem Umzug einmal prüfen: https://securityheaders.com
 - [x] PDFs vor dem Hochladen: Autor-Feld geprüft (02.12.2026) – die neu erzeugten PDFs enthalten keinen Personennamen mehr.
@@ -896,8 +896,13 @@ Gewählt: überall mein Tipp.
 - 6 Zitate wörtlich vom Hort (je 2 aus Krippe, Kindergarten, Hort), Unterschrift nur „Eltern, Bereich“ (keine Namen). Reihenfolge abwechselnd Krippe, Kindergarten, Hort.
 - Je ein markiertes Wort (Spalte Wort): Geduld, Neugier, Ruhe, entspannte, Freunde, Bewegung.
 - Darstellung: Zitate in normaler Textschrift 17–19 px statt großer Überschrift (lange Texte), Marker auf weißer Karte rosé, Namensschild immer unten; 761–1000 px zwei Spalten, darunter eine.
-- Vor dem Livegang: Einverständnis der Eltern zur Veröffentlichung sicherstellen.
+- Einverständnis der Eltern zur Veröffentlichung: vom Hort bestätigt (02.12.2026).
 
 ## Zeiten bestätigt (02.12.2026)
 - Der Hort hat die Uhrzeiten weitestgehend bestätigt. Korrektur: Spätdienst 16:30–18:00 Uhr (vorher 17:30). Geändert auf der Kindergarten-Seite (Öffnungszeiten-Karte und Tagesablauf) und im Hinweis „Jetzt geöffnet“.
 - HortABC (PDF): auf Wunsch des Hortes geändert zu „Den Spätdienst übernimmt das Hortpersonal von 16.30 Uhr bis 18.00 Uhr für die Kindergarten- und Schulkinder.“ (in entwurf/pdf_neu/inhalte.json, PDF neu erzeugt, weiter 6 Seiten). Der Wortvergleich mit dem Original zeigt hier deshalb eine gewollte Abweichung.
+
+## Ladezeit-Check (02.12.2026)
+- Gemessen mit dem Upload-Paket, gzip, Handy (Moto G4), langsames 4G (1,6 Mbit/s, 150 ms) und 4-fach gedrosselte CPU. Größtes Element (LCP) auf allen Hauptseiten nach 1,5–2,1 s (Google: bis 2,5 s „gut“), kein Verrutschen (CLS 0). Startseite lädt anfangs ca. 520 KB, Unterseiten 140–260 KB.
+- Verbessert: Kopfbild der Unterseiten hat ab 761 px `sizes="50vw"` statt `100vw` (am Computer wurde das größte Bild geladen). Startseite Weißer Raum/Küche: 380 px statt 580 px. Foto Frau Lachnit zusätzlich als WebP (229 KB → 19 KB, PNG bleibt als Rückfall). Aushang-Vorschau auf Aktuelles als kleines WebP (104 KB → 14 KB), beim Antippen weiter das Original.
+- Messskript: lade.js im Arbeitsordner (Node-Server mit gzip auf Port 8799).

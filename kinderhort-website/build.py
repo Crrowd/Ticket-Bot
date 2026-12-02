@@ -476,7 +476,7 @@ def page_hero(title, sub, image, kicker, links=None, alt="", kreis=None, rahmen=
     return f'''<section class="page-hero{" mit-kreis" if kreis else ""}{" mit-rahmen" if rahmen else ""}">
   <div class="container">{k_wimpel("k-wimpel-ph")}{kr}
     <div class="page-hero-card">
-      {img(image, alt or title, lazy=False, sizes="100vw")}
+      {img(image, alt or title, lazy=False, sizes="(max-width: 760px) 100vw, 50vw")}
       <div class="page-hero-content">
         <span class="eyebrow">{kicker}</span>
         <h1>{title}</h1>
@@ -640,7 +640,7 @@ def plan_table():
 </div>
 <p class="plan-note">Damit Sie rechtzeitig Ihre Urlaubspläne schmieden können: Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Schließtage.
 <a href="downloads/Ferienplan_2026_27.pdf">Schließtage als PDF herunterladen</a></p>
-<a class="aushang no-print" href="img/schliesstage-2026-2027.jpg" data-full="img/schliesstage-2026-2027.jpg" data-group="plan" data-title="Ferienplan 2026/2027" data-text="Original-Aushang mit Schließtagen und Vormerkterminen"><img src="img/schliesstage-2026-2027.jpg" alt="" width="593" height="714" loading="lazy" decoding="async"><span>Original-Aushang<small>Zum Vergrößern antippen</small></span></a>
+<a class="aushang no-print" href="img/schliesstage-2026-2027.jpg" data-full="img/schliesstage-2026-2027.jpg" data-group="plan" data-title="Ferienplan 2026/2027" data-text="Original-Aushang mit Schließtagen und Vormerkterminen"><img src="img/schliesstage-2026-2027-klein.webp" alt="" width="593" height="714" loading="lazy" decoding="async"><span>Original-Aushang<small>Zum Vergrößern antippen</small></span></a>
 <p class="abo-hinweis no-print"><b>Kostenlos und ohne Anmeldung:</b> Mit dem Abo stehen alle Schließtage in Ihrem Handy-Kalender. Kommt ein Tag dazu oder ändert sich einer, passt sich Ihr Kalender von selbst an. Sie können das Abo jederzeit wieder löschen.</p>
 <div class="btn-row no-print">
   <a class="btn btn-primary" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>
@@ -842,8 +842,8 @@ home = f'''
   <div class="container">
     <div class="lp-kopf reveal"><h2 class="lp-h2">Mehr als Betreuung</h2><p class="lp-lead">Viel Raum zum Spielen, Lernen und Entspannen, mitten in der Stadt.</p></div>
     <div class="lp-zwei lp-drei">
-      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/weisser-raum-wassersaeulen-2.jpg" data-full="img/weisser-raum-wassersaeulen-2.jpg" data-group="weiss" data-title="Weißer Raum" data-text="{e(WEISSER_RAUM)}" aria-label="Weißer Raum groß ansehen">{img("img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen", sizes="(max-width: 900px) 100vw, 580px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Weißer Raum</h3><p>Wasserbett, Lichtwasserfall und Wassersäulen: ein Ort für Ruhe und Traumreisen.</p></div></article>
-      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/p2160054.jpg" data-full="img/p2160054.jpg" data-group="kueche" data-title="Hauseigene Küche" data-text="Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten." aria-label="Hauseigene Küche groß ansehen">{img("img/p2160054.jpg", "Hauseigene Küche", sizes="(max-width: 900px) 100vw, 580px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Hauseigene Küche</h3><p>Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten.</p></div></article>
+      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/weisser-raum-wassersaeulen-2.jpg" data-full="img/weisser-raum-wassersaeulen-2.jpg" data-group="weiss" data-title="Weißer Raum" data-text="{e(WEISSER_RAUM)}" aria-label="Weißer Raum groß ansehen">{img("img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Weißer Raum</h3><p>Wasserbett, Lichtwasserfall und Wassersäulen: ein Ort für Ruhe und Traumreisen.</p></div></article>
+      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/p2160054.jpg" data-full="img/p2160054.jpg" data-group="kueche" data-title="Hauseigene Küche" data-text="Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten." aria-label="Hauseigene Küche groß ansehen">{img("img/p2160054.jpg", "Hauseigene Küche", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Hauseigene Küche</h3><p>Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten.</p></div></article>
       <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/garten.jpg" data-full="img/garten.jpg" data-group="aussen" data-title="Großer Außenbereich" data-text="Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche." aria-label="Außenbereich groß ansehen">{img("img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Großer Außenbereich</h3><p>Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche.</p></div></article>
     </div>
     <div class="lb-mehr" aria-hidden="true">
@@ -858,7 +858,7 @@ home = f'''
 
 <section class="lp-ab lp-papier">
   <div class="container lp-gruss reveal">
-    {img("img/petra-lachnit.png", "Petra Lachnit, Einrichtungsleitung")}
+    {img("img/petra-lachnit.png", "Petra Lachnit, Einrichtungsleitung", extra=' srcset="img/petra-lachnit.webp 407w" sizes="200px"')}
     <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "Petra Lachnit, Einrichtungsleitung")}</div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
       <details class="read-more lp-gruss-mehr"><summary><span>Den ganzen Gruß lesen</span></summary>
