@@ -784,3 +784,7 @@ Entscheidung offen.
 - Nur Handy (bis 760 px): große Wörter mittig, keine Linien, aktuelle Seite mit rosé Marker, Logo oben mittig, Schließen-Knopf rund unten in Daumennähe (.nav-zu, in build.py im Menü). Bereiche klappen als drei schlichte Zeilen auf.
 - iPad/Computer unverändert (Fotokarten-Menü bzw. Leiste).
 - Abgelehnt: Menü-Entwürfe A–F, H.
+
+## Fehler aus dem Aufräumen behoben (02.12.2026)
+- Beim Entfernen der alten Scroll-Animationen (01.12.) war eine schließende Klammer „}“ in style.css stehen geblieben. Dadurch wurde die direkt folgende Regel ignoriert. Klammer entfernt, esbuild meldet keine Warnung mehr.
+- Kopfleiste am Computer mit dem Stand vom 30.11. verglichen (1440/1100/820 px, oben, runter, hoch gescrollt): identisch. Sie blendet sich wie seit „Kopfleiste nur beim Hochscrollen“ beim Runterscrollen aus und beim Hochscrollen wieder ein.
