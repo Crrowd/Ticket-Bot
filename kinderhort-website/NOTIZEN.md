@@ -1007,3 +1007,9 @@ Gewählt: überall mein Tipp.
 - Entwürfe: https://claude.ai/artifact/QiYHq1YePMMRzdw2ecpZ8f (Suche A–D, Sprachliste 1–4). Tipps D und 1 eingebaut.
 - Suche ohne Treffer: Überschrift „Zu „…“ haben wir nichts gefunden“, Hinweis auf Schreibweise, 5 Vorschläge zum Antippen (Ferien, Krankmelden, Speiseplan, Öffnungszeiten, Anmeldung – alle liefern Treffer), darunter „Anrufen“ und „Frage stellen“ (kontakt.html#frag).
 - Sprachliste „Übersetzen · Translate“: Kacheln in zwei Spalten (Name in der Sprache + deutscher Name), keine Flaggen (Sprachen sind keine Länder). Im Fußbereich dunkel, auf der Sprachen-Seite helles Fenster mit weißen Kacheln; die gewählte Sprache rosé umrandet.
+
+## Mehr als Betreuung neu geordnet (02.12.2026, Handy-Bild der Nutzerin)
+- Reihenfolge: Großer Außenbereich, Weißer Raum, Hauseigene Küche (Außenbereich oben).
+- Handy: Außenbereich groß oben, darunter Weißer Raum und Küche als breite Karten (Bild links, Text rechts) – größer und besser lesbar als die zwei schmalen Kästchen.
+- iPad hochkant: oben breit, darunter zwei nebeneinander (vorher drei sehr hohe Karten untereinander).
+- Tippen auf den Text einer Karte öffnet jetzt auch die Fotos (vorher nur das Bild).

@@ -428,6 +428,8 @@
   function closeLb() { hideLb(); overlayClosed(); }
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-full]");
+    /* Mehr als Betreuung: auch Tippen auf den Text einer Karte öffnet deren Fotos */
+    if (!el && !e.target.closest("a, button")) { var k = e.target.closest(".lp-drei .lp-karte"); if (k) el = k.querySelector(".lp-gross"); }
     if (!el) return;
     e.preventDefault();
     group = $$('[data-full][data-group="' + el.getAttribute("data-group") + '"]').filter(function (x) { return !x.closest("[hidden]"); });

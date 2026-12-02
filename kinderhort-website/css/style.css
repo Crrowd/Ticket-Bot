@@ -4216,3 +4216,22 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .search-list .sl-btn { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; padding: 10px 12px; white-space: nowrap; font-size: .95rem; }
 .search-list .sl-btn svg { flex: none; }
 .ue-liste a[dir="rtl"] { align-items: flex-start; text-align: start; }
+
+/* ---------- Mehr als Betreuung am Handy: Außenbereich oben, darunter zwei breite Karten (02.12.2026) ---------- */
+@media (max-width: 760px) {
+  .start .lp-zwei.lp-drei { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .start .lp-drei .lp-karte:not(:first-child) { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 14px 8px 8px; }
+  .start .lp-drei .lp-karte:not(:first-child) img { height: 140px; }
+  .start .lp-drei .lp-karte:first-child img { height: 190px; }
+  .start .lp-drei .lp-karte:first-child .lp-in { padding: 6px 6px 2px; }
+  .start .lp-drei .lp-in { gap: 4px; }
+  .start .lp-drei .lp-in h3 { font-size: 17px; line-height: 22px; }
+  .start .lp-drei .lp-in p { font-size: 14px; line-height: 1.45; }
+}
+/* iPad hochkant (761–900 px): oben breit, darunter zwei nebeneinander statt drei riesiger Karten */
+@media (min-width: 761px) and (max-width: 900px) {
+  .start .lp-zwei.lp-drei { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .start .lp-drei .lp-karte:first-child { grid-column: 1 / -1; }
+  .start .lp-drei .lp-karte:first-child img { aspect-ratio: 16 / 7; }
+}
+.lp-drei .lp-karte { cursor: zoom-in; }
