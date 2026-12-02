@@ -3349,10 +3349,60 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-fragen details > div { padding: 0 2px 14px; }
   .start .lp-pl { width: 24px; height: 24px; }
   /* Kontakt mit Wimpelkette */
-  .start .lp-rosehell { padding: 0 0 36px; }
+  .start .lp-rosehell { padding: 0 0 36px; overflow-x: clip; }
   .start .k-wimpel-ko { width: 100%; margin-bottom: 26px; }
   .start .lp-schluss { gap: 14px; }
   .start .lp-schluss .lp-aktion { display: grid; width: 100%; gap: 8px; }
   .start .lp-schluss .lp-btn { border-radius: 16px; }
   .start .lp-schluss .lp-btn-tel { background: var(--ink); color: var(--paper); box-shadow: none; }
+}
+
+
+/* ===== Startseite am Handy: Animationen 1A, 2A, 3A, 4A, 5B, 7A (02.12.2026) – laufen einmal, nie beim Scrollen ===== */
+@keyframes k-auf { from { opacity: 0; translate: 0 14px; } }
+@keyframes k-plopp { 0% { opacity: 0; scale: .4; } 70% { opacity: 1; scale: 1.1; } 100% { scale: 1; } }
+@keyframes k-haengen { 0% { opacity: 0; rotate: -35deg; translate: 0 -8px; } 55% { opacity: 1; rotate: 10deg; translate: 0 0; } 80% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@keyframes k-schnur { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes k-hinlegen { from { opacity: 0; rotate: 0deg; translate: 0 22px; } }
+@keyframes k-linie { from { scale: 1 0; } }
+@keyframes k-tisch { from { opacity: 0; rotate: calc(var(--k-s, 1) * 4deg); scale: 1.06; translate: 0 -8px; } }
+@media (max-width: 760px) {
+  .start .k-wimpel .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .start .k-wimpel .schnur { stroke-dasharray: 1; }
+  .start .k-wimpel .w:nth-child(2) { --k-i: 0; } .start .k-wimpel .w:nth-child(3) { --k-i: 1; } .start .k-wimpel .w:nth-child(4) { --k-i: 2; } .start .k-wimpel .w:nth-child(5) { --k-i: 3; } .start .k-wimpel .w:nth-child(6) { --k-i: 4; } .start .k-wimpel .w:nth-child(7) { --k-i: 5; } .start .k-wimpel .w:nth-child(8) { --k-i: 6; } .start .k-wimpel .w:nth-child(9) { --k-i: 7; } .start .k-wimpel .w:nth-child(10) { --k-i: 8; } .start .k-wimpel .w:nth-child(11) { --k-i: 9; } .start .k-wimpel .w:nth-child(12) { --k-i: 10; }
+  .start .lp-eltern-links a:nth-child(1) { --k-i: 0; } .start .lp-eltern-links a:nth-child(2) { --k-i: 1; } .start .lp-eltern-links a:nth-child(3) { --k-i: 2; } .start .lp-eltern-links a:nth-child(4) { --k-i: 3; }
+  .start #bereiche .lp-karte:nth-child(1) { --k-i: 0; } .start #bereiche .lp-karte:nth-child(2) { --k-i: 1; } .start #bereiche .lp-karte:nth-child(3) { --k-i: 2; }
+  .start .lp-schritte li:nth-child(1) { --k-i: 0; } .start .lp-schritte li:nth-child(2) { --k-i: 1; } .start .lp-schritte li:nth-child(3) { --k-i: 2; }
+  .start .lp-drei .lp-karte:nth-child(1) { --k-i: 0; --k-s: -1; } .start .lp-drei .lp-karte:nth-child(2) { --k-i: 1; --k-s: 1; } .start .lp-drei .lp-karte:nth-child(3) { --k-i: 2; --k-s: -1; }
+  .start .lp-schluss > *:nth-child(1) { --k-i: 0; } .start .lp-schluss > *:nth-child(2) { --k-i: 1; } .start .lp-schluss > *:nth-child(3) { --k-i: 2; } .start .lp-schluss > *:nth-child(4) { --k-i: 3; }
+  .start .lp-schritte::before { transform-origin: 50% 0; }
+  /* vor dem Erscheinen (nur wenn Bewegung erlaubt ist, setzt das Skript k-warte) */
+  .start .k-warte:is(.lp-eltern), .start .lp-eltern.k-warte a,
+  .start .lp-karten.k-warte .lp-karte, .start .lp-karten.k-warte .lp-alter,
+  .start .lp-schritte.k-warte li::before, .start .lp-schritte.k-warte li > *, .start .lp-schritte.k-warte::before,
+  .start .lp-drei.k-warte .lp-karte,
+  .start .lp-rosehell.k-warte :is(.w, .schnur), .start .lp-rosehell.k-warte .lp-schluss > * { opacity: 0; }
+  /* 2A Schon bei uns: Karte hebt sich, Kacheln ploppen nacheinander */
+  .start .lp-eltern.k-los { animation: k-auf .5s var(--ease-out) both; }
+  .start .lp-eltern.k-los a { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 60ms); }
+  /* 3A Bereiche: Karten legen sich schräg ab, dann ploppt das Alter */
+  .start .lp-karten.k-los .lp-karte { animation: k-hinlegen .6s var(--ease-out) both; animation-delay: calc(var(--k-i) * 120ms); }
+  .start .lp-karten.k-los .lp-alter { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.45s + var(--k-i) * 120ms); }
+  /* 4A Platz: Weg zeichnet sich, jeder Schritt erscheint, wenn die Linie ihn erreicht */
+  .start .lp-schritte.k-los::before { animation: k-linie 1.2s var(--ease-in-out-stark) both .15s; }
+  .start .lp-schritte.k-los li::before { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.15s + var(--k-i) * .45s); }
+  .start .lp-schritte.k-los li > * { animation: k-auf .45s var(--ease-out) both; animation-delay: calc(.25s + var(--k-i) * .45s); }
+  /* 5B Mehr als Betreuung: Fotos landen leicht gedreht wie hingelegte Abzüge */
+  .start .lp-drei.k-los .lp-karte { animation: k-tisch .6s var(--ease-out) both; animation-delay: calc(var(--k-i) * 130ms); }
+  /* 7A Kontakt: Wimpel hängen sich auf, dann Text und Knöpfe */
+  .start .lp-rosehell.k-los .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  .start .lp-rosehell.k-los .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 55ms); }
+  .start .lp-rosehell.k-los .lp-schluss > * { animation: k-auf .5s var(--ease-out) both; animation-delay: calc(.5s + var(--k-i) * 70ms); }
+}
+/* 1A Anfang: beim Laden der Seite (das Foto blendet wie bisher weich ein) */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .start .k-wimpel-hero .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm) .start .k-wimpel-hero .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 55ms); }
+  html.js:not(.calm) .start .k-s1 { animation: k-plopp .45s var(--ease-out) both .95s; }
+  html.js:not(.calm) .start .k-s2 { animation: k-plopp .45s var(--ease-out) both 1.05s; }
 }

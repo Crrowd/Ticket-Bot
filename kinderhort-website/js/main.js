@@ -669,6 +669,24 @@
     io.observe(leit);
   })();
 
+  /* ---------- Startseite am Handy (Entwurf K): Abschnitte spielen einmal beim Erscheinen ---------- */
+  (function () {
+    if (!document.body.classList.contains("start") || reduced || root.classList.contains("calm") || store("ruhig")) return;
+    if (!("IntersectionObserver" in window) || !matchMedia("(max-width: 760px)").matches) return;
+    var ziele = $$(".lp-eltern, #bereiche .lp-karten, .lp-schritte, .lp-drei, .lp-rosehell");
+    ziele.forEach(function (z) {
+      z.classList.remove("reveal"); $$(".reveal", z).forEach(function (r) { r.classList.remove("reveal"); });
+      z.classList.add("k-warte");
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        e.target.classList.remove("k-warte"); e.target.classList.add("k-los");
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    ziele.forEach(function (z) { io.observe(z); });
+  })();
+
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */
   var reveals = $$(".reveal");
   function shown(el) {

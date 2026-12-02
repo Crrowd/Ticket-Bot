@@ -790,9 +790,9 @@ def k_wimpel(cls, n=11):
     ws = ""
     for i in range(n):
         x0 = i * st + 3; x1 = x0 + st - 6; xm = (x0 + x1) / 2
-        ws += f'<path d="M{x0:.1f} {y(x0):.1f} L{x1:.1f} {y(x1):.1f} L{xm:.1f} {(y(x0) + y(x1)) / 2 + 17:.1f}Z" fill="{farben[i % 3]}"/>'
+        ws += f'<path class="w" d="M{x0:.1f} {y(x0):.1f} L{x1:.1f} {y(x1):.1f} L{xm:.1f} {(y(x0) + y(x1)) / 2 + 17:.1f}Z" fill="{farben[i % 3]}"/>'
     return (f'<svg class="k-wimpel {cls}" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-            f'<path d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/>{ws}</svg>')
+            f'<path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/>{ws}</svg>')
 
 home = f'''
 <section class="lp-hero">

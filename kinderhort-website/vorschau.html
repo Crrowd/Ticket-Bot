@@ -3356,12 +3356,62 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
   .start .lp-fragen details > div { padding: 0 2px 14px; }
   .start .lp-pl { width: 24px; height: 24px; }
   /* Kontakt mit Wimpelkette */
-  .start .lp-rosehell { padding: 0 0 36px; }
+  .start .lp-rosehell { padding: 0 0 36px; overflow-x: clip; }
   .start .k-wimpel-ko { width: 100%; margin-bottom: 26px; }
   .start .lp-schluss { gap: 14px; }
   .start .lp-schluss .lp-aktion { display: grid; width: 100%; gap: 8px; }
   .start .lp-schluss .lp-btn { border-radius: 16px; }
   .start .lp-schluss .lp-btn-tel { background: var(--ink); color: var(--paper); box-shadow: none; }
+}
+
+
+/* ===== Startseite am Handy: Animationen 1A, 2A, 3A, 4A, 5B, 7A (02.12.2026) – laufen einmal, nie beim Scrollen ===== */
+@keyframes k-auf { from { opacity: 0; translate: 0 14px; } }
+@keyframes k-plopp { 0% { opacity: 0; scale: .4; } 70% { opacity: 1; scale: 1.1; } 100% { scale: 1; } }
+@keyframes k-haengen { 0% { opacity: 0; rotate: -35deg; translate: 0 -8px; } 55% { opacity: 1; rotate: 10deg; translate: 0 0; } 80% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@keyframes k-schnur { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes k-hinlegen { from { opacity: 0; rotate: 0deg; translate: 0 22px; } }
+@keyframes k-linie { from { scale: 1 0; } }
+@keyframes k-tisch { from { opacity: 0; rotate: calc(var(--k-s, 1) * 4deg); scale: 1.06; translate: 0 -8px; } }
+@media (max-width: 760px) {
+  .start .k-wimpel .w { transform-box: fill-box; transform-origin: 50% 0; }
+  .start .k-wimpel .schnur { stroke-dasharray: 1; }
+  .start .k-wimpel .w:nth-child(2) { --k-i: 0; } .start .k-wimpel .w:nth-child(3) { --k-i: 1; } .start .k-wimpel .w:nth-child(4) { --k-i: 2; } .start .k-wimpel .w:nth-child(5) { --k-i: 3; } .start .k-wimpel .w:nth-child(6) { --k-i: 4; } .start .k-wimpel .w:nth-child(7) { --k-i: 5; } .start .k-wimpel .w:nth-child(8) { --k-i: 6; } .start .k-wimpel .w:nth-child(9) { --k-i: 7; } .start .k-wimpel .w:nth-child(10) { --k-i: 8; } .start .k-wimpel .w:nth-child(11) { --k-i: 9; } .start .k-wimpel .w:nth-child(12) { --k-i: 10; }
+  .start .lp-eltern-links a:nth-child(1) { --k-i: 0; } .start .lp-eltern-links a:nth-child(2) { --k-i: 1; } .start .lp-eltern-links a:nth-child(3) { --k-i: 2; } .start .lp-eltern-links a:nth-child(4) { --k-i: 3; }
+  .start #bereiche .lp-karte:nth-child(1) { --k-i: 0; } .start #bereiche .lp-karte:nth-child(2) { --k-i: 1; } .start #bereiche .lp-karte:nth-child(3) { --k-i: 2; }
+  .start .lp-schritte li:nth-child(1) { --k-i: 0; } .start .lp-schritte li:nth-child(2) { --k-i: 1; } .start .lp-schritte li:nth-child(3) { --k-i: 2; }
+  .start .lp-drei .lp-karte:nth-child(1) { --k-i: 0; --k-s: -1; } .start .lp-drei .lp-karte:nth-child(2) { --k-i: 1; --k-s: 1; } .start .lp-drei .lp-karte:nth-child(3) { --k-i: 2; --k-s: -1; }
+  .start .lp-schluss > *:nth-child(1) { --k-i: 0; } .start .lp-schluss > *:nth-child(2) { --k-i: 1; } .start .lp-schluss > *:nth-child(3) { --k-i: 2; } .start .lp-schluss > *:nth-child(4) { --k-i: 3; }
+  .start .lp-schritte::before { transform-origin: 50% 0; }
+  /* vor dem Erscheinen (nur wenn Bewegung erlaubt ist, setzt das Skript k-warte) */
+  .start .k-warte:is(.lp-eltern), .start .lp-eltern.k-warte a,
+  .start .lp-karten.k-warte .lp-karte, .start .lp-karten.k-warte .lp-alter,
+  .start .lp-schritte.k-warte li::before, .start .lp-schritte.k-warte li > *, .start .lp-schritte.k-warte::before,
+  .start .lp-drei.k-warte .lp-karte,
+  .start .lp-rosehell.k-warte :is(.w, .schnur), .start .lp-rosehell.k-warte .lp-schluss > * { opacity: 0; }
+  /* 2A Schon bei uns: Karte hebt sich, Kacheln ploppen nacheinander */
+  .start .lp-eltern.k-los { animation: k-auf .5s var(--ease-out) both; }
+  .start .lp-eltern.k-los a { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 60ms); }
+  /* 3A Bereiche: Karten legen sich schräg ab, dann ploppt das Alter */
+  .start .lp-karten.k-los .lp-karte { animation: k-hinlegen .6s var(--ease-out) both; animation-delay: calc(var(--k-i) * 120ms); }
+  .start .lp-karten.k-los .lp-alter { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.45s + var(--k-i) * 120ms); }
+  /* 4A Platz: Weg zeichnet sich, jeder Schritt erscheint, wenn die Linie ihn erreicht */
+  .start .lp-schritte.k-los::before { animation: k-linie 1.2s var(--ease-in-out-stark) both .15s; }
+  .start .lp-schritte.k-los li::before { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.15s + var(--k-i) * .45s); }
+  .start .lp-schritte.k-los li > * { animation: k-auf .45s var(--ease-out) both; animation-delay: calc(.25s + var(--k-i) * .45s); }
+  /* 5B Mehr als Betreuung: Fotos landen leicht gedreht wie hingelegte Abzüge */
+  .start .lp-drei.k-los .lp-karte { animation: k-tisch .6s var(--ease-out) both; animation-delay: calc(var(--k-i) * 130ms); }
+  /* 7A Kontakt: Wimpel hängen sich auf, dann Text und Knöpfe */
+  .start .lp-rosehell.k-los .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  .start .lp-rosehell.k-los .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 55ms); }
+  .start .lp-rosehell.k-los .lp-schluss > * { animation: k-auf .5s var(--ease-out) both; animation-delay: calc(.5s + var(--k-i) * 70ms); }
+}
+/* 1A Anfang: beim Laden der Seite (das Foto blendet wie bisher weich ein) */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .start .k-wimpel-hero .schnur { animation: k-schnur .5s var(--ease-out) both; }
+  html.js:not(.calm) .start .k-wimpel-hero .w { animation: k-haengen .7s var(--ease-out) both; animation-delay: calc(.2s + var(--k-i) * 55ms); }
+  html.js:not(.calm) .start .k-s1 { animation: k-plopp .45s var(--ease-out) both .95s; }
+  html.js:not(.calm) .start .k-s2 { animation: k-plopp .45s var(--ease-out) both 1.05s; }
 }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
@@ -3488,7 +3538,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 
 <section class="lp-hero">
   <div class="container lp-hero-grid">
-    <svg class="k-wimpel k-wimpel-hero" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
+    <svg class="k-wimpel k-wimpel-hero" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="lp-hero-txt">
       <span class="eyebrow lp-e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Lindleinstraße 20 · Würzburg-Grombühl</span>
       <h1 class="lp-h1 lp-e">Eine Kita für Kinder<br> von 11 Monaten<br> bis 16 Jahren</h1>
@@ -3576,7 +3626,7 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 </section>
 
 <section class="lp-ab lp-rosehell">
-  <svg class="k-wimpel k-wimpel-ko" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
+  <svg class="k-wimpel k-wimpel-ko" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
   <div class="container lp-schluss reveal">
     <h2 class="lp-h2">Lernen Sie uns kennen</h2>
     <p class="lp-lead">Sie haben Fragen zu Krippe, Kindergarten oder Hort? Schreiben Sie uns oder rufen Sie an.</p>
@@ -5414,6 +5464,24 @@ window.KITA = {
       leit.classList.remove("ls-warten"); leit.classList.add("ls-lauf");
     }, { threshold: .35 });
     io.observe(leit);
+  })();
+
+  /* ---------- Startseite am Handy (Entwurf K): Abschnitte spielen einmal beim Erscheinen ---------- */
+  (function () {
+    if (!document.body.classList.contains("start") || reduced || root.classList.contains("calm") || store("ruhig")) return;
+    if (!("IntersectionObserver" in window) || !matchMedia("(max-width: 760px)").matches) return;
+    var ziele = $$(".lp-eltern, #bereiche .lp-karten, .lp-schritte, .lp-drei, .lp-rosehell");
+    ziele.forEach(function (z) {
+      z.classList.remove("reveal"); $$(".reveal", z).forEach(function (r) { r.classList.remove("reveal"); });
+      z.classList.add("k-warte");
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; io.unobserve(e.target);
+        e.target.classList.remove("k-warte"); e.target.classList.add("k-los");
+      });
+    }, { rootMargin: "0px 0px -15% 0px" });
+    ziele.forEach(function (z) { io.observe(z); });
   })();
 
   /* ---------- Sanftes Einblenden beim Scrollen ---------- */

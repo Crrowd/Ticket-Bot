@@ -806,3 +806,9 @@ Entscheidung offen.
 - Mehr als Betreuung: zwei Spalten, erstes Bild breit. Häufige Fragen als ruhige Liste. Einleitungssätze unter den Abschnittsüberschriften am Handy ausgeblendet.
 - Am Handy ausgeblendet: Adresszeile über der Überschrift, „Unsere Bereiche ansehen“, Kreis „3 Bereiche“ (Adresse steht unten).
 - Nächster Schritt: Animationen der neuen Handy-Startseite.
+
+## Startseite am Handy: Animationen (02.12.2026)
+- Gewählt: 1A Aufhängen (beim Laden: Schnur spannt sich, Wimpel fallen nacheinander und schwingen aus, Aufkleber ploppen), 2A Kacheln ploppen, 3A Karten legen sich schräg ab + Alter-Schild ploppt, 4A gepunkteter Weg zeichnet sich, Schritte erscheinen beim Erreichen, 5B Fotos landen leicht gedreht, 6A (war schon so: Plus dreht sich, Antwort gleitet ein), 7A Wimpel hängen sich auf, dann Text und Knöpfe.
+- Technik: main.js-Block „Startseite am Handy (Entwurf K)“ läuft vor dem allgemeinen Einblenden; nimmt den betroffenen Abschnitten die Klasse „reveal“ und setzt k-warte → k-los per IntersectionObserver (einmal). Nur bei body.start, ≤ 760 px, ohne „Bewegung aus“/reduzierte Bewegung. CSS-Block am Ende von style.css (Keyframes k-*).
+- Prüfer probe.js: .k-wimpel wie .bunting ausgenommen (schwingende Wimpel ragen kurz über den Rand, sind aber abgeschnitten); Seitenbreite wird weiter geprüft (zusätzlich body.scrollWidth).
+- Computer pixelgenau unverändert.
