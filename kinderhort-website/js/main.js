@@ -583,7 +583,18 @@
       sel = 0;
       input.setAttribute("aria-expanded", hits.length ? "true" : "false");
       if (hits.length) input.setAttribute("aria-activedescendant", "treffer-0"); else input.removeAttribute("aria-activedescendant");
-      if (!hits.length) { list.innerHTML = meantLi + '<li><p class="search-empty">Nichts gefunden. Versuchen Sie einen anderen Begriff – oder rufen Sie uns an: 0931 2789892 0.</p></li>'; bindMeant(); return; }
+      if (!hits.length) {
+        /* Entwurf D: erst Vorschläge zum Antippen, dann direkt fragen */
+        var VORSCHLAG = ["Ferien", "Krankmelden", "Speiseplan", "Öffnungszeiten", "Anmeldung"];
+        list.innerHTML = meantLi + '<li role="presentation" class="sl-leer"><p class="sl-t">Zu „' + escH(input.value.trim()) + '“ haben wir nichts gefunden</p>' +
+          '<p class="sl-s">Prüfen Sie die Schreibweise oder probieren Sie:</p><div class="sl-chips">' +
+          VORSCHLAG.map(function (v) { return '<button type="button" class="sl-chip">' + v + "</button>"; }).join("") + "</div>" +
+          '<p class="sl-s sl-frag">Lieber direkt fragen?</p><div class="sl-zwei">' +
+          '<a class="sl-btn" href="tel:+4993127898920">' + svg(ICON.phone, 18) + " Anrufen</a>" +
+          '<a class="sl-btn sl-hell" href="kontakt.html#frag">' + svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>', 18) + " Frage stellen</a></div></li>";
+        $$(".sl-chip", list).forEach(function (c) { c.addEventListener("click", function () { input.value = c.textContent; render(); input.focus(); }); });
+        bindMeant(); return;
+      }
       list.innerHTML = hits.map(function (h, i) {
         return '<li role="presentation"><a role="option" id="treffer-' + i + '" href="' + escH(h.u) + '" aria-selected="' + (i === 0) + '"><span></span><small></small></a></li>';
       }).join("");

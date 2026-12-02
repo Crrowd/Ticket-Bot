@@ -4191,6 +4191,39 @@ html.calm .ue-liste.ue-neu { animation: none; }
   .search-list { flex: 1 1 auto; min-height: 0; }
 }
 
+/* ---------- Suche ohne Treffer: Entwurf D (02.12.2026) ---------- */
+.sl-leer { padding: 14px 12px 16px; }
+.sl-t { margin: 0 0 4px; font-weight: 700; font-size: 1.1rem; line-height: 1.3; color: var(--fg); }
+.sl-s { margin: 0 0 10px; color: var(--fg-soft); font-size: .95rem; }
+.sl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sl-chip { border: 0; border-radius: 999px; min-height: 40px; padding: 8px 14px; background: rgb(var(--white-rgb) / .14); color: var(--fg); font: 600 .95rem/1 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .sl-chip:hover { background: rgb(var(--white-rgb) / .24); } }
+.sl-chip:focus-visible, .sl-btn:focus-visible { outline: 3px solid #F3F8F7; outline-offset: 2px; }
+.sl-frag { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.sl-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sl-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 14px; background: #D4B5B0; color: #1E3B44 !important; font-weight: 700; text-decoration: none; }
+.sl-btn.sl-hell { background: rgb(var(--white-rgb) / .14); color: var(--fg) !important; }
+
+/* ---------- Sprachliste: Entwurf 1, Kacheln in zwei Spalten (02.12.2026) ---------- */
+ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; margin: 8px 0 0; background: none; box-shadow: none; border-radius: 0; width: 100%; }
+.ue-liste li, .site-footer .ue-liste li { border: 0; margin: 0 !important; }
+.ue-liste a, .site-footer .ue-liste a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 58px; padding: 9px 12px; border-radius: 14px; background: rgb(var(--white-rgb) / .07); box-shadow: inset 0 0 0 1px rgb(var(--white-rgb) / .08); color: #fff !important; }
+.ue-liste a::after, .site-footer .ue-liste a::after { content: none; display: none; }
+.ue-liste a[dir="rtl"] { align-items: flex-end; text-align: right; }
+.ue-n { font: 700 1.05rem/1.2 var(--font-body); letter-spacing: 0; }
+.ue-dt, .site-footer .ue-dt { font-size: .8rem; color: #B9CBC8; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .ue-liste a:hover, .site-footer .ue-liste a:hover { background: rgb(var(--white-rgb) / .14); } }
+.ue-liste a:focus-visible { outline: 3px solid #A8C5C0; outline-offset: 2px; }
+/* auf der Sprachen-Seite (heller Grund): weiße Kacheln */
+.ue-auf-seite .ue-liste { position: absolute; z-index: 20; inset-inline-start: 0; width: min(360px, calc(100vw - 32px)); padding: 10px; background: #F3F8F7; border-radius: 20px; box-shadow: 0 2px 4px rgba(30,59,68,.08), 0 16px 40px rgba(30,59,68,.18); }
+.ue-auf-seite .ue-liste a { background: #fff; box-shadow: 0 1px 2px rgba(30,59,68,.08); color: #1E3B44 !important; }
+.ue-auf-seite .ue-dt { color: #4F656B; }
+@media (hover: hover) and (pointer: fine) { .ue-auf-seite .ue-liste a:hover { background: #E2EDEB; } }
+.ue-auf-seite .ue-liste a[aria-current] { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; }
+.search-list .sl-btn { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; padding: 10px 12px; white-space: nowrap; font-size: .95rem; }
+.search-list .sl-btn svg { flex: none; }
+.ue-liste a[dir="rtl"] { align-items: flex-start; text-align: start; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6228,7 +6261,18 @@ window.KITA = {
       sel = 0;
       input.setAttribute("aria-expanded", hits.length ? "true" : "false");
       if (hits.length) input.setAttribute("aria-activedescendant", "treffer-0"); else input.removeAttribute("aria-activedescendant");
-      if (!hits.length) { list.innerHTML = meantLi + '<li><p class="search-empty">Nichts gefunden. Versuchen Sie einen anderen Begriff – oder rufen Sie uns an: 0931 2789892 0.</p></li>'; bindMeant(); return; }
+      if (!hits.length) {
+        /* Entwurf D: erst Vorschläge zum Antippen, dann direkt fragen */
+        var VORSCHLAG = ["Ferien", "Krankmelden", "Speiseplan", "Öffnungszeiten", "Anmeldung"];
+        list.innerHTML = meantLi + '<li role="presentation" class="sl-leer"><p class="sl-t">Zu „' + escH(input.value.trim()) + '“ haben wir nichts gefunden</p>' +
+          '<p class="sl-s">Prüfen Sie die Schreibweise oder probieren Sie:</p><div class="sl-chips">' +
+          VORSCHLAG.map(function (v) { return '<button type="button" class="sl-chip">' + v + "</button>"; }).join("") + "</div>" +
+          '<p class="sl-s sl-frag">Lieber direkt fragen?</p><div class="sl-zwei">' +
+          '<a class="sl-btn" href="tel:+4993127898920">' + svg(ICON.phone, 18) + " Anrufen</a>" +
+          '<a class="sl-btn sl-hell" href="kontakt.html#frag">' + svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>', 18) + " Frage stellen</a></div></li>";
+        $$(".sl-chip", list).forEach(function (c) { c.addEventListener("click", function () { input.value = c.textContent; render(); input.focus(); }); });
+        bindMeant(); return;
+      }
       list.innerHTML = hits.map(function (h, i) {
         return '<li role="presentation"><a role="option" id="treffer-' + i + '" href="' + escH(h.u) + '" aria-selected="' + (i === 0) + '"><span></span><small></small></a></li>';
       }).join("");

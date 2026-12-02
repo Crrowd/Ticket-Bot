@@ -1000,3 +1000,8 @@ Gewählt: überall mein Tipp.
 - Suche: auf Handy und iPad (alle Touch-Geräte) oben im sichtbaren Bereich verankert, Höhe = sichtbarer Bereich über der Tastatur (visualViewport → --vvh, --vvt). Treffer scrollen innerhalb des Fensters. Am Computer unverändert.
 - Suchfelder auf den Seiten (Fragen durchsuchen, Elternbriefe, Fragefeld, Durchwahl): beim Antippen rückt das Feld nach oben (unter die Kopfleiste), damit die Treffer darunter über der Tastatur sichtbar sind; gilt jetzt auch fürs iPad.
 - Test: iPhone 13 und iPad nachgestellt (Tastatur 336 bzw. 400 px) – Fenster endet über der Tastatur.
+
+## Suche ohne Treffer (Entwurf D) + Sprachliste als Kacheln (Entwurf 1) (02.12.2026)
+- Entwürfe: https://claude.ai/artifact/QiYHq1YePMMRzdw2ecpZ8f (Suche A–D, Sprachliste 1–4). Tipps D und 1 eingebaut.
+- Suche ohne Treffer: Überschrift „Zu „…“ haben wir nichts gefunden“, Hinweis auf Schreibweise, 5 Vorschläge zum Antippen (Ferien, Krankmelden, Speiseplan, Öffnungszeiten, Anmeldung – alle liefern Treffer), darunter „Anrufen“ und „Frage stellen“ (kontakt.html#frag).
+- Sprachliste „Übersetzen · Translate“: Kacheln in zwei Spalten (Name in der Sprache + deutscher Name), keine Flaggen (Sprachen sind keine Länder). Im Fußbereich dunkel, auf der Sprachen-Seite helles Fenster mit weißen Kacheln; die gewählte Sprache rosé umrandet.
