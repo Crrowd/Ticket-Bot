@@ -3252,3 +3252,19 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 @media (max-width: 760px) {
   .main-nav > ul > li > a[aria-current="page"], .main-nav .drop-toggle.current, .main-nav > ul > li > a.nav-cta[aria-current="page"] { background-clip: content-box; background-origin: content-box; }
 }
+
+/* ===== „Zum Ausdrucken“ als aufklappbare Themen wie die Fragen (02.12.2026) ===== */
+.dg { display: grid; gap: 12px; max-width: 980px; }
+.dg-gruppe { border-radius: var(--r-sm); background: var(--surface); color: var(--on-surface); overflow: hidden; }
+.dg-gruppe summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 16px 20px; font-weight: 600; font-size: 1.0625rem; }
+.dg-gruppe summary::-webkit-details-marker { display: none; }
+.dg-gruppe summary small { font-weight: 500; font-size: .86rem; color: var(--on-surface-soft); }
+.dg-pl { margin-left: auto; width: 16px; height: 16px; position: relative; flex: none; }
+.dg-pl::before, .dg-pl::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; border-radius: 1px; background: currentColor; transition: rotate .25s var(--ease-out); }
+.dg-pl::after { rotate: 90deg; }
+.dg-gruppe[open] .dg-pl::after { rotate: 0deg; }
+@media (hover: hover) and (pointer: fine) { .dg-gruppe summary:hover { background: rgb(var(--white-rgb) / .07); } }
+.dg-gruppe summary:focus-visible { outline: 3px solid var(--rose); outline-offset: -3px; }
+.dg-gruppe .dk-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 16px 16px; }
+@media (max-width: 760px) { .dg-gruppe .dk-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .dg-pl::before, .dg-pl::after { transition: none; } }

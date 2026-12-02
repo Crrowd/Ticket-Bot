@@ -788,3 +788,10 @@ Entscheidung offen.
 ## Fehler aus dem Aufräumen behoben (02.12.2026)
 - Beim Entfernen der alten Scroll-Animationen (01.12.) war eine schließende Klammer „}“ in style.css stehen geblieben. Dadurch wurde die direkt folgende Regel ignoriert. Klammer entfernt, esbuild meldet keine Warnung mehr.
 - Kopfleiste am Computer mit dem Stand vom 30.11. verglichen (1440/1100/820 px, oben, runter, hoch gescrollt): identisch. Sie blendet sich wie seit „Kopfleiste nur beim Hochscrollen“ beim Runterscrollen aus und beim Hochscrollen wieder ein.
+
+## PDFs im Salbei-Stil + „Zum Ausdrucken“ nach Themen (02.12.2026)
+- downloads/Ferienplan_2026_27.pdf, Medikamentenvereinbarung.pdf, HortABC.pdf neu im Salbei-Rahmen (Gestaltung A). Texte wörtlich aus den Originalen (entwurf/pdf_neu/inhalte.json), Originale gesichert in entwurf/pdf_original/.
+- Neu erzeugen: python3 entwurf/pdf_neu/pdfs_salbei.py && node entwurf/pdf_neu/pdfs_salbei.js; Prüfung: python3 entwurf/pdf_neu/wortvergleich.py
+- Wortvergleich: Ferienplan 286/286, Medikamente 91/91 identisch. HortABC: alle Wörter da; „Hort ABC Stand 2021“ steht als Fußzeile auf jeder der 6 Seiten (Original: 5 Textseiten). „Hort ABC Stand Mai 2011/Januar 2019“ (im Original allein auf Seite 6/7) stehen klein am Ende.
+- Bewusst NICHT korrigiert (Entscheidung Team): Ferienplan-Zeile 28.05.2027 heißt im Original „Pfingsten“; Buß- und Bettag-Hinweis; Wiederholungen im HortABC (Haftung/Kündigung/Medikamente doppelt), abgebrochener Satz bei „Zahlung“.
+- Downloads: „Zum Ausdrucken“ als 4 aufklappbare Gruppen (Tagesabläufe, Termine und Schließtage, Für neue Familien, Kontakt), Stil wie die Fragen.
