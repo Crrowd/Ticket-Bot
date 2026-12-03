@@ -273,10 +273,10 @@ def krank_block(cls=""):
         for area, rows in GRUPPEN_TEL)
     idattr = ' id="krankmelden"' if cls == "in-hero" else ""
     return (f'<details class="krank {cls}"{idattr}><summary><span class="krank-ic">{icon("phone", 20)}</span>'
-            '<span class="krank-t"><b>Kind krankmelden</b><small>Gruppe anrufen oder E-Mail mit Vorlage</small></span></summary>'
+            '<span class="krank-t"><b>Kind krankmelden</b><small>Gruppe anrufen oder kurz schreiben</small></span></summary>'
             '<div class="krank-body"><p class="krank-hint">Bitte geben Sie möglichst früh am Morgen Bescheid.</p>'
             f'<div class="krank-groups">{groups}</div>'
-            f'<a class="btn btn-primary" href="{KRANK_MAIL}">{icon("mail", 20)} E-Mail mit Vorlage schreiben</a></div></details>')
+            f'<a class="btn btn-primary" href="kontakt.html#krank">{icon("mail", 20)} Krankmeldung schreiben</a></div></details>')
 
 import sys
 sys.path.insert(0, W)
@@ -343,7 +343,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
           <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl@t-online.de</a></li>
           <li><a href="kontakt.html">Alle Durchwahlen</a></li>
-          <li><a href="{KRANK_MAIL}">Kind krankmelden</a></li>
+          <li><a href="kontakt.html#krank">Kind krankmelden</a></li>
         </ul>
       </div>
       <div>
@@ -697,11 +697,11 @@ def anmeldung_section(bereich):
     kennen = mailto(f"Kennenlernen {bereich}", "Liebes Team,\n\nwir würden gern Ihre Einrichtung kennenlernen.\n\n"
                     f"Bereich: {bereich}\nPassende Tage / Uhrzeiten: \nName: \nTelefon: \n\nViele Grüße\n")
     cards = (f'<div class="anm-card reveal"><h3>Platz anfragen</h3>'
-             f'<p>Schreiben Sie uns, ab wann Sie einen Platz {"in der" if bereich == "Kinderkrippe" else "im"} {bereich} suchen. Die vorbereitete E-Mail enthält alle Angaben, die wir dafür brauchen.</p>'
-             f'<a class="btn btn-primary" href="{platz}">{icon("mail", 20)} Platz anfragen</a></div>'
+             f'<p>Schreiben Sie uns, ab wann Sie einen Platz {"in der" if bereich == "Kinderkrippe" else "im"} {bereich} suchen. Das Formular fragt alle Angaben ab, die wir dafür brauchen.</p>'
+             f'<a class="btn btn-primary" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a></div>'
              f'<div class="anm-card reveal"><h3>Kennenlernen vereinbaren</h3>'
              '<p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p>'
-             f'<a class="btn btn-primary" href="{kennen}">{icon("calendar", 20)} Kennenlernen vereinbaren</a></div>')
+             f'<a class="btn btn-primary" href="kontakt.html#kennenlernen">{icon("calendar", 20)} Kennenlernen vereinbaren</a></div>')
     return section("anmeldung", "Anmeldung", "So bekommen Sie einen Platz", "",
                    f'<div class="anm-grid">{cards}</div><p class="anm-tel">Lieber telefonisch? <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>'
                    f'<p class="anm-neu reveal"><b>Platz bekommen?</b> Was in den ersten Wochen wichtig ist: <a class="lp-link lp-weiter" href="neu-bei-uns.html">Neu bei uns {icon("right", 18)}</a></p>')
@@ -827,7 +827,7 @@ home = f'''
       <span class="eyebrow lp-e">{icon("pin", 16)} Lindleinstraße 20 · Würzburg-Grombühl</span>
       <h1 class="lp-h1 lp-e">Eine Kita für Kinder<br> von 11 Monaten<br> bis 16 Jahren</h1>
       <p class="lp-lead lp-e">Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Ihr Kind kann bei uns bleiben, von der ersten Eingewöhnung bis weit in die Schulzeit.</p>
-      <div class="lp-aktion lp-e"><a class="lp-btn" href="{PLATZ_MAIL}">{icon("mail", 20)} Platz anfragen</a><a class="lp-link lp-weiter" href="#bereiche">Unsere Bereiche ansehen {icon("right", 20)}</a></div>
+      <div class="lp-aktion lp-e"><a class="lp-btn" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a><a class="lp-link lp-weiter" href="#bereiche">Unsere Bereiche ansehen {icon("right", 20)}</a></div>
     </div>
     <figure class="lp-hero-bild"><a class="lp-hero-gross" href="img/haus-panorama.jpg" data-full="img/haus-panorama.jpg" data-group="haus" data-title="Unser Haus in der Lindleinstraße 20" data-text="Das Haus mit Garten, Treppe und Rutsche." aria-label="Foto vom Haus groß ansehen">{img("img/haus-panorama.jpg", "Das Haus des Kinder- und Jugendhorts Grombühl mit Garten und Rutsche", lazy=False, sizes="(max-width: 900px) 100vw, 580px")}</a><a class="lp-kreis" href="#bereiche"><span><b>3</b>Bereiche unter einem Dach</span></a><span class="k-sticker k-s1" aria-hidden="true">ab 11 Monaten</span><span class="k-sticker k-s2" aria-hidden="true">bis 16 Jahre</span></figure>
   </div>
@@ -914,7 +914,7 @@ home = f'''
   <div class="container lp-schluss reveal">
     <h2 class="lp-h2">Lernen Sie uns kennen</h2>
     <p class="lp-lead">Sie haben Fragen zu Krippe, Kindergarten oder Hort? Schreiben Sie uns oder rufen Sie an.</p>
-    <div class="lp-aktion"><a class="lp-btn" href="{PLATZ_MAIL}">{icon("mail", 20)} E-Mail schreiben</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div>
+    <div class="lp-aktion"><a class="lp-btn" href="kontakt.html#schreiben">{icon("mail", 20)} Nachricht schreiben</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div>
     <p class="lp-adresse"><span>{icon("pin", 20)} Lindleinstraße 20, 97080 Würzburg</span><a class="lp-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer"><span>Route planen</span> {icon("right", 18)}</a></p>
   </div>
 </section>
@@ -1342,7 +1342,7 @@ hort += section("fragen", "", "Häufige Fragen zum Kinderhort", "", faq([
     ("Was passiert, wenn mein Kind im Kinder- und Jugendhort Grombühl keine Hausaufgaben machen möchte?", "Die Hausaufgabenzeit im Hort ist ein fester Bestandteil des Tages. Sie beginnt für alle Kinder zur gleichen Zeit. Ihr Kind geht gemeinsam mit allen anderen als Gruppe in die Hausaufgabenzeit. Dadurch sind die Hausaufgaben für jedes Kind selbstverständlich und wichtig."),
     ("Kann ich mein Kind abholen, wann ich möchte?", "Die von Ihnen gebuchten Stunden stellen die Grundlage für die Förderung der Kita durch den Freistaat Bayern dar und müssen auch in diesem Umfang genutzt werden."),
     ("Kann ich mein Kind vor der Hausaufgabenzeit abholen?", "Unsere Mindestbuchungszeit beträgt 4 bis 5 Stunden, somit ist die Hausaufgabenzeit Bestandteil des Hortalltages. Ausnahmen bilden hier wichtige Arzttermine."),
-    ("Mein Kind kann nicht in die Einrichtung kommen (z. B. wegen Krankheit). Was muss ich tun?", f'Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten mit unserer <a href="{KRANK_MAIL}">vorbereiteten Krankmeldung per E-Mail</a>.'),
+    ("Mein Kind kann nicht in die Einrichtung kommen (z. B. wegen Krankheit). Was muss ich tun?", f'Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten über unsere <a href="kontakt.html#krank">Krankmeldung auf der Kontaktseite</a>.'),
     ("Sie arbeiten mit einem gruppenübergreifenden Konzept. Was bedeutet das?", "Bei uns im Hort gibt es, abgesehen von der Hausaufgabenzeit, keine festen Gruppen. Die Kinder suchen sich ihre Spielbereiche und -partner selbst. Jeder Bereich ist mit einem Erzieher besetzt. So stehen den Kindern jederzeit alle Bereiche, wie etwa Garten oder Kreativraum, zur Verfügung."),
 ]))
 hort += abc_section("KinderhortABC", "KinderhortABC herunterladen", "downloads/HortABC.pdf")
@@ -1438,13 +1438,13 @@ def lotse(q, text, links):
     return (f'<details class="lotse-item" name="lotse"><summary>{q}</summary><div><p>{text}</p><div class="lotse-links">' +
             "".join(f'<a class="btn {"btn-primary" if i == 0 else "btn-ghost"}" href="{h}"{" download" if h.endswith((".pdf", ".ics")) else ""}>{icon(ic, 20)} {t}</a>' for i, (h, ic, t) in enumerate(links)) + "</div></div></details>")
 downl += section("lotse", "Schnell zum Ziel", "Was möchten Sie tun?", "Eine Frage antippen – und Sie bekommen genau das passende Formular oder den richtigen Weg.", '<div class="lotse reveal">' + "".join([
-    lotse("Mein Kind ist krank", "Bitte melden Sie Ihr Kind per E-Mail oder telefonisch direkt in der Gruppe ab.", [(KRANK_MAIL, "mail", "Krankmeldung per E-Mail"), ("kontakt.html#durchwahl-finden", "phone", "Durchwahl der Gruppe")]),
+    lotse("Mein Kind ist krank", "Bitte melden Sie Ihr Kind schriftlich oder telefonisch direkt in der Gruppe ab.", [("kontakt.html#krank", "mail", "Krankmeldung schreiben"), ("kontakt.html#durchwahl-finden", "phone", "Durchwahl der Gruppe")]),
     lotse("Mein Kind braucht Medikamente", "Medikamente können wir nur mit einer unterschriebenen Medikamentenvereinbarung geben.", [("downloads/Medikamentenvereinbarung.pdf", "file", "Medikamentenvereinbarung")]),
     lotse("Ich möchte wissen, wann geschlossen ist", "Alle Schließtage stehen im Ferienplan – auch als Kalenderdatei fürs Handy.", [("downloads/Ferienplan_2026_27.pdf", "file", "Schließtage als PDF"), ("downloads/schliesstage.ics", "calendar", "Schließtage in den Kalender")]),
     lotse("Ich habe Fragen zum Hort", "Viele Antworten stehen im KinderhortABC – oder Sie fragen uns direkt.", [("downloads/HortABC.pdf", "file", "KinderhortABC"), ("kontakt.html#frag", "search", "Schnelle Antwort finden")]),
-    lotse("Jemand anderes holt mein Kind ab", "Schicken Sie uns vorher eine kurze E-Mail – die Vorlage enthält alle Angaben, die wir dafür brauchen. Die abholende Person bringt bitte einen Ausweis mit.", [(ABHOL_MAIL, "mail", "Abholung ankündigen")]),
-    lotse("Mein Kind ist ein paar Tage nicht da", "Urlaub, Besuch bei den Großeltern oder Kur: Sagen Sie uns kurz Bescheid, dann können wir Personal und Essen planen.", [(URLAUB_MAIL, "mail", "Abwesenheit melden")]),
-    lotse("Ich möchte einen Platz anfragen", "Die vorbereitete E-Mail enthält alle Angaben, die wir für Ihre Anfrage brauchen.", [(PLATZ_MAIL, "mail", "Platz anfragen")]),
+    lotse("Jemand anderes holt mein Kind ab", "Sagen Sie uns vorher kurz Bescheid – das Formular fragt alle Angaben ab, die wir dafür brauchen. Die abholende Person bringt bitte einen Ausweis mit.", [("kontakt.html#abholung", "mail", "Abholung ankündigen")]),
+    lotse("Mein Kind ist ein paar Tage nicht da", "Urlaub, Besuch bei den Großeltern oder Kur: Sagen Sie uns kurz Bescheid, dann können wir Personal und Essen planen.", [("kontakt.html#abwesenheit", "mail", "Abwesenheit melden")]),
+    lotse("Ich möchte einen Platz anfragen", "Das Formular fragt alle Angaben ab, die wir für Ihre Anfrage brauchen.", [("kontakt.html#platz", "mail", "Platz anfragen")]),
 ]) + "</div>", cls="tight")
 downl += section("ausdrucken", "", "Zum Ausdrucken", "Schöne A4-Blätter für den Kühlschrank, die Pinnwand oder zum Mitgeben. Sie sind immer auf dem Stand der Webseite.", '''<div class="dg reveal"><details class="dg-gruppe"><summary><span class="dg-t">Tagesabläufe</span><small>3 Blätter</small><span class="dg-pl" aria-hidden="true"></span></summary><div class="dk-raster"><a class="dk" href="kinderkrippe.html?druck=tagesablauf"><img src="img/druck-krippe.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Tagesablauf Kinderkrippe</b><small>1 Seite A4 · Drucken</small></span></a><a class="dk" href="kindergarten.html?druck=tagesablauf"><img src="img/druck-kiga.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Tagesablauf Kindergarten</b><small>1 Seite A4 · Drucken</small></span></a><a class="dk" href="kinderhort.html?druck=tagesablauf"><img src="img/druck-hort.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Tagesablauf Kinderhort</b><small>1 Seite A4 · Drucken</small></span></a></div></details><details class="dg-gruppe"><summary><span class="dg-t">Termine und Schließtage</span><small>3 Blätter</small><span class="dg-pl" aria-hidden="true"></span></summary><div class="dk-raster"><a class="dk" href="aktuelles.html?druck=ferienplan"><img src="img/druck-ferien.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Schließtage</b><small>1 Seite A4 · Drucken</small></span></a><a class="dk" href="aktuelles.html?druck=termine"><img src="img/druck-termine.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Termine</b><small>1 Seite A4 · Drucken</small></span></a><a class="dk" href="aktuelles.html?druck=poster"><img src="img/druck-poster.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Jahresposter</b><small>1 Seite A4 · Drucken</small></span></a></div></details><details class="dg-gruppe"><summary><span class="dg-t">Für neue Familien</span><small>1 Blatt</small><span class="dg-pl" aria-hidden="true"></span></summary><div class="dk-raster"><a class="dk" href="neu-bei-uns.html?druck=neu"><img src="img/druck-neu.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Neu bei uns</b><small>1 Seite A4 · Drucken</small></span></a></div></details><details class="dg-gruppe"><summary><span class="dg-t">Kontakt</span><small>1 Blatt</small><span class="dg-pl" aria-hidden="true"></span></summary><div class="dk-raster"><a class="dk" href="kontakt.html?druck=telefon"><img src="img/druck-telefon.webp" alt="" width="300" height="424" loading="lazy" decoding="async"><span><b>Telefonliste</b><small>1 Seite A4 · Drucken</small></span></a></div></details></div>''', cls="tight")
 downl += section("dateien", "", "Informationsblätter zum Herunterladen", "", f'''

@@ -2191,12 +2191,12 @@
         f.appendChild(link("Medikamentenvereinbarung (PDF)", "downloads/Medikamentenvereinbarung.pdf")); return f;
       }
       if (/(oma|opa|nachbar|freund|tante|onkel|babysitter|andere person|jemand anders|jemand anderes|abholperson)/.test(n) && /abhol|holt|holen/.test(n)) {
-        line("Das geht – schicken Sie uns vorher eine kurze E-Mail mit dem Namen der Person. Sie bringt bitte einen Ausweis mit."); br();
-        f.appendChild(link("Abholung ankündigen (E-Mail-Vorlage)", "kontakt.html#abholung")); return f;
+        line("Das geht – sagen Sie uns vorher kurz Bescheid, wer Ihr Kind abholt. Sie bringt bitte einen Ausweis mit."); br();
+        f.appendChild(link("Abholung ankündigen", "kontakt.html#abholung")); return f;
       }
       if (/ abwesen| verreis| (im|in den|in) urlaub (ist|sind|fahren|faehrt)| (nicht da|fehlt) (ist|von|vom|bis)| (kind|tochter|sohn) .*(urlaub|verreis|nicht da)/.test(n)) {
         line("Sagen Sie uns kurz Bescheid, von wann bis wann Ihr Kind nicht da ist – dann können wir Personal und Essen planen."); br();
-        f.appendChild(link("Abwesenheit melden (E-Mail-Vorlage)", "kontakt.html#abwesenheit")); return f;
+        f.appendChild(link("Abwesenheit melden", "kontakt.html#abwesenheit")); return f;
       }
       var tagM = n.match(/ (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag) /), datM = String(q).match(/(\d{1,2})\.\s?(\d{1,2})\.?(\d{2,4})?/);
       if ((tagM || datM) && / offen| geoeffnet| geschlossen| zu | auf | betreu| auf hat| zu hat| kommen/.test(n)) {

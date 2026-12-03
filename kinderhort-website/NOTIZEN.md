@@ -1045,3 +1045,8 @@ Fünf Stile zum Vergleichen: Sanft gleiten (Tipp, eingebaut), Aus der Kachel wac
 - Entscheidung: 1 + 5 kombiniert. Das Formular gleitet sanft; nach dem Absenden weht kurz eine Wimpelkette (nicht bei „Ruhige Ansicht“ oder weniger Bewegung). Sobald der Hoster feststeht, schickt die Webseite selbst – dann öffnet sich kein E-Mail-Programm mehr.
 - Kontakt umgestellt: „Schreiben Sie uns“ steht jetzt oben, darunter „Nicht das Richtige dabei?“ mit Telefon und E-Mail. Der doppelte Satz „Eilig? Rufen Sie an …“ im Formular ist dafür entfallen.
 - Startseite „So bekommen Sie einen Platz“: Links unter den drei Schritten entfernt. Darunter ein gemeinsamer Kasten „Unverbindlich anfragen“ mit „Platz anfragen“ (öffnet das Formular auf der Kontaktseite) und „Anrufen“. Schritt 1 nennt jetzt das Formular statt der vorbereiteten E-Mail.
+
+## Formular überall angebunden (03.12.2026)
+Alle deutschen Stellen, die bisher eine vorbereitete E-Mail geöffnet haben, führen jetzt zum passenden Formular auf der Kontaktseite (kontakt.html#krank, #platz, #kennenlernen, #abholung, #abwesenheit, #schreiben):
+Krankmelde-Kasten oben, Fußzeile „Kind krankmelden“ (alle Seiten), Startseite (Hero „Platz anfragen“, Schluss „Nachricht schreiben“), Krippe/Kindergarten/Hort (Platz anfragen, Kennenlernen), Downloads „Was möchten Sie tun?“, Hort-FAQ Krankmeldung, Antworten der Suche „Fragen Sie einfach“.
+Bewusst unverändert: Leichte Sprache und Übersetzungen (Formular gibt es nur auf Deutsch), Datenschutz-Anfrage, reine E-Mail-Adressen.

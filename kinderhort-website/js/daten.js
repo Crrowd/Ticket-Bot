@@ -554,7 +554,7 @@ window.KITA = {
   },
   {
    "q": "Mein Kind kann nicht in die Einrichtung kommen (z. B. wegen Krankheit). Was muss ich tun?",
-   "a": "Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten mit unserer vorbereiteten Krankmeldung per E-Mail.",
+   "a": "Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten über unsere Krankmeldung auf der Kontaktseite.",
    "u": "kinderhort.html#fragen",
    "b": "Kinderhort"
   },
