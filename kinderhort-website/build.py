@@ -646,11 +646,11 @@ def plan_table():
   <tfoot><tr><td colspan="5">Schließtage gesamt</td><td class="num">{total}</td></tr></tfoot>
 </table>
 </div>
-<p class="plan-note">Damit Sie rechtzeitig Ihre Urlaubspläne schmieden können: Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Schließtage.
+<p class="plan-note reveal">Damit Sie rechtzeitig Ihre Urlaubspläne schmieden können: Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Schließtage.
 <a href="downloads/Ferienplan_2026_27.pdf">Schließtage als PDF herunterladen</a></p>
-<a class="aushang no-print" href="img/schliesstage-2026-2027.jpg" data-full="img/schliesstage-2026-2027.jpg" data-group="plan" data-title="Ferienplan 2026/2027" data-text="Original-Aushang mit Schließtagen und Vormerkterminen"><img src="img/schliesstage-2026-2027-klein.webp" alt="" width="593" height="714" loading="lazy" decoding="async"><span>Original-Aushang<small>Zum Vergrößern antippen</small></span></a>
-<p class="abo-hinweis no-print"><b>Kostenlos und ohne Anmeldung:</b> Mit dem Abo stehen alle Schließtage in Ihrem Handy-Kalender. Kommt ein Tag dazu oder ändert sich einer, passt sich Ihr Kalender von selbst an. Sie können das Abo jederzeit wieder löschen.</p>
-<div class="btn-row no-print">
+<a class="aushang no-print reveal" href="img/schliesstage-2026-2027.jpg" data-full="img/schliesstage-2026-2027.jpg" data-group="plan" data-title="Ferienplan 2026/2027" data-text="Original-Aushang mit Schließtagen und Vormerkterminen"><img src="img/schliesstage-2026-2027-klein.webp" alt="" width="593" height="714" loading="lazy" decoding="async"><span>Original-Aushang<small>Zum Vergrößern antippen</small></span></a>
+<p class="abo-hinweis no-print reveal"><b>Kostenlos und ohne Anmeldung:</b> Mit dem Abo stehen alle Schließtage in Ihrem Handy-Kalender. Kommt ein Tag dazu oder ändert sich einer, passt sich Ihr Kalender von selbst an. Sie können das Abo jederzeit wieder löschen.</p>
+<div class="btn-row no-print reveal">
   <a class="btn btn-primary" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>
   <button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button>
   <button class="btn btn-ghost js-poster" type="button">{icon("poster", 20)} Jahresposter drucken</button>
@@ -677,7 +677,7 @@ def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
     if kurz:
         return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                        "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
-                       f'<div class="btn-row no-print plan-knoepfe"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
+                       f'<div class="btn-row no-print plan-knoepfe reveal"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
                        f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>'
                        f'<button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button></div>'
                        '<div class="yearline reveal" data-yearline data-liste></div>'
@@ -976,7 +976,7 @@ krippe += section("ueberblick", "Auf einen Blick", "Die Kinderkrippe", "", info_
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Bringzeit von 6:45 bis 9:00 Uhr, Abholen ab 14:00 Uhr entsprechend der gebuchten Stunden. Um 16:30 Uhr schließt die Kinderkrippe.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
 ]))
-krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", "", '''<div class="groups"><span class="muted">Die Kinderkrippe umfasst zwei Gruppen:</span>
+krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", "", '''<div class="groups reveal"><span class="muted">Die Kinderkrippe umfasst zwei Gruppen:</span>
 <span class="group-chip"><span class="group-ic gi-sonne" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonnengruppe</span>
 <span class="group-chip"><span class="group-ic gi-stern" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sternengruppe</span></div>''' + rooms([
     ("Gruppenraum", "Unterteilt in verschiedene Bereiche: wie z. B. Bauecke, Puppenwohnung, Bücherecke und mit dem großen Tisch für die gemeinsamen Mahlzeiten. Die bodentiefen Fenster fluten die Räume mit viel Licht und bieten eine schöne Aussicht in den Garten. Das Spielen auf dem Boden ist durch die Fußbodenheizung besonders einladend.", "img/p2160110.jpg"),
@@ -1077,7 +1077,7 @@ kiga += section("ueberblick", "Auf einen Blick", "Der Kindergarten", "", info_ca
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Der Kindergarten öffnet um 6:45 Uhr. Bis 8:00 Uhr wird die gruppenübergreifende Frühbetreuung angeboten. Um 16:30 Uhr schließt der Kindergarten. Es kann nach Bedarf der Spätdienst im Hort bis 18:00 Uhr dazugebucht werden.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
 ]))
-kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "", '''<div class="groups"><span class="muted">Es gibt drei Kindergartengruppen:</span>
+kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "", '''<div class="groups reveal"><span class="muted">Es gibt drei Kindergartengruppen:</span>
 <span class="group-chip"><span class="group-ic gi-baer" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13.5" r="7"/><path d="M10.2 15.8c1 .8 2.6.8 3.6 0M9.5 12h.01M14.5 12h.01"/></svg></span>Bärengruppe</span>
 <span class="group-chip"><span class="group-ic gi-biene" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="5" ry="6"/><path d="M7.4 12.5h9.2M7.4 16.5h9.2M10.5 8.8 9 6M13.5 8.8 15 6"/><path d="M7.6 11.2C5 10.3 3.6 8 4.6 6.6S8 6.8 9 9M16.4 11.2c2.6-.9 4-3.2 3-4.6S16 6.8 15 9"/></svg></span>Bienengruppe</span>
 <span class="group-chip"><span class="group-ic gi-spatz" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01M3.5 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.3-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.8V21M7 18a6 6 0 0 0 3.8-10.6"/></svg></span>Spatzengruppe</span></div>''' + rooms([
@@ -1355,7 +1355,7 @@ akt = page_hero("Aktuelles", "Hier finden Sie aktuelle Termine und Informationen
 EV_FILTER = ('<div class="ev-filter no-print" role="group" aria-label="Termine nach Bereich">' + "".join(
     f'<button type="button" data-b="{k}" aria-pressed="{"true" if k == "alle" else "false"}">{t}</button>' for k, t in [("alle", "Alle"), ("krippe", "Krippe"), ("kiga", "Kindergarten"), ("hort", "Hort")]) + "</div>") if any(r.get("_b") for r in TERMINE) else ""
 akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, liebe Eltern: " + stand("termine.csv") + f'</p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck">{icon("print", 18)}<span>Termine drucken</span></button>', f'''
-<div class="ev-tools">
+<div class="ev-tools reveal">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
     <button type="button" data-view="list" aria-pressed="true">{icon("list", 18)} Liste</button><button type="button" data-view="cal" aria-pressed="false">{icon("grid", 18)} Kalender</button></div>
 {EV_FILTER}
@@ -1586,7 +1586,7 @@ page("kontakt.html", "Kontakt", "Kontakt zum Kath. Kinder- und Jugendhort Gromb�
 # IMPRESSUM
 # =====================================================================
 imp = simple_hero("Impressum", "Wer hinter dieser Webseite steht", "Rechtliches")
-imp += f'''<section class="section"><div class="container"><div class="prose">
+imp += f'''<section class="section"><div class="container"><div class="prose reveal">
 <h2>Angaben gemäß § 5 DDG</h2>
 <p>{ORG}<br>Lindleinstr. 20<br>97080 Würzburg</p>
 <p>Vereinsregister: VR 187<br>Registergericht: Amtsgericht Würzburg</p>
@@ -1614,7 +1614,7 @@ page("impressum.html", "Impressum", "Impressum des Kath. Kinder- und Jugendhorts
 # DATENSCHUTZ (Vorlage – vom Träger zu prüfen und zu ergänzen)
 # =====================================================================
 dsg = simple_hero("Datenschutz", "Informationen zum Umgang mit Ihren Daten auf dieser Webseite", "Rechtliches")
-dsg += f'''<section class="section"><div class="container"><div class="prose">
+dsg += f'''<section class="section"><div class="container"><div class="prose reveal">
 <p class="todo-hinweis"><strong>Hinweis für den Träger:</strong> Diese Datenschutzerklärung ist weitgehend ausgefüllt. Offen sind nur noch die markierten Stellen (Hoster, Datum). Bitte den Text vor der Veröffentlichung prüfen lassen, z. B. durch die/den Datenschutzbeauftragte/n des Trägers.</p>
 <h2>1. Verantwortliche Stelle</h2>
 <p>{ORG}<br>Lindleinstr. 20<br>97080 Würzburg<br>Telefon: 0931 2789892 0<br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a><br>Vertreten durch: Helmut Burmester</p>
@@ -1825,7 +1825,11 @@ with open(os.path.join(W, "robots.txt"), "w", encoding="utf-8") as f:
 # ---------- Service Worker: schnelle Wiederbesuche, auch bei schlechtem Netz ----------
 SW = '''/* Automatisch erzeugt von build.py */
 const CACHE = "kita-__VERSION__";
-self.addEventListener("install", () => self.skipWaiting());
+/* Beim Einrichten gleich alle Seiten, Schrift, CSS und JS speichern – so geht die Seite auch beim ersten Besuch offline */
+const VORAB = __VORAB__;
+self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE)
+  .then((c) => Promise.all(VORAB.map((u) => c.add(u).catch(() => null))))
+  .then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
@@ -1840,12 +1844,16 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fresh().catch(() => caches.match(req).then((r) => r || caches.match("index.html"))));
   } else {
     /* Bilder, Schriften, CSS, JS: sofort aus dem Speicher, im Hintergrund auffrischen */
-    e.respondWith(caches.match(req).then((hit) => { const net = fresh().catch(() => hit); return hit || net; }));
+    /* ohne Netz notfalls auch die vorab gespeicherte Datei ohne ?v=… nehmen */
+    e.respondWith(caches.match(req).then((hit) => { const net = fresh().catch(() => hit || caches.match(req, { ignoreSearch: true })); return hit || net; }));
   }
 });
 '''
 with open(os.path.join(W, "sw.js"), "w", encoding="utf-8") as f:
-    f.write(SW.replace("__VERSION__", dt.datetime.now().strftime("%Y%m%d%H%M")))
+    _start = open(os.path.join(W, "index.html"), encoding="utf-8").read()
+    _vorab = sorted(f2 for f2 in os.listdir(W) if f2.endswith(".html") and f2 != "vorschau.html")
+    _vorab += sorted(set(re.findall(r'(?:href|src)="((?:css|js|fonts)/[^"]+)"', _start)))
+    f.write(SW.replace("__VERSION__", dt.datetime.now().strftime("%Y%m%d%H%M")).replace("__VORAB__", json.dumps(_vorab)))
 
 # Favicon
 with open(os.path.join(W, "img/favicon.svg"), "w", encoding="utf-8") as f:

@@ -3015,6 +3015,7 @@
   $$(".lotse-item").forEach(function (d) { sanft(d, { ms: 250, zu: 200, ease: EIO, spaet: .3, ausblenden: .4 }); });
   $$(".brief").forEach(function (d) { sanft(d, { ms: 250, zu: 200, ease: EIO }); });
   $$(".faq details").forEach(function (d) { sanft(d, { ms: 250, zu: 200, ease: EIO }); });
+  $$(".dg-gruppe").forEach(function (d) { sanft(d, { ms: 250, zu: 200, ease: EIO }); });
 
   /* ---------- Termine nach Bereich: Termine fürs ganze Haus bleiben immer sichtbar ---------- */
   var BEREICH = "alle";

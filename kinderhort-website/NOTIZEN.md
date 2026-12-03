@@ -1019,3 +1019,10 @@ Gewählt: überall mein Tipp.
 - Leichte Sprache und Sprachen-Seite: dunkler Knopf ganz oben „Zurück zur Originalversion“ → Startseite (immer Deutsch, wird nicht mitübersetzt).
 - Das sagen Familien: Zitate im Blocksatz mit Silbentrennung (sonst große Lücken); das markierte Wort wird nie getrennt. Die Wörter blenden dort nur noch ein, ohne Hochrutschen (nötig für die Trennung).
 - Knopf eingebettet: helle Leiste ganz oben (weiß, runde Ecken), links „Zurück zur Originalversion“ mit Pfeil im hellgrünen Kreis; auf der Sprachen-Seite rechts daneben „Übersetzen · Translate“ (am Handy darunter, durch eine feine Linie getrennt).
+
+## Technik- und Animations-Check (03.12.2026)
+- Geprüft: alle 13 Seiten auf Handy (320/390), Tablet, Laptop, groß – Barrierefreiheit (axe 0), Sicherheitsregeln (CSP keine Verstöße), Verrutschen beim Laden (CLS max. 0,014, gut < 0,1), 568 interne Links, Bilder, Sprungziele, Telefon-/E-Mail-Links, Drucken, Tastatur (einziger Fund ist der bekannte Fehlalarm „Durchwahl finden“).
+- BEHOBEN Offline: Ohne Netz öffneten sich andere Seiten beim ersten Besuch nicht. Der Service Worker speichert jetzt beim Einrichten alle Seiten, CSS, JS und Schrift vorab (Liste wird von build.py erzeugt); ohne Netz nimmt er notfalls die Datei ohne ?v=…
+- BEHOBEN Animationen: Download-Gruppen klappen jetzt sanft auf und zu wie alle anderen Aufklapper; neu eingeblendet: Gruppen-Hinweis (Krippe/Kiga), Knopfreihen der Bereichsseiten und des Ferienplans, Aktuelles (Filter, Hinweis, Aushang, Abo-Hinweis), Impressum und Datenschutz; Eltern-Leiste der Startseite blendet jetzt auch am Computer ein (Links mit kleinem Plopp nacheinander).
+- Geprüft und gewollt: Raumbeschreibungen erscheinen am Computer beim Darüberfahren; Kopfbereiche haben eigene Start-Animationen; Unternavigation blendet sich in Ruhe aus; bei „Bewegung reduzieren“ ist nichts unsichtbar.
+- Prüfskripte im Arbeitsordner: leicht/anim.js, leicht/anim3.js, leicht/offline.js, leicht/dg.js.

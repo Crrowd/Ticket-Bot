@@ -4271,3 +4271,6 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
   .lsp-leiste .ue-auf-seite .ue-knopf { width: 100%; justify-content: center; }
 }
 @media print { .lsp-leiste { display: none; } }
+/* Eltern-Leiste der Startseite am Computer: blendet nach dem Begrüßungstext ein (am Handy eigene Animation) */
+@media (min-width: 761px) { .js .start .lp-eltern { animation: k-auf .5s var(--ease-out) .45s both; } .js .start .lp-eltern-links a { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.65s + var(--k-i, 0) * 60ms); } }
+@media (min-width: 761px) { .js .start .lp-eltern-links a:nth-child(2) { --k-i: 1; } .js .start .lp-eltern-links a:nth-child(3) { --k-i: 2; } .js .start .lp-eltern-links a:nth-child(4) { --k-i: 3; } .js .start .lp-eltern-links a:nth-child(5) { --k-i: 4; } }
