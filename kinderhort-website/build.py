@@ -180,6 +180,9 @@ def icon(name, size=24):
         "list": '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
         "grid": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 9v12M15 9v12M3 15h18"/>',
         "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/>',
+        "heart": '<path d="M12 20s-7-4.4-9.3-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.3 11C19 15.6 12 20 12 20z"/>',
+        "chat": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+        "hand": '<path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9.5V4a1.5 1.5 0 0 1 3 0v6M13 9.5V5.5a1.5 1.5 0 0 1 3 0V12M16 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.8L7 13.2"/>',
         "home": '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
         "star": '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
         "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
@@ -1518,22 +1521,26 @@ kon += f'''<section class="section tight" id="schnell">
         <a class="btn btn-ghost" href="mailto:kinderhort.grombuehl@t-online.de">{icon("mail", 21)} E-Mail schreiben</a>
         <p class="kz-status" id="status-kontakt" hidden><span class="status-today"></span><span class="status-sub"></span></p>
       </div>
-      <a class="quick-card reveal" id="krank" href="{KRANK_MAIL}">
-        <span class="quick-icon">{icon("mail", 26)}</span>
-        <span><strong>Kind krankmelden</strong><span>Öffnet eine vorbereitete E-Mail – nur noch Name, Gruppe und Zeitraum eintragen. Gerne auch telefonisch in der Gruppe.</span></span>
-      </a>
-      <a class="quick-card reveal" id="platz" href="{PLATZ_MAIL}">
-        <span class="quick-icon">{icon("users", 26)}</span>
-        <span><strong>Platz anfragen</strong><span>Öffnet eine vorbereitete E-Mail mit allen Angaben, die wir für Ihre Anfrage brauchen.</span></span>
-      </a>
-      <a class="quick-card reveal" id="abholung" href="{ABHOL_MAIL}">
-        <span class="quick-icon">{icon("users", 26)}</span>
-        <span><strong>Abholung ankündigen</strong><span>Wenn eine andere Person Ihr Kind abholt: vorbereitete E-Mail mit allen nötigen Angaben.</span></span>
-      </a>
-      <a class="quick-card reveal" id="abwesenheit" href="{URLAUB_MAIL}">
-        <span class="quick-icon">{icon("calendar", 26)}</span>
-        <span><strong>Abwesenheit melden</strong><span>Urlaub oder ein paar freie Tage: kurze E-Mail mit Zeitraum, damit wir planen können.</span></span>
-      </a>
+    </div>
+  </div>
+</section>'''
+SF_KACHELN = [
+    ("krank", "krank", "heart", "Kind krankmelden", "In drei Schritten: Gruppe, Zeitraum, Name.", KRANK_MAIL),
+    ("urlaub", "abwesenheit", "calendar", "Abwesenheit melden", "Urlaub oder ein paar freie Tage, damit wir planen können.", URLAUB_MAIL),
+    ("abhol", "abholung", "hand", "Abholung ankündigen", "Wenn eine andere Person Ihr Kind abholt.", ABHOL_MAIL),
+    ("platz", "platz", "users", "Platz anfragen", "Alle Angaben, die wir für Ihre Anfrage brauchen.", PLATZ_MAIL),
+    ("kennen", "kennenlernen", "home", "Kennenlernen", "Sie möchten uns besuchen? Schreiben Sie, wann es passt.", KENNEN_MAIL),
+    ("frage", "nachricht", "chat", "Frage stellen", "Für alles andere: eine kurze Nachricht an uns.", f"mailto:{MAIL}"),
+]
+SF_GRUPPEN = json.dumps([[b, [[n, d] for n, d in gs]] for b, gs in GRUPPEN_TEL], ensure_ascii=False)
+kon += f'''<section class="section tight" id="schreiben">
+  <div class="container">
+    <div class="sf reveal" data-mail="{MAIL}" data-gruppen="{e(SF_GRUPPEN)}">
+      <div class="sf-kopf"><h2>Schreiben Sie uns</h2><p class="sf-unter">Tippen Sie an, worum es geht. Wir fragen nur, was wir wirklich brauchen.</p></div>
+      <div class="sf-buehne"><div class="sf-seite sf-kacheln">''' + "".join(
+    f'<a class="sf-k sf-st{" sf-k-krank" if k == "krank" else ""}" id="{aid}" data-k="{k}" href="{h}"><span class="sf-ic">{icon(ic, 24)}</span><strong>{t}</strong><small>{sub}</small></a>'
+    for k, aid, ic, t, sub, h in SF_KACHELN) + f'''</div></div>
+      <p class="sf-fuss">Ihre Nachricht geht an <a href="mailto:{MAIL}">{MAIL}</a>. Eilig? Rufen Sie an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>
     </div>
   </div>
 </section>'''

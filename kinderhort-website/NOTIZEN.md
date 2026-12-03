@@ -1032,3 +1032,10 @@ Gewählt: überall mein Tipp.
 - Felder aus den vorhandenen E-Mail-Vorlagen (Frage, Platzanfrage, Krankmeldung, Abwesenheit, Abholung, Kennenlernen), Gruppen echt.
 - Einbau erst, wenn der Hoster feststeht (Versand über den Hoster, kein fremder Dienst). Dazu: Datenschutz-Satz, Häkchen, unsichtbarer Spam-Schutz, Bestätigung.
 - 03.12.2026 Entscheidung: A, B und C gefallen. Plan: Start mit den Anliegen-Kacheln (B); „Kind krankmelden“ führt in die 3 Schritte (C); „Frage stellen“ ist das einfache Formular (A: Name, E-Mail, Telefon freiwillig, Nachricht). Chat (D) entfällt.
+
+## Formular „Schreiben Sie uns“ eingebaut (03.12.2026)
+- Kontakt-Seite: Die vier E-Mail-Karten (Krankmelden, Platz, Abholung, Abwesenheit) sind jetzt Kacheln eines Formulars (Entwurf B), dazu „Kennenlernen“ und „Frage stellen“ (Entwurf A). „Kind krankmelden“ = 3 Schritte (Entwurf C): Gruppe → Zeitraum (heute / heute und morgen / bis Freitag / Datum) → Name; zeigt dabei die Durchwahl der gewählten Gruppe.
+- VERSAND VORERST PER E-MAIL-PROGRAMM: „E-Mail vorbereiten“ öffnet das E-Mail-Programm mit fertigem Betreff und Text (wie die bisherigen Vorlagen); dazu „Text kopieren“, falls keins da ist. Es wird nichts über die Webseite verschickt, daher noch kein Datenschutz-Häkchen nötig.
+- Wenn der Hoster feststeht: Versand auf den Server umstellen (Funktion senden() in main.js), E-Mail-Feld für die Antwort, Datenschutz-Häkchen + Satz in der Datenschutzerklärung, unsichtbarer Spam-Schutz.
+- Alte Sprungziele kontakt.html#krank, #platz, #abholung, #abwesenheit öffnen direkt das passende Formular. Ohne JavaScript bleiben die Kacheln einfache E-Mail-Links.
+- Animation (mein Tipp „Sanft gleiten“): Altes blendet kurz aus, Neues kommt gestaffelt, die Höhe gleitet mit, Schritte gleiten seitlich, Fortschrittsbalken füllt sich, Häkchen zeichnet sich; fehlende Felder wackeln kurz. Bei „Bewegung reduzieren“/„Bewegung aus“ alles sofort.

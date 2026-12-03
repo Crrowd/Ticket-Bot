@@ -3212,6 +3212,172 @@
   /* Symbol-Knöpfe ohne sichtbaren Text: Beschriftung auch als Hinweis beim Darüberfahren */
   $$("button[aria-label], a[aria-label]").forEach(function (el) { if (!el.title && !el.textContent.trim()) el.title = el.getAttribute("aria-label"); });
 
+  /* ---------- Schreiben Sie uns: Anliegen-Kacheln (B), Krankmeldung in 3 Schritten (C), Frage (A) ----------
+     Bis der Hoster feststeht, öffnet „Absenden“ das E-Mail-Programm mit der fertigen Nachricht. */
+  (function () {
+    var sf = $(".sf"); if (!sf) return;
+    var MAIL = sf.getAttribute("data-mail"), GR = JSON.parse(sf.getAttribute("data-gruppen") || "[]");
+    var buehne = $(".sf-buehne", sf), startHTML = buehne.innerHTML;
+    var E = "cubic-bezier(.23, 1, .32, 1)";
+    function ruhig() { return reduced || root.classList.contains("calm"); }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function datum(d) { return ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear(); }
+    function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
+    function ausIso(v) { var p = v.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : v; }
+    var IC = {
+      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', left: '<path d="M15 5l-7 7 7 7"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+      copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+      phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
+    };
+    function ic(n, g) { return '<svg width="' + (g || 20) + '" height="' + (g || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + "</svg>"; }
+    var BER = '<option value="">Bitte wählen</option><option>Kinderkrippe</option><option>Kindergarten</option><option>Kinderhort</option>';
+    function gruppenOpt() { return '<option value="">Bitte wählen</option>' + GR.map(function (b) { return '<optgroup label="' + esc(b[0]) + '">' + b[1].map(function (g) { return "<option>" + esc(g[0]) + "</option>"; }).join("") + "</optgroup>"; }).join(""); }
+    /* Felder wie in den E-Mail-Vorlagen der Webseite: [Beschriftung, Typ, Pflicht] */
+    var F = {
+      frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1]] },
+      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1], ["Abwesend bis", "date", 1], ["Grund, z. B. Urlaub", "text", 0]] },
+      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind, z. B. Oma, Nachbarin", "text", 1]] },
+      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "text", 1], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] },
+      kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] }
+    };
+    var n = 0;
+    function feld(f) {
+      var id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>freiwillig</small>") + "</label>", el;
+      if (f[1] === "area") el = '<textarea id="' + id + '" rows="5"></textarea>';
+      else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
+      else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
+      else el = '<input id="' + id + '" type="' + f[1] + '"' + (f[3] ? ' autocomplete="' + f[3] + '"' : "") + (f[1] === "tel" ? ' inputmode="tel"' : "") + ">";
+      return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl">Bitte ausfüllen.</span></div>';
+    }
+    function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
+    function balken(s) { return '<div class="sf-schritte sf-st" role="img" aria-label="Schritt ' + s + ' von 3">' + [1, 2, 3].map(function (i) { return '<span class="' + (i < s ? "an" : i === s ? "an neu" : "") + '"></span>'; }).join("") + "</div>"; }
+
+    /* Wechsel mit gleitender Höhe: Altes blendet kurz aus, Neues kommt gestaffelt (r: 1 vor, -1 zurück, 0 senkrecht) */
+    var lauf = null;
+    function wechsle(html, r, fertig, fokus) {
+      var alt = buehne.firstElementChild, h0 = buehne.offsetHeight;
+      function rein() {
+        var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
+        buehne.innerHTML = ""; buehne.appendChild(neu); if (fertig) fertig(neu);
+        var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
+        if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
+        var top = sf.getBoundingClientRect().top; if (top < 70) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
+        if (ruhig()) return;
+        var h1 = buehne.offsetHeight;
+        if (lauf) lauf.cancel();
+        lauf = buehne.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 340, easing: E });
+        buehne.classList.add("sf-laeuft"); lauf.onfinish = lauf.oncancel = function () { buehne.classList.remove("sf-laeuft"); lauf = null; };
+        $$(".sf-st", neu).forEach(function (t, i) {
+          t.animate([{ opacity: 0, transform: r ? "translateX(" + (r * 28) + "px)" : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 40 + Math.min(i, 8) * 35, easing: E, fill: "backwards" });
+        });
+      }
+      if (!alt || ruhig()) { rein(); return; }
+      buehne.style.height = h0 + "px";
+      var a = alt.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: r ? "translateX(" + (-r * 20) + "px)" : "translateY(-6px)" }], { duration: 150, easing: E, fill: "forwards" });
+      a.onfinish = function () { buehne.style.height = ""; rein(); };
+    }
+    function wackel(el) { if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
+    function pruefe(box) {
+      var erst = null;
+      $$("[data-pflicht]", box).forEach(function (f) { var el = $("input, select, textarea", f), leer = !el.value.trim(); f.classList.toggle("fehlt", leer); if (leer && !erst) erst = f; });
+      if (erst) { $("input, select, textarea", erst).focus(); wackel(erst); return false; }
+      return true;
+    }
+    function nimmFehlerWeg(box) { box.addEventListener("input", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); box.addEventListener("change", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); }
+
+    /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
+    function senden(betreff, text, titel, gruss) {
+      var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
+      wechsle('<div class="sf-fertig"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
+        (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
+        '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button">' + ic("copy") + "Text kopieren</button></div>" +
+        '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
+        '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
+        $(".sf-neu", s).onclick = start;
+        var k = $(".sf-kopie", s);
+        k.onclick = function () {
+          var ok = function () { k.innerHTML = ic("ok") + "Kopiert"; k.classList.add("sf-ja"); setTimeout(function () { k.innerHTML = ic("copy") + "Text kopieren"; k.classList.remove("sf-ja"); }, 2200); };
+          if (navigator.clipboard) navigator.clipboard.writeText("An: " + MAIL + "\nBetreff: " + betreff + "\n\n" + text).then(ok, function () {});
+        };
+      });
+      setTimeout(function () { location.href = link; }, ruhig() ? 50 : 650);
+    }
+
+    /* Formular (A bzw. B) */
+    function formular(k) {
+      var d = F[k];
+      wechsle(zurueck("Anderes Anliegen") + '<h3 class="sf-st">' + esc(d.t) + '</h3><form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
+        (d.nach ? '<p class="sf-hinweis sf-st">' + esc(d.nach) + "</p>" : "") +
+        '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "E-Mail vorbereiten</button></form>", 0, function (s) {
+        $(".sf-zurueck", s).onclick = function () { start(-1); };
+        var f = $("form", s); nimmFehlerWeg(f);
+        f.addEventListener("submit", function (e) {
+          e.preventDefault(); if (!pruefe(f)) return;
+          var zeilen = [], name = "", nachricht = "";
+          $$(".sf-feld", f).forEach(function (x) {
+            var el = $("input, select, textarea", x), v = el.value.trim(), l = x.getAttribute("data-l");
+            if (el.type === "date" && v) v = ausIso(v);
+            if (el.tagName === "TEXTAREA") { nachricht = v; return; }
+            if (/^(Ihr Name|Name der Eltern|Name)$/.test(l)) name = v;
+            if (v || x.hasAttribute("data-pflicht")) zeilen.push(l + ": " + v);
+          });
+          if (!d.satz) zeilen = zeilen.filter(function (z) { return !/^Ihr Name/.test(z); });
+          if (d.nach) zeilen.push(d.nach);
+          var text = ["Liebes Team,", d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
+          senden(d.betreff, text, "Fast geschafft");
+        });
+      });
+    }
+
+    /* Krankmeldung in drei Schritten (C) */
+    var c = {};
+    function k1(r) {
+      wechsle(zurueck("Anderes Anliegen") + balken(1) + '<h3 class="sf-st">In welche Gruppe geht Ihr Kind?</h3>' +
+        GR.map(function (b) { return '<p class="sf-bereich sf-st">' + esc(b[0]) + '</p><div class="sf-chips sf-st">' + b[1].map(function (g) { return '<button class="sf-chip" type="button" data-n="' + esc(g[1]) + '" aria-pressed="' + (c.gruppe === g[0]) + '">' + ic("ok", 16) + esc(g[0]) + "</button>"; }).join("") + "</div>"; }).join(""), r, function (s) {
+        $(".sf-zurueck", s).onclick = function () { start(-1); };
+        $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.gruppe = b.textContent; c.nr = b.getAttribute("data-n"); setTimeout(function () { k2(1); }, ruhig() ? 0 : 220); }; });
+      });
+    }
+    function k2(r) {
+      var heute = new Date(), tag = heute.getDay(), fr = tag >= 1 && tag <= 5 ? 5 - tag : 0;
+      var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
+      wechsle(zurueck("Zurück") + balken(2) + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
+        '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
+        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe"><input id="sf-bis" type="date"><button class="sf-btn sf-hell" type="button">Weiter</button></div></div>', r, function (s) {
+        $(".sf-zurueck", s).onclick = function () { k1(-1); };
+        $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { var w = W[+b.getAttribute("data-i")]; $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.wahl = w[0]; c.von = w[1]; c.bis = w[2]; setTimeout(function () { k3(1); }, ruhig() ? 0 : 220); }; });
+        var bis = $("#sf-bis", s);
+        $(".sf-reihe .sf-btn", s).onclick = function () { if (!bis.value) { bis.focus(); wackel(bis.parentNode); return; } c.wahl = ""; c.von = datum(heute); c.bis = ausIso(bis.value); k3(1); };
+      });
+    }
+    function k3(r) {
+      var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
+      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0]) +
+        '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
+        '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
+        '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {
+        $(".sf-zurueck", s).onclick = function () { k2(-1); };
+        var f = $("form", s); nimmFehlerWeg(f);
+        f.addEventListener("submit", function (e) {
+          e.preventDefault(); if (!pruefe(f)) return;
+          var w = $$(".sf-feld input", f), grund = w[1].value.trim();
+          var text = "Liebes Team,\n\nunser Kind kann leider nicht in die Einrichtung kommen.\n\nName des Kindes: " + w[0].value.trim() + "\nGruppe / Bereich: " + c.gruppe + "\nAbwesend von – bis: " + c.von + " – " + c.bis + (grund ? "\nGrund: " + grund : "") + "\n\nViele Grüße\n";
+          senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
+        });
+      });
+    }
+
+    function zeige(k, r) { if (k === "krank") { c = {}; k1(r || 0); } else if (F[k]) formular(k); }
+    function binde(s) { $$(".sf-k", s).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); a.classList.add("sf-gedrueckt"); setTimeout(function () { zeige(a.getAttribute("data-k"), 0); }, ruhig() ? 0 : 120); }); }); }
+    function start(r) { wechsle(startHTML.replace(/^<div class="sf-seite sf-kacheln">|<\/div>$/g, ""), r || 0, function (s) { s.classList.add("sf-kacheln"); binde(s); }); }
+    binde(buehne);
+    /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
+    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)), a = h && document.getElementById(h); if (a && a.classList.contains("sf-k")) { zeige(a.getAttribute("data-k"), 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
+    ausAdresse(); addEventListener("hashchange", ausAdresse);
+  })();
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

@@ -4274,3 +4274,81 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 /* Eltern-Leiste der Startseite am Computer: blendet nach dem Begrüßungstext ein (am Handy eigene Animation) */
 @media (min-width: 761px) { .js .start .lp-eltern { animation: k-auf .5s var(--ease-out) .45s both; } .js .start .lp-eltern-links a { animation: k-plopp .4s var(--ease-out) both; animation-delay: calc(.65s + var(--k-i, 0) * 60ms); } }
 @media (min-width: 761px) { .js .start .lp-eltern-links a:nth-child(2) { --k-i: 1; } .js .start .lp-eltern-links a:nth-child(3) { --k-i: 2; } .js .start .lp-eltern-links a:nth-child(4) { --k-i: 3; } .js .start .lp-eltern-links a:nth-child(5) { --k-i: 4; } }
+
+/* ---------- Schreiben Sie uns: Formular (Kacheln B, Krankmeldung C, Frage A) 03.12.2026 ---------- */
+.sf { background: #fff; border-radius: 32px; padding: clamp(20px, 3vw, 36px); box-shadow: 0 1px 2px rgba(30,59,68,.05), 0 24px 48px -32px rgba(30,59,68,.45); }
+.sf-kopf h2 { margin: 0; font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.2rem); line-height: 1.1; letter-spacing: -.02em; }
+.sf-unter { margin: .45em 0 22px; color: #4F656B; max-width: 46ch; }
+.sf-buehne { position: relative; }
+.sf-buehne.sf-laeuft { overflow: hidden; }
+.sf-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .sf-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 340px) { .sf-kacheln { grid-template-columns: minmax(0, 1fr); } }
+.sf-k { display: grid; align-content: start; gap: 6px; padding: 16px; border-radius: 22px; background: #F3F8F7; color: #1E3B44 !important; text-decoration: none; transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .15s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.sf-k strong { font-size: 1.05rem; line-height: 1.25; }
+.sf-k small { color: #4F656B; font-size: .88rem; line-height: 1.4; }
+.sf-k-krank { background: #F1E5E3; }
+.sf-ic { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 14px; background: #fff; color: #2D6A6A; transition: transform .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .sf-k:hover { background: #E2EDEB; } .sf-k-krank:hover { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; } .sf-k:hover .sf-ic { transform: translateY(-2px); } }
+.sf-k:active, .sf-k.sf-gedrueckt { transform: scale(.97); }
+.sf-k:focus-visible, .sf-btn:focus-visible, .sf-chip:focus-visible, .sf-zurueck:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 3px; }
+@media (max-width: 560px) { .sf-k { padding: 14px; } .sf-k small { font-size: .84rem; } }
+.sf-seite h3 { margin: 4px 0 16px; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; }
+.sf-seite h3:focus { outline: none; }
+.sf-form { display: grid; gap: 14px; max-width: 560px; }
+.sf-feld label { display: block; margin: 0 0 6px; font-weight: 600; font-size: .95rem; }
+.sf-feld label small { font-weight: 500; color: #4F656B; }
+.sf-feld input, .sf-feld select, .sf-feld textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid #C5D6D3; border-radius: 14px; background: #F3F8F7; color: #1E3B44; font: 500 16px/1.4 var(--font-body); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.sf-feld textarea { min-height: 130px; resize: vertical; }
+.sf-feld input:focus, .sf-feld select:focus, .sf-feld textarea:focus { outline: none; border-color: #2D6A6A; background: #fff; box-shadow: 0 0 0 3px rgb(45 106 106 / .18); }
+.sf-fehl { display: none; margin-top: 6px; font-size: .88rem; font-weight: 700; color: #1E3B44; }
+.sf-fehl::before { content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: #C9A49E; font-size: .75rem; }
+.fehlt .sf-fehl { display: block; }
+.fehlt input, .fehlt select, .fehlt textarea { border: 2px solid #C9A49E; background: #F1E5E3; }
+.sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 16px; background: #D4B5B0; color: #1E3B44 !important; font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color .2s var(--ease-out), transform .12s var(--ease-out); }
+.sf-btn svg { flex: none; }
+@media (hover: hover) and (pointer: fine) { .sf-btn:hover { background: #C9A49E; } .sf-hell:hover { background: #A8C5C0; } }
+.sf-btn:active { transform: scale(.97); }
+.sf-btn.sf-hell { background: #E2EDEB; }
+.sf-btn.sf-ja { background: #A8C5C0; }
+.sf-senden { width: 100%; margin-top: 4px; }
+.sf-zurueck { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 0; border: 0; background: none; color: #2D6A6A; font: 600 .95rem/1 var(--font-body); cursor: pointer; }
+.sf-schritte { display: flex; gap: 6px; max-width: 560px; margin: 2px 0 14px; }
+.sf-schritte span { position: relative; flex: 1; height: 6px; border-radius: 9px; background: #E2EDEB; overflow: hidden; }
+.sf-schritte span.an::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #2D6A6A; transform-origin: left; }
+.sf-schritte span.neu::after { animation: sf-fuell .5s var(--ease-out) .15s both; }
+@keyframes sf-fuell { from { transform: scaleX(0); } }
+.sf-bereich { margin: 14px 0 8px; font-size: .88rem; font-weight: 700; color: #4F656B; }
+.sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: #F3F8F7; box-shadow: inset 0 0 0 1.5px #C5D6D3; color: #1E3B44; font: 600 1rem/1.2 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .12s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.sf-chip svg { width: 0; margin-right: 0; opacity: 0; transform: scale(.4); transition: width .22s var(--ease-out), margin .22s var(--ease-out), opacity .18s, transform .25s var(--ease-out); }
+.sf-chip[aria-pressed="true"] { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; }
+.sf-chip[aria-pressed="true"] svg { width: 16px; margin-right: 6px; opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .sf-chip:hover { box-shadow: inset 0 0 0 2px #A8C5C0; } }
+.sf-chip:active { transform: scale(.96); }
+.sf-was { margin: -8px 0 12px; color: #4F656B; font-weight: 600; }
+.sf-bis { margin-top: 18px; max-width: 420px; }
+.sf-reihe { display: flex; gap: 8px; }
+.sf-reihe input { flex: 1; min-width: 0; }
+.sf-zus { margin: 0; padding: 14px 16px; border-radius: 16px; background: #F3F8F7; }
+.sf-zus div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.sf-zus dt { color: #4F656B; }
+.sf-zus dd { margin: 0; font-weight: 700; text-align: right; }
+.sf-hinweis { margin: 0; padding: 10px 14px; border-radius: 12px; background: #E2EDEB; font-size: .95rem; }
+.sf-klein { margin: 2px 0 0; font-size: .9rem; color: #4F656B; }
+.sf-klein a { color: #1E3B44; font-weight: 600; white-space: nowrap; }
+.sf-klein a svg { vertical-align: -2px; margin-right: 4px; }
+.sf-fertig { display: grid; justify-items: center; gap: 10px; max-width: 520px; margin: 0 auto; padding: 6px 0 2px; text-align: center; }
+.sf-fertig h3 { margin: 6px 0 0; }
+.sf-fertig p { margin: 0; color: #4F656B; }
+.sf-fertig .sf-gruss { color: #1E3B44; font-weight: 700; font-size: 1.1rem; }
+.sf-haken { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #E2EDEB; color: #2D6A6A; animation: sf-plopp .5s var(--ease-out) both; }
+.sf-haken path { stroke-dasharray: 1; animation: sf-zieh .45s cubic-bezier(.65, 0, .35, 1) .3s both; }
+@keyframes sf-plopp { from { transform: scale(.8); } }
+@keyframes sf-zieh { from { stroke-dashoffset: 1; } }
+.sf-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.sf-fertig .sf-zurueck { margin-top: 6px; }
+.sf-fuss { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid #E2EDEB; font-size: .9rem; color: #4F656B; }
+.sf-fuss a { color: #1E3B44; font-weight: 600; overflow-wrap: anywhere; }
+@media print { #schreiben { display: none !important; } }
+.sf { scroll-margin-top: 96px; }
