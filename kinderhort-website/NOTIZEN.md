@@ -1052,3 +1052,9 @@ Krankmelde-Kasten oben, Fußzeile „Kind krankmelden“ (alle Seiten), Startsei
 Bewusst unverändert: Leichte Sprache und Übersetzungen (Formular gibt es nur auf Deutsch), Datenschutz-Anfrage, reine E-Mail-Adressen.
 - Korrektur: In der Vorschau zeigten die Knöpfe nur die Auswahl statt des Formulars (Sprungadresse wurde dort umbenannt). Behoben – jeder Knopf öffnet direkt das passende Formular. „Nachricht schreiben“ (Startseite unten) öffnet jetzt direkt „Frage stellen“.
 - Bereich vorausgewählt: „Platz anfragen“ und „Kennenlernen vereinbaren“ auf Krippe/Kindergarten/Hort öffnen das Formular mit dem passenden Bereich schon eingetragen (kontakt.html#platz-kinderkrippe usw.). Von der Startseite aus bleibt „Bitte wählen“.
+
+## Karten-Ränder und Beispiel-Texte (03.12.2026)
+- Kontakt/Impressum/Datenschutz: Text in der rosé Kopfkarte hat auf dem Handy Abstand zum Rand (wurde abgeschnitten), kein dunkler Schatten mehr. Der grüne Deko-Kreis liegt jetzt hinter der Formular-Karte.
+- Alle Seiten auf abgeschnittene oder randnahe Texte in Karten geprüft (360 und 390 px): „Ihre Frage“ (Fragen Sie einfach) bündig gesetzt. Rest unauffällig.
+- Formulare: Beispiel-Texte in leeren Feldern (Vor- und Nachname, Ihre Telefonnummer, TT.MM.JJJJ, z. B. 7:30 bis 14:00 Uhr …). Datumsfelder zeigen „TT.MM.JJJJ“ auch auf dem iPhone. „Grund“ und „Beziehung zum Kind“ tragen das Beispiel jetzt im Feld statt in der Beschriftung.
+- Tastatur: Blöcke, die noch nicht eingeblendet sind, erscheinen sofort, wenn man mit Tab hineinspringt.

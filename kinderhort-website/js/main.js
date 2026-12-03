@@ -3236,18 +3236,27 @@
     /* Felder wie in den E-Mail-Vorlagen der Webseite: [Beschriftung, Typ, Pflicht] */
     var F = {
       frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1]] },
-      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1], ["Abwesend bis", "date", 1], ["Grund, z. B. Urlaub", "text", 0]] },
-      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind, z. B. Oma, Nachbarin", "text", 1]] },
+      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1], ["Abwesend bis", "date", 1], ["Grund", "text", 0, "", "z. B. Urlaub"]] },
+      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin"]] },
       platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "text", 1], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] },
       kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] }
     };
     var n = 0;
+    /* Beispiel-Texte in leeren Feldern */
+    var PH = { "Ihr Name": "Vor- und Nachname", "Name": "Vor- und Nachname", "Name des Kindes": "Vor- und Nachname", "Abholende Person (Name)": "Vor- und Nachname", "Name der Eltern": "Vor- und Nachname",
+      "Telefon": "Ihre Telefonnummer", "Ihre Nachricht": "Schreiben Sie hier Ihre Frage oder Nachricht.", "Gewünschter Beginn": "TT.MM.JJJJ",
+      "Gewünschte Betreuungszeiten": "z. B. 7:30 bis 14:00 Uhr", "Passende Tage / Uhrzeiten": "z. B. Dienstag oder Donnerstag vormittags" };
+    function hinweis(f) { return f[1] === "date" ? "TT.MM.JJJJ" : (f[4] || PH[f[0]] || ""); }
+    /* Datumsfelder zeigen leer „TT.MM.JJJJ“ (auch auf dem iPhone, das dort sonst nichts anzeigt) */
+    function datumFeld(el) { return '<div class="sf-datum">' + el + '<span class="sf-ph" aria-hidden="true">TT.MM.JJJJ</span></div>'; }
     function feld(f) {
       var id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>freiwillig</small>") + "</label>", el;
       if (f[1] === "area") el = '<textarea id="' + id + '" rows="5"></textarea>';
       else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
-      else el = '<input id="' + id + '" type="' + f[1] + '"' + (f[3] ? ' autocomplete="' + f[3] + '"' : "") + (f[1] === "tel" ? ' inputmode="tel"' : "") + ">";
+      else el = '<input id="' + id + '" type="' + f[1] + '"' + (f[3] ? ' autocomplete="' + f[3] + '"' : "") + (f[1] === "tel" ? ' inputmode="tel"' : "") + (f[1] !== "date" && hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ">";
+      if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
+      if (f[1] === "date") el = datumFeld(el);
       return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
@@ -3364,7 +3373,7 @@
       var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
       wechsle(zurueck("Zurück") + balken(2) + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
         '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
-        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe"><input id="sf-bis" type="date"><button class="sf-btn sf-hell" type="button">Weiter</button></div></div>', r, function (s) {
+        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumFeld('<input id="sf-bis" type="date">') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div></div>', r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k1(-1); };
         $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { var w = W[+b.getAttribute("data-i")]; $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.wahl = w[0]; c.von = w[1]; c.bis = w[2]; setTimeout(function () { k3(1); }, ruhig() ? 0 : 220); }; });
         var bis = $("#sf-bis", s);
@@ -3373,7 +3382,7 @@
     }
     function k3(r) {
       var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
-      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0]) +
+      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber"]) +
         '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
         '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {
@@ -3391,6 +3400,8 @@
     function zeige(k, r) { if (k === "krank") { c = {}; k1(r || 0); } else if (F[k]) formular(k); }
     function binde(s) { $$(".sf-k", s).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); a.classList.add("sf-gedrueckt"); setTimeout(function () { zeige(a.getAttribute("data-k"), 0); }, ruhig() ? 0 : 120); }); }); }
     function start(r) { wechsle(startHTML.replace(/^<div class="sf-seite sf-kacheln">|<\/div>$/g, ""), r || 0, function (s) { s.classList.add("sf-kacheln"); binde(s); }); }
+    function datumVoll(e) { var t = e.target; if (t.type === "date" && t.parentNode.classList.contains("sf-datum")) t.parentNode.classList.toggle("voll", !!t.value); }
+    buehne.addEventListener("input", datumVoll); buehne.addEventListener("change", datumVoll);
     binde(buehne);
     /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
     var vorBer = "", SPRUNG = {}; $$(".sf-k", buehne).forEach(function (x) { SPRUNG[x.id] = x.getAttribute("data-k"); });

@@ -4371,3 +4371,22 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 @media (max-width: 640px) { .lp-platz-cta { padding: 24px; } .lp-platz-cta .lp-aktion { width: 100%; } .lp-platz-cta .lp-btn { flex: 1 1 100%; justify-content: center; } }
 .lp-platz-cta .lp-btn-tel { background: #fff; }
 @media (hover: hover) and (pointer: fine) { .lp-platz-cta .lp-btn-tel:hover { background: #F3F8F7; } }
+
+/* Seiten ohne Foto (Kontakt, Impressum, Datenschutz): Text nicht am Kartenrand, kein dunkler Schatten auf Rosé */
+.page-hero.simple .page-hero-content p { text-shadow: none; }
+@media (max-width: 760px) { .page-hero.simple .page-hero-content { padding: 24px 22px 28px; } }
+/* Deko-Kreis der Kopfkarte liegt hinter dem folgenden Inhalt, nicht darüber */
+.page-hero.simple + .section { position: relative; z-index: 1; }
+/* „Ihre Frage“ bündig mit dem Eingabefeld, Trennlinie über der Beschriftung */
+.ask > .feld-label { margin: 0; padding: 14px 16px 0; border-top: 1px solid var(--rule); }
+.ask > .feld-label ~ .ask-form { border-top: 0; padding-top: 8px; }
+
+/* Datumsfeld: eigener Platzhalter „TT.MM.JJJJ“, solange leer */
+.sf-datum { position: relative; flex: 1 1 auto; min-width: 0; }
+.sf-datum .sf-ph { position: absolute; left: 16px; top: 50%; translate: 0 -50%; color: color-mix(in oklab, var(--ink) 74%, var(--paper)); font: 500 16px/1.4 var(--font-body); pointer-events: none; }
+.sf-datum:not(.voll) input:not(:focus) { color: transparent; }
+.sf-datum:not(.voll) input:not(:focus)::-webkit-datetime-edit { color: transparent; }
+.sf-datum.voll .sf-ph, .sf-datum input:focus + .sf-ph { display: none; }
+/* Wer mit der Tastatur hineinspringt, sieht den Block sofort */
+.js .reveal:not(.visible):focus-within { opacity: 1; translate: none; transition: none; }
+.js .reveal:not(.visible):focus-within > .lp-bf, .js .reveal:not(.visible):focus-within :is(.thumb, .room > img, .teaser > img, .split img, .welcome-photo img) { clip-path: none; }
