@@ -857,7 +857,7 @@ home = f'''
       <li class="reveal"><h3>Kennenlernen</h3><p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p></li>
       <li class="reveal"><h3>Eingewöhnung</h3><p>Die Eingewöhnung planen wir gemeinsam mit Ihnen, ganz nach den Bedürfnissen Ihres Kindes.</p></li>
     </ol>
-    <div class="lp-platz-cta reveal"><div class="lpc-text"><h3>Unverbindlich anfragen</h3><p>Über unser Formular oder ganz einfach per Telefon.</p></div><div class="lp-aktion"><a class="lp-btn" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Lieber anrufen</a></div></div>
+    <div class="lp-platz-cta reveal"><div class="lpc-text"><h3>Unverbindlich anfragen</h3><p>Über unser Formular oder ganz einfach per Telefon.</p></div><div class="lp-aktion"><a class="lp-btn" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen</a></div></div>
   </div>
 </section>
 
