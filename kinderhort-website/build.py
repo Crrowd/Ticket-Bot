@@ -698,10 +698,10 @@ def anmeldung_section(bereich):
                     f"Bereich: {bereich}\nPassende Tage / Uhrzeiten: \nName: \nTelefon: \n\nViele Grüße\n")
     cards = (f'<div class="anm-card reveal"><h3>Platz anfragen</h3>'
              f'<p>Schreiben Sie uns, ab wann Sie einen Platz {"in der" if bereich == "Kinderkrippe" else "im"} {bereich} suchen. Das Formular fragt alle Angaben ab, die wir dafür brauchen.</p>'
-             f'<a class="btn btn-primary" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a></div>'
+             f'<a class="btn btn-primary" href="kontakt.html#platz-{bereich.lower()}">{icon("mail", 20)} Platz anfragen</a></div>'
              f'<div class="anm-card reveal"><h3>Kennenlernen vereinbaren</h3>'
              '<p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p>'
-             f'<a class="btn btn-primary" href="kontakt.html#kennenlernen">{icon("calendar", 20)} Kennenlernen vereinbaren</a></div>')
+             f'<a class="btn btn-primary" href="kontakt.html#kennenlernen-{bereich.lower()}">{icon("calendar", 20)} Kennenlernen vereinbaren</a></div>')
     return section("anmeldung", "Anmeldung", "So bekommen Sie einen Platz", "",
                    f'<div class="anm-grid">{cards}</div><p class="anm-tel">Lieber telefonisch? <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>'
                    f'<p class="anm-neu reveal"><b>Platz bekommen?</b> Was in den ersten Wochen wichtig ist: <a class="lp-link lp-weiter" href="neu-bei-uns.html">Neu bei uns {icon("right", 18)}</a></p>')
