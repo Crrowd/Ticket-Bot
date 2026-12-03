@@ -1513,17 +1513,6 @@ page("neu-bei-uns.html", "Neu bei uns", "Neu im Kath. Kinder- und Jugendhort Gro
 def tel(label, num_display, num):
     return f'<li><span>{gruppen_zeichen(label)}{label}</span><a href="tel:{num}">{num_display.replace(" ", "&nbsp;")}</a></li>'
 kon = simple_hero("Kontakt", "Wir freuen uns auf Sie und Ihr Kind – rufen Sie direkt in der Gruppe an oder schreiben Sie uns.", "So erreichen Sie uns")
-kon += f'''<section class="section tight" id="schnell">
-  <div class="container">
-    <div class="quick-grid">
-      <div class="kontakt-zeile">
-        <a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 21)} 0931&nbsp;2789892&nbsp;0</a>
-        <a class="btn btn-ghost" href="mailto:kinderhort.grombuehl@t-online.de">{icon("mail", 21)} E-Mail schreiben</a>
-        <p class="kz-status" id="status-kontakt" hidden><span class="status-today"></span><span class="status-sub"></span></p>
-      </div>
-    </div>
-  </div>
-</section>'''
 SF_KACHELN = [
     ("krank", "krank", "heart", "Kind krankmelden", "In drei Schritten: Gruppe, Zeitraum, Name.", KRANK_MAIL),
     ("urlaub", "abwesenheit", "calendar", "Abwesenheit melden", "Urlaub oder ein paar freie Tage, damit wir planen können.", URLAUB_MAIL),
@@ -1540,7 +1529,19 @@ kon += f'''<section class="section tight" id="schreiben">
       <div class="sf-buehne"><div class="sf-seite sf-kacheln">''' + "".join(
     f'<a class="sf-k sf-st{" sf-k-krank" if k == "krank" else ""}" id="{aid}" data-k="{k}" href="{h}"><span class="sf-ic">{icon(ic, 24)}</span><strong>{t}</strong><small>{sub}</small></a>'
     for k, aid, ic, t, sub, h in SF_KACHELN) + f'''</div></div>
-      <p class="sf-fuss">Ihre Nachricht geht an <a href="mailto:{MAIL}">{MAIL}</a>. Eilig? Rufen Sie an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>
+      <p class="sf-fuss">Ihre Nachricht geht an <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+    </div>
+  </div>
+</section>'''
+kon += f'''<section class="section tight" id="schnell">
+  <div class="container">
+    <div class="kz-kopf reveal"><h2>Nicht das Richtige dabei?</h2><p>Dann rufen Sie uns einfach an oder schreiben Sie eine E-Mail.</p></div>
+    <div class="quick-grid">
+      <div class="kontakt-zeile">
+        <a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 21)} 0931&nbsp;2789892&nbsp;0</a>
+        <a class="btn btn-ghost" href="mailto:kinderhort.grombuehl@t-online.de">{icon("mail", 21)} E-Mail schreiben</a>
+        <p class="kz-status" id="status-kontakt" hidden><span class="status-today"></span><span class="status-sub"></span></p>
+      </div>
     </div>
   </div>
 </section>'''

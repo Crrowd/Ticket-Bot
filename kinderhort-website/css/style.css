@@ -4358,3 +4358,8 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .sf-fertig.sf-mitw { padding-top: 64px; }
 .sf-wimpel { position: absolute; left: 0; top: 0; width: 100%; height: 70px; pointer-events: none; overflow: visible; }
 @media print { .sf-wimpel { display: none; } }
+
+/* Kontakt: Telefon/E-Mail unter dem Formular */
+.kz-kopf { margin: 0 0 18px; }
+.kz-kopf h2 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); letter-spacing: -.01em; }
+.kz-kopf p { margin: 6px 0 0; color: #4F656B; }
