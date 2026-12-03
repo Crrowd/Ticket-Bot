@@ -914,7 +914,7 @@ home = f'''
   <div class="container lp-schluss reveal">
     <h2 class="lp-h2">Lernen Sie uns kennen</h2>
     <p class="lp-lead">Sie haben Fragen zu Krippe, Kindergarten oder Hort? Schreiben Sie uns oder rufen Sie an.</p>
-    <div class="lp-aktion"><a class="lp-btn" href="kontakt.html#schreiben">{icon("mail", 20)} Nachricht schreiben</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div>
+    <div class="lp-aktion"><a class="lp-btn" href="kontakt.html#nachricht">{icon("mail", 20)} Nachricht schreiben</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div>
     <p class="lp-adresse"><span>{icon("pin", 20)} Lindleinstraße 20, 97080 Würzburg</span><a class="lp-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer"><span>Route planen</span> {icon("right", 18)}</a></p>
   </div>
 </section>

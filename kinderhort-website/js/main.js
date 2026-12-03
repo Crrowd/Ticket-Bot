@@ -3392,7 +3392,8 @@
     function start(r) { wechsle(startHTML.replace(/^<div class="sf-seite sf-kacheln">|<\/div>$/g, ""), r || 0, function (s) { s.classList.add("sf-kacheln"); binde(s); }); }
     binde(buehne);
     /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
-    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)), a = h && document.getElementById(h); if (a && a.classList.contains("sf-k")) { zeige(a.getAttribute("data-k"), 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
+    var SPRUNG = {}; $$(".sf-k", buehne).forEach(function (x) { SPRUNG[x.id] = x.getAttribute("data-k"); });
+    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), k = h && SPRUNG[h]; if (k) { zeige(k, 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 
