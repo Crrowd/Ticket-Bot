@@ -3286,16 +3286,34 @@
     }
     function nimmFehlerWeg(box) { box.addEventListener("input", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); box.addEventListener("change", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); }
 
+    /* Wimpelkette zum Abschluss: weht kurz auf und blendet dann aus */
+    function wimpel(box) {
+      var W = box.clientWidth, n = W < 420 ? 11 : 15, FB = ["#D4B5B0", "#A8C5C0", "#1E3B44", "#F1E5E3", "#2D6A6A"], ns = "http://www.w3.org/2000/svg";
+      var s = document.createElementNS(ns, "svg"); s.setAttribute("class", "sf-wimpel"); s.setAttribute("viewBox", "0 0 " + W + " 70"); s.setAttribute("aria-hidden", "true");
+      var y = function (x) { return 10 + 68 * (x / W) * (1 - x / W); };
+      var leine = document.createElementNS(ns, "path"); leine.setAttribute("d", "M0 10 Q " + (W / 2) + " " + (y(W / 2) * 2 - 10) + " " + W + " 10"); leine.setAttribute("stroke", "#1E3B44"); leine.setAttribute("stroke-width", "1.5"); leine.setAttribute("fill", "none"); leine.setAttribute("pathLength", "1"); leine.style.strokeDasharray = "1"; s.appendChild(leine);
+      leine.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 450, easing: E, fill: "both" });
+      for (var i = 0; i < n; i++) {
+        var x = (i + .5) * W / n, yy = y(x), w = Math.min(W / n * .7, 26), p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M" + (x - w / 2) + " " + yy + " L" + (x + w / 2) + " " + yy + " L" + x + " " + (yy + w * 1.1) + " Z"); p.setAttribute("fill", FB[i % FB.length]);
+        p.style.transformOrigin = x + "px " + yy + "px"; p.style.transformBox = "view-box"; s.appendChild(p);
+        p.animate([{ transform: "rotate(-80deg) scale(.3)", opacity: 0 }, { transform: "rotate(12deg) scale(1.05)", opacity: 1, offset: .6 }, { transform: "rotate(-5deg)", offset: .8 }, { transform: "none", opacity: 1 }], { duration: 700, delay: 250 + i * 45, easing: "ease-out", fill: "both" });
+      }
+      box.insertBefore(s, box.firstChild);
+      setTimeout(function () { if (!s.isConnected) return; s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: E, fill: "forwards" }).onfinish = function () { s.remove(); }; }, 2600);
+    }
+
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
     function senden(betreff, text, titel, gruss) {
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
-      wechsle('<div class="sf-fertig"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
         '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
         '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button">' + ic("copy") + "Text kopieren</button></div>" +
         '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
         '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
         $(".sf-neu", s).onclick = start;
+        if (!ruhig()) wimpel($(".sf-fertig", s));
         var k = $(".sf-kopie", s);
         k.onclick = function () {
           var ok = function () { k.innerHTML = ic("ok") + "Kopiert"; k.classList.add("sf-ja"); setTimeout(function () { k.innerHTML = ic("copy") + "Text kopieren"; k.classList.remove("sf-ja"); }, 2200); };

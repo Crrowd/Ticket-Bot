@@ -4352,3 +4352,9 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .sf-fuss a { color: #1E3B44; font-weight: 600; overflow-wrap: anywhere; }
 @media print { #schreiben { display: none !important; } }
 .sf { scroll-margin-top: 96px; }
+
+/* Wimpelkette zum Abschluss des Formulars */
+.sf-fertig { position: relative; }
+.sf-fertig.sf-mitw { padding-top: 64px; }
+.sf-wimpel { position: absolute; left: 0; top: 0; width: 100%; height: 70px; pointer-events: none; overflow: visible; }
+@media print { .sf-wimpel { display: none; } }

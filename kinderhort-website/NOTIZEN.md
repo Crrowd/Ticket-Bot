@@ -1042,3 +1042,4 @@ Gewählt: überall mein Tipp.
 
 ## Animations-Entwürfe Formular (03.12.2026)
 Fünf Stile zum Vergleichen: Sanft gleiten (Tipp, eingebaut), Aus der Kachel wachsen, Blättern, Ganz ruhig, Mit Wimpeln. Entscheidung der Nutzerin steht noch aus.
+- Entscheidung: 1 + 5 kombiniert. Das Formular gleitet sanft; nach dem Absenden weht kurz eine Wimpelkette (nicht bei „Ruhige Ansicht“ oder weniger Bewegung). Sobald der Hoster feststeht, schickt die Webseite selbst – dann öffnet sich kein E-Mail-Programm mehr.
