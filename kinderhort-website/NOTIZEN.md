@@ -1031,3 +1031,4 @@ Gewählt: überall mein Tipp.
 - Entwürfe: https://claude.ai/artifact/4TjrisUvpBRKvLdauJJz7y – A Klassisch, B Erst das Anliegen (Tipp), C Krankmeldung in 3 Schritten, D Wie ein Chat.
 - Felder aus den vorhandenen E-Mail-Vorlagen (Frage, Platzanfrage, Krankmeldung, Abwesenheit, Abholung, Kennenlernen), Gruppen echt.
 - Einbau erst, wenn der Hoster feststeht (Versand über den Hoster, kein fremder Dienst). Dazu: Datenschutz-Satz, Häkchen, unsichtbarer Spam-Schutz, Bestätigung.
+- 03.12.2026 Entscheidung: A, B und C gefallen. Plan: Start mit den Anliegen-Kacheln (B); „Kind krankmelden“ führt in die 3 Schritte (C); „Frage stellen“ ist das einfache Formular (A: Name, E-Mail, Telefon freiwillig, Nachricht). Chat (D) entfällt.
