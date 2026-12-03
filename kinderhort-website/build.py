@@ -853,10 +853,11 @@ home = f'''
   <div class="container">
     <div class="lp-kopf reveal"><h2 class="lp-h2">So bekommen Sie einen Platz</h2><p class="lp-lead">Drei Schritte, und wir begleiten Sie bei jedem.</p></div>
     <ol class="lp-schritte">
-      <li class="reveal"><h3>Platz anfragen</h3><p>Schreiben Sie uns, ab wann Sie einen Platz suchen. Die vorbereitete E-Mail enthält alle Angaben, die wir brauchen.</p><a class="lp-link lp-schritt-link" href="{PLATZ_MAIL}">E-Mail schreiben {icon("right", 18)}</a></li>
-      <li class="reveal"><h3>Kennenlernen</h3><p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p><a class="lp-link lp-schritt-link" href="{KENNEN_MAIL}">Termin vorschlagen {icon("right", 18)}</a></li>
-      <li class="reveal"><h3>Eingewöhnung</h3><p>Die Eingewöhnung planen wir gemeinsam mit Ihnen, ganz nach den Bedürfnissen Ihres Kindes.</p><a class="lp-link lp-schritt-link" href="#fragen">Fragen zur Eingewöhnung {icon("right", 18)}</a></li>
+      <li class="reveal"><h3>Platz anfragen</h3><p>Schreiben Sie uns, ab wann Sie einen Platz suchen. Das Formular fragt alle Angaben ab, die wir brauchen.</p></li>
+      <li class="reveal"><h3>Kennenlernen</h3><p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p></li>
+      <li class="reveal"><h3>Eingewöhnung</h3><p>Die Eingewöhnung planen wir gemeinsam mit Ihnen, ganz nach den Bedürfnissen Ihres Kindes.</p></li>
     </ol>
+    <div class="lp-platz-cta reveal"><div class="lpc-text"><h3>Unverbindlich anfragen</h3><p>Über unser Formular oder ganz einfach per Telefon.</p></div><div class="lp-aktion"><a class="lp-btn" href="kontakt.html#platz">{icon("mail", 20)} Platz anfragen</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Lieber anrufen</a></div></div>
   </div>
 </section>
 
