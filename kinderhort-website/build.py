@@ -1527,6 +1527,7 @@ kon += f'''<section class="section tight" id="schreiben">
   <div class="container">
     <div class="sf reveal" data-mail="{MAIL}" data-gruppen="{e(SF_GRUPPEN)}">
       <div class="sf-kopf"><h2>Schreiben Sie uns</h2><p class="sf-unter">Tippen Sie an, worum es geht. Wir fragen nur, was wir wirklich brauchen.</p></div>
+      {''.join(f'<span class="sf-anker" id="{x}-{b}"></span>' for x in ('platz', 'kennenlernen') for b in ('kinderkrippe', 'kindergarten', 'kinderhort'))}
       <div class="sf-buehne"><div class="sf-seite sf-kacheln">''' + "".join(
     f'<a class="sf-k sf-st{" sf-k-krank" if k == "krank" else ""}" id="{aid}" data-k="{k}" href="{h}"><span class="sf-ic">{icon(ic, 24)}</span><strong>{t}</strong><small>{sub}</small></a>'
     for k, aid, ic, t, sub, h in SF_KACHELN) + f'''</div></div>
