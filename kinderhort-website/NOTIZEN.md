@@ -1039,3 +1039,6 @@ Gewählt: überall mein Tipp.
 - Wenn der Hoster feststeht: Versand auf den Server umstellen (Funktion senden() in main.js), E-Mail-Feld für die Antwort, Datenschutz-Häkchen + Satz in der Datenschutzerklärung, unsichtbarer Spam-Schutz.
 - Alte Sprungziele kontakt.html#krank, #platz, #abholung, #abwesenheit öffnen direkt das passende Formular. Ohne JavaScript bleiben die Kacheln einfache E-Mail-Links.
 - Animation (mein Tipp „Sanft gleiten“): Altes blendet kurz aus, Neues kommt gestaffelt, die Höhe gleitet mit, Schritte gleiten seitlich, Fortschrittsbalken füllt sich, Häkchen zeichnet sich; fehlende Felder wackeln kurz. Bei „Bewegung reduzieren“/„Bewegung aus“ alles sofort.
+
+## Animations-Entwürfe Formular (03.12.2026)
+Fünf Stile zum Vergleichen: Sanft gleiten (Tipp, eingebaut), Aus der Kachel wachsen, Blättern, Ganz ruhig, Mit Wimpeln. Entscheidung der Nutzerin steht noch aus.
