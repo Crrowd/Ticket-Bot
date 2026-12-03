@@ -1026,3 +1026,8 @@ Gewählt: überall mein Tipp.
 - BEHOBEN Animationen: Download-Gruppen klappen jetzt sanft auf und zu wie alle anderen Aufklapper; neu eingeblendet: Gruppen-Hinweis (Krippe/Kiga), Knopfreihen der Bereichsseiten und des Ferienplans, Aktuelles (Filter, Hinweis, Aushang, Abo-Hinweis), Impressum und Datenschutz; Eltern-Leiste der Startseite blendet jetzt auch am Computer ein (Links mit kleinem Plopp nacheinander).
 - Geprüft und gewollt: Raumbeschreibungen erscheinen am Computer beim Darüberfahren; Kopfbereiche haben eigene Start-Animationen; Unternavigation blendet sich in Ruhe aus; bei „Bewegung reduzieren“ ist nichts unsichtbar.
 - Prüfskripte im Arbeitsordner: leicht/anim.js, leicht/anim3.js, leicht/offline.js, leicht/dg.js.
+
+## Kontaktformular – Entwürfe (03.12.2026)
+- Entwürfe: https://claude.ai/artifact/4TjrisUvpBRKvLdauJJz7y – A Klassisch, B Erst das Anliegen (Tipp), C Krankmeldung in 3 Schritten, D Wie ein Chat.
+- Felder aus den vorhandenen E-Mail-Vorlagen (Frage, Platzanfrage, Krankmeldung, Abwesenheit, Abholung, Kennenlernen), Gruppen echt.
+- Einbau erst, wenn der Hoster feststeht (Versand über den Hoster, kein fremder Dienst). Dazu: Datenschutz-Satz, Häkchen, unsichtbarer Spam-Schutz, Bestätigung.
