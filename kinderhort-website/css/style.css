@@ -4392,3 +4392,5 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .js .reveal:not(.visible):focus-within > .lp-bf, .js .reveal:not(.visible):focus-within :is(.thumb, .room > img, .teaser > img, .split img, .welcome-photo img) { clip-path: none; }
 /* Beim Springen zu einem Feld (z. B. zum ersten Fehler) nicht unter der Kopfleiste verstecken */
 .sf-feld :is(input, select, textarea) { scroll-margin: 130px 0 140px; }
+/* Überschrift im Formular bekommt den Fokus nur für Bildschirmleser – ohne sichtbaren Rahmen */
+.sf-seite h3[tabindex="-1"]:focus { outline: none; }

@@ -2527,7 +2527,7 @@
       if (!e.viewTransition || !n || KARTE[ziel(location.href)] !== n) return;
       var h = $(".page-hero-card > img"); if (!h) return;
       h.style.viewTransitionName = n;
-      e.viewTransition.finished.finally(function () { h.style.viewTransitionName = ""; });
+      var weg = function () { h.style.viewTransitionName = ""; }; e.viewTransition.finished.then(weg, weg);
     });
   })();
 
@@ -3248,22 +3248,43 @@
       "Gewünschte Betreuungszeiten": "z. B. 7:30 bis 14:00 Uhr …", "Passende Tage / Uhrzeiten": "z. B. Dienstag oder Donnerstag vormittags …" };
     function hinweis(f) { return f[1] === "date" ? "TT.MM.JJJJ" : (f[4] || PH[f[0]] || ""); }
     /* Datumsfelder zeigen leer „TT.MM.JJJJ“ (auch auf dem iPhone, das dort sonst nichts anzeigt) */
-    function datumFeld(el) { return '<div class="sf-datum">' + el + '<span class="sf-ph" aria-hidden="true">TT.MM.JJJJ</span></div>'; }
     function nameVon(t) { return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
     function isoD(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
     function tageWeg(n) { var d = new Date(); d.setDate(d.getDate() + n); return isoD(d); }
     /* Datumsgrenzen: „ab“ = ab heute, höchstens 3 Jahre voraus; „geb“ = Geburtstag, höchstens 18 Jahre zurück */
-    function grenzen(art) { return art === "geb" ? ' min="' + tageWeg(-18 * 366) + '" max="' + tageWeg(0) + '"' : ' min="' + tageWeg(0) + '" max="' + tageWeg(3 * 366) + '"'; }
+    function grenzen(art) { return art === "geb" ? ' data-min="' + tageWeg(-18 * 366) + '" data-max="' + tageWeg(0) + '" data-geb' : ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(3 * 366) + '"'; }
+    /* Datum ohne Kalender: Zahlentastatur, Punkte kommen von selbst */
+    function datumEingabe(id, name, extra) { return '<input id="' + id + '" name="' + name + '" type="text" class="sf-dat" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="' + id + '-f"' + extra + ">"; }
+    function isoAus(v) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v); if (!m) return ""; var d = new Date(+m[3], +m[2] - 1, +m[1]); if (d.getDate() !== +m[1] || d.getMonth() !== +m[2] - 1) return "x"; return m[3] + "-" + m[2] + "-" + m[1]; }
+    function datumMeldung(el) {
+      var v = el.value.trim(), i = isoAus(v), geb = el.hasAttribute("data-geb");
+      if (!i) return "Bitte so eingeben: TT.MM.JJJJ, z. B. " + (geb ? "14.03.2022" : "01.09.2027") + ".";
+      if (i === "x") return "Dieses Datum gibt es nicht. Bitte prüfen.";
+      if (el.dataset.min && i < el.dataset.min) return geb ? "Bitte ein gültiges Geburtsdatum eingeben." : "Bitte ein Datum ab heute eingeben.";
+      if (el.dataset.max && i > el.dataset.max) return geb ? "Das Geburtsdatum kann nicht in der Zukunft liegen." : "Dieses Datum liegt zu weit in der Zukunft.";
+      return "";
+    }
+    function datumMaske(roh, loeschen) {
+      var iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(roh.trim()); if (iso) return iso[3] + "." + iso[2] + "." + iso[1];
+      var t = [], cur = "", i, ch;
+      for (i = 0; i < roh.length; i++) {
+        ch = roh.charAt(i);
+        if (/\d/.test(ch)) { if (t.length === 2 && cur.length === 4) break; cur += ch; if (t.length < 2 && cur.length === 2) { t.push(cur); cur = ""; } }
+        else if (/[.,\/ -]/.test(ch) && t.length < 2 && cur.length === 1) { t.push("0" + cur); cur = ""; }
+      }
+      var aus = t.join(".") + (t.length ? "." : "") + cur;
+      return loeschen ? aus.replace(/\.$/, "") : aus;
+    }
     function feld(f) {
       var id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>freiwillig</small>") + "</label>", el;
       if (f[1] === "area") el = '<textarea id="' + id + '" rows="5"></textarea>';
       else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
-      else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (f[1] === "date" ? grenzen(f[5]) : "") + (f[1] !== "date" && hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
+      else if (f[1] === "date") el = datumEingabe(id, nameVon(f[0]), grenzen(f[5]));
+      else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
       if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
-      if (f[1] === "date") el = datumFeld(el);
       return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
@@ -3271,15 +3292,16 @@
 
     /* Wechsel mit gleitender Höhe: Altes blendet kurz aus, Neues kommt gestaffelt (r: 1 vor, -1 zurück, 0 senkrecht) */
     var lauf = null;
+    var sofort = false;
     function wechsle(html, r, fertig, fokus) {
-      var alt = buehne.firstElementChild, h0 = buehne.offsetHeight;
+      var alt = buehne.firstElementChild, h0 = buehne.offsetHeight, still = ruhig() || sofort; sofort = false;
       function rein() {
         var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
         buehne.innerHTML = ""; buehne.appendChild(neu); if (fertig) fertig(neu);
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
-        var top = sf.getBoundingClientRect().top; if (top < 70) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
-        if (ruhig()) return;
+        var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
+        if (still) return;
         var h1 = buehne.offsetHeight;
         if (lauf) lauf.cancel();
         lauf = buehne.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 340, easing: E });
@@ -3288,7 +3310,7 @@
           t.animate([{ opacity: 0, transform: r ? "translateX(" + (r * 28) + "px)" : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 40 + Math.min(i, 8) * 35, easing: E, fill: "backwards" });
         });
       }
-      if (!alt || ruhig()) { rein(); return; }
+      if (!alt || still) { rein(); return; }
       buehne.style.height = h0 + "px";
       var a = alt.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: r ? "translateX(" + (-r * 20) + "px)" : "translateY(-6px)" }], { duration: 150, easing: E, fill: "forwards" });
       a.onfinish = function () { buehne.style.height = ""; rein(); };
@@ -3296,12 +3318,10 @@
     function wackel(el) { if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
     function fehlerVon(f, box) {
       var el = $("input, select, textarea", f), v = el.value.trim();
-      if (el.type === "date" && el.validity && el.validity.badInput) return "Bitte ein vollständiges Datum eingeben (TT.MM.JJJJ).";
       if (!v) return f.hasAttribute("data-pflicht") ? "Bitte ausfüllen." : "";
-      if (el.type === "date") {
-        if (el.min && v < el.min) return el.max === tageWeg(0) ? "Bitte ein gültiges Geburtsdatum eingeben." : "Bitte ein Datum ab heute wählen.";
-        if (el.max && v > el.max) return el.max === tageWeg(0) ? "Das Geburtsdatum kann nicht in der Zukunft liegen." : "Dieses Datum liegt zu weit in der Zukunft.";
-        if (/bis$/.test(f.getAttribute("data-l"))) { var von = $$(".sf-feld", box).filter(function (x) { return / von$/.test(x.getAttribute("data-l")); })[0]; if (von && $("input", von).value && v < $("input", von).value) return "„bis“ darf nicht vor „von“ liegen."; }
+      if (el.classList.contains("sf-dat")) {
+        var dm = datumMeldung(el); if (dm) return dm;
+        if (/bis$/.test(f.getAttribute("data-l"))) { var von = $$(".sf-feld", box).filter(function (x) { return / von$/.test(x.getAttribute("data-l")); })[0], vi = von && isoAus($("input", von).value.trim()); if (vi && vi !== "x" && isoAus(v) < vi) return "„bis“ darf nicht vor „von“ liegen."; }
       }
       if (el.type === "tel") { var z = v.replace(/\D/g, "").length; if (z < 6 || z > 15) return "Bitte eine vollständige Telefonnummer eingeben, z. B. 0171 1234567."; }
       return "";
@@ -3372,7 +3392,6 @@
           var zeilen = [], name = "", nachricht = "";
           $$(".sf-feld", f).forEach(function (x) {
             var el = $("input, select, textarea", x), v = el.value.trim(), l = x.getAttribute("data-l");
-            if (el.type === "date" && v) v = ausIso(v);
             if (el.tagName === "TEXTAREA") { nachricht = v; return; }
             if (/^(Ihr Name|Name der Eltern|Name)$/.test(l)) name = v;
             if (v || x.hasAttribute("data-pflicht")) zeilen.push(l + ": " + v);
@@ -3399,11 +3418,12 @@
       var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
       wechsle(zurueck("Zurück") + balken(2) + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
         '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
-        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumFeld('<input id="sf-bis" name="bis" type="date" min="' + tageWeg(0) + '" max="' + tageWeg(366) + '" aria-describedby="sf-bis-f">') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div><span class="sf-fehl" id="sf-bis-f">Bitte ein Datum wählen.</span></div>', r, function (s) {
+        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumEingabe("sf-bis", "bis", ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(366) + '"') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div><span class="sf-fehl" id="sf-bis-f">Bitte ein Datum eingeben.</span></div>', r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k1(-1); };
         $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { var w = W[+b.getAttribute("data-i")]; $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.wahl = w[0]; c.von = w[1]; c.bis = w[2]; setTimeout(function () { k3(1); }, ruhig() ? 0 : 220); }; });
         var bis = $("#sf-bis", s);
-        $(".sf-reihe .sf-btn", s).onclick = function () { var bf = bis.closest(".sf-feld"); if (!bis.value || bis.value < bis.min || bis.value > bis.max) { $(".sf-fehl", bf).textContent = !bis.value ? "Bitte ein Datum wählen." : bis.value < bis.min ? "Bitte ein Datum ab heute wählen." : "Bitte ein Datum innerhalb eines Jahres wählen."; bf.classList.add("fehlt"); bis.setAttribute("aria-invalid", "true"); bis.focus(); wackel(bis.parentNode); return; } bf.classList.remove("fehlt"); bis.removeAttribute("aria-invalid"); c.wahl = ""; c.von = datum(heute); c.bis = ausIso(bis.value); k3(1); };
+        bis.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $(".sf-reihe .sf-btn", s).click(); } });
+        $(".sf-reihe .sf-btn", s).onclick = function () { var bf = bis.closest(".sf-feld"); var bm = datumMeldung(bis); if (bm) { $(".sf-fehl", bf).textContent = bm === "Dieses Datum liegt zu weit in der Zukunft." ? "Bitte ein Datum innerhalb eines Jahres eingeben." : bm; bf.classList.add("fehlt"); bis.setAttribute("aria-invalid", "true"); bis.focus(); wackel(bis.parentNode); return; } bf.classList.remove("fehlt"); bis.removeAttribute("aria-invalid"); c.wahl = ""; c.von = datum(heute); c.bis = bis.value.trim(); k3(1); };
       });
     }
     function k3(r) {
@@ -3434,6 +3454,14 @@
       var neuPos = sauber(vor, true).length; t.value = neu.slice(0, 20); try { t.setSelectionRange(neuPos, neuPos); } catch (x) {}
     }
     buehne.addEventListener("input", telefonSauber);
+    buehne.addEventListener("input", function (e) {
+      var t = e.target; if (!t.classList || !t.classList.contains("sf-dat")) return;
+      var alt = t.value, pos = t.selectionStart == null ? alt.length : t.selectionStart, amEnde = pos >= alt.length;
+      var neu = datumMaske(alt, /^delete/.test(e.inputType || "")); if (neu === alt) return;
+      var ziffern = alt.slice(0, pos).replace(/\D/g, "").length, np = neu.length;
+      if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
+      t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
+    });
     /* Ungesendete Eingaben nicht aus Versehen verlieren */
     var getippt = false;
     buehne.addEventListener("input", function (e) { if (e.target.matches("input:not([type=date]), textarea") && e.target.value.trim()) getippt = true; });
@@ -3443,7 +3471,7 @@
     binde(buehne);
     /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
     var vorBer = "", SPRUNG = {}; $$(".sf-k", buehne).forEach(function (x) { SPRUNG[x.id] = x.getAttribute("data-k"); });
-    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { zeige(k, 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
+    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 

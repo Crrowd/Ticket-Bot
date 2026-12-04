@@ -1063,3 +1063,8 @@ Bewusst unverändert: Leichte Sprache und Übersetzungen (Formular gibt es nur a
 - Datum: alle Datumsfelder sind echte Datumsfelder (auch „Gewünschter Beginn“), nur gültige Daten möglich. Grenzen: Termine ab heute bis 3 Jahre voraus, Geburtsdatum bis heute (max. 18 Jahre zurück), Krankmeldung „bis“ ab heute bis 1 Jahr. „bis“ darf nicht vor „von“ liegen. Unvollständiges Datum wird gemeldet.
 - Telefon: nur Ziffern, Leerzeichen, / und -, + nur am Anfang; Buchstaben verschwinden sofort (auch beim Einfügen). 6–15 Ziffern, sonst Hinweis.
 - Regeln aus den Web-Interface-Richtlinien umgesetzt: Felder mit Namen und autocomplete, Fehlermeldung direkt am Feld und mit dem Feld verknüpft (Bildschirmleser), Sprung zum ersten Fehler ohne dass die Kopfleiste ihn verdeckt, Beispiel-Texte enden mit „…“, Einfügen nie blockiert, Warnung beim Verlassen mit ungesendetem Text.
+
+## Datum ohne Kalender, ruhiger Sprung (04.12.2026)
+- Datumsfelder öffnen keinen Kalender mehr (Wunsch der Nutzerin). Normales Feld mit Zahlentastatur, Punkte werden beim Tippen gesetzt (14032022 → 14.03.2022, 1.3.2022 → 01.03.2022). Prüfung: Format, echtes Datum (31.02. gibt es nicht), Grenzen wie vorher.
+- Sprung von einem Knopf (z. B. Startseite „Platz anfragen“) öffnet das Formular sofort: kein Ein-/Ausblenden, kein Rahmen um die Überschrift.
+- Nebenbei: Fehlermeldung bei abgebrochenen Seitenübergängen beseitigt.
