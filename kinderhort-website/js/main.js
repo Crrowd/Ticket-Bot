@@ -3290,35 +3290,6 @@
       return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
-    /* Fortschritt als Wimpelkette wie im Logo: geschaffte Wimpel farbig, der aktuelle schwingt kurz ein */
-    function wimpelInnen(n, i, titel) {
-      var W = 48 * n + 12, FB = ["#A8C5C0", "#D4B5B0", "#1E3B44"], y = function (x) { return 6 + 48 * (x / W) * (1 - x / W); };
-      var o = '<svg width="' + W + '" height="56" viewBox="0 0 ' + W + ' 56" aria-hidden="true" focusable="false"><path d="M2 ' + y(2).toFixed(1) + " Q" + W / 2 + " " + (6 + 24) + " " + (W - 2) + " " + y(W - 2).toFixed(1) + '" fill="none" stroke="#1E3B44" stroke-width="1.6" stroke-linecap="round"/>';
-      for (var k = 0; k < n; k++) {
-        var x = 30 + 48 * k, a = x - 18, b = x + 18, an = k <= i, f = an ? FB[k % 3] : "#fff";
-        o += '<path class="sf-wf' + (k === i ? " jetzt" : "") + '" d="M' + a + " " + (y(a) + .5).toFixed(1) + " L" + b + " " + (y(b) + .5).toFixed(1) + " L" + x + " " + (y(x) + 26).toFixed(1) + ' Z" fill="' + f + '" stroke="' + (an ? f : "#C5D6D3") + '" stroke-width="1.6" stroke-linejoin="round"/>';
-      }
-      return o + '</svg><span class="sf-wl-text">Schritt ' + (i + 1) + " von " + n + "<b>" + esc(titel) + "</b></span>";
-    }
-    /* Entwurf 2: rosé Kopf mit Punktmuster, Logo, Titel und Fortschritt */
-    var MARKE = '<svg class="sf-marke" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#1E3B44"/><path d="M6 17 Q24 25 42 17" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 18.3 L15 21 L11.2 29Z" fill="#D4B5B0"/><path d="M16.5 21.6 L22.5 23 L19 31.5Z" fill="#A8C5C0"/><path d="M24.5 23 L30.5 21.8 L28.6 31.4Z" fill="#D4B5B0"/><path d="M32 21.3 L38.5 18.4 L37.6 28.3Z" fill="#A8C5C0"/></svg>';
-    function kopf(zur, titel, namen, i) {
-      var n = namen.length;
-      return '<div class="sf-rkopf sf-st"><div class="sf-rk-zeile">' + zurueck(zur).replace(" sf-st", "") + MARKE + '</div><h3>' + esc(titel) + '</h3>' +
-        (n > 1 ? '<div class="sf-segs" role="group" aria-label="Schritte">' + namen.map(function (nm, k) {
-          return '<button type="button" class="sf-seg' + (k < i ? " fertig" : k === i ? " jetzt" + (i ? " neu" : "") : "") + '" data-s="' + k + '"' + (k > i ? " disabled" : "") + (k === i ? ' aria-current="step"' : "") + ' aria-label="Schritt ' + (k + 1) + " von " + n + ": " + esc(nm) + '"></button>';
-        }).join("") + "</div>" : "") + "</div>";
-    }
-    /* Teile des Balkens: geschafft / jetzt / noch nicht; antippbar bis zum weitesten erreichten Schritt */
-    function segsSetzen(s, i, weit) {
-      $$(".sf-seg", s).forEach(function (b, k) {
-        b.classList.toggle("fertig", k < i); b.classList.toggle("jetzt", k === i); b.classList.remove("neu");
-        b.disabled = k > weit; if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-      });
-    }
-    function segsBinden(s, wohin) { $$(".sf-seg", s).forEach(function (b) { b.onclick = function () { if (!b.classList.contains("jetzt")) wohin(+b.getAttribute("data-s")); }; }); }
-    function wimpelLeiste(n, i, titel) { return '<div class="sf-wl sf-st" role="group" aria-label="Schritt ' + (i + 1) + " von " + n + '">' + wimpelInnen(n, i, titel) + "</div>"; }
-    function balken(s) { return '<div class="sf-schritte sf-st" role="img" aria-label="Schritt ' + s + ' von 3">' + [1, 2, 3].map(function (i) { return '<span class="' + (i < s ? "an" : i === s ? "an neu" : "") + '"></span>'; }).join("") + "</div>"; }
 
     /* Wechsel mit gleitender Höhe: Altes blendet kurz aus, Neues kommt gestaffelt (r: 1 vor, -1 zurück, 0 senkrecht) */
     var lauf = null;

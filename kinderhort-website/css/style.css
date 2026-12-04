@@ -4313,11 +4313,6 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .sf-btn.sf-ja { background: #A8C5C0; }
 .sf-senden { width: 100%; margin-top: 4px; }
 .sf-zurueck { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 0; border: 0; background: none; color: #2D6A6A; font: 600 .95rem/1 var(--font-body); cursor: pointer; }
-.sf-schritte { display: flex; gap: 6px; max-width: 560px; margin: 2px 0 14px; }
-.sf-schritte span { position: relative; flex: 1; height: 6px; border-radius: 9px; background: #E2EDEB; overflow: hidden; }
-.sf-schritte span.an::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #2D6A6A; transform-origin: left; }
-.sf-schritte span.neu::after { animation: sf-fuell .5s var(--ease-out) .15s both; }
-@keyframes sf-fuell { from { transform: scaleX(0); } }
 .sf-bereich { margin: 14px 0 8px; font-size: .88rem; font-weight: 700; color: #4F656B; }
 .sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sf-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: #F3F8F7; box-shadow: inset 0 0 0 1.5px #C5D6D3; color: #1E3B44; font: 600 1rem/1.2 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .12s var(--ease-out); -webkit-tap-highlight-color: transparent; }
@@ -4452,17 +4447,11 @@ html.calm .sf-lade { display: none; }
 
 
 /* Formulare in kleinen Schritten (S3, J1, K1, L1) */
-.sf-sw { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 2px 0 18px; }
-.sf-sw-bar { flex: 1; height: 6px; border-radius: 9px; background: #E2EDEB; overflow: hidden; }
-.sf-sw-bar i { display: block; height: 100%; border-radius: inherit; background: #2D6A6A; transform-origin: left; scale: 0 1; transition: scale .4s var(--ease-out); }
-.sf-sw-zahl { font-size: .85rem; font-weight: 700; color: #4F656B; white-space: nowrap; }
 .sf-form.sf-sw-an [hidden] { display: none !important; }
 .sf-gruppe { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .sf-g-titel { padding: 0; margin: 0 0 2px; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; color: #1E3B44; }
 .sf-sw-weiter, .sf-sw-an .sf-senden { justify-self: start; }
 .sf-sw-weiter.sf-leer { background: #E2EDEB; }
-@media (prefers-reduced-motion: reduce) { .sf-sw-bar i { transition: none; } }
-html.calm .sf-sw-bar i { transition: none; }
 
 /* Fehlerfelder bleiben rosé – auch beim Hineintippen; Bereich-Kacheln ebenso */
 .sf-feld.fehlt input:focus, .sf-feld.fehlt select:focus, .sf-feld.fehlt textarea:focus { border-color: #C9A49E; background: #F1E5E3; box-shadow: 0 0 0 3px rgb(201 164 158 / .35); }
@@ -4473,17 +4462,9 @@ html.calm .sf-sw-bar i { transition: none; }
 .sf.sf-drin .sf-seite > h3 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); letter-spacing: -.015em; }
 
 /* Entwurf D1: Wimpelkette als Fortschritt */
-.sf-wl { display: flex; align-items: center; gap: 14px; margin: 4px 0 16px; }
-.sf-wl svg { flex: none; overflow: visible; }
-.sf-wf { transform-box: fill-box; transform-origin: 50% 0; }
-.sf-wf.jetzt { animation: sf-haeng .6s var(--ease-out); }
-@keyframes sf-haeng { 0% { rotate: -14deg; } 55% { rotate: 6deg; } 100% { rotate: 0deg; } }
-.sf-wl-text { font-size: .88rem; font-weight: 600; line-height: 1.3; color: #4F656B; }
-.sf-wl-text b { display: block; font-size: 1rem; color: #1E3B44; }
 .sf-sw-weiter svg { transition: translate .2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .sf-sw-weiter:hover svg { translate: 3px 0; } }
-@media (prefers-reduced-motion: reduce) { .sf-wf.jetzt { animation: none; } .sf-sw-weiter svg { transition: none; } }
-html.calm .sf-wf.jetzt { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sf-sw-weiter svg { transition: none; } }
 
 /* Entwurf 2: rosé Kopf mit Punktmuster und Logo (im geöffneten Formular) */
 .sf.sf-drin:has(.sf-rkopf) { padding-top: 0; }
@@ -4492,12 +4473,6 @@ html.calm .sf-wf.jetzt { animation: none; }
 .sf-marke { width: 46px; height: 46px; flex: none; }
 .sf-rkopf h3 { margin: 0; }
 .sf.sf-drin .sf-rkopf h3 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); letter-spacing: -.015em; }
-.sf-rbar { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-.sf-rbar span { flex: 1; height: 6px; border-radius: 9px; background: rgb(255 255 255 / .85); overflow: hidden; }
-.sf-rbar i { display: block; height: 100%; border-radius: inherit; background: #2D6A6A; transform-origin: left; scale: 0 1; transition: scale .4s var(--ease-out); }
-.sf-rbar b { font-size: .85rem; color: #1E3B44; white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .sf-rbar i { transition: none; } }
-html.calm .sf-rbar i { transition: none; }
 
 /* Fortschritt: durchgehender Balken aus gleich großen Teilen, antippbar */
 .sf-segs { display: flex; gap: 6px; margin: 2px -2px 0; }
