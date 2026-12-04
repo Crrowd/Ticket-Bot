@@ -1146,3 +1146,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Wimpel überall still: Logo in der Fußzeile (kein Aufhängen, kein Schwingen), Logo oben im Kopf (kein Wehen beim ersten Öffnen; der Kreis rollt weiter einmal ein), Fehlerseite (der heruntergefallene Wimpel hängt beim Antippen ohne Flug wieder an seinem Platz).
 - Altersgrenze Geburtsdatum bleibt bei 18 (Nutzerin: „passt so“).
 - Formular: Sobald alle Pflichtfelder eines Schritts ausgefüllt sind, wird „Weiter“ farbig und der Pfeil stupst einmal kurz nach vorn (nicht bei „Ruhiger“/reduzierter Bewegung).
+- Wimpelkette am Formular-Ende und die schauende „0“ auf der Fehlerseite bleiben (Nutzerin: „passt so“).
