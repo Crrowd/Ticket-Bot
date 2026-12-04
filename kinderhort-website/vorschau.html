@@ -4430,6 +4430,33 @@ html.calm .sf-dhaken, html.calm .sf-dhaken path, html.calm .sf-wt, html.calm .sf
 html.calm .fehlt .sf-fehl { animation: none; }
 html.calm .sf-strich { display: none; }
 
+/* E1: „Text kopieren“ → „Kopiert“ tauscht weich */
+.sf-ics { position: relative; width: 20px; height: 20px; flex: none; }
+.sf-ics svg { position: absolute; inset: 0; transition: opacity .2s var(--ease-out), scale .2s var(--ease-out), filter .2s var(--ease-out); }
+.sf-ics .sf-i2, .sf-ja .sf-ics .sf-i1 { opacity: 0; scale: .25; filter: blur(4px); }
+.sf-ja .sf-ics .sf-i2 { opacity: 1; scale: 1; filter: none; }
+.sf-wo { display: grid; justify-items: start; }
+.sf-wo > span { grid-area: 1 / 1; transition: opacity .2s var(--ease-out), filter .2s var(--ease-out); }
+.sf-wo .sf-w2, .sf-ja .sf-wo .sf-w1 { opacity: 0; filter: blur(3px); }
+.sf-ja .sf-wo .sf-w2 { opacity: 1; filter: none; }
+/* F1: Balken, bis das E-Mail-Programm aufgeht */
+.sf-lade { width: min(100%, 260px); height: 4px; border-radius: 4px; background: #E2EDEB; overflow: hidden; margin-top: -4px; animation: sf-ladeweg .3s var(--ease-out) .8s forwards; }
+.sf-lade i { display: block; height: 100%; background: #2D6A6A; transform-origin: left; scale: 0 1; animation: sf-lade .45s cubic-bezier(.65, 0, .35, 1) .15s forwards; }
+@keyframes sf-lade { to { scale: 1 1; } }
+@keyframes sf-ladeweg { to { opacity: 0; } }
+/* G1: Pfeil rückt beim Zurück nach links */
+.sf-zurueck svg { transition: translate .14s var(--ease-out); }
+.sf-zurueck:active svg { translate: -3px 0; }
+@media (hover: hover) and (pointer: fine) { .sf-zurueck:hover svg { translate: -3px 0; } }
+/* H1: Beschriftung des aktiven Feldes färbt sich */
+.sf-feld > label { transition: color .15s var(--ease-out); }
+.sf-feld:focus-within > label { color: #2D6A6A; }
+/* I1: Nachrichtenfeld wächst mit */
+.sf-feld textarea { resize: none; overflow-y: hidden; }
+@media (prefers-reduced-motion: reduce) { .sf-ics svg, .sf-wo > span, .sf-zurueck svg, .sf-feld > label { transition: none; } .sf-lade { display: none; } }
+html.calm .sf-ics svg, html.calm .sf-wo > span, html.calm .sf-zurueck svg, html.calm .sf-feld > label { transition: none; }
+html.calm .sf-lade { display: none; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -9242,16 +9269,17 @@ window.KITA = {
       getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
+        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' + (ruhig() ? "" : '<div class="sf-lade sf-st" aria-hidden="true"><i></i></div>') +
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
-        '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button">' + ic("copy") + "Text kopieren</button></div>" +
+        '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button"><span class="sf-ics">' + ic("copy").replace("<svg ", '<svg class="sf-i1" ') + ic("ok").replace("<svg ", '<svg class="sf-i2" ') + '</span><span class="sf-wo"><span class="sf-w1">Text kopieren</span><span class="sf-w2" aria-hidden="true">Kopiert</span></span></button></div>' +
         '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
         '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
         $(".sf-neu", s).onclick = start;
         if (!ruhig()) wimpel($(".sf-fertig", s));
         var k = $(".sf-kopie", s);
         k.onclick = function () {
-          var ok = function () { k.innerHTML = ic("ok") + "Kopiert"; k.classList.add("sf-ja"); setTimeout(function () { k.innerHTML = ic("copy") + "Text kopieren"; k.classList.remove("sf-ja"); }, 2200); };
+          var w1 = $(".sf-w1", k), w2 = $(".sf-w2", k);
+          var ok = function () { k.classList.add("sf-ja"); w1.setAttribute("aria-hidden", "true"); w2.removeAttribute("aria-hidden"); clearTimeout(k.t); k.t = setTimeout(function () { k.classList.remove("sf-ja"); w2.setAttribute("aria-hidden", "true"); w1.removeAttribute("aria-hidden"); }, 2200); };
           if (navigator.clipboard) navigator.clipboard.writeText("An: " + MAIL + "\nBetreff: " + betreff + "\n\n" + text).then(ok, function () {});
         };
       });
@@ -9342,6 +9370,12 @@ window.KITA = {
       var ziffern = alt.slice(0, pos).replace(/\D/g, "").length, np = neu.length;
       if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
       t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
+    });
+    /* Langer Text: Nachrichtenfeld wächst mit (ohne Verzögerung), ab ca. 18 Zeilen Scrollbalken */
+    buehne.addEventListener("input", function (e) {
+      var t = e.target; if (t.tagName !== "TEXTAREA") return;
+      if (!t.h0) t.h0 = t.offsetHeight; var max = Math.max(t.h0, Math.round(innerHeight * .6));
+      t.style.height = "auto"; var z = t.scrollHeight + 3; t.style.height = Math.min(Math.max(z, t.h0), max) + "px"; t.style.overflowY = z > max ? "auto" : "hidden";
     });
     /* Datum vollständig und gültig: Haken + Wochentag */
     buehne.addEventListener("input", function (e) {
