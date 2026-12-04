@@ -3425,7 +3425,7 @@
         var sel = $("select", x); if (!sel || $("optgroup", sel)) return;
         var lab = $("label", x); lab.id = sel.id + "-l"; lab.removeAttribute("for"); sel.hidden = true; sel.tabIndex = -1;
         x.insertBefore(document.createRange().createContextualFragment('<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>"), $(".sf-fehl", x));
-        $$(".sf-chip", x).forEach(function (b) { b.onclick = function () { $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent; x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
+        $$(".sf-chip", x).forEach(function (b) { b.onclick = function () { $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent; sel.dispatchEvent(new Event("change", { bubbles: true })); x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
       });
       function el(x) { return $("input, textarea", x) || $('.sf-chip[aria-pressed="true"]', x) || $(".sf-chip", x) || $("select", x); }
       function felder(k) { return $$(".sf-feld", gr[k]); }
@@ -3468,6 +3468,7 @@
       });
       geh(0, 0, false);
     }
+    var MERK = {};
     function formular(k) {
       var d = F[k];
       wechsle(kopf("Anderes Anliegen", d.t, (GRUPPEN[k] || [[d.t]]).map(function (g) { return g[0]; }), 0) + '<form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
@@ -3475,7 +3476,12 @@
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "E-Mail vorbereiten</button></form>", 0, function (s) {
         $(".sf-zurueck", s).onclick = function () { start(-1); };
         var f = $("form", s); nimmFehlerWeg(f);
-        if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; }
+        /* Eingaben bleiben erhalten, wenn man kurz zur Auswahl zurückgeht (nur solange die Seite offen ist) */
+        var feldEls = $$("input, select, textarea", f);
+        if (MERK[k]) feldEls.forEach(function (x, j) { if (MERK[k][j]) { x.value = MERK[k][j]; if (x.tagName !== "SELECT") x.dispatchEvent(new Event("input", { bubbles: true })); } });
+        f.addEventListener("input", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
+        f.addEventListener("change", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
+        if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; MERK[k] = feldEls.map(function (x) { return x.value; }); }
         if (GRUPPEN[k]) schrittweise(s, f, GRUPPEN[k]);
         f.addEventListener("submit", function (e) {
           e.preventDefault(); if (!pruefe(f)) return;
@@ -3489,6 +3495,7 @@
           if (!d.satz) zeilen = zeilen.filter(function (z) { return !/^Ihr Name/.test(z); });
           if (d.nach) zeilen.push(d.nach);
           var text = ["Liebes Team,", d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
+          delete MERK[k];
           senden(d.betreff, text, "Fast geschafft");
         });
       });
