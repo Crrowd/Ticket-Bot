@@ -4283,9 +4283,13 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .sf-k { display: grid; align-content: start; gap: 6px; padding: 16px; border-radius: 22px; background: #F3F8F7; color: #1E3B44 !important; text-decoration: none; transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .15s var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .sf-k strong { font-size: 1.05rem; line-height: 1.25; }
 .sf-k small { color: #4F656B; font-size: .88rem; line-height: 1.4; }
-.sf-k-krank { background: #F1E5E3; }
+/* Alle Kacheln farbig: abwechselnd Rosé und Salbei-Hauch */
+.sf-k:nth-child(odd) { background: #F1E5E3; --ring: #C9A49E; }
+.sf-k:nth-child(even) { background: #E2EDEB; --ring: #A8C5C0; }
+/* zwei Spalten (Tablet/Handy): als Schachbrett statt Streifen */
+@media (min-width: 341px) and (max-width: 900px) { .sf-k:nth-child(4n+1), .sf-k:nth-child(4n) { background: #F1E5E3; --ring: #C9A49E; } .sf-k:nth-child(4n+2), .sf-k:nth-child(4n+3) { background: #E2EDEB; --ring: #A8C5C0; } }
 .sf-ic { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 14px; background: #fff; color: #2D6A6A; transition: transform .2s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .sf-k:hover { background: #E2EDEB; } .sf-k-krank:hover { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; } .sf-k:hover .sf-ic { transform: translateY(-2px); } }
+@media (hover: hover) and (pointer: fine) { .sf-k:hover { box-shadow: inset 0 0 0 2px var(--ring); } .sf-k:hover .sf-ic { transform: translateY(-2px); } }
 .sf-k:active, .sf-k.sf-gedrueckt { transform: scale(.97); }
 .sf-k:focus-visible, .sf-btn:focus-visible, .sf-chip:focus-visible, .sf-zurueck:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 3px; }
 @media (max-width: 560px) { .sf-k { padding: 14px; } .sf-k small { font-size: .84rem; } }
@@ -9108,6 +9112,8 @@ window.KITA = {
   (function () {
     var sf = $(".sf"); if (!sf) return;
     var MAIL = sf.getAttribute("data-mail"), GR = JSON.parse(sf.getAttribute("data-gruppen") || "[]");
+    /* Im Formular heißt der Hort einfach „Hort“ (die Zentrale ist nur beim Anrufen wichtig) */
+    GR.forEach(function (b) { b[1].forEach(function (g) { if (g[0] === "Hort über die Zentrale") g[0] = "Hort"; }); });
     var buehne = $(".sf-buehne", sf), startHTML = buehne.innerHTML;
     var E = "cubic-bezier(.23, 1, .32, 1)";
     function ruhig() { return reduced || root.classList.contains("calm"); }

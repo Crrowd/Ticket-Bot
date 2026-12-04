@@ -3173,6 +3173,8 @@
   (function () {
     var sf = $(".sf"); if (!sf) return;
     var MAIL = sf.getAttribute("data-mail"), GR = JSON.parse(sf.getAttribute("data-gruppen") || "[]");
+    /* Im Formular heißt der Hort einfach „Hort“ (die Zentrale ist nur beim Anrufen wichtig) */
+    GR.forEach(function (b) { b[1].forEach(function (g) { if (g[0] === "Hort über die Zentrale") g[0] = "Hort"; }); });
     var buehne = $(".sf-buehne", sf), startHTML = buehne.innerHTML;
     var E = "cubic-bezier(.23, 1, .32, 1)";
     function ruhig() { return reduced || root.classList.contains("calm"); }

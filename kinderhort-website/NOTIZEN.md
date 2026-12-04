@@ -1140,3 +1140,5 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Kontakt/Anschrift: „Kontakt aufs Handy speichern*“ und darunter „* Legt den Kinderhort …“ – Sternchen zeigt, dass beides zusammengehört.
 - Fußzeile: Wimpelkette hängt einfach still da (kein Aufhängen, kein Schwingen beim Antippen, kein Ausweichen vor der Maus).
 - Formulare „Platz anfragen“, „Kennenlernen“, „Frage stellen“: Bei „Ihre Kontaktdaten“ zusätzlich Feld „E-Mail (optional)“ nach Telefon; wird geprüft (z. B. name@beispiel.de) und in der Nachricht mitgeschickt.
+- Formular-Auswahl „Gruppe / Bereich“: beim Kinderhort nur noch „Hort“ (statt „Hort über die Zentrale“; in der Anrufliste bleibt der Hinweis auf die Zentrale).
+- Kacheln „Schreiben Sie uns“: alle farbig, abwechselnd Rosé (#F1E5E3) und Salbei-Hauch (#E2EDEB) wie ein Schachbrett (drei Spalten am Computer, zwei am Handy). Beim Darüberfahren ein feiner Rand in passender Farbe.
