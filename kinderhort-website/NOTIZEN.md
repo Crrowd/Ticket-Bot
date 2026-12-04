@@ -1118,3 +1118,10 @@ Test: leicht/gr.js (alle fünf Formulare bis zur fertigen E-Mail).
 
 ## Formular-Kopf nur bei der Auswahl
 „Schreiben Sie uns / Tippen Sie an, worum es geht …“ steht nur noch über den Kacheln. Sobald ein Formular offen ist (Platz, Krankmeldung usw.), ist der Kopf ausgeblendet (für Vorleseprogramme bleibt er erhalten) und der Formular-Titel, z. B. „Platz anfragen“, wird größer.
+
+## Formular-Gestaltung: Wimpelkette als Fortschritt (Entwurf D1)
+Entwürfe: https://claude.ai/artifact/PKCb6Lo1x5QfA4tQQxFSDp – eingebaut ist mein Tipp 1:
+- Statt des Balkens hängt eine kleine Wimpelkette (wie im Logo). Geschaffte Wimpel und der aktuelle sind farbig (Salbei, Rosé, Petrol), kommende weiß; der aktuelle schwingt beim Wechsel kurz ein (ruhige Ansicht: still).
+- Daneben „Schritt 2 von 3“ und fett der Name des Schritts (z. B. „Ihr Wunsch“); die Gruppen-Überschrift im Formular ist dafür nur noch für Vorleseprogramme da.
+- Gilt für alle Formulare, auch für die Krankmeldung (Gruppe → Zeitraum → Name und Absenden).
+- „Weiter“ hat jetzt einen kleinen Pfeil.

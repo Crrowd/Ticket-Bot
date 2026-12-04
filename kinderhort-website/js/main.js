@@ -3226,7 +3226,7 @@
     function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
     function ausIso(v) { var p = v.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : v; }
     var IC = {
-      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', left: '<path d="M15 5l-7 7 7 7"/>',
+      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
       mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
       copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
       phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
@@ -3290,6 +3290,17 @@
       return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
+    /* Fortschritt als Wimpelkette wie im Logo: geschaffte Wimpel farbig, der aktuelle schwingt kurz ein */
+    function wimpelInnen(n, i, titel) {
+      var W = 48 * n + 12, FB = ["#A8C5C0", "#D4B5B0", "#1E3B44"], y = function (x) { return 6 + 48 * (x / W) * (1 - x / W); };
+      var o = '<svg width="' + W + '" height="56" viewBox="0 0 ' + W + ' 56" aria-hidden="true" focusable="false"><path d="M2 ' + y(2).toFixed(1) + " Q" + W / 2 + " " + (6 + 24) + " " + (W - 2) + " " + y(W - 2).toFixed(1) + '" fill="none" stroke="#1E3B44" stroke-width="1.6" stroke-linecap="round"/>';
+      for (var k = 0; k < n; k++) {
+        var x = 30 + 48 * k, a = x - 18, b = x + 18, an = k <= i, f = an ? FB[k % 3] : "#fff";
+        o += '<path class="sf-wf' + (k === i ? " jetzt" : "") + '" d="M' + a + " " + (y(a) + .5).toFixed(1) + " L" + b + " " + (y(b) + .5).toFixed(1) + " L" + x + " " + (y(x) + 26).toFixed(1) + ' Z" fill="' + f + '" stroke="' + (an ? f : "#C5D6D3") + '" stroke-width="1.6" stroke-linejoin="round"/>';
+      }
+      return o + '</svg><span class="sf-wl-text">Schritt ' + (i + 1) + " von " + n + "<b>" + esc(titel) + "</b></span>";
+    }
+    function wimpelLeiste(n, i, titel) { return '<div class="sf-wl sf-st" role="group" aria-label="Schritt ' + (i + 1) + " von " + n + '">' + wimpelInnen(n, i, titel) + "</div>"; }
     function balken(s) { return '<div class="sf-schritte sf-st" role="img" aria-label="Schritt ' + s + ' von 3">' + [1, 2, 3].map(function (i) { return '<span class="' + (i < s ? "an" : i === s ? "an neu" : "") + '"></span>'; }).join("") + "</div>"; }
 
     /* Wechsel mit gleitender Höhe: Altes blendet kurz aus, Neues kommt gestaffelt (r: 1 vor, -1 zurück, 0 senkrecht) */
@@ -3396,14 +3407,14 @@
       var fe = $$(".sf-feld", f), N = G.length, i = 0;
       var zur = $(".sf-zurueck", s), senden = $(".sf-senden", f), nach = $(".sf-hinweis", f);
       f.classList.add("sf-sw-an");
-      $("h3", s).insertAdjacentHTML("afterend", '<div class="sf-sw sf-st"><span class="sf-sw-bar"><i></i></span><span class="sf-sw-zahl" aria-live="polite"></span></div>');
+      $("h3", s).insertAdjacentHTML("afterend", wimpelLeiste(N, 0, G[0][0]));
       var gr = G.map(function (g) {
         var fs = document.createElement("fieldset"); fs.className = "sf-gruppe";
         fs.innerHTML = '<legend class="sf-g-titel">' + esc(g[0]) + "</legend>";
         g[1].forEach(function (k) { fs.appendChild(fe[k]); });
         f.insertBefore(fs, nach || senden); return fs;
       });
-      senden.insertAdjacentHTML("beforebegin", '<button class="sf-btn sf-sw-weiter sf-st" type="button">Weiter</button>');
+      senden.insertAdjacentHTML("beforebegin", '<button class="sf-btn sf-sw-weiter sf-st" type="button">Weiter' + ic("right", 18) + '</button>');
       var weiter = $(".sf-sw-weiter", f);
       fe.forEach(function (x) {
         var sel = $("select", x); if (!sel || $("optgroup", sel)) return;
@@ -3424,8 +3435,7 @@
       function geh(n, r, fokus) {
         var b = buehne, h0 = b.offsetHeight;
         i = n;
-        $(".sf-sw-zahl", s).textContent = "Schritt " + (i + 1) + " von " + N;
-        $(".sf-sw-bar i", s).style.scale = ((i + 1) / N) + " 1";
+        var wl = $(".sf-wl", s); wl.innerHTML = wimpelInnen(N, i, G[i][0]); wl.setAttribute("aria-label", "Schritt " + (i + 1) + " von " + N);
         zur.lastChild.textContent = i ? "Zurück" : "Anderes Anliegen";
         gr.forEach(function (g, k) { g.hidden = k !== i; });
         weiter.hidden = i === N - 1; senden.hidden = i < N - 1; if (nach) nach.hidden = i < N - 1;
@@ -3475,7 +3485,7 @@
     /* Krankmeldung in drei Schritten (C) */
     var c = {};
     function k1(r) {
-      wechsle(zurueck("Anderes Anliegen") + balken(1) + '<h3 class="sf-st">In welche Gruppe geht Ihr Kind?</h3>' +
+      wechsle(zurueck("Anderes Anliegen") + wimpelLeiste(3, 0, "Gruppe") + '<h3 class="sf-st">In welche Gruppe geht Ihr Kind?</h3>' +
         GR.map(function (b) { return '<p class="sf-bereich sf-st">' + esc(b[0]) + '</p><div class="sf-chips sf-st">' + b[1].map(function (g) { return '<button class="sf-chip" type="button" data-n="' + esc(g[1]) + '" aria-pressed="' + (c.gruppe === g[0]) + '">' + ic("ok", 16) + esc(g[0]) + "</button>"; }).join("") + "</div>"; }).join(""), r, function (s) {
         $(".sf-zurueck", s).onclick = function () { start(-1); };
         $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.gruppe = b.textContent; c.nr = b.getAttribute("data-n"); setTimeout(function () { k2(1); }, ruhig() ? 0 : 220); }; });
@@ -3484,7 +3494,7 @@
     function k2(r) {
       var heute = new Date(), tag = heute.getDay(), fr = tag >= 1 && tag <= 5 ? 5 - tag : 0;
       var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
-      wechsle(zurueck("Zurück") + balken(2) + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
+      wechsle(zurueck("Zurück") + wimpelLeiste(3, 1, "Zeitraum") + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
         '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
         '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumEingabe("sf-bis", "bis", ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(366) + '"') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div><span class="sf-fehl" id="sf-bis-f">Bitte ein Datum eingeben.</span></div>', r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k1(-1); };
@@ -3496,7 +3506,7 @@
     }
     function k3(r) {
       var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
-      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
+      wechsle(zurueck("Zurück") + wimpelLeiste(3, 2, "Name und Absenden") + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
         '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
         '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {
