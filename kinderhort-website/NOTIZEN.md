@@ -1143,3 +1143,6 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Formular-Auswahl „Gruppe / Bereich“: beim Kinderhort nur noch „Hort“ (statt „Hort über die Zentrale“; in der Anrufliste bleibt der Hinweis auf die Zentrale).
 - Kacheln „Schreiben Sie uns“: alle farbig, abwechselnd Rosé (#F1E5E3) und Salbei-Hauch (#E2EDEB) wie ein Schachbrett (drei Spalten am Computer, zwei am Handy). Beim Darüberfahren ein feiner Rand in passender Farbe.
 - „Abwesenheit melden“ und „Abholung ankündigen“: dritter kleiner Schritt „Ihr Name“ (Pflicht). Vorher endete die E-Mail mit „Viele Grüße“ ohne Namen.
+- Wimpel überall still: Logo in der Fußzeile (kein Aufhängen, kein Schwingen), Logo oben im Kopf (kein Wehen beim ersten Öffnen; der Kreis rollt weiter einmal ein), Fehlerseite (der heruntergefallene Wimpel hängt beim Antippen ohne Flug wieder an seinem Platz).
+- Altersgrenze Geburtsdatum bleibt bei 18 (Nutzerin: „passt so“).
+- Formular: Sobald alle Pflichtfelder eines Schritts ausgefüllt sind, wird „Weiter“ farbig und der Pfeil stupst einmal kurz nach vorn (nicht bei „Ruhiger“/reduzierter Bewegung).

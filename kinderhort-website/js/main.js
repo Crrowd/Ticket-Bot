@@ -1327,26 +1327,6 @@
     ic.addEventListener("animationend", function () { ic.classList.remove("los"); });
   });
 
-  /* ---------- Wimpel im Logo: einmal aufhängen, Antippen lässt einen Wimpel schwingen ---------- */
-  (function () {
-    var lg = $("[data-logo-wimpel]");
-    if (!lg || reduced) return;
-    if ("IntersectionObserver" in window) {
-      lg.classList.add("wartet");
-      var io = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        lg.classList.remove("wartet"); lg.classList.add("haengt");
-        setTimeout(function () { lg.classList.remove("haengt"); }, 1800);
-      }, { threshold: .6 });
-      io.observe(lg);
-    }
-    lg.addEventListener("click", function (e) {
-      var f = e.target.closest(".lt-flag");
-      if (!f || lg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
-      f.classList.remove("tipp"); void f.offsetWidth; f.classList.add("tipp");
-    });
-    lg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
-  })();
 
   /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
@@ -2701,16 +2681,12 @@
     addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
   })();
 
-  /* Fehlerseite: heruntergefallenen Wimpel antippen, er hängt sich wieder auf */
+  /* Fehlerseite: heruntergefallenen Wimpel antippen, dann hängt er wieder (ohne Bewegung) */
   (function () {
     var g = $(".e404-wimpel"), l = document.getElementById("e404-luecke"); if (!g || !l) return;
     g.addEventListener("click", function () {
-      var fertig = function () { g.hidden = true; l.classList.remove("fehlt"); l.classList.add("haengt"); };
-      if (reduced || root.classList.contains("calm") || !g.animate) return fertig();
-      var a = g.getBoundingClientRect(), z = l.getBoundingClientRect();
-      var dx = z.left - a.left + (z.width - a.width) / 2, dy = z.top - a.top;
-      g.animate([{ translate: "0 0", rotate: "152deg", scale: "1" }, { translate: dx * .5 + "px " + (dy - 60) + "px", rotate: "40deg", scale: "1", offset: .55 },
-        { translate: dx + "px " + dy + "px", rotate: "0deg", scale: (z.width / a.width).toFixed(2) }], { duration: 650, easing: "cubic-bezier(.65,0,.35,1)" }).onfinish = fertig;
+      /* ohne Bewegung: der Wimpel hängt einfach wieder an seinem Platz */
+      g.hidden = true; l.classList.remove("fehlt");
     });
   })();
 
@@ -3387,7 +3363,12 @@
       });
       function el(x) { return $("input, textarea", x) || $('.sf-chip[aria-pressed="true"]', x) || $(".sf-chip", x) || $("select", x); }
       function felder(k) { return $$(".sf-feld", gr[k]); }
-      function leer() { weiter.classList.toggle("sf-leer", i < N - 1 && felder(i).some(function (x) { return x.hasAttribute("data-pflicht") && !$("input, select, textarea", x).value.trim(); })); }
+      /* „Weiter“ wird farbig, sobald alles Nötige da ist; der Pfeil stupst dann einmal kurz nach vorn */
+      function leer() {
+        var war = weiter.classList.contains("sf-leer");
+        weiter.classList.toggle("sf-leer", i < N - 1 && felder(i).some(function (x) { return x.hasAttribute("data-pflicht") && !$("input, select, textarea", x).value.trim(); }));
+        if (war && !weiter.classList.contains("sf-leer") && !weiter.hidden && !ruhig()) { var pf = $("svg", weiter); if (pf) pf.animate([{ transform: "none" }, { transform: "translateX(5px)" }, { transform: "none" }], { duration: 420, easing: E }); }
+      }
       function fehler(x) {
         var m = fehlerVon(x, f), e2 = $("input, select, textarea", x), t = $(".sf-fehl", x);
         if (m === "Bitte ausfüllen." && e2.tagName === "SELECT" && e2.hidden) m = "Bitte einen Bereich antippen.";

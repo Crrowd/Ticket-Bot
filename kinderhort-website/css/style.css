@@ -2865,10 +2865,8 @@ a.ph-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 
 /* ===== Logo beim ersten Öffnen (26.11.2026) ===== */
 @keyframes bm-roll { from { opacity: 0; rotate: -90deg; scale: .7; } }
-@keyframes bm-wehen { 0% { rotate: 0deg; } 30% { rotate: 12deg; } 60% { rotate: -8deg; } 100% { rotate: 0deg; } }
 .brand-mark .bm-kreis { transform-box: fill-box; transform-origin: center; }
 .logo-ein .site-header .brand-mark .bm-kreis { animation: bm-roll .6s var(--ease-out) both; }
-.logo-ein .site-header .brand-mark .bf { animation: bm-wehen .8s var(--io) both; animation-delay: calc(.45s + var(--n) * 70ms); }
 
 /* ===== Menü auf Tablet und Handy: Bereiche als Fotokarten (26.11.2026) ===== */
 .mm-bild { display: none; }
@@ -2982,8 +2980,6 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 .stats.three .zk-stat b { white-space: nowrap; font-size: clamp(34px, 3.4vw, 48px); }
 .zk-stat .zk-ic { display: grid; place-items: center; padding: 0; color: var(--ink); }
 
-@keyframes wimpel-haengen { 0% { opacity: 0; translate: 0 -10px; rotate: -16deg; } 35% { opacity: 1; translate: 0 0; rotate: 9deg; } 60% { rotate: -4deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
-@keyframes wimpel-tipp { 0% { rotate: 0deg; } 20% { rotate: 18deg; } 45% { rotate: -9deg; } 70% { rotate: 4deg; } 100% { rotate: 0deg; } }
 .site-footer { overflow-x: clip; }
 
 /* ===== Tagesablauf zeichnet sich einmal (01.12.2026) ===== */
@@ -3012,7 +3008,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 .logo-teile { position: relative; }
 .logo-teile img { position: absolute; height: auto; display: block; }
 .logo-teile .lt-schrift { position: relative; width: 100%; }
-.logo-teile .lt-flag { transform-origin: 50% 0; cursor: pointer; }
+.logo-teile .lt-flag { transform-origin: 50% 0; }
 .logo-teile .lt-schnur { left: 30.291%; top: 51.151%; width: 69.709%; }
 .logo-teile .lt-w1 { left: 33.786%; top: 80.921%; width: 7.767%; --i: 0; }
 .logo-teile .lt-w2 { left: 43.204%; top: 79.770%; width: 7.864%; --i: 1; }
@@ -3021,14 +3017,6 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 .logo-teile .lt-w5 { left: 71.748%; top: 68.750%; width: 7.767%; --i: 4; }
 .logo-teile .lt-w6 { left: 81.165%; top: 62.007%; width: 8.155%; --i: 5; }
 .logo-teile .lt-w7 { left: 90.097%; top: 54.276%; width: 9.029%; --i: 6; }
-.logo-teile.wartet .lt-schnur { clip-path: inset(0 100% 0 0); }
-.logo-teile.wartet .lt-flag { opacity: 0; }
-.logo-teile.haengt .lt-schnur { animation: logo-schnur .6s var(--ease-out) both; }
-.logo-teile.haengt .lt-flag { animation: wimpel-haengen .9s var(--ease-out) backwards; animation-delay: calc(.2s + var(--i, 0) * 70ms); }
-.logo-teile .lt-flag.tipp { animation: wimpel-tipp .9s var(--ease-out); }
-@keyframes logo-schnur { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-html.calm .logo-teile .lt-schnur { clip-path: none; animation: none; }
-html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 @media (prefers-reduced-motion: reduce) { .timeline li::before, .timeline li > *, .logo-teile img, .group-ic svg { animation: none !important; } }
 .timeline.tl-lauf li::before { z-index: 1; }
 
@@ -3051,7 +3039,6 @@ html.calm .logo-teile .lt-flag { opacity: 1; animation: none; }
 .e404-kette { display: block; width: min(100%, 520px); margin-bottom: -8px; overflow: visible; }
 .e404-kette .kf { transform-box: fill-box; transform-origin: 50% 0; }
 .e404-kette .kf.fehlt { opacity: 0; }
-.e404-kette .kf.haengt { animation: wimpel-haengen .9s var(--ease-out); }
 .e404-wimpel { position: absolute; right: 2%; bottom: -36px; width: 48px; padding: 0; border: 0; background: none; cursor: pointer; rotate: 152deg; transform-origin: 50% 0; -webkit-tap-highlight-color: transparent; }
 .e404-wimpel::after { content: ""; position: absolute; inset: -12px; }
 .e404-wimpel svg { display: block; width: 100%; height: auto; }
