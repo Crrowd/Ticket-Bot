@@ -4390,3 +4390,5 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 /* Wer mit der Tastatur hineinspringt, sieht den Block sofort */
 .js .reveal:not(.visible):focus-within { opacity: 1; translate: none; transition: none; }
 .js .reveal:not(.visible):focus-within > .lp-bf, .js .reveal:not(.visible):focus-within :is(.thumb, .room > img, .teaser > img, .split img, .welcome-photo img) { clip-path: none; }
+/* Beim Springen zu einem Feld (z. B. zum ersten Fehler) nicht unter der Kopfleiste verstecken */
+.sf-feld :is(input, select, textarea) { scroll-margin: 130px 0 140px; }

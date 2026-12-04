@@ -4397,6 +4397,8 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 /* Wer mit der Tastatur hineinspringt, sieht den Block sofort */
 .js .reveal:not(.visible):focus-within { opacity: 1; translate: none; transition: none; }
 .js .reveal:not(.visible):focus-within > .lp-bf, .js .reveal:not(.visible):focus-within :is(.thumb, .room > img, .teaser > img, .split img, .welcome-photo img) { clip-path: none; }
+/* Beim Springen zu einem Feld (z. B. zum ersten Fehler) nicht unter der Kopfleiste verstecken */
+.sf-feld :is(input, select, textarea) { scroll-margin: 130px 0 140px; }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -9083,28 +9085,35 @@ window.KITA = {
     /* Felder wie in den E-Mail-Vorlagen der Webseite: [Beschriftung, Typ, Pflicht] */
     var F = {
       frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1]] },
-      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1], ["Abwesend bis", "date", 1], ["Grund", "text", 0, "", "z. B. Urlaub"]] },
-      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin"]] },
-      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "text", 1], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] },
+      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1, "", "", "ab"], ["Abwesend bis", "date", 1, "", "", "ab"], ["Grund", "text", 0, "", "z. B. Urlaub …"]] },
+      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin …"]] },
+      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] },
       kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] }
     };
     var n = 0;
     /* Beispiel-Texte in leeren Feldern */
     var PH = { "Ihr Name": "Vor- und Nachname", "Name": "Vor- und Nachname", "Name des Kindes": "Vor- und Nachname", "Abholende Person (Name)": "Vor- und Nachname", "Name der Eltern": "Vor- und Nachname",
-      "Telefon": "Ihre Telefonnummer", "Ihre Nachricht": "Schreiben Sie hier Ihre Frage oder Nachricht.", "Gewünschter Beginn": "TT.MM.JJJJ",
-      "Gewünschte Betreuungszeiten": "z. B. 7:30 bis 14:00 Uhr", "Passende Tage / Uhrzeiten": "z. B. Dienstag oder Donnerstag vormittags" };
+      "Telefon": "z. B. 0171 1234567", "Ihre Nachricht": "Schreiben Sie hier Ihre Frage oder Nachricht …",
+      "Gewünschte Betreuungszeiten": "z. B. 7:30 bis 14:00 Uhr …", "Passende Tage / Uhrzeiten": "z. B. Dienstag oder Donnerstag vormittags …" };
     function hinweis(f) { return f[1] === "date" ? "TT.MM.JJJJ" : (f[4] || PH[f[0]] || ""); }
     /* Datumsfelder zeigen leer „TT.MM.JJJJ“ (auch auf dem iPhone, das dort sonst nichts anzeigt) */
     function datumFeld(el) { return '<div class="sf-datum">' + el + '<span class="sf-ph" aria-hidden="true">TT.MM.JJJJ</span></div>'; }
+    function nameVon(t) { return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+    function isoD(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function tageWeg(n) { var d = new Date(); d.setDate(d.getDate() + n); return isoD(d); }
+    /* Datumsgrenzen: „ab“ = ab heute, höchstens 3 Jahre voraus; „geb“ = Geburtstag, höchstens 18 Jahre zurück */
+    function grenzen(art) { return art === "geb" ? ' min="' + tageWeg(-18 * 366) + '" max="' + tageWeg(0) + '"' : ' min="' + tageWeg(0) + '" max="' + tageWeg(3 * 366) + '"'; }
     function feld(f) {
       var id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>freiwillig</small>") + "</label>", el;
       if (f[1] === "area") el = '<textarea id="' + id + '" rows="5"></textarea>';
       else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
-      else el = '<input id="' + id + '" type="' + f[1] + '"' + (f[3] ? ' autocomplete="' + f[3] + '"' : "") + (f[1] === "tel" ? ' inputmode="tel"' : "") + (f[1] !== "date" && hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ">";
+      else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (f[1] === "date" ? grenzen(f[5]) : "") + (f[1] !== "date" && hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
+      if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
+      if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
       if (f[1] === "date") el = datumFeld(el);
-      return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl">Bitte ausfüllen.</span></div>';
+      return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
     function balken(s) { return '<div class="sf-schritte sf-st" role="img" aria-label="Schritt ' + s + ' von 3">' + [1, 2, 3].map(function (i) { return '<span class="' + (i < s ? "an" : i === s ? "an neu" : "") + '"></span>'; }).join("") + "</div>"; }
@@ -9134,13 +9143,31 @@ window.KITA = {
       a.onfinish = function () { buehne.style.height = ""; rein(); };
     }
     function wackel(el) { if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
+    function fehlerVon(f, box) {
+      var el = $("input, select, textarea", f), v = el.value.trim();
+      if (el.type === "date" && el.validity && el.validity.badInput) return "Bitte ein vollständiges Datum eingeben (TT.MM.JJJJ).";
+      if (!v) return f.hasAttribute("data-pflicht") ? "Bitte ausfüllen." : "";
+      if (el.type === "date") {
+        if (el.min && v < el.min) return el.max === tageWeg(0) ? "Bitte ein gültiges Geburtsdatum eingeben." : "Bitte ein Datum ab heute wählen.";
+        if (el.max && v > el.max) return el.max === tageWeg(0) ? "Das Geburtsdatum kann nicht in der Zukunft liegen." : "Dieses Datum liegt zu weit in der Zukunft.";
+        if (/bis$/.test(f.getAttribute("data-l"))) { var von = $$(".sf-feld", box).filter(function (x) { return / von$/.test(x.getAttribute("data-l")); })[0]; if (von && $("input", von).value && v < $("input", von).value) return "„bis“ darf nicht vor „von“ liegen."; }
+      }
+      if (el.type === "tel") { var z = v.replace(/\D/g, "").length; if (z < 6 || z > 15) return "Bitte eine vollständige Telefonnummer eingeben, z. B. 0171 1234567."; }
+      return "";
+    }
     function pruefe(box) {
       var erst = null;
-      $$("[data-pflicht]", box).forEach(function (f) { var el = $("input, select, textarea", f), leer = !el.value.trim(); f.classList.toggle("fehlt", leer); if (leer && !erst) erst = f; });
+      $$(".sf-feld", box).forEach(function (f) {
+        if (!$("input, select, textarea", f)) return;
+        var m = fehlerVon(f, box), el = $("input, select, textarea", f), t = $(".sf-fehl", f);
+        f.classList.toggle("fehlt", !!m); if (t && m) t.textContent = m;
+        if (m) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+        if (m && !erst) erst = f;
+      });
       if (erst) { $("input, select, textarea", erst).focus(); wackel(erst); return false; }
       return true;
     }
-    function nimmFehlerWeg(box) { box.addEventListener("input", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); box.addEventListener("change", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); }
+    function nimmFehlerWeg(box) { box.addEventListener("input", function (e) { var f = e.target.closest(".sf-feld"); if (f) { f.classList.remove("fehlt"); e.target.removeAttribute("aria-invalid"); } }); box.addEventListener("change", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); }
 
     /* Wimpelkette zum Abschluss: weht kurz auf und blendet dann aus */
     function wimpel(box) {
@@ -9161,6 +9188,7 @@ window.KITA = {
 
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
     function senden(betreff, text, titel, gruss) {
+      getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
         '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
@@ -9220,16 +9248,16 @@ window.KITA = {
       var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
       wechsle(zurueck("Zurück") + balken(2) + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
         '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
-        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumFeld('<input id="sf-bis" type="date">') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div></div>', r, function (s) {
+        '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumFeld('<input id="sf-bis" name="bis" type="date" min="' + tageWeg(0) + '" max="' + tageWeg(366) + '" aria-describedby="sf-bis-f">') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div><span class="sf-fehl" id="sf-bis-f">Bitte ein Datum wählen.</span></div>', r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k1(-1); };
         $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { var w = W[+b.getAttribute("data-i")]; $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.wahl = w[0]; c.von = w[1]; c.bis = w[2]; setTimeout(function () { k3(1); }, ruhig() ? 0 : 220); }; });
         var bis = $("#sf-bis", s);
-        $(".sf-reihe .sf-btn", s).onclick = function () { if (!bis.value) { bis.focus(); wackel(bis.parentNode); return; } c.wahl = ""; c.von = datum(heute); c.bis = ausIso(bis.value); k3(1); };
+        $(".sf-reihe .sf-btn", s).onclick = function () { var bf = bis.closest(".sf-feld"); if (!bis.value || bis.value < bis.min || bis.value > bis.max) { $(".sf-fehl", bf).textContent = !bis.value ? "Bitte ein Datum wählen." : bis.value < bis.min ? "Bitte ein Datum ab heute wählen." : "Bitte ein Datum innerhalb eines Jahres wählen."; bf.classList.add("fehlt"); bis.setAttribute("aria-invalid", "true"); bis.focus(); wackel(bis.parentNode); return; } bf.classList.remove("fehlt"); bis.removeAttribute("aria-invalid"); c.wahl = ""; c.von = datum(heute); c.bis = ausIso(bis.value); k3(1); };
       });
     }
     function k3(r) {
       var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
-      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber"]) +
+      wechsle(zurueck("Zurück") + balken(3) + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
         '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
         '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {
@@ -9247,6 +9275,18 @@ window.KITA = {
     function zeige(k, r) { if (k === "krank") { c = {}; k1(r || 0); } else if (F[k]) formular(k); }
     function binde(s) { $$(".sf-k", s).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); a.classList.add("sf-gedrueckt"); setTimeout(function () { zeige(a.getAttribute("data-k"), 0); }, ruhig() ? 0 : 120); }); }); }
     function start(r) { wechsle(startHTML.replace(/^<div class="sf-seite sf-kacheln">|<\/div>$/g, ""), r || 0, function (s) { s.classList.add("sf-kacheln"); binde(s); }); }
+    function telefonSauber(e) {
+      var t = e.target; if (t.type !== "tel") return;
+      var alt = t.value, pos = t.selectionStart || alt.length, vor = alt.slice(0, pos);
+      var sauber = function (x, anfang) { x = x.replace(/[^\d+ \/-]/g, ""); x = x.replace(/^ +/, ""); return (anfang && x.charAt(0) === "+" ? "+" : "") + x.replace(/\+/g, "").replace(/ {2,}/g, " "); };
+      var neu = sauber(alt, true); if (neu === alt) return;
+      var neuPos = sauber(vor, true).length; t.value = neu.slice(0, 20); try { t.setSelectionRange(neuPos, neuPos); } catch (x) {}
+    }
+    buehne.addEventListener("input", telefonSauber);
+    /* Ungesendete Eingaben nicht aus Versehen verlieren */
+    var getippt = false;
+    buehne.addEventListener("input", function (e) { if (e.target.matches("input:not([type=date]), textarea") && e.target.value.trim()) getippt = true; });
+    addEventListener("beforeunload", function (e) { if (getippt) { e.preventDefault(); e.returnValue = ""; } });
     function datumVoll(e) { var t = e.target; if (t.type === "date" && t.parentNode.classList.contains("sf-datum")) t.parentNode.classList.toggle("voll", !!t.value); }
     buehne.addEventListener("input", datumVoll); buehne.addEventListener("change", datumVoll);
     binde(buehne);

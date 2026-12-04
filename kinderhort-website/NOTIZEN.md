@@ -1058,3 +1058,8 @@ Bewusst unverändert: Leichte Sprache und Übersetzungen (Formular gibt es nur a
 - Alle Seiten auf abgeschnittene oder randnahe Texte in Karten geprüft (360 und 390 px): „Ihre Frage“ (Fragen Sie einfach) bündig gesetzt. Rest unauffällig.
 - Formulare: Beispiel-Texte in leeren Feldern (Vor- und Nachname, Ihre Telefonnummer, TT.MM.JJJJ, z. B. 7:30 bis 14:00 Uhr …). Datumsfelder zeigen „TT.MM.JJJJ“ auch auf dem iPhone. „Grund“ und „Beziehung zum Kind“ tragen das Beispiel jetzt im Feld statt in der Beschriftung.
 - Tastatur: Blöcke, die noch nicht eingeblendet sind, erscheinen sofort, wenn man mit Tab hineinspringt.
+
+## Formular: Eingaben prüfen (04.12.2026)
+- Datum: alle Datumsfelder sind echte Datumsfelder (auch „Gewünschter Beginn“), nur gültige Daten möglich. Grenzen: Termine ab heute bis 3 Jahre voraus, Geburtsdatum bis heute (max. 18 Jahre zurück), Krankmeldung „bis“ ab heute bis 1 Jahr. „bis“ darf nicht vor „von“ liegen. Unvollständiges Datum wird gemeldet.
+- Telefon: nur Ziffern, Leerzeichen, / und -, + nur am Anfang; Buchstaben verschwinden sofort (auch beim Einfügen). 6–15 Ziffern, sonst Hinweis.
+- Regeln aus den Web-Interface-Richtlinien umgesetzt: Felder mit Namen und autocomplete, Fehlermeldung direkt am Feld und mit dem Feld verknüpft (Bildschirmleser), Sprung zum ersten Fehler ohne dass die Kopfleiste ihn verdeckt, Beispiel-Texte enden mit „…“, Einfügen nie blockiert, Warnung beim Verlassen mit ungesendetem Text.
