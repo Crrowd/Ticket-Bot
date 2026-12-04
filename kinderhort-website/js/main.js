@@ -3363,16 +3363,17 @@
       getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
+        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' + (ruhig() ? "" : '<div class="sf-lade sf-st" aria-hidden="true"><i></i></div>') +
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
-        '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button">' + ic("copy") + "Text kopieren</button></div>" +
+        '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button"><span class="sf-ics">' + ic("copy").replace("<svg ", '<svg class="sf-i1" ') + ic("ok").replace("<svg ", '<svg class="sf-i2" ') + '</span><span class="sf-wo"><span class="sf-w1">Text kopieren</span><span class="sf-w2" aria-hidden="true">Kopiert</span></span></button></div>' +
         '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
         '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
         $(".sf-neu", s).onclick = start;
         if (!ruhig()) wimpel($(".sf-fertig", s));
         var k = $(".sf-kopie", s);
         k.onclick = function () {
-          var ok = function () { k.innerHTML = ic("ok") + "Kopiert"; k.classList.add("sf-ja"); setTimeout(function () { k.innerHTML = ic("copy") + "Text kopieren"; k.classList.remove("sf-ja"); }, 2200); };
+          var w1 = $(".sf-w1", k), w2 = $(".sf-w2", k);
+          var ok = function () { k.classList.add("sf-ja"); w1.setAttribute("aria-hidden", "true"); w2.removeAttribute("aria-hidden"); clearTimeout(k.t); k.t = setTimeout(function () { k.classList.remove("sf-ja"); w2.setAttribute("aria-hidden", "true"); w1.removeAttribute("aria-hidden"); }, 2200); };
           if (navigator.clipboard) navigator.clipboard.writeText("An: " + MAIL + "\nBetreff: " + betreff + "\n\n" + text).then(ok, function () {});
         };
       });
@@ -3463,6 +3464,12 @@
       var ziffern = alt.slice(0, pos).replace(/\D/g, "").length, np = neu.length;
       if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
       t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
+    });
+    /* Langer Text: Nachrichtenfeld wächst mit (ohne Verzögerung), ab ca. 18 Zeilen Scrollbalken */
+    buehne.addEventListener("input", function (e) {
+      var t = e.target; if (t.tagName !== "TEXTAREA") return;
+      if (!t.h0) t.h0 = t.offsetHeight; var max = Math.max(t.h0, Math.round(innerHeight * .6));
+      t.style.height = "auto"; var z = t.scrollHeight + 3; t.style.height = Math.min(Math.max(z, t.h0), max) + "px"; t.style.overflowY = z > max ? "auto" : "hidden";
     });
     /* Datum vollständig und gültig: Haken + Wochentag */
     buehne.addEventListener("input", function (e) {

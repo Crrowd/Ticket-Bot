@@ -1076,3 +1076,13 @@ Entwürfe (Artifact „Formular Feinschliff“): A Datum, B Fehler, C Telefon, D
 - C1: Buchstabe im Telefonfeld → kurz „Nur Ziffern“ rechts im Feld.
 - D1: Sprung ins Formular → salbeigrüne Unterstreichung unter der Überschrift, die ausblendet. Kein Fokusrahmen mehr um die Überschrift (eigener Fokusring ignoriert tabindex=-1).
 Alles aus bei „Ruhige Ansicht“ / weniger Bewegung.
+
+## Formular: noch mehr Feinschliff (Entwürfe E–I)
+Entwürfe: https://claude.ai/artifact/5wVbDWTehpuneKCHHd328p – eingebaut sind jeweils die Tipps:
+- E1 „Text kopieren“: Symbol wird weich zum Haken, Wort blendet zu „Kopiert“, Knopf salbeigrün (2,2 s).
+- F1 Fertig-Seite: dünner Balken füllt sich, bis das E-Mail-Programm aufgeht (ca. 0,65 s), dann blendet er aus.
+- G1 „Anderes Anliegen“/„Neues Anliegen“: Pfeil rückt beim Tippen 3 px nach links (Maus: beim Darüberfahren).
+- H1 Aktives Feld: Beschriftung wird türkis.
+- I1 Nachrichtenfeld wächst beim Schreiben mit (bis ca. 60 % der Bildschirmhöhe, dann Scrollbalken).
+Bewusst weggelassen: Einflug beim Scrollen, hüpfende Buchstaben, Konfetti, tippende Platzhalter, Balken pro Feld.
+Ruhige Ansicht / weniger Bewegung: alles ohne Übergang, kein Balken.
