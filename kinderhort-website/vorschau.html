@@ -4402,6 +4402,34 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 /* Überschrift im Formular bekommt den Fokus nur für Bildschirmleser – ohne sichtbaren Rahmen */
 .sf-seite h3[tabindex="-1"]:focus { outline: none; }
 
+/* A1: Datum – Haken und Wochentag */
+.sf-datfeld { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.sf-dhaken { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 26px; height: 26px; border-radius: 50%; background: #A8C5C0; color: #1E3B44; display: grid; place-items: center; opacity: 0; scale: .6; pointer-events: none; transition: opacity .25s var(--ease-out), scale .35s var(--ease-out); }
+.sf-dhaken path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s var(--ease-out) .12s; }
+.sf-datfeld.ok .sf-dhaken { opacity: 1; scale: 1; }
+.sf-datfeld.ok .sf-dhaken path { stroke-dashoffset: 0; }
+.sf-wt { display: block; min-height: 0; font-size: .88rem; font-weight: 600; color: #2D6A6A; opacity: 0; translate: 0 -4px; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
+.sf-wt.da { opacity: 1; translate: none; margin-top: 4px; }
+.sf-reihe > .sf-datfeld + .sf-wt { display: none; }
+.sf-bis .sf-wt { display: none; }
+/* B1: Hinweis gleitet auf, Feld färbt sich sanft */
+.sf-feld input, .sf-feld select, .sf-feld textarea { transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.fehlt .sf-fehl { animation: sf-auf .28s var(--ease-out); }
+@keyframes sf-auf { from { opacity: 0; max-height: 0; margin-top: 0; translate: 0 -4px; } to { opacity: 1; max-height: 4em; margin-top: 6px; translate: none; } }
+/* C1: „Nur Ziffern“ */
+.sf-telfeld { position: relative; display: block; }
+.sf-nurz { position: absolute; right: 10px; top: 50%; translate: 0 -50%; font-size: 13px; font-weight: 700; background: #E2EDEB; color: #2D6A6A; padding: 4px 10px; border-radius: 999px; opacity: 0; scale: .9; pointer-events: none; transition: opacity .2s var(--ease-out), scale .2s var(--ease-out); }
+.sf-nurz.da { opacity: 1; scale: 1; }
+/* D1: Unterstreichung beim Ankommen */
+.sf-seite h3 { position: relative; width: fit-content; }
+
+.sf-strich { position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 2px; background: #A8C5C0; transform-origin: left; animation: sf-strich 1.6s var(--ease-out) forwards; }
+@keyframes sf-strich { 0% { scale: 0 1; } 35% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sf-dhaken, .sf-dhaken path, .sf-wt, .sf-nurz { transition: none; } .fehlt .sf-fehl, .sf-strich { animation: none; } .sf-strich { display: none; } }
+html.calm .sf-dhaken, html.calm .sf-dhaken path, html.calm .sf-wt, html.calm .sf-nurz { transition: none; }
+html.calm .fehlt .sf-fehl { animation: none; }
+html.calm .sf-strich { display: none; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -8209,7 +8237,7 @@ window.KITA = {
     }
     document.addEventListener("focusin", function (e) {
       var el = e.target;
-      if (!el.matches(":focus-visible") || el.matches("input, textarea, select") || el.closest("dialog, .lightbox, .story-view") || el === document.body) { off(); return; }
+      if (!el.matches(":focus-visible") || el.matches("input, textarea, select, [tabindex='-1']") || el.closest("dialog, .lightbox, .story-view") || el === document.body) { off(); return; }
       var first = !ring.classList.contains("on"); cur = el.closest(".faq-search, .dial-field, .ask-form, .search-head") || el; place(first || reduced); ring.classList.add("on"); root.classList.add("fring");
     });
     function off() { cur = null; ring.classList.remove("on"); root.classList.remove("fring"); }
@@ -8706,7 +8734,7 @@ window.KITA = {
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
-    addEventListener("pagereveal", function (e) { if (e.viewTransition && root.classList.contains("calm")) e.viewTransition.skipTransition(); });
+    addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (!v) return; var leer = function () {}; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(leer); }); if (root.classList.contains("calm")) v.skipTransition(); });
   })();
 
   /* 6 Termin zur Seite wischen = merken (nur Touch) */
@@ -9105,7 +9133,7 @@ window.KITA = {
     /* Datumsgrenzen: „ab“ = ab heute, höchstens 3 Jahre voraus; „geb“ = Geburtstag, höchstens 18 Jahre zurück */
     function grenzen(art) { return art === "geb" ? ' data-min="' + tageWeg(-18 * 366) + '" data-max="' + tageWeg(0) + '" data-geb' : ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(3 * 366) + '"'; }
     /* Datum ohne Kalender: Zahlentastatur, Punkte kommen von selbst */
-    function datumEingabe(id, name, extra) { return '<input id="' + id + '" name="' + name + '" type="text" class="sf-dat" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="' + id + '-f"' + extra + ">"; }
+    function datumEingabe(id, name, extra) { return '<span class="sf-datfeld"><input id="' + id + '" name="' + name + '" type="text" class="sf-dat" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="' + id + '-f ' + id + '-w"' + extra + '><span class="sf-dhaken" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="sf-wt" id="' + id + '-w"></span>'; }
     function isoAus(v) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v); if (!m) return ""; var d = new Date(+m[3], +m[2] - 1, +m[1]); if (d.getDate() !== +m[1] || d.getMonth() !== +m[2] - 1) return "x"; return m[3] + "-" + m[2] + "-" + m[1]; }
     function datumMeldung(el) {
       var v = el.value.trim(), i = isoAus(v), geb = el.hasAttribute("data-geb");
@@ -9133,6 +9161,7 @@ window.KITA = {
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
       else if (f[1] === "date") el = datumEingabe(id, nameVon(f[0]), grenzen(f[5]));
       else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
+      if (f[1] === "tel") el = '<span class="sf-telfeld">' + el + '<span class="sf-nurz" aria-hidden="true">Nur Ziffern</span></span>';
       if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
@@ -9166,7 +9195,7 @@ window.KITA = {
       var a = alt.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: r ? "translateX(" + (-r * 20) + "px)" : "translateY(-6px)" }], { duration: 150, easing: E, fill: "forwards" });
       a.onfinish = function () { buehne.style.height = ""; rein(); };
     }
-    function wackel(el) { if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
+    function wackel(el) { return; if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
     function fehlerVon(f, box) {
       var el = $("input, select, textarea", f), v = el.value.trim();
       if (!v) return f.hasAttribute("data-pflicht") ? "Bitte ausfüllen." : "";
@@ -9303,6 +9332,7 @@ window.KITA = {
       var sauber = function (x, anfang) { x = x.replace(/[^\d+ \/-]/g, ""); x = x.replace(/^ +/, ""); return (anfang && x.charAt(0) === "+" ? "+" : "") + x.replace(/\+/g, "").replace(/ {2,}/g, " "); };
       var neu = sauber(alt, true); if (neu === alt) return;
       var neuPos = sauber(vor, true).length; t.value = neu.slice(0, 20); try { t.setSelectionRange(neuPos, neuPos); } catch (x) {}
+      var nz = t.parentNode.querySelector(".sf-nurz"); if (nz && /[^\d+ \/-]/.test(alt.replace(/^\s+/, "")) && !ruhig()) { nz.classList.add("da"); clearTimeout(nz.t); nz.t = setTimeout(function () { nz.classList.remove("da"); }, 1100); }
     }
     buehne.addEventListener("input", telefonSauber);
     buehne.addEventListener("input", function (e) {
@@ -9313,6 +9343,13 @@ window.KITA = {
       if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
       t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
     });
+    /* Datum vollständig und gültig: Haken + Wochentag */
+    buehne.addEventListener("input", function (e) {
+      var t = e.target; if (!t.classList || !t.classList.contains("sf-dat")) return;
+      var i = isoAus(t.value.trim()), ok = i && i !== "x" && !datumMeldung(t), w = document.getElementById(t.id + "-w");
+      t.parentNode.classList.toggle("ok", !!ok);
+      if (w) { w.textContent = ok ? new Date(+i.slice(0, 4), +i.slice(5, 7) - 1, +i.slice(8, 10)).toLocaleDateString("de-DE", { weekday: "long" }) : ""; w.classList.toggle("da", !!ok); }
+    });
     /* Ungesendete Eingaben nicht aus Versehen verlieren */
     var getippt = false;
     buehne.addEventListener("input", function (e) { if (e.target.matches("input:not([type=date]), textarea") && e.target.value.trim()) getippt = true; });
@@ -9322,7 +9359,8 @@ window.KITA = {
     binde(buehne);
     /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
     var vorBer = "", SPRUNG = {}; $$(".sf-k", buehne).forEach(function (x) { SPRUNG[x.id] = x.getAttribute("data-k"); });
-    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
+    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; var strich = !ruhig(); if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0);
+        var uh = $(".sf-seite h3", buehne); if (strich && uh) { var st = document.createElement("span"); st.className = "sf-strich"; st.setAttribute("aria-hidden", "true"); uh.appendChild(st); setTimeout(function () { st.remove(); }, 2200); } var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 

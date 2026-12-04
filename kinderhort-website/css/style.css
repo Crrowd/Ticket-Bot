@@ -4394,3 +4394,31 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 .sf-feld :is(input, select, textarea) { scroll-margin: 130px 0 140px; }
 /* Überschrift im Formular bekommt den Fokus nur für Bildschirmleser – ohne sichtbaren Rahmen */
 .sf-seite h3[tabindex="-1"]:focus { outline: none; }
+
+/* A1: Datum – Haken und Wochentag */
+.sf-datfeld { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.sf-dhaken { position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 26px; height: 26px; border-radius: 50%; background: #A8C5C0; color: #1E3B44; display: grid; place-items: center; opacity: 0; scale: .6; pointer-events: none; transition: opacity .25s var(--ease-out), scale .35s var(--ease-out); }
+.sf-dhaken path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s var(--ease-out) .12s; }
+.sf-datfeld.ok .sf-dhaken { opacity: 1; scale: 1; }
+.sf-datfeld.ok .sf-dhaken path { stroke-dashoffset: 0; }
+.sf-wt { display: block; min-height: 0; font-size: .88rem; font-weight: 600; color: #2D6A6A; opacity: 0; translate: 0 -4px; transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
+.sf-wt.da { opacity: 1; translate: none; margin-top: 4px; }
+.sf-reihe > .sf-datfeld + .sf-wt { display: none; }
+.sf-bis .sf-wt { display: none; }
+/* B1: Hinweis gleitet auf, Feld färbt sich sanft */
+.sf-feld input, .sf-feld select, .sf-feld textarea { transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.fehlt .sf-fehl { animation: sf-auf .28s var(--ease-out); }
+@keyframes sf-auf { from { opacity: 0; max-height: 0; margin-top: 0; translate: 0 -4px; } to { opacity: 1; max-height: 4em; margin-top: 6px; translate: none; } }
+/* C1: „Nur Ziffern“ */
+.sf-telfeld { position: relative; display: block; }
+.sf-nurz { position: absolute; right: 10px; top: 50%; translate: 0 -50%; font-size: 13px; font-weight: 700; background: #E2EDEB; color: #2D6A6A; padding: 4px 10px; border-radius: 999px; opacity: 0; scale: .9; pointer-events: none; transition: opacity .2s var(--ease-out), scale .2s var(--ease-out); }
+.sf-nurz.da { opacity: 1; scale: 1; }
+/* D1: Unterstreichung beim Ankommen */
+.sf-seite h3 { position: relative; width: fit-content; }
+
+.sf-strich { position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 2px; background: #A8C5C0; transform-origin: left; animation: sf-strich 1.6s var(--ease-out) forwards; }
+@keyframes sf-strich { 0% { scale: 0 1; } 35% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sf-dhaken, .sf-dhaken path, .sf-wt, .sf-nurz { transition: none; } .fehlt .sf-fehl, .sf-strich { animation: none; } .sf-strich { display: none; } }
+html.calm .sf-dhaken, html.calm .sf-dhaken path, html.calm .sf-wt, html.calm .sf-nurz { transition: none; }
+html.calm .fehlt .sf-fehl { animation: none; }
+html.calm .sf-strich { display: none; }

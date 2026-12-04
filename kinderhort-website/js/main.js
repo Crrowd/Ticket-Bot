@@ -2358,7 +2358,7 @@
     }
     document.addEventListener("focusin", function (e) {
       var el = e.target;
-      if (!el.matches(":focus-visible") || el.matches("input, textarea, select") || el.closest("dialog, .lightbox, .story-view") || el === document.body) { off(); return; }
+      if (!el.matches(":focus-visible") || el.matches("input, textarea, select, [tabindex='-1']") || el.closest("dialog, .lightbox, .story-view") || el === document.body) { off(); return; }
       var first = !ring.classList.contains("on"); cur = el.closest(".faq-search, .dial-field, .ask-form, .search-head") || el; place(first || reduced); ring.classList.add("on"); root.classList.add("fring");
     });
     function off() { cur = null; ring.classList.remove("on"); root.classList.remove("fring"); }
@@ -2855,7 +2855,7 @@
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
-    addEventListener("pagereveal", function (e) { if (e.viewTransition && root.classList.contains("calm")) e.viewTransition.skipTransition(); });
+    addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (!v) return; var leer = function () {}; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(leer); }); if (root.classList.contains("calm")) v.skipTransition(); });
   })();
 
   /* 6 Termin zur Seite wischen = merken (nur Touch) */
@@ -3254,7 +3254,7 @@
     /* Datumsgrenzen: „ab“ = ab heute, höchstens 3 Jahre voraus; „geb“ = Geburtstag, höchstens 18 Jahre zurück */
     function grenzen(art) { return art === "geb" ? ' data-min="' + tageWeg(-18 * 366) + '" data-max="' + tageWeg(0) + '" data-geb' : ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(3 * 366) + '"'; }
     /* Datum ohne Kalender: Zahlentastatur, Punkte kommen von selbst */
-    function datumEingabe(id, name, extra) { return '<input id="' + id + '" name="' + name + '" type="text" class="sf-dat" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="' + id + '-f"' + extra + ">"; }
+    function datumEingabe(id, name, extra) { return '<span class="sf-datfeld"><input id="' + id + '" name="' + name + '" type="text" class="sf-dat" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="' + id + '-f ' + id + '-w"' + extra + '><span class="sf-dhaken" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="sf-wt" id="' + id + '-w"></span>'; }
     function isoAus(v) { var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v); if (!m) return ""; var d = new Date(+m[3], +m[2] - 1, +m[1]); if (d.getDate() !== +m[1] || d.getMonth() !== +m[2] - 1) return "x"; return m[3] + "-" + m[2] + "-" + m[1]; }
     function datumMeldung(el) {
       var v = el.value.trim(), i = isoAus(v), geb = el.hasAttribute("data-geb");
@@ -3282,6 +3282,7 @@
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
       else if (f[1] === "date") el = datumEingabe(id, nameVon(f[0]), grenzen(f[5]));
       else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
+      if (f[1] === "tel") el = '<span class="sf-telfeld">' + el + '<span class="sf-nurz" aria-hidden="true">Nur Ziffern</span></span>';
       if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
@@ -3315,7 +3316,7 @@
       var a = alt.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: r ? "translateX(" + (-r * 20) + "px)" : "translateY(-6px)" }], { duration: 150, easing: E, fill: "forwards" });
       a.onfinish = function () { buehne.style.height = ""; rein(); };
     }
-    function wackel(el) { if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
+    function wackel(el) { return; if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
     function fehlerVon(f, box) {
       var el = $("input, select, textarea", f), v = el.value.trim();
       if (!v) return f.hasAttribute("data-pflicht") ? "Bitte ausfüllen." : "";
@@ -3452,6 +3453,7 @@
       var sauber = function (x, anfang) { x = x.replace(/[^\d+ \/-]/g, ""); x = x.replace(/^ +/, ""); return (anfang && x.charAt(0) === "+" ? "+" : "") + x.replace(/\+/g, "").replace(/ {2,}/g, " "); };
       var neu = sauber(alt, true); if (neu === alt) return;
       var neuPos = sauber(vor, true).length; t.value = neu.slice(0, 20); try { t.setSelectionRange(neuPos, neuPos); } catch (x) {}
+      var nz = t.parentNode.querySelector(".sf-nurz"); if (nz && /[^\d+ \/-]/.test(alt.replace(/^\s+/, "")) && !ruhig()) { nz.classList.add("da"); clearTimeout(nz.t); nz.t = setTimeout(function () { nz.classList.remove("da"); }, 1100); }
     }
     buehne.addEventListener("input", telefonSauber);
     buehne.addEventListener("input", function (e) {
@@ -3462,6 +3464,13 @@
       if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
       t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
     });
+    /* Datum vollständig und gültig: Haken + Wochentag */
+    buehne.addEventListener("input", function (e) {
+      var t = e.target; if (!t.classList || !t.classList.contains("sf-dat")) return;
+      var i = isoAus(t.value.trim()), ok = i && i !== "x" && !datumMeldung(t), w = document.getElementById(t.id + "-w");
+      t.parentNode.classList.toggle("ok", !!ok);
+      if (w) { w.textContent = ok ? new Date(+i.slice(0, 4), +i.slice(5, 7) - 1, +i.slice(8, 10)).toLocaleDateString("de-DE", { weekday: "long" }) : ""; w.classList.toggle("da", !!ok); }
+    });
     /* Ungesendete Eingaben nicht aus Versehen verlieren */
     var getippt = false;
     buehne.addEventListener("input", function (e) { if (e.target.matches("input:not([type=date]), textarea") && e.target.value.trim()) getippt = true; });
@@ -3471,7 +3480,8 @@
     binde(buehne);
     /* alte Sprungziele (#krank, #platz …) öffnen direkt das passende Formular */
     var vorBer = "", SPRUNG = {}; $$(".sf-k", buehne).forEach(function (x) { SPRUNG[x.id] = x.getAttribute("data-k"); });
-    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0); var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
+    function ausAdresse() { var h = decodeURIComponent(location.hash.slice(1)).replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; var strich = !ruhig(); if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0);
+        var uh = $(".sf-seite h3", buehne); if (strich && uh) { var st = document.createElement("span"); st.className = "sf-strich"; st.setAttribute("aria-hidden", "true"); uh.appendChild(st); setTimeout(function () { st.remove(); }, 2200); } var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 

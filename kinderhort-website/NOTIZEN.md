@@ -1068,3 +1068,11 @@ Bewusst unverändert: Leichte Sprache und Übersetzungen (Formular gibt es nur a
 - Datumsfelder öffnen keinen Kalender mehr (Wunsch der Nutzerin). Normales Feld mit Zahlentastatur, Punkte werden beim Tippen gesetzt (14032022 → 14.03.2022, 1.3.2022 → 01.03.2022). Prüfung: Format, echtes Datum (31.02. gibt es nicht), Grenzen wie vorher.
 - Sprung von einem Knopf (z. B. Startseite „Platz anfragen“) öffnet das Formular sofort: kein Ein-/Ausblenden, kein Rahmen um die Überschrift.
 - Nebenbei: Fehlermeldung bei abgebrochenen Seitenübergängen beseitigt.
+
+## Feinschliff-Animationen Formular (04.12.2026)
+Entwürfe (Artifact „Formular Feinschliff“): A Datum, B Fehler, C Telefon, D Ankommen – je 3 Ideen. Tipps eingebaut:
+- A1: gültiges Datum → kleiner Haken im Feld + Wochentag darunter.
+- B1: Fehlerhinweis gleitet weich auf, Feld färbt sich sanft rosé, kein Wackeln mehr.
+- C1: Buchstabe im Telefonfeld → kurz „Nur Ziffern“ rechts im Feld.
+- D1: Sprung ins Formular → salbeigrüne Unterstreichung unter der Überschrift, die ausblendet. Kein Fokusrahmen mehr um die Überschrift (eigener Fokusring ignoriert tabindex=-1).
+Alles aus bei „Ruhige Ansicht“ / weniger Bewegung.
