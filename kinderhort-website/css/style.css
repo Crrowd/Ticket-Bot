@@ -4498,3 +4498,19 @@ html.calm .sf-wf.jetzt { animation: none; }
 .sf-rbar b { font-size: .85rem; color: #1E3B44; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .sf-rbar i { transition: none; } }
 html.calm .sf-rbar i { transition: none; }
+
+/* Fortschritt: durchgehender Balken aus gleich großen Teilen, antippbar */
+.sf-segs { display: flex; gap: 6px; margin: 2px -2px 0; }
+.sf-seg { flex: 1; min-width: 0; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
+.sf-seg::before { content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 8px; translate: 0 -50%; border-radius: 9px; background: rgb(255 255 255 / .9); }
+.sf-seg::after { content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 8px; translate: 0 -50%; border-radius: 9px; background: #2D6A6A; transform-origin: left; scale: 0 1; transition: scale .4s var(--ease-out), background-color .2s; }
+.sf-seg.fertig::after, .sf-seg.jetzt::after { scale: 1 1; }
+.sf-seg.jetzt::before, .sf-seg.jetzt::after { height: 11px; }
+.sf-seg.neu::after { animation: sf-segneu .45s var(--ease-out) .1s both; }
+@keyframes sf-segneu { from { scale: 0 1; } }
+.sf-seg:disabled { cursor: default; }
+.sf-seg:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 1px; border-radius: 10px; }
+@media (hover: hover) and (pointer: fine) { .sf-seg:not(:disabled):not(.jetzt):hover::after { scale: 1 1; background: #2D6A6A; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .sf-seg::after { transition: none; } .sf-seg.neu::after { animation: none; } }
+html.calm .sf-seg::after { transition: none; }
+html.calm .sf-seg.neu::after { animation: none; }

@@ -1128,3 +1128,9 @@ Entwürfe: https://claude.ai/artifact/PKCb6Lo1x5QfA4tQQxFSDp – eingebaut ist m
 
 ## Formular-Gestaltung: Wahl 2 mit Logo
 Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben ein rosé Kopf mit Punktmuster (wie die Seitenköpfe), randlos oben im weißen Kasten: links „Zurück“/„Anderes Anliegen“, rechts das runde Logo-Zeichen (Petrol-Kreis mit Wimpeln wie oben in der Kopfleiste), darunter der Titel und ein Balken „Schritt x von y“ auf weißer Spur (gleitet beim Weiterblättern). Gilt für alle Formulare und die Krankmeldung. Die Gruppen-Überschrift (z. B. „Ihr Wunsch“) ist wieder sichtbar. Die Wimpelkette als Fortschritt ist damit wieder raus (Code wimpelInnen/wimpelLeiste/balken noch vorhanden, ungenutzt).
+
+## Fortschritt: geteilter, antippbarer Balken
+- „Schritt 1 von 3“ ist weg. Der Balken geht über die ganze Breite und ist in gleich große Teile geteilt (ein Teil pro Schritt). Erreichte Teile sind türkis, der aktuelle etwas dicker, kommende weiß.
+- Antippen: zurück zu jedem früheren Schritt (Eingaben bleiben); nach vorn bis zum weitesten schon erreichten Schritt – fehlt dazwischen etwas, springt es dorthin und zeigt den Fehler. Noch nicht erreichte Teile sind gesperrt.
+- Krankmeldung genauso (Gruppe / Zeitraum / Name und Absenden).
+- Für Vorleseprogramme heißt jeder Teil z. B. „Schritt 2 von 3: Ihr Wunsch“.
