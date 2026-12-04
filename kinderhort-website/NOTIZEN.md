@@ -1111,3 +1111,7 @@ Test: leicht/gr.js (alle fünf Formulare bis zur fertigen E-Mail).
 ## Fehler am Feld, „(optional)“
 - Fehlerhinweise stehen immer direkt unter dem betroffenen Feld (auch in den Entwürfen, Variante 3).
 - „freiwillig“ heißt jetzt „(optional)“ und ist etwas größer (auch in den E-Mail-Vorlagen ohne JavaScript: „Grund (optional)“).
+
+## Fehlerfelder einheitlich rosé, Geburtsdatum-Meldung
+- Felder mit Fehler bleiben rosé hinterlegt, auch wenn man hineintippt (vorher wurde das aktive Feld weiß/türkis). Bereich-Kacheln mit Fehler ebenfalls rosé umrandet.
+- Geburtsdatum: Grenze bleibt „höchstens 18 Jahre zurück“. Meldung jetzt klar: „Ihr Kind wäre damit älter als 18 Jahre. Bitte das Geburtsdatum prüfen.“

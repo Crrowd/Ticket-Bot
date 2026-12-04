@@ -3261,7 +3261,7 @@
       var v = el.value.trim(), i = isoAus(v), geb = el.hasAttribute("data-geb");
       if (!i) return "Bitte so eingeben: TT.MM.JJJJ, z. B. " + (geb ? "14.03.2022" : "01.09.2027") + ".";
       if (i === "x") return "Dieses Datum gibt es nicht. Bitte prüfen.";
-      if (el.dataset.min && i < el.dataset.min) return geb ? "Bitte ein gültiges Geburtsdatum eingeben." : "Bitte ein Datum ab heute eingeben.";
+      if (el.dataset.min && i < el.dataset.min) return geb ? "Ihr Kind wäre damit älter als 18 Jahre. Bitte das Geburtsdatum prüfen." : "Bitte ein Datum ab heute eingeben.";
       if (el.dataset.max && i > el.dataset.max) return geb ? "Das Geburtsdatum kann nicht in der Zukunft liegen." : "Dieses Datum liegt zu weit in der Zukunft.";
       return "";
     }
