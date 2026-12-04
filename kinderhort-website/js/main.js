@@ -3191,11 +3191,11 @@
     function gruppenOpt() { return '<option value="">Bitte wählen</option>' + GR.map(function (b) { return '<optgroup label="' + esc(b[0]) + '">' + b[1].map(function (g) { return "<option>" + esc(g[0]) + "</option>"; }).join("") + "</optgroup>"; }).join(""); }
     /* Felder wie in den E-Mail-Vorlagen der Webseite: [Beschriftung, Typ, Pflicht] */
     var F = {
-      frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1]] },
+      frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
       urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1, "", "", "ab"], ["Abwesend bis", "date", 1, "", "", "ab"], ["Grund", "text", 0, "", "z. B. Urlaub …"]] },
       abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin …"]] },
-      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] },
-      kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"]] }
+      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
+      kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] }
     };
     var n = 0;
     /* Beispiel-Texte in leeren Feldern */
@@ -3237,7 +3237,7 @@
       else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
       else if (f[1] === "date") el = datumEingabe(id, nameVon(f[0]), grenzen(f[5]));
-      else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
+      else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : f[1] === "email" ? ' inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
       if (f[1] === "tel") el = '<span class="sf-telfeld">' + el + '<span class="sf-nurz" aria-hidden="true">Nur Ziffern</span></span>';
       if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
@@ -3300,6 +3300,7 @@
         if (/bis$/.test(f.getAttribute("data-l"))) { var von = $$(".sf-feld", box).filter(function (x) { return / von$/.test(x.getAttribute("data-l")); })[0], vi = von && isoAus($("input", von).value.trim()); if (vi && vi !== "x" && isoAus(v) < vi) return "„bis“ darf nicht vor „von“ liegen."; }
       }
       if (el.type === "tel") { var z = v.replace(/\D/g, "").length; if (z < 6 || z > 15) return "Bitte eine vollständige Telefonnummer eingeben, z. B. 0171 1234567."; }
+      if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Bitte eine vollständige E-Mail-Adresse eingeben, z. B. name@beispiel.de.";
       return "";
     }
     function pruefe(box) {
@@ -3358,11 +3359,11 @@
     /* Formular (A bzw. B) */
     /* Formulare in kleinen Schritten: Zusammengehöriges auf einer Seite, „Weiter“, am Ende „E-Mail vorbereiten“ */
     var GRUPPEN = {
-      platz: [["Ihr Kind", [0, 1]], ["Ihr Wunsch", [2, 3, 4]], ["Ihre Kontaktdaten", [5, 6]]],
-      kennen: [["Ihr Wunsch", [0, 1]], ["Ihre Kontaktdaten", [2, 3]]],
+      platz: [["Ihr Kind", [0, 1]], ["Ihr Wunsch", [2, 3, 4]], ["Ihre Kontaktdaten", [5, 6, 7]]],
+      kennen: [["Ihr Wunsch", [0, 1]], ["Ihre Kontaktdaten", [2, 3, 4]]],
       urlaub: [["Ihr Kind", [0, 1]], ["Zeitraum", [2, 3, 4]]],
       abhol: [["Ihr Kind", [0, 1]], ["Abholung", [2, 3, 4]]],
-      frage: [["Ihre Nachricht", [2]], ["Ihre Kontaktdaten", [0, 1]]]
+      frage: [["Ihre Nachricht", [2]], ["Ihre Kontaktdaten", [0, 1, 3]]]
     };
     function schrittweise(s, f, G) {
       var fe = $$(".sf-feld", f), N = G.length, i = 0;

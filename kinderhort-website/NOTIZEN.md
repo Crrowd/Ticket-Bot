@@ -1139,3 +1139,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Formulare: Wer zur Auswahl zurückgeht und das Formular wieder öffnet, findet seine Eingaben noch vor (nur solange die Seite offen ist, nichts wird gespeichert). Nach „E-Mail vorbereiten“ ist alles wieder leer.
 - Kontakt/Anschrift: „Kontakt aufs Handy speichern*“ und darunter „* Legt den Kinderhort …“ – Sternchen zeigt, dass beides zusammengehört.
 - Fußzeile: Wimpelkette hängt einfach still da (kein Aufhängen, kein Schwingen beim Antippen, kein Ausweichen vor der Maus).
+- Formulare „Platz anfragen“, „Kennenlernen“, „Frage stellen“: Bei „Ihre Kontaktdaten“ zusätzlich Feld „E-Mail (optional)“ nach Telefon; wird geprüft (z. B. name@beispiel.de) und in der Nachricht mitgeschickt.
