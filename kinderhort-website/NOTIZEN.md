@@ -1134,3 +1134,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Antippen: zurück zu jedem früheren Schritt (Eingaben bleiben); nach vorn bis zum weitesten schon erreichten Schritt – fehlt dazwischen etwas, springt es dorthin und zeigt den Fehler. Noch nicht erreichte Teile sind gesperrt.
 - Krankmeldung genauso (Gruppe / Zeitraum / Name und Absenden).
 - Für Vorleseprogramme heißt jeder Teil z. B. „Schritt 2 von 3: Ihr Wunsch“.
+
+## Formular merkt Eingaben, Sternchen, ruhige Wimpelkette (04.12.2026)
+- Formulare: Wer zur Auswahl zurückgeht und das Formular wieder öffnet, findet seine Eingaben noch vor (nur solange die Seite offen ist, nichts wird gespeichert). Nach „E-Mail vorbereiten“ ist alles wieder leer.
+- Kontakt/Anschrift: „Kontakt aufs Handy speichern*“ und darunter „* Legt den Kinderhort …“ – Sternchen zeigt, dass beides zusammengehört.
+- Fußzeile: Wimpelkette hängt einfach still da (kein Aufhängen, kein Schwingen beim Antippen, kein Ausweichen vor der Maus).

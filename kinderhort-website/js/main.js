@@ -1348,30 +1348,6 @@
     lg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
   })();
 
-  /* ---------- Wimpelkette: einmal aufhängen, wenn sie ins Bild kommt; Antippen lässt einen Wimpel schwingen ---------- */
-  (function () {
-    var svg = $(".site-footer .bunting");
-    if (!svg) return;
-    var flags = $$(".flag", svg);
-    flags.forEach(function (f, i) { f.style.setProperty("--i", i); });
-    if (reduced) return;
-    if ("IntersectionObserver" in window) {
-      svg.classList.add("wartet");
-      var io = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        svg.classList.remove("wartet"); svg.classList.add("haengt");
-        setTimeout(function () { svg.classList.remove("haengt"); }, 1100 + flags.length * 32);
-      }, { threshold: .6 });
-      io.observe(svg);
-    }
-    svg.addEventListener("click", function (e) {
-      var f = e.target.closest && e.target.closest(".flag");
-      if (!f || svg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
-      f.classList.remove("tipp"); void f.getBoundingClientRect(); f.classList.add("tipp");
-    });
-    svg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
-  })();
-
   /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
     var SPOT = ".info-card, .room, .area-card, .quick-card, .dl-group, .phone-card, .note-card, .stat, .pill-list > div, .tl-body, .event, .address-card, .status-card, .faq summary";
@@ -2446,27 +2422,6 @@
     if (tag) { var s = document.createElement("span"); s.className = "amp-tag"; s.textContent = tag; th.appendChild(s); }
   });
 
-  /* ---------- Wimpel weichen der Maus aus ---------- */
-  (function () {
-    var svgEl = $(".site-footer .bunting");
-    if (!svgEl || reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    var flags = $$(".flag", svgEl), st = flags.map(function (f) { return { el: f, a: 0, v: 0 }; }), running = false, lastX = null;
-    function tick() {
-      var still = true;
-      st.forEach(function (f) { f.v += -f.a * .07; f.v *= .88; f.a += f.v; f.el.style.rotate = f.a.toFixed(2) + "deg"; if (Math.abs(f.v) > .02 || Math.abs(f.a) > .05) still = false; });
-      if (still) { running = false; st.forEach(function (f) { f.el.style.rotate = ""; }); return; }
-      requestAnimationFrame(tick);
-    }
-    svgEl.parentNode.addEventListener("pointermove", function (e) {
-      var dx = lastX === null ? 0 : e.clientX - lastX; lastX = e.clientX;
-      st.forEach(function (f) {
-        var r = f.el.getBoundingClientRect(), d = r.left + r.width / 2 - e.clientX, near = 1 - Math.min(1, Math.abs(d) / 80);
-        if (near > 0 && e.clientY < r.bottom + 70) f.v += Math.max(-6, Math.min(6, dx * .6)) * near;
-      });
-      if (!running) { running = true; requestAnimationFrame(tick); }
-    });
-    svgEl.parentNode.addEventListener("pointerleave", function () { lastX = null; });
-  })();
 
   /* ---------- Foto-Collage neigt sich mit ---------- */
   (function () {

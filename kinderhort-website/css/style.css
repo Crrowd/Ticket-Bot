@@ -2982,19 +2982,8 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 .stats.three .zk-stat b { white-space: nowrap; font-size: clamp(34px, 3.4vw, 48px); }
 .zk-stat .zk-ic { display: grid; place-items: center; padding: 0; color: var(--ink); }
 
-/* ===== Wimpelkette wird einmal aufgehängt + Antippen (01.12.2026) ===== */
-.site-footer .bunting .seil { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.site-footer .bunting .flag { cursor: pointer; }
-.site-footer .bunting.wartet .seil { stroke-dashoffset: 1; }
-.site-footer .bunting.wartet .flag { opacity: 0; }
-.site-footer .bunting.haengt .seil { animation: wimpel-seil .7s var(--ease-out) backwards; }
-.site-footer .bunting.haengt .flag { animation: wimpel-haengen .9s var(--ease-out) backwards; animation-delay: calc(.15s + var(--i, 0) * 32ms); }
-.site-footer .bunting .flag.tipp { animation: wimpel-tipp .9s var(--ease-out); }
-@keyframes wimpel-seil { from { stroke-dashoffset: 1; } }
 @keyframes wimpel-haengen { 0% { opacity: 0; translate: 0 -10px; rotate: -16deg; } 35% { opacity: 1; translate: 0 0; rotate: 9deg; } 60% { rotate: -4deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
 @keyframes wimpel-tipp { 0% { rotate: 0deg; } 20% { rotate: 18deg; } 45% { rotate: -9deg; } 70% { rotate: 4deg; } 100% { rotate: 0deg; } }
-html.calm .site-footer .bunting .seil, html.calm .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) { .site-footer .bunting .seil, .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; } }
 .site-footer { overflow-x: clip; }
 
 /* ===== Tagesablauf zeichnet sich einmal (01.12.2026) ===== */

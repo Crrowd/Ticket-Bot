@@ -2989,19 +2989,8 @@ html.calm .ls-warten :is(.zk-karte, .zk-stat, .zk-kreis, .zk-zitat .ls-w, .ls-sc
 .stats.three .zk-stat b { white-space: nowrap; font-size: clamp(34px, 3.4vw, 48px); }
 .zk-stat .zk-ic { display: grid; place-items: center; padding: 0; color: var(--ink); }
 
-/* ===== Wimpelkette wird einmal aufgehängt + Antippen (01.12.2026) ===== */
-.site-footer .bunting .seil { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.site-footer .bunting .flag { cursor: pointer; }
-.site-footer .bunting.wartet .seil { stroke-dashoffset: 1; }
-.site-footer .bunting.wartet .flag { opacity: 0; }
-.site-footer .bunting.haengt .seil { animation: wimpel-seil .7s var(--ease-out) backwards; }
-.site-footer .bunting.haengt .flag { animation: wimpel-haengen .9s var(--ease-out) backwards; animation-delay: calc(.15s + var(--i, 0) * 32ms); }
-.site-footer .bunting .flag.tipp { animation: wimpel-tipp .9s var(--ease-out); }
-@keyframes wimpel-seil { from { stroke-dashoffset: 1; } }
 @keyframes wimpel-haengen { 0% { opacity: 0; translate: 0 -10px; rotate: -16deg; } 35% { opacity: 1; translate: 0 0; rotate: 9deg; } 60% { rotate: -4deg; } 80% { rotate: 2deg; } 100% { rotate: 0deg; } }
 @keyframes wimpel-tipp { 0% { rotate: 0deg; } 20% { rotate: 18deg; } 45% { rotate: -9deg; } 70% { rotate: 4deg; } 100% { rotate: 0deg; } }
-html.calm .site-footer .bunting .seil, html.calm .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) { .site-footer .bunting .seil, .site-footer .bunting .flag { animation: none !important; opacity: 1; stroke-dashoffset: 0; } }
 .site-footer { overflow-x: clip; }
 
 /* ===== Tagesablauf zeichnet sich einmal (01.12.2026) ===== */
@@ -5199,11 +5188,11 @@ html.calm .sf-seg.neu::after { animation: none; }
         <div class="contact-row"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Kath. Kinder- und Jugendhort Grombühl e. V.<br>Lindleinstraße 20<br>97080 Würzburg</span></div>
       </address>
       <div class="btn-row">
-        <a class="btn btn-primary" href="downloads/kinderhort-grombuehl.vcf" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg> Kontakt aufs Handy speichern</a>
+        <a class="btn btn-primary" href="downloads/kinderhort-grombuehl.vcf" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg> Kontakt aufs Handy speichern*</a>
         <a class="btn btn-ghost js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg> <span>Route planen</span></a>
       </div>
       <p class="route-alt muted">Route öffnen mit <a href="https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Apple Karten</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/search?query=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
-      <p class="vcf-note muted">Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.</p>
+      <p class="vcf-note muted">* Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.</p>
     </aside>
   </div>
 </section>
@@ -7294,30 +7283,6 @@ window.KITA = {
     lg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
   })();
 
-  /* ---------- Wimpelkette: einmal aufhängen, wenn sie ins Bild kommt; Antippen lässt einen Wimpel schwingen ---------- */
-  (function () {
-    var svg = $(".site-footer .bunting");
-    if (!svg) return;
-    var flags = $$(".flag", svg);
-    flags.forEach(function (f, i) { f.style.setProperty("--i", i); });
-    if (reduced) return;
-    if ("IntersectionObserver" in window) {
-      svg.classList.add("wartet");
-      var io = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        svg.classList.remove("wartet"); svg.classList.add("haengt");
-        setTimeout(function () { svg.classList.remove("haengt"); }, 1100 + flags.length * 32);
-      }, { threshold: .6 });
-      io.observe(svg);
-    }
-    svg.addEventListener("click", function (e) {
-      var f = e.target.closest && e.target.closest(".flag");
-      if (!f || svg.classList.contains("haengt") || document.documentElement.classList.contains("calm")) return;
-      f.classList.remove("tipp"); void f.getBoundingClientRect(); f.classList.add("tipp");
-    });
-    svg.addEventListener("animationend", function (e) { if (e.animationName === "wimpel-tipp") e.target.classList.remove("tipp"); });
-  })();
-
   /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
     var SPOT = ".info-card, .room, .area-card, .quick-card, .dl-group, .phone-card, .note-card, .stat, .pill-list > div, .tl-body, .event, .address-card, .status-card, .faq summary";
@@ -8392,27 +8357,6 @@ window.KITA = {
     if (tag) { var s = document.createElement("span"); s.className = "amp-tag"; s.textContent = tag; th.appendChild(s); }
   });
 
-  /* ---------- Wimpel weichen der Maus aus ---------- */
-  (function () {
-    var svgEl = $(".site-footer .bunting");
-    if (!svgEl || reduced || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    var flags = $$(".flag", svgEl), st = flags.map(function (f) { return { el: f, a: 0, v: 0 }; }), running = false, lastX = null;
-    function tick() {
-      var still = true;
-      st.forEach(function (f) { f.v += -f.a * .07; f.v *= .88; f.a += f.v; f.el.style.rotate = f.a.toFixed(2) + "deg"; if (Math.abs(f.v) > .02 || Math.abs(f.a) > .05) still = false; });
-      if (still) { running = false; st.forEach(function (f) { f.el.style.rotate = ""; }); return; }
-      requestAnimationFrame(tick);
-    }
-    svgEl.parentNode.addEventListener("pointermove", function (e) {
-      var dx = lastX === null ? 0 : e.clientX - lastX; lastX = e.clientX;
-      st.forEach(function (f) {
-        var r = f.el.getBoundingClientRect(), d = r.left + r.width / 2 - e.clientX, near = 1 - Math.min(1, Math.abs(d) / 80);
-        if (near > 0 && e.clientY < r.bottom + 70) f.v += Math.max(-6, Math.min(6, dx * .6)) * near;
-      });
-      if (!running) { running = true; requestAnimationFrame(tick); }
-    });
-    svgEl.parentNode.addEventListener("pointerleave", function () { lastX = null; });
-  })();
 
   /* ---------- Foto-Collage neigt sich mit ---------- */
   (function () {
@@ -9371,7 +9315,7 @@ window.KITA = {
         var sel = $("select", x); if (!sel || $("optgroup", sel)) return;
         var lab = $("label", x); lab.id = sel.id + "-l"; lab.removeAttribute("for"); sel.hidden = true; sel.tabIndex = -1;
         x.insertBefore(document.createRange().createContextualFragment('<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>"), $(".sf-fehl", x));
-        $$(".sf-chip", x).forEach(function (b) { b.onclick = function () { $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent; x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
+        $$(".sf-chip", x).forEach(function (b) { b.onclick = function () { $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent; sel.dispatchEvent(new Event("change", { bubbles: true })); x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
       });
       function el(x) { return $("input, textarea", x) || $('.sf-chip[aria-pressed="true"]', x) || $(".sf-chip", x) || $("select", x); }
       function felder(k) { return $$(".sf-feld", gr[k]); }
@@ -9414,6 +9358,7 @@ window.KITA = {
       });
       geh(0, 0, false);
     }
+    var MERK = {};
     function formular(k) {
       var d = F[k];
       wechsle(kopf("Anderes Anliegen", d.t, (GRUPPEN[k] || [[d.t]]).map(function (g) { return g[0]; }), 0) + '<form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
@@ -9421,7 +9366,12 @@ window.KITA = {
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "E-Mail vorbereiten</button></form>", 0, function (s) {
         $(".sf-zurueck", s).onclick = function () { start(-1); };
         var f = $("form", s); nimmFehlerWeg(f);
-        if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; }
+        /* Eingaben bleiben erhalten, wenn man kurz zur Auswahl zurückgeht (nur solange die Seite offen ist) */
+        var feldEls = $$("input, select, textarea", f);
+        if (MERK[k]) feldEls.forEach(function (x, j) { if (MERK[k][j]) { x.value = MERK[k][j]; if (x.tagName !== "SELECT") x.dispatchEvent(new Event("input", { bubbles: true })); } });
+        f.addEventListener("input", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
+        f.addEventListener("change", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
+        if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; MERK[k] = feldEls.map(function (x) { return x.value; }); }
         if (GRUPPEN[k]) schrittweise(s, f, GRUPPEN[k]);
         f.addEventListener("submit", function (e) {
           e.preventDefault(); if (!pruefe(f)) return;
@@ -9435,6 +9385,7 @@ window.KITA = {
           if (!d.satz) zeilen = zeilen.filter(function (z) { return !/^Ihr Name/.test(z); });
           if (d.nach) zeilen.push(d.nach);
           var text = ["Liebes Team,", d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
+          delete MERK[k];
           senden(d.betreff, text, "Fast geschafft");
         });
       });
