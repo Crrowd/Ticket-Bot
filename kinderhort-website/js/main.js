@@ -3297,6 +3297,8 @@
     var sofort = false;
     function wechsle(html, r, fertig, fokus) {
       var alt = buehne.firstElementChild, h0 = buehne.offsetHeight, still = ruhig() || sofort; sofort = false;
+      /* „Schreiben Sie uns / Tippen Sie an …“ nur bei der Auswahl zeigen, im Formular selbst ausblenden */
+      sf.classList.toggle("sf-drin", html.indexOf('class="sf-k ') === -1);
       function rein() {
         var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
         buehne.innerHTML = ""; buehne.appendChild(neu); if (fertig) fertig(neu);

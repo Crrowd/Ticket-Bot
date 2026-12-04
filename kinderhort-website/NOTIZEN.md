@@ -1115,3 +1115,6 @@ Test: leicht/gr.js (alle fünf Formulare bis zur fertigen E-Mail).
 ## Fehlerfelder einheitlich rosé, Geburtsdatum-Meldung
 - Felder mit Fehler bleiben rosé hinterlegt, auch wenn man hineintippt (vorher wurde das aktive Feld weiß/türkis). Bereich-Kacheln mit Fehler ebenfalls rosé umrandet.
 - Geburtsdatum: Grenze bleibt „höchstens 18 Jahre zurück“. Meldung jetzt klar: „Ihr Kind wäre damit älter als 18 Jahre. Bitte das Geburtsdatum prüfen.“
+
+## Formular-Kopf nur bei der Auswahl
+„Schreiben Sie uns / Tippen Sie an, worum es geht …“ steht nur noch über den Kacheln. Sobald ein Formular offen ist (Platz, Krankmeldung usw.), ist der Kopf ausgeblendet (für Vorleseprogramme bleibt er erhalten) und der Formular-Titel, z. B. „Platz anfragen“, wird größer.
