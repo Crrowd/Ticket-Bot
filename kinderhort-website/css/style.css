@@ -4450,24 +4450,16 @@ html.calm .sf-strich { display: none; }
 html.calm .sf-ics svg, html.calm .sf-wo > span, html.calm .sf-zurueck svg, html.calm .sf-feld > label { transition: none; }
 html.calm .sf-lade { display: none; }
 
-/* Platz anfragen: eine Frage nach der anderen (S1, J1, K1, L1, M1) */
+
+/* Formulare in kleinen Schritten (S3, J1, K1, L1) */
 .sf-sw { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 2px 0 18px; }
 .sf-sw-bar { flex: 1; height: 6px; border-radius: 9px; background: #E2EDEB; overflow: hidden; }
 .sf-sw-bar i { display: block; height: 100%; border-radius: inherit; background: #2D6A6A; transform-origin: left; scale: 0 1; transition: scale .4s var(--ease-out); }
 .sf-sw-zahl { font-size: .85rem; font-weight: 700; color: #4F656B; white-space: nowrap; }
-.sf-form.sf-sw-an .sf-feld[hidden], .sf-form.sf-sw-an [hidden] { display: none !important; }
-.sf-form.sf-sw-an .sf-feld > label { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.45rem); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 12px; color: #1E3B44; }
-.sf-form.sf-sw-an .sf-feld > label small { display: block; margin-top: 2px; font-size: .85rem; font-weight: 600; }
-.sf-form.sf-sw-an .sf-feld:focus-within > label { color: #1E3B44; }
+.sf-form.sf-sw-an [hidden] { display: none !important; }
+.sf-gruppe { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sf-g-titel { padding: 0; margin: 0 0 2px; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.35rem); font-weight: 700; letter-spacing: -.01em; color: #1E3B44; }
 .sf-sw-weiter, .sf-sw-an .sf-senden { justify-self: start; }
 .sf-sw-weiter.sf-leer { background: #E2EDEB; }
-.sf-sw-zus dl { margin: 0; display: grid; }
-.sf-sw-zus { display: grid; padding: 4px 16px; border-radius: 16px; background: #F3F8F7; }
-.sf-sw-zus .sf-sw-titel { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.45rem); font-weight: 700; color: #1E3B44; padding: 12px 0 6px; outline: none; }
-.sf-sw-zus dl > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 0; border-top: 1px solid #C5D6D3; }
-.sf-sw-zus dt { grid-column: 1; font-size: .85rem; font-weight: 600; color: #4F656B; }
-.sf-sw-zus dd { grid-column: 1; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
-.sf-sw-aendern { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 0 6px; border: 0; background: none; color: #2D6A6A; font: 600 .9rem/1 var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.sf-sw-aendern:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { .sf-sw-bar i { transition: none; } }
 html.calm .sf-sw-bar i { transition: none; }

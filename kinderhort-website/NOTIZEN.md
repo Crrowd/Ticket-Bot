@@ -1096,3 +1096,14 @@ Entwürfe: https://claude.ai/artifact/AWB8YDwnY6ZzsuPsbHRPVX – eingebaut sind 
 - M1: Zeilen der Übersicht erscheinen kurz nacheinander.
 - Enter = Weiter. Oben links „Zurück“ (bei Frage 1: „Anderes Anliegen“).
 Die anderen Formulare (Abwesenheit, Abholung, Kennenlernen, Frage) sind unverändert – auf Wunsch genauso umstellbar.
+
+## Alle Formulare in kleinen Schritten (Wahl: S3)
+Die Nutzerin hat „3. Drei kleine Schritte“ gewählt – gilt jetzt für alle Formulare (ersetzt „eine Frage pro Seite“):
+- Platz anfragen: Ihr Kind (Name, Geburtsdatum) → Ihr Wunsch (Bereich, Beginn, Betreuungszeiten) → Ihre Kontaktdaten (Name der Eltern, Telefon).
+- Kennenlernen: Ihr Wunsch (Bereich, Tage/Uhrzeiten) → Ihre Kontaktdaten.
+- Abwesenheit: Ihr Kind (Name, Gruppe) → Zeitraum (von, bis, Grund).
+- Abholung: Ihr Kind (Name, Gruppe) → Abholung (Tag, Person, Beziehung) + Ausweis-Hinweis.
+- Frage stellen: Ihre Nachricht → Ihre Kontaktdaten.
+- Krankmeldung bleibt wie gehabt (eigene 3 Schritte).
+Balken + „Schritt x von y“, „Weiter“ hell bis Pflichtfelder gefüllt, Schritte gleiten (vor von rechts, zurück von links), Enter = Weiter. Bereich (Krippe/Kindergarten/Hort) wird angetippt, Gruppe bleibt Auswahlliste. Inhalt der E-Mails unverändert.
+Test: leicht/gr.js (alle fünf Formulare bis zur fertigen E-Mail).
