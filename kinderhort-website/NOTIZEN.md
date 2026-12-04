@@ -1107,3 +1107,7 @@ Die Nutzerin hat „3. Drei kleine Schritte“ gewählt – gilt jetzt für alle
 - Krankmeldung bleibt wie gehabt (eigene 3 Schritte).
 Balken + „Schritt x von y“, „Weiter“ hell bis Pflichtfelder gefüllt, Schritte gleiten (vor von rechts, zurück von links), Enter = Weiter. Bereich (Krippe/Kindergarten/Hort) wird angetippt, Gruppe bleibt Auswahlliste. Inhalt der E-Mails unverändert.
 Test: leicht/gr.js (alle fünf Formulare bis zur fertigen E-Mail).
+
+## Fehler am Feld, „(optional)“
+- Fehlerhinweise stehen immer direkt unter dem betroffenen Feld (auch in den Entwürfen, Variante 3).
+- „freiwillig“ heißt jetzt „(optional)“ und ist etwas größer (auch in den E-Mail-Vorlagen ohne JavaScript: „Grund (optional)“).
