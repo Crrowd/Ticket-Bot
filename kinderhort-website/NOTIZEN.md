@@ -1086,3 +1086,13 @@ Entwürfe: https://claude.ai/artifact/5wVbDWTehpuneKCHHd328p – eingebaut sind 
 - I1 Nachrichtenfeld wächst beim Schreiben mit (bis ca. 60 % der Bildschirmhöhe, dann Scrollbalken).
 Bewusst weggelassen: Einflug beim Scrollen, hüpfende Buchstaben, Konfetti, tippende Platzhalter, Balken pro Feld.
 Ruhige Ansicht / weniger Bewegung: alles ohne Übergang, kein Balken.
+
+## Platz anfragen: eine Frage nach der anderen
+Entwürfe: https://claude.ai/artifact/AWB8YDwnY6ZzsuPsbHRPVX – eingebaut sind die Tipps S1, J1, K1, L1, M1:
+- S1: Nur beim Formular „Platz anfragen“ kommt immer eine Frage auf einmal (gleiche 7 Felder wie vorher). Ab Frage 2 steht der Vorname des Kindes in der Frage. Bereich wird angetippt (Kacheln statt Auswahlliste) und geht dann von selbst weiter. Am Ende „Bitte kurz prüfen“ mit „Ändern“ bei jeder Antwort; nach dem Ändern führt „Zur Übersicht“ direkt zurück.
+- J1: nächste Frage gleitet von rechts, zurück von links.
+- K1: Balken plus „Frage 2 von 7“.
+- L1: „Weiter“ ist hell, solange ein Pflichtfeld leer ist, und wird rosé, sobald etwas drin steht (bleibt immer drückbar und sagt, was fehlt).
+- M1: Zeilen der Übersicht erscheinen kurz nacheinander.
+- Enter = Weiter. Oben links „Zurück“ (bei Frage 1: „Anderes Anliegen“).
+Die anderen Formulare (Abwesenheit, Abholung, Kennenlernen, Frage) sind unverändert – auf Wunsch genauso umstellbar.

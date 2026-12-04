@@ -2855,6 +2855,7 @@
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
+    addEventListener("pageswap", function (e) { var v = e.viewTransition; if (!v) return; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(function () {}); }); });
     addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (!v) return; var leer = function () {}; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(leer); }); if (root.classList.contains("calm")) v.skipTransition(); });
   })();
 
@@ -3381,6 +3382,73 @@
     }
 
     /* Formular (A bzw. B) */
+    /* Platz anfragen: eine Frage nach der anderen, am Ende eine Übersicht mit „Ändern“ */
+    var FRAGE = { "Name des Kindes": "Wie heißt Ihr Kind?", "Geburtsdatum": "Wann ist {V} geboren?", "Gewünschter Bereich": "Für welchen Bereich suchen Sie einen Platz für {V}?",
+      "Gewünschter Beginn": "Ab wann suchen Sie den Platz?", "Gewünschte Betreuungszeiten": "Welche Betreuungszeiten wünschen Sie?", "Name der Eltern": "Und wie heißen Sie?", "Telefon": "Unter welcher Nummer erreichen wir Sie?" };
+    function schrittweise(s, f) {
+      var fe = $$(".sf-feld", f), N = fe.length, i = 0, zurUeb = false;
+      var zur = $(".sf-zurueck", s), senden = $(".sf-senden", f);
+      f.classList.add("sf-sw-an");
+      $("h3", s).insertAdjacentHTML("afterend", '<div class="sf-sw sf-st"><span class="sf-sw-bar"><i></i></span><span class="sf-sw-zahl" aria-live="polite"></span></div>');
+      senden.insertAdjacentHTML("beforebegin", '<div class="sf-sw-zus" hidden></div><button class="sf-btn sf-sw-weiter sf-st" type="button">Weiter</button>');
+      var weiter = $(".sf-sw-weiter", f), zus = $(".sf-sw-zus", f);
+      fe.forEach(function (x) {
+        var sel = $("select", x); if (!sel) return;
+        var lab = $("label", x); lab.id = sel.id + "-l"; lab.removeAttribute("for"); sel.hidden = true; sel.tabIndex = -1;
+        x.insertAdjacentHTML("beforeend", '<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>");
+        x.appendChild($(".sf-fehl", x));
+        $$(".sf-chip", x).forEach(function (b) { b.onclick = function () { $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent; x.classList.remove("fehlt"); leer(); setTimeout(vor, ruhig() ? 0 : 220); }; });
+      });
+      function el(x) { return $("input, textarea", x) || $('.sf-chip[aria-pressed="true"]', x) || $(".sf-chip", x); }
+      function vorname() { var v = $("input", fe[0]).value.trim().split(/\s+/)[0]; return v || "Ihr Kind"; }
+      function leer() { var x = fe[i]; weiter.classList.toggle("sf-leer", !!x && x.hasAttribute("data-pflicht") && !$("input, select, textarea", x).value.trim()); }
+      function kopf() {
+        $(".sf-sw-zahl", s).textContent = i < N ? "Frage " + (i + 1) + " von " + N : "Fast fertig";
+        $(".sf-sw-bar i", s).style.scale = (i < N ? (i + 1) / (N + 1) : 1) + " 1";
+        zur.lastChild.textContent = i ? "Zurück" : "Anderes Anliegen";
+      }
+      function geh(n, r, fokus) {
+        var b = buehne, h0 = b.offsetHeight, neu;
+        i = n; kopf();
+        fe.forEach(function (x, k) { x.hidden = k !== i; });
+        weiter.hidden = i >= N; senden.hidden = i < N; zus.hidden = i < N;
+        weiter.textContent = zurUeb ? "Zur Übersicht" : "Weiter";
+        if (i < N) {
+          var x = fe[i], lab = $("label", x), fr = (FRAGE[x.getAttribute("data-l")] || x.getAttribute("data-l")).replace("{V}", vorname());
+          lab.innerHTML = esc(fr) + (x.hasAttribute("data-pflicht") ? "" : " <small>freiwillig</small>");
+          leer(); neu = x;
+        } else {
+          zurUeb = false;
+          zus.innerHTML = '<p class="sf-sw-titel" tabindex="-1">Bitte kurz prüfen</p><dl>' + fe.map(function (x, k) { var v = $("input, select, textarea", x).value.trim(); return '<div><dt>' + esc(x.getAttribute("data-l")) + "</dt><dd>" + esc(v || "–") + '</dd><button class="sf-sw-aendern" type="button" data-k="' + k + '" aria-label="' + esc(x.getAttribute("data-l")) + ' ändern">Ändern</button></div>'; }).join("") + "</dl>";
+          $$(".sf-sw-aendern", zus).forEach(function (a) { a.onclick = function () { zurUeb = true; geh(+a.getAttribute("data-k"), -1, true); }; });
+          neu = zus;
+        }
+        if (fokus) { var z = i < N ? el(fe[i]) : $(".sf-sw-titel", zus); if (z) z.focus({ preventScroll: true }); }
+        if (ruhig() || r === 0) return;
+        var h1 = b.offsetHeight; b.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 300, easing: E });
+        neu.animate([{ opacity: 0, transform: "translateX(" + (r * 28) + "px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: E });
+        if (i >= N) $$("dl > div", zus).forEach(function (z, k) { z.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 60 + k * 40, easing: E, fill: "backwards" }); });
+      }
+      function fehler(x) {
+        var m = fehlerVon(x, f), e2 = $("input, select, textarea", x), t = $(".sf-fehl", x);
+        if (m === "Bitte ausfüllen." && e2.tagName === "SELECT") m = "Bitte einen Bereich antippen.";
+        x.classList.toggle("fehlt", !!m); if (m) { t.textContent = m; e2.setAttribute("aria-invalid", "true"); } else e2.removeAttribute("aria-invalid");
+        return m;
+      }
+      function vor() {
+        if (fehler(fe[i])) { var z = el(fe[i]); if (z) z.focus(); return; }
+        geh(zurUeb ? N : i + 1, 1, true);
+      }
+      weiter.onclick = vor;
+      f.addEventListener("input", leer);
+      f.addEventListener("keydown", function (e) { if (e.key === "Enter" && i < N && e.target.tagName === "INPUT") { e.preventDefault(); vor(); } });
+      f.addEventListener("submit", function (e) {
+        if (i < N) { e.preventDefault(); e.stopImmediatePropagation(); vor(); return; }
+        for (var k = 0; k < N; k++) if (fehlerVon(fe[k], f)) { e.preventDefault(); e.stopImmediatePropagation(); geh(k, -1, true); fehler(fe[k]); return; }
+      });
+      zur.onclick = function () { if (i > 0) { zurUeb = false; geh(i - 1, -1, true); } else start(-1); };
+      geh(0, 0, false);
+    }
     function formular(k) {
       var d = F[k];
       wechsle(zurueck("Anderes Anliegen") + '<h3 class="sf-st">' + esc(d.t) + '</h3><form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
@@ -3389,6 +3457,7 @@
         $(".sf-zurueck", s).onclick = function () { start(-1); };
         var f = $("form", s); nimmFehlerWeg(f);
         if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; }
+        if (k === "platz") schrittweise(s, f);
         f.addEventListener("submit", function (e) {
           e.preventDefault(); if (!pruefe(f)) return;
           var zeilen = [], name = "", nachricht = "";
