@@ -3300,6 +3300,13 @@
       }
       return o + '</svg><span class="sf-wl-text">Schritt ' + (i + 1) + " von " + n + "<b>" + esc(titel) + "</b></span>";
     }
+    /* Entwurf 2: rosé Kopf mit Punktmuster, Logo, Titel und Fortschritt */
+    var MARKE = '<svg class="sf-marke" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#1E3B44"/><path d="M6 17 Q24 25 42 17" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 18.3 L15 21 L11.2 29Z" fill="#D4B5B0"/><path d="M16.5 21.6 L22.5 23 L19 31.5Z" fill="#A8C5C0"/><path d="M24.5 23 L30.5 21.8 L28.6 31.4Z" fill="#D4B5B0"/><path d="M32 21.3 L38.5 18.4 L37.6 28.3Z" fill="#A8C5C0"/></svg>';
+    function kopf(zur, titel, n, i) {
+      return '<div class="sf-rkopf sf-st"><div class="sf-rk-zeile">' + zurueck(zur).replace(" sf-st", "") + MARKE + '</div><h3>' + esc(titel) + '</h3>' +
+        '<div class="sf-rbar" data-n="' + n + '" data-i="' + i + '"><span><i></i></span><b class="sf-rbar-t">Schritt ' + (i + 1) + " von " + n + "</b></div></div>";
+    }
+    function balkenSetzen(s, n, i) { var b = $(".sf-rbar i", s); if (b) b.style.scale = ((i + 1) / n) + " 1"; var t = $(".sf-rbar-t", s); if (t) t.textContent = "Schritt " + (i + 1) + " von " + n; }
     function wimpelLeiste(n, i, titel) { return '<div class="sf-wl sf-st" role="group" aria-label="Schritt ' + (i + 1) + " von " + n + '">' + wimpelInnen(n, i, titel) + "</div>"; }
     function balken(s) { return '<div class="sf-schritte sf-st" role="img" aria-label="Schritt ' + s + ' von 3">' + [1, 2, 3].map(function (i) { return '<span class="' + (i < s ? "an" : i === s ? "an neu" : "") + '"></span>'; }).join("") + "</div>"; }
 
@@ -3312,7 +3319,10 @@
       sf.classList.toggle("sf-drin", html.indexOf('class="sf-k ') === -1);
       function rein() {
         var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
-        buehne.innerHTML = ""; buehne.appendChild(neu); if (fertig) fertig(neu);
+        var altB = $(".sf-rbar i", buehne), vorher = altB ? altB.style.scale : "";
+        buehne.innerHTML = ""; buehne.appendChild(neu);
+        var rb = $(".sf-rbar", neu); if (rb) { var nb = $("i", rb); if (vorher && !still) { nb.style.scale = vorher; requestAnimationFrame(function () { requestAnimationFrame(function () { balkenSetzen(neu, +rb.getAttribute("data-n"), +rb.getAttribute("data-i")); }); }); } else balkenSetzen(neu, +rb.getAttribute("data-n"), +rb.getAttribute("data-i")); }
+        if (fertig) fertig(neu);
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
         var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
@@ -3407,7 +3417,6 @@
       var fe = $$(".sf-feld", f), N = G.length, i = 0;
       var zur = $(".sf-zurueck", s), senden = $(".sf-senden", f), nach = $(".sf-hinweis", f);
       f.classList.add("sf-sw-an");
-      $("h3", s).insertAdjacentHTML("afterend", wimpelLeiste(N, 0, G[0][0]));
       var gr = G.map(function (g) {
         var fs = document.createElement("fieldset"); fs.className = "sf-gruppe";
         fs.innerHTML = '<legend class="sf-g-titel">' + esc(g[0]) + "</legend>";
@@ -3435,7 +3444,7 @@
       function geh(n, r, fokus) {
         var b = buehne, h0 = b.offsetHeight;
         i = n;
-        var wl = $(".sf-wl", s); wl.innerHTML = wimpelInnen(N, i, G[i][0]); wl.setAttribute("aria-label", "Schritt " + (i + 1) + " von " + N);
+        balkenSetzen(s, N, i);
         zur.lastChild.textContent = i ? "Zurück" : "Anderes Anliegen";
         gr.forEach(function (g, k) { g.hidden = k !== i; });
         weiter.hidden = i === N - 1; senden.hidden = i < N - 1; if (nach) nach.hidden = i < N - 1;
@@ -3458,7 +3467,7 @@
     }
     function formular(k) {
       var d = F[k];
-      wechsle(zurueck("Anderes Anliegen") + '<h3 class="sf-st">' + esc(d.t) + '</h3><form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
+      wechsle(kopf("Anderes Anliegen", d.t, GRUPPEN[k] ? GRUPPEN[k].length : 1, 0) + '<form class="sf-form" novalidate>' + d.felder.map(feld).join("") +
         (d.nach ? '<p class="sf-hinweis sf-st">' + esc(d.nach) + "</p>" : "") +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "E-Mail vorbereiten</button></form>", 0, function (s) {
         $(".sf-zurueck", s).onclick = function () { start(-1); };
@@ -3485,7 +3494,7 @@
     /* Krankmeldung in drei Schritten (C) */
     var c = {};
     function k1(r) {
-      wechsle(zurueck("Anderes Anliegen") + wimpelLeiste(3, 0, "Gruppe") + '<h3 class="sf-st">In welche Gruppe geht Ihr Kind?</h3>' +
+      wechsle(kopf("Anderes Anliegen", "In welche Gruppe geht Ihr Kind?", 3, 0) +
         GR.map(function (b) { return '<p class="sf-bereich sf-st">' + esc(b[0]) + '</p><div class="sf-chips sf-st">' + b[1].map(function (g) { return '<button class="sf-chip" type="button" data-n="' + esc(g[1]) + '" aria-pressed="' + (c.gruppe === g[0]) + '">' + ic("ok", 16) + esc(g[0]) + "</button>"; }).join("") + "</div>"; }).join(""), r, function (s) {
         $(".sf-zurueck", s).onclick = function () { start(-1); };
         $$(".sf-chip", s).forEach(function (b) { b.onclick = function () { $$(".sf-chip", s).forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); c.gruppe = b.textContent; c.nr = b.getAttribute("data-n"); setTimeout(function () { k2(1); }, ruhig() ? 0 : 220); }; });
@@ -3494,7 +3503,7 @@
     function k2(r) {
       var heute = new Date(), tag = heute.getDay(), fr = tag >= 1 && tag <= 5 ? 5 - tag : 0;
       var W = [["Nur heute", datum(heute), datum(heute)], ["Heute und morgen", datum(heute), datum(plus(1))], ["Bis Ende der Woche", datum(heute), datum(plus(fr))]];
-      wechsle(zurueck("Zurück") + wimpelLeiste(3, 1, "Zeitraum") + '<h3 class="sf-st">Wie lange fehlt Ihr Kind?</h3><p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
+      wechsle(kopf("Zurück", "Wie lange fehlt Ihr Kind?", 3, 1) + '<p class="sf-was sf-st">' + esc(c.gruppe) + "</p>" +
         '<div class="sf-chips sf-st">' + W.map(function (w, i) { return '<button class="sf-chip" type="button" data-i="' + i + '" aria-pressed="' + (c.wahl === w[0]) + '">' + ic("ok", 16) + esc(w[0]) + "</button>"; }).join("") + "</div>" +
         '<div class="sf-feld sf-st sf-bis"><label for="sf-bis">Oder bis einschließlich:</label><div class="sf-reihe">' + datumEingabe("sf-bis", "bis", ' data-min="' + tageWeg(0) + '" data-max="' + tageWeg(366) + '"') + '<button class="sf-btn sf-hell" type="button">Weiter</button></div><span class="sf-fehl" id="sf-bis-f">Bitte ein Datum eingeben.</span></div>', r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k1(-1); };
@@ -3506,7 +3515,7 @@
     }
     function k3(r) {
       var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
-      wechsle(zurueck("Zurück") + wimpelLeiste(3, 2, "Name und Absenden") + '<h3 class="sf-st">Fast fertig</h3><form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
+      wechsle(kopf("Zurück", "Fast fertig", 3, 2) + '<form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
         '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
         '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {

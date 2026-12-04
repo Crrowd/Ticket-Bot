@@ -1125,3 +1125,6 @@ Entwürfe: https://claude.ai/artifact/PKCb6Lo1x5QfA4tQQxFSDp – eingebaut ist m
 - Daneben „Schritt 2 von 3“ und fett der Name des Schritts (z. B. „Ihr Wunsch“); die Gruppen-Überschrift im Formular ist dafür nur noch für Vorleseprogramme da.
 - Gilt für alle Formulare, auch für die Krankmeldung (Gruppe → Zeitraum → Name und Absenden).
 - „Weiter“ hat jetzt einen kleinen Pfeil.
+
+## Formular-Gestaltung: Wahl 2 mit Logo
+Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben ein rosé Kopf mit Punktmuster (wie die Seitenköpfe), randlos oben im weißen Kasten: links „Zurück“/„Anderes Anliegen“, rechts das runde Logo-Zeichen (Petrol-Kreis mit Wimpeln wie oben in der Kopfleiste), darunter der Titel und ein Balken „Schritt x von y“ auf weißer Spur (gleitet beim Weiterblättern). Gilt für alle Formulare und die Krankmeldung. Die Gruppen-Überschrift (z. B. „Ihr Wunsch“) ist wieder sichtbar. Die Wimpelkette als Fortschritt ist damit wieder raus (Code wimpelInnen/wimpelLeiste/balken noch vorhanden, ungenutzt).

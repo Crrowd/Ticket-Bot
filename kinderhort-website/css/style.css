@@ -4276,11 +4276,11 @@ ul.ue-liste, .site-footer ul.ue-liste, .footer-grid > div:last-child ul.ue-liste
 @media (min-width: 761px) { .js .start .lp-eltern-links a:nth-child(2) { --k-i: 1; } .js .start .lp-eltern-links a:nth-child(3) { --k-i: 2; } .js .start .lp-eltern-links a:nth-child(4) { --k-i: 3; } .js .start .lp-eltern-links a:nth-child(5) { --k-i: 4; } }
 
 /* ---------- Schreiben Sie uns: Formular (Kacheln B, Krankmeldung C, Frage A) 03.12.2026 ---------- */
-.sf { background: #fff; border-radius: 32px; padding: clamp(20px, 3vw, 36px); box-shadow: 0 1px 2px rgba(30,59,68,.05), 0 24px 48px -32px rgba(30,59,68,.45); }
+.sf { --sfp: clamp(20px, 3vw, 36px); background: #fff; border-radius: 32px; padding: var(--sfp); box-shadow: 0 1px 2px rgba(30,59,68,.05), 0 24px 48px -32px rgba(30,59,68,.45); }
 .sf-kopf h2 { margin: 0; font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.2rem); line-height: 1.1; letter-spacing: -.02em; }
 .sf-unter { margin: .45em 0 22px; color: #4F656B; max-width: 46ch; }
 .sf-buehne { position: relative; }
-.sf-buehne.sf-laeuft { overflow: hidden; }
+.sf-buehne.sf-laeuft { clip-path: inset(0 -60px); }
 .sf-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 900px) { .sf-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (max-width: 340px) { .sf-kacheln { grid-template-columns: minmax(0, 1fr); } }
@@ -4480,8 +4480,21 @@ html.calm .sf-sw-bar i { transition: none; }
 @keyframes sf-haeng { 0% { rotate: -14deg; } 55% { rotate: 6deg; } 100% { rotate: 0deg; } }
 .sf-wl-text { font-size: .88rem; font-weight: 600; line-height: 1.3; color: #4F656B; }
 .sf-wl-text b { display: block; font-size: 1rem; color: #1E3B44; }
-.sf-sw-an .sf-g-titel { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sf-sw-weiter svg { transition: translate .2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .sf-sw-weiter:hover svg { translate: 3px 0; } }
 @media (prefers-reduced-motion: reduce) { .sf-wf.jetzt { animation: none; } .sf-sw-weiter svg { transition: none; } }
 html.calm .sf-wf.jetzt { animation: none; }
+
+/* Entwurf 2: rosé Kopf mit Punktmuster und Logo (im geöffneten Formular) */
+.sf.sf-drin:has(.sf-rkopf) { padding-top: 0; }
+.sf-rkopf { margin: 0 calc(-1 * var(--sfp)) 20px; padding: calc(var(--sfp) * .7) var(--sfp) 22px; border-radius: 32px 32px 26px 26px; background-color: #F1E5E3; background-image: radial-gradient(circle, rgb(212 181 176 / .55) 1.4px, transparent 1.6px); background-size: 14px 14px; display: grid; gap: 8px; }
+.sf-rk-zeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sf-marke { width: 46px; height: 46px; flex: none; }
+.sf-rkopf h3 { margin: 0; }
+.sf.sf-drin .sf-rkopf h3 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); letter-spacing: -.015em; }
+.sf-rbar { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.sf-rbar span { flex: 1; height: 6px; border-radius: 9px; background: rgb(255 255 255 / .85); overflow: hidden; }
+.sf-rbar i { display: block; height: 100%; border-radius: inherit; background: #2D6A6A; transform-origin: left; scale: 0 1; transition: scale .4s var(--ease-out); }
+.sf-rbar b { font-size: .85rem; color: #1E3B44; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .sf-rbar i { transition: none; } }
+html.calm .sf-rbar i { transition: none; }
