@@ -1148,3 +1148,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Formular: Sobald alle Pflichtfelder eines Schritts ausgefüllt sind, wird „Weiter“ farbig und der Pfeil stupst einmal kurz nach vorn (nicht bei „Ruhiger“/reduzierter Bewegung).
 - Wimpelkette am Formular-Ende und die schauende „0“ auf der Fehlerseite bleiben (Nutzerin: „passt so“).
 - „Abholung ankündigen“: Feld „Uhrzeit (optional)“ direkt nach „Abholung am“ (z. B. gegen 15 Uhr), auch in der E-Mail-Vorlage ohne Skript.
+- „Abwesenheit melden“: Grund zum Antippen (Urlaub, Arzttermin, Familienfeier, Anderer Grund). Bei „Anderer Grund“ erscheint ein Textfeld. Nochmal antippen hebt die Wahl auf (Grund bleibt freiwillig). Entwürfe: https://claude.ai/artifact/FhNGvkRnLr87hs8wvZVumx (Idee 2 Geschwisterkinder offen).

@@ -4469,3 +4469,6 @@ html.calm .sf-lade { display: none; }
 @media (prefers-reduced-motion: reduce) { .sf-seg::after { transition: none; } .sf-seg.neu::after { animation: none; } }
 html.calm .sf-seg::after { transition: none; }
 html.calm .sf-seg.neu::after { animation: none; }
+
+/* Abwesenheit: Grund antippen, bei „Anderer Grund“ Textfeld darunter */
+.sf-feld .sf-anders { margin-top: 10px; }
