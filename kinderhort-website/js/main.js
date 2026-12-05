@@ -3370,7 +3370,7 @@
       fe.forEach(function (x) {
         var sel = $("select", x); if (!sel || $("optgroup", sel)) return;
         var lab = $("label", x); lab.id = sel.id + "-l"; lab.removeAttribute("for"); sel.hidden = true; sel.tabIndex = -1;
-        x.insertBefore(document.createRange().createContextualFragment('<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>"), $(".sf-fehl", x));
+        x.insertBefore(document.createRange().createContextualFragment('<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>"), $(".sf-anders", x) || $(".sf-fehl", x));
         var anders = $(".sf-anders", x);
         if (anders) anders.hidden = sel.value !== anders.getAttribute("data-wenn");
         $$(".sf-chip", x).forEach(function (b) { b.onclick = function () {
@@ -3450,6 +3450,8 @@
             inp.removeAttribute("aria-invalid"); inp.dispatchEvent(new Event("input", { bubbles: true }));
           }; });
         });
+        /* Antipp-Felder (Entwurf 4): kurze Antworten als Leiste in einer Reihe, längere als Kacheln */
+        $$(".sf-chips", f).forEach(function (c) { if ($$(".sf-chip", c).every(function (b) { return b.textContent.length <= 6; })) c.classList.add("sf-kurz"); });
         /* Geschwisterkinder: „Weiteres Kind hinzufügen“ zeigt die Felder fürs 2. Kind */
         var k2 = $$(".sf-k2", f), plus = null;
         if (k2.length) {

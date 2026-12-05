@@ -4481,3 +4481,21 @@ html.calm .sf-seg.neu::after { animation: none; }
 .sf-plus.sf-plus-weg { border-style: solid; border-color: #E2EDEB; color: #4F656B; font-weight: 600; }
 .sf-feld.sf-k2 { padding-left: 14px; border-left: 3px solid #A8C5C0; }
 .sf-feld .sf-anders-dat { display: block; }
+
+/* Antipp-Felder (Entwurf 4, Tipp): Längeres als gleich große Kacheln mit Haken-Kreis, Kurzes als Leiste */
+.sf-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sf-chip { justify-content: space-between; gap: 8px; min-height: 54px; padding: 10px 14px; border-radius: 16px; background: #fff; text-align: left; line-height: 1.25; }
+.sf-chip svg, .sf-chip[aria-pressed="true"] svg { order: 2; flex: none; width: 22px; height: 22px; margin: 0; padding: 4px; border-radius: 50%; opacity: 1; transform: none; box-shadow: inset 0 0 0 1.5px #C5D6D3; color: transparent; transition: background-color .2s var(--ease-out), color .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.sf-chip[aria-pressed="true"] svg { background: #2D6A6A; color: #fff; box-shadow: none; }
+.sf-chips.sf-kurz { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #E2EDEB; }
+.sf-kurz .sf-chip { flex: 1; min-width: 0; min-height: 46px; justify-content: center; padding: 8px 4px; border-radius: 14px; background: none; box-shadow: none; text-align: center; }
+.sf-kurz .sf-chip svg { display: none; }
+.sf-kurz .sf-chip[aria-pressed="true"] { background: #1E3B44; color: #fff !important; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .sf-kurz .sf-chip:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / .7); box-shadow: none; } }
+.sf-feld.fehlt .sf-kurz { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; }
+.sf-feld.fehlt .sf-kurz .sf-chip { background: none; box-shadow: none; }
+@media (max-width: 340px) { .sf-chips { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .sf-chip svg { transition: none; } }
+.sf-chips:not(.sf-kurz) .sf-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sf-chip { white-space: normal; min-width: 0; padding-inline: 12px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+.sf-kurz .sf-chip { padding-inline: 4px; hyphens: manual; overflow-wrap: normal; }
