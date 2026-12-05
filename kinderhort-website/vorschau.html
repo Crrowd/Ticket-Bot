@@ -4506,6 +4506,18 @@ html.calm .sf-seg.neu::after { animation: none; }
 .sf-chips:not(.sf-kurz) .sf-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .sf-chip { white-space: normal; min-width: 0; padding-inline: 12px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 .sf-kurz .sf-chip { padding-inline: 4px; hyphens: manual; overflow-wrap: normal; }
+/* Passende Tage (Mo–Fr) wie Entwurf 2: einzelne Kacheln, Haken-Punkt an der Ecke */
+.sf-chips.sf-kurz.sf-mw { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px 0 0; background: none; border-radius: 0; }
+.sf-kurz.sf-mw .sf-chip { position: relative; min-height: 56px; padding: 8px 4px; border-radius: 18px; background: #F3F8F7; box-shadow: inset 0 0 0 1.5px #C5D6D3; overflow: visible; transition: background-color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .12s var(--ease-out); }
+.sf-kurz.sf-mw .sf-chip svg { display: block; position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #2D6A6A; color: #fff; box-shadow: none; opacity: 0; scale: .5; transition: opacity .15s, scale .25s var(--ease-out); }
+.sf-kurz.sf-mw .sf-chip[aria-pressed="true"] { background: #F1E5E3; color: #1E3B44 !important; box-shadow: inset 0 0 0 2px #C9A49E; }
+.sf-kurz.sf-mw .sf-chip[aria-pressed="true"] svg { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) { .sf-kurz.sf-mw .sf-chip:not([aria-pressed="true"]):hover { background: #F3F8F7; box-shadow: inset 0 0 0 2px #A8C5C0; } }
+.sf-feld.fehlt .sf-kurz.sf-mw { background: none; box-shadow: none; }
+.sf-feld.fehlt .sf-kurz.sf-mw .sf-chip { background: #F1E5E3; box-shadow: inset 0 0 0 2px #C9A49E; }
+@media (prefers-reduced-motion: reduce) { .sf-kurz.sf-mw .sf-chip svg { transition: none; } }
+.sf-chip { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; padding-inline: 14px; }
+@media (max-width: 480px) { .sf-chips.sf-lang { grid-template-columns: minmax(0, 1fr); } }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -9213,6 +9225,12 @@ window.KITA = {
         var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
         buehne.innerHTML = ""; buehne.appendChild(neu);
         if (fertig) fertig(neu);
+        /* Antipp-Felder (Entwurf 4): kurze Antworten als Leiste, längere als Kacheln; lange Wörter auf dem Handy untereinander */
+        $$(".sf-chips", neu).forEach(function (c) {
+          var t = $$(".sf-chip", c).map(function (b) { return b.textContent.length; });
+          if (t.length >= 3 && t.every(function (n) { return n <= 6; })) c.classList.add("sf-kurz");
+          else if (t.some(function (n) { return n > 10; })) c.classList.add("sf-lang");
+        });
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
         var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
@@ -9406,8 +9424,6 @@ window.KITA = {
             inp.removeAttribute("aria-invalid"); inp.dispatchEvent(new Event("input", { bubbles: true }));
           }; });
         });
-        /* Antipp-Felder (Entwurf 4): kurze Antworten als Leiste in einer Reihe, längere als Kacheln */
-        $$(".sf-chips", f).forEach(function (c) { if ($$(".sf-chip", c).every(function (b) { return b.textContent.length <= 6; })) c.classList.add("sf-kurz"); });
         /* Geschwisterkinder: „Weiteres Kind hinzufügen“ zeigt die Felder fürs 2. Kind */
         var k2 = $$(".sf-k2", f), plus = null;
         if (k2.length) {

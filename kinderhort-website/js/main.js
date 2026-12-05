@@ -3257,6 +3257,12 @@
         var neu = document.createElement("div"); neu.className = "sf-seite"; neu.innerHTML = html;
         buehne.innerHTML = ""; buehne.appendChild(neu);
         if (fertig) fertig(neu);
+        /* Antipp-Felder (Entwurf 4): kurze Antworten als Leiste, längere als Kacheln; lange Wörter auf dem Handy untereinander */
+        $$(".sf-chips", neu).forEach(function (c) {
+          var t = $$(".sf-chip", c).map(function (b) { return b.textContent.length; });
+          if (t.length >= 3 && t.every(function (n) { return n <= 6; })) c.classList.add("sf-kurz");
+          else if (t.some(function (n) { return n > 10; })) c.classList.add("sf-lang");
+        });
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
         var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
@@ -3450,8 +3456,6 @@
             inp.removeAttribute("aria-invalid"); inp.dispatchEvent(new Event("input", { bubbles: true }));
           }; });
         });
-        /* Antipp-Felder (Entwurf 4): kurze Antworten als Leiste in einer Reihe, längere als Kacheln */
-        $$(".sf-chips", f).forEach(function (c) { if ($$(".sf-chip", c).every(function (b) { return b.textContent.length <= 6; })) c.classList.add("sf-kurz"); });
         /* Geschwisterkinder: „Weiteres Kind hinzufügen“ zeigt die Felder fürs 2. Kind */
         var k2 = $$(".sf-k2", f), plus = null;
         if (k2.length) {
