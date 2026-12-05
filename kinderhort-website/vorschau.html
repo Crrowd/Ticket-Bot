@@ -9132,7 +9132,7 @@ window.KITA = {
     function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
     function ausIso(v) { var p = v.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : v; }
     var IC = {
-      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', minus: '<path d="M5 12h14"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
       mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
       copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
       phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
@@ -9310,7 +9310,20 @@ window.KITA = {
       return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p><dl class=\"sf-zus\">" + z.map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
     }
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
-    function senden(betreff, text, titel, gruss) {
+    /* „In meinen Kalender“: ganztägiger Eintrag als Kalenderdatei (Abwesenheit, Abholung) */
+    function kalDatei(kal) {
+      var e = function (t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); };
+      var bis = new Date(kal.bis + "T12:00:00"); bis.setDate(bis.getDate() + 1);
+      var b = bis.getFullYear() + ("0" + (bis.getMonth() + 1)).slice(-2) + ("0" + bis.getDate()).slice(-2);
+      var stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      var z = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kinderhort Grombuehl//Webseite//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+        "UID:" + stamp + "-" + Math.random().toString(36).slice(2, 8) + "@kinderhort-grombuehl.de", "DTSTAMP:" + stamp,
+        "DTSTART;VALUE=DATE:" + kal.von.replace(/-/g, ""), "DTEND;VALUE=DATE:" + b, "SUMMARY:" + e(kal.titel), "DESCRIPTION:" + e(kal.text), "END:VEVENT", "END:VCALENDAR"];
+      var url = URL.createObjectURL(new Blob([z.join("\r\n") + "\r\n"], { type: "text/calendar" }));
+      var a = document.createElement("a"); a.href = url; a.download = kal.datei + ".ics"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    function senden(betreff, text, titel, gruss, kal) {
       getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
@@ -9318,9 +9331,11 @@ window.KITA = {
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
         zusammen(text) +
         '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button"><span class="sf-ics">' + ic("copy").replace("<svg ", '<svg class="sf-i1" ') + ic("ok").replace("<svg ", '<svg class="sf-i2" ') + '</span><span class="sf-wo"><span class="sf-w1">Text kopieren</span><span class="sf-w2" aria-hidden="true">Kopiert</span></span></button></div>' +
+        (kal ? '<button class="sf-btn sf-hell sf-kal sf-st" type="button">' + ic("calendar") + "In meinen Kalender</button>" : "") +
         '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
         '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
         $(".sf-neu", s).onclick = start;
+        if (kal) $(".sf-kal", s).onclick = function () { kalDatei(kal); };
         if (!ruhig()) wimpel($(".sf-fertig", s));
         var k = $(".sf-kopie", s);
         k.onclick = function () {
@@ -9467,8 +9482,13 @@ window.KITA = {
           var mehr = k2.length && !k2[0].hidden;
           var text = ["Liebes Team,", (mehr && d.satz2) || d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
           delete MERK[k]; delete MERK[k + "-k2"];
+          var wert = function (l) { var x = $$(".sf-feld", f).filter(function (y) { return y.getAttribute("data-l") === l && !y.hidden; })[0]; return x ? $("input, select, textarea", x).value.trim() : ""; };
+          var kinder = [wert("Name des Kindes"), wert("Name des 2. Kindes")].filter(Boolean).join(" und "), kal = null;
+          if (k === "urlaub") kal = { titel: kinder + " nicht in der Kita", von: isoAus(wert("Abwesend von")), bis: isoAus(wert("Abwesend bis")), text: "Abwesenheit gemeldet beim Kinderhort Grombühl.", datei: "abwesenheit" };
+          if (k === "abhol") kal = { titel: wert("Abholende Person (Name)") + " holt " + kinder + " ab" + (wert("Uhrzeit") ? " (" + wert("Uhrzeit") + ")" : ""), von: isoAus(wert("Abholung am")), text: "Abholung angekündigt beim Kinderhort Grombühl. Die Person bringt einen Ausweis mit.", datei: "abholung" };
+          if (kal) { kal.bis = kal.bis || kal.von; if (!/^\d{4}-\d{2}-\d{2}$/.test(kal.von) || !/^\d{4}-\d{2}-\d{2}$/.test(kal.bis)) kal = null; }
           var th = $$(".sf-feld", f).filter(function (x) { return x.getAttribute("data-l") === "Thema"; })[0], thv = th ? $("select", th).value : "";
-          senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft");
+          senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft", "", kal);
         });
       });
     }
