@@ -1147,3 +1147,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Altersgrenze Geburtsdatum bleibt bei 18 (Nutzerin: „passt so“).
 - Formular: Sobald alle Pflichtfelder eines Schritts ausgefüllt sind, wird „Weiter“ farbig und der Pfeil stupst einmal kurz nach vorn (nicht bei „Ruhiger“/reduzierter Bewegung).
 - Wimpelkette am Formular-Ende und die schauende „0“ auf der Fehlerseite bleiben (Nutzerin: „passt so“).
+- „Abholung ankündigen“: Feld „Uhrzeit (optional)“ direkt nach „Abholung am“ (z. B. gegen 15 Uhr), auch in der E-Mail-Vorlage ohne Skript.

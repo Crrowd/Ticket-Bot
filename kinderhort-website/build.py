@@ -102,7 +102,7 @@ def mailto(subject, body):
     return f"mailto:{MAIL}?subject={quote(subject)}&body={quote(body)}"
 
 KRANK_MAIL = mailto("Krankmeldung / Abwesenheit", "Liebes Team,\n\nunser Kind kann leider nicht in die Einrichtung kommen.\n\nName des Kindes: \nGruppe / Bereich: \nAbwesend von – bis: \nGrund (optional): \n\nViele Grüße\n")
-ABHOL_MAIL = mailto("Abholung durch eine andere Person", "Liebes Team,\n\nunser Kind wird an folgendem Tag von einer anderen Person abgeholt.\n\nName des Kindes: \nGruppe / Bereich: \nAbholung am: \nAbholende Person (Name): \nBeziehung zum Kind (z. B. Oma, Nachbarin): \nDie Person bringt einen Ausweis mit.\n\nViele Grüße\n")
+ABHOL_MAIL = mailto("Abholung durch eine andere Person", "Liebes Team,\n\nunser Kind wird an folgendem Tag von einer anderen Person abgeholt.\n\nName des Kindes: \nGruppe / Bereich: \nAbholung am: \nUhrzeit (optional): \nAbholende Person (Name): \nBeziehung zum Kind (z. B. Oma, Nachbarin): \nDie Person bringt einen Ausweis mit.\n\nViele Grüße\n")
 URLAUB_MAIL = mailto("Abwesenheit / Urlaub", "Liebes Team,\n\nunser Kind ist in folgendem Zeitraum nicht in der Einrichtung.\n\nName des Kindes: \nGruppe / Bereich: \nAbwesend von – bis: \nGrund (optional, z. B. Urlaub): \n\nViele Grüße\n")
 KENNEN_MAIL = mailto("Kennenlernen", "Liebes Team,\n\nwir würden gern Ihre Einrichtung kennenlernen.\n\nBereich (Krippe / Kindergarten / Hort): \nPassende Tage / Uhrzeiten: \nName: \nTelefon: \n\nViele Grüße\n")
 PLATZ_MAIL = mailto("Platzanfrage", "Liebes Team,\n\nwir interessieren uns für einen Platz in Ihrer Einrichtung.\n\nName des Kindes: \nGeburtsdatum: \nGewünschter Bereich (Krippe / Kindergarten / Hort): \nGewünschter Beginn: \nGewünschte Betreuungszeiten: \nName der Eltern: \nTelefon: \n\nViele Grüße\n")

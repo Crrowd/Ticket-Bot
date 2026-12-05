@@ -3171,7 +3171,7 @@
     var F = {
       frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
       urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1, "", "", "ab"], ["Abwesend bis", "date", 1, "", "", "ab"], ["Grund", "text", 0, "", "z. B. Urlaub …"], ["Ihr Name", "text", 1, "name"]] },
-      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin …"], ["Ihr Name", "text", 1, "name"]] },
+      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin …"], ["Ihr Name", "text", 1, "name"], ["Uhrzeit", "text", 0, "", "z. B. gegen 15 Uhr"]] },
       platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
       kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] }
     };
@@ -3340,7 +3340,7 @@
       platz: [["Ihr Kind", [0, 1]], ["Ihr Wunsch", [2, 3, 4]], ["Ihre Kontaktdaten", [5, 6, 7]]],
       kennen: [["Ihr Wunsch", [0, 1]], ["Ihre Kontaktdaten", [2, 3, 4]]],
       urlaub: [["Ihr Kind", [0, 1]], ["Zeitraum", [2, 3, 4]], ["Ihr Name", [5]]],
-      abhol: [["Ihr Kind", [0, 1]], ["Abholung", [2, 3, 4]], ["Ihr Name", [5]]],
+      abhol: [["Ihr Kind", [0, 1]], ["Abholung", [2, 6, 3, 4]], ["Ihr Name", [5]]],
       frage: [["Ihre Nachricht", [2]], ["Ihre Kontaktdaten", [0, 1, 3]]]
     };
     function schrittweise(s, f, G) {
