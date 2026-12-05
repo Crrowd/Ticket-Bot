@@ -4480,3 +4480,4 @@ html.calm .sf-seg.neu::after { animation: none; }
 @media (hover: hover) and (pointer: fine) { .sf-plus:hover { background: #E2EDEB; } }
 .sf-plus.sf-plus-weg { border-style: solid; border-color: #E2EDEB; color: #4F656B; font-weight: 600; }
 .sf-feld.sf-k2 { padding-left: 14px; border-left: 3px solid #A8C5C0; }
+.sf-feld .sf-anders-dat { display: block; }
