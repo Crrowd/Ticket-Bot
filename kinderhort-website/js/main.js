@@ -3330,6 +3330,12 @@
       setTimeout(function () { if (!s.isConnected) return; s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: E, fill: "forwards" }).onfinish = function () { s.remove(); }; }, 2600);
     }
 
+    /* Fertig-Seite: die wichtigsten Angaben noch einmal auf einen Blick */
+    function zusammen(text) {
+      var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(Boolean);
+      if (!z.length) return "";
+      return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p><dl class=\"sf-zus\">" + z.map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
+    }
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
     function senden(betreff, text, titel, gruss) {
       getippt = false;
@@ -3337,6 +3343,7 @@
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
         '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' + (ruhig() ? "" : '<div class="sf-lade sf-st" aria-hidden="true"><i></i></div>') +
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
+        zusammen(text) +
         '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button"><span class="sf-ics">' + ic("copy").replace("<svg ", '<svg class="sf-i1" ') + ic("ok").replace("<svg ", '<svg class="sf-i2" ') + '</span><span class="sf-wo"><span class="sf-w1">Text kopieren</span><span class="sf-w2" aria-hidden="true">Kopiert</span></span></button></div>' +
         '<p class="sf-klein sf-st">Kein E-Mail-Programm? Text kopieren und an <b>' + esc(MAIL) + "</b> schicken.</p>" +
         '<button class="sf-zurueck sf-neu sf-st" type="button">' + ic("left", 18) + "Neues Anliegen</button></div>", 0, function (s) {
