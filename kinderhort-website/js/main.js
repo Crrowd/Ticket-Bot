@@ -3159,7 +3159,7 @@
     function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d; }
     function ausIso(v) { var p = v.split("-"); return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : v; }
     var IC = {
-      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+      ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', left: '<path d="M15 5l-7 7 7 7"/>', right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
       mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
       copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
       phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'
@@ -3170,10 +3170,10 @@
     /* Felder wie in den E-Mail-Vorlagen der Webseite: [Beschriftung, Typ, Pflicht] */
     var F = {
       frage: { t: "Frage stellen", betreff: "Frage", felder: [["Ihr Name", "text", 1, "name"], ["Telefon", "tel", 0, "tel"], ["Ihre Nachricht", "area", 1], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
-      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1, "", "", "ab"], ["Abwesend bis", "date", 1, "", "", "ab"], ["Grund", "grund", 0], ["Ihr Name", "text", 1, "name"]] },
-      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "text", 1, "", "z. B. Oma, Nachbarin …"], ["Ihr Name", "text", 1, "name"], ["Uhrzeit", "text", 0, "", "z. B. gegen 15 Uhr"]] },
-      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] },
-      kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage / Uhrzeiten", "text", 1], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"]] }
+      urlaub: { t: "Abwesenheit melden", betreff: "Abwesenheit / Urlaub", satz: "unser Kind ist in folgendem Zeitraum nicht in der Einrichtung.", satz2: "unsere Kinder sind in folgendem Zeitraum nicht in der Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abwesend von", "date", 1, "", "", "ab"], ["Abwesend bis", "date", 1, "", "", "ab"], ["Grund", "wahl", 0, "", "Kurz beschreiben …", "", ["Urlaub", "Arzttermin", "Familienfeier", "Anderer Grund"]], ["Ihr Name", "text", 1, "name"], ["Name des 2. Kindes", "text", 1, "", "", "", "", "k2"], ["Gruppe / Bereich (2. Kind)", "gruppe", 1, "", "", "", "", "k2"]] },
+      abhol: { t: "Abholung ankündigen", betreff: "Abholung durch eine andere Person", satz: "unser Kind wird an folgendem Tag von einer anderen Person abgeholt.", satz2: "unsere Kinder werden an folgendem Tag von einer anderen Person abgeholt.", nach: "Die Person bringt einen Ausweis mit.", felder: [["Name des Kindes", "text", 1], ["Gruppe / Bereich", "gruppe", 1], ["Abholung am", "date", 1, "", "", "ab"], ["Abholende Person (Name)", "text", 1], ["Beziehung zum Kind", "wahl", 1, "", "z. B. Patentante", "", ["Oma", "Opa", "Tante / Onkel", "Bekannte", "Andere Person"]], ["Ihr Name", "text", 1, "name"], ["Uhrzeit", "text", 0, "", "z. B. gegen 15 Uhr"], ["Name des 2. Kindes", "text", 1, "", "", "", "", "k2"], ["Gruppe / Bereich (2. Kind)", "gruppe", 1, "", "", "", "", "k2"]] },
+      platz: { t: "Platz anfragen", betreff: "Platzanfrage", satz: "wir interessieren uns für einen Platz in Ihrer Einrichtung.", satz2: "wir interessieren uns für Plätze für unsere Kinder in Ihrer Einrichtung.", felder: [["Name des Kindes", "text", 1], ["Geburtsdatum", "date", 1, "", "", "geb"], ["Gewünschter Bereich", "bereich", 1], ["Gewünschter Beginn", "date", 1, "", "", "ab"], ["Gewünschte Betreuungszeiten", "text", 0], ["Name der Eltern", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"], ["Name des 2. Kindes", "text", 1, "", "", "", "", "k2"], ["Geburtsdatum (2. Kind)", "date", 1, "", "", "geb", "", "k2"], ["Gewünschter Bereich (2. Kind)", "bereich", 1, "", "", "", "", "k2"]] },
+      kennen: { t: "Kennenlernen", betreff: "Kennenlernen", satz: "wir würden gern Ihre Einrichtung kennenlernen.", felder: [["Bereich", "bereich", 1], ["Passende Tage", "tage", 1, "", "", "", ["Mo", "Di", "Mi", "Do", "Fr"]], ["Name", "text", 1, "name"], ["Telefon", "tel", 1, "tel"], ["E-Mail", "email", 0, "email", "name@beispiel.de"], ["Tageszeit", "auswahl", 0, "", "", "", ["Vormittags", "Nachmittags", "Egal"]]] }
     };
     var n = 0;
     /* Beispiel-Texte in leeren Feldern */
@@ -3210,18 +3210,21 @@
       return loeschen ? aus.replace(/\.$/, "") : aus;
     }
     function feld(f) {
-      var id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>(optional)</small>") + "</label>", el;
+      var k2 = f[7] === "k2", id = "sf-f" + (++n), lab = '<label for="' + id + '">' + esc(f[0]) + (f[2] ? "" : " <small>(optional)</small>") + "</label>", el;
       if (f[1] === "area") el = '<textarea id="' + id + '" rows="5"></textarea>';
       else if (f[1] === "gruppe") el = '<select id="' + id + '">' + gruppenOpt() + "</select>";
       else if (f[1] === "bereich") el = '<select id="' + id + '">' + BER + "</select>";
-      else if (f[1] === "grund") el = '<select id="' + id + '"><option value="">Bitte wählen</option><option>Urlaub</option><option>Arzttermin</option><option>Familienfeier</option><option>Anderer Grund</option></select><input class="sf-anders" id="' + id + '-a" type="text" maxlength="120" placeholder="Kurz beschreiben …" aria-label="Anderer Grund" hidden>';
+      else if (f[1] === "tage") { el = '<input class="sf-mehr" id="' + id + '" name="' + nameVon(f[0]) + '" type="text" hidden><div class="sf-chips sf-mw" role="group" aria-labelledby="' + id + '-l">' + f[6].map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="false">' + ic("ok", 16) + esc(o) + "</button>"; }).join("") + "</div>"; lab = lab.replace('<label for="' + id + '">', '<label id="' + id + '-l">'); }
+      else if (f[1] === "auswahl") el = '<select id="' + id + '"><option value="">Bitte wählen</option>' + f[6].map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + "</select>";
+      else if (f[1] === "wahl") el = '<select id="' + id + '"><option value="">Bitte wählen</option>' + f[6].map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + '</select><input class="sf-anders" id="' + id + '-a" type="text" maxlength="120" data-wenn="' + esc(f[6][f[6].length - 1]) + '" placeholder="' + esc(f[4] || "") + '" aria-label="' + esc(f[6][f[6].length - 1]) + ': bitte kurz beschreiben" hidden>';
       else if (f[1] === "date") el = datumEingabe(id, nameVon(f[0]), grenzen(f[5]));
       else el = '<input id="' + id + '" name="' + nameVon(f[0]) + '" type="' + f[1] + '" autocomplete="' + (f[3] || "off") + '"' + (f[1] === "tel" ? ' inputmode="tel" maxlength="20"' : f[1] === "email" ? ' inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120"' : "") + (hinweis(f) ? ' placeholder="' + esc(hinweis(f)) + '"' : "") + ' aria-describedby="' + id + '-f">';
       if (f[1] === "tel") el = '<span class="sf-telfeld">' + el + '<span class="sf-nurz" aria-hidden="true">Nur Ziffern</span></span>';
       if (f[1] === "area") el = el.replace("<textarea ", '<textarea name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
       if (/^<select /.test(el)) el = el.replace("<select ", '<select name="' + nameVon(f[0]) + '" aria-describedby="' + id + '-f" ');
+      if (f[1] === "wahl") f = f.slice(0, 4);
       if (f[1] === "area" && hinweis(f)) el = el.replace("<textarea ", '<textarea placeholder="' + esc(hinweis(f)) + '" ');
-      return '<div class="sf-feld sf-st"' + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
+      return '<div class="sf-feld sf-st' + (k2 ? ' sf-k2" hidden' : '"') + (f[2] ? " data-pflicht" : "") + ' data-l="' + esc(f[0]) + '">' + lab + el + '<span class="sf-fehl" id="' + id + '-f">Bitte ausfüllen.</span></div>';
     }
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
     /* Entwurf 2: rosé Kopf mit Punktmuster, Logo, Titel und Fortschritt */
@@ -3274,6 +3277,7 @@
     function fehlerVon(f, box) {
       var el = $("input, select, textarea", f), v = el.value.trim();
       if (!v) return f.hasAttribute("data-pflicht") ? "Bitte ausfüllen." : "";
+      var an = $(".sf-anders", f); if (an && !an.hidden && !an.value.trim() && f.hasAttribute("data-pflicht")) return "Bitte kurz beschreiben.";
       if (el.classList.contains("sf-dat")) {
         var dm = datumMeldung(el); if (dm) return dm;
         if (/bis$/.test(f.getAttribute("data-l"))) { var von = $$(".sf-feld", box).filter(function (x) { return / von$/.test(x.getAttribute("data-l")); })[0], vi = von && isoAus($("input", von).value.trim()); if (vi && vi !== "x" && isoAus(v) < vi) return "„bis“ darf nicht vor „von“ liegen."; }
@@ -3285,7 +3289,7 @@
     function pruefe(box) {
       var erst = null;
       $$(".sf-feld", box).forEach(function (f) {
-        if (!$("input, select, textarea", f)) return;
+        if (f.hidden || !$("input, select, textarea", f)) return;
         var m = fehlerVon(f, box), el = $("input, select, textarea", f), t = $(".sf-fehl", f);
         f.classList.toggle("fehlt", !!m); if (t && m) t.textContent = m;
         if (m) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
@@ -3338,10 +3342,10 @@
     /* Formular (A bzw. B) */
     /* Formulare in kleinen Schritten: Zusammengehöriges auf einer Seite, „Weiter“, am Ende „E-Mail vorbereiten“ */
     var GRUPPEN = {
-      platz: [["Ihr Kind", [0, 1]], ["Ihr Wunsch", [2, 3, 4]], ["Ihre Kontaktdaten", [5, 6, 7]]],
-      kennen: [["Ihr Wunsch", [0, 1]], ["Ihre Kontaktdaten", [2, 3, 4]]],
-      urlaub: [["Ihr Kind", [0, 1]], ["Zeitraum", [2, 3, 4]], ["Ihr Name", [5]]],
-      abhol: [["Ihr Kind", [0, 1]], ["Abholung", [2, 6, 3, 4]], ["Ihr Name", [5]]],
+      platz: [["Ihr Kind", [0, 1, 8, 9]], ["Ihr Wunsch", [2, 10, 3, 4]], ["Ihre Kontaktdaten", [5, 6, 7]]],
+      kennen: [["Ihr Wunsch", [0, 1, 5]], ["Ihre Kontaktdaten", [2, 3, 4]]],
+      urlaub: [["Ihr Kind", [0, 1, 6, 7]], ["Zeitraum", [2, 3, 4]], ["Ihr Name", [5]]],
+      abhol: [["Ihr Kind", [0, 1, 7, 8]], ["Abholung", [2, 6, 3, 4]], ["Ihr Name", [5]]],
       frage: [["Ihre Nachricht", [2]], ["Ihre Kontaktdaten", [0, 1, 3]]]
     };
     function schrittweise(s, f, G) {
@@ -3361,14 +3365,14 @@
         var lab = $("label", x); lab.id = sel.id + "-l"; lab.removeAttribute("for"); sel.hidden = true; sel.tabIndex = -1;
         x.insertBefore(document.createRange().createContextualFragment('<div class="sf-chips" role="group" aria-labelledby="' + lab.id + '">' + $$("option", sel).filter(function (o) { return o.value; }).map(function (o) { return '<button class="sf-chip" type="button" aria-pressed="' + (sel.value === o.value) + '">' + ic("ok", 16) + esc(o.value) + "</button>"; }).join("") + "</div>"), $(".sf-fehl", x));
         var anders = $(".sf-anders", x);
-        if (anders) anders.hidden = sel.value !== "Anderer Grund";
+        if (anders) anders.hidden = sel.value !== anders.getAttribute("data-wenn");
         $$(".sf-chip", x).forEach(function (b) { b.onclick = function () {
-          if (anders && b.getAttribute("aria-pressed") === "true") { b.setAttribute("aria-pressed", "false"); sel.value = ""; anders.hidden = true; sel.dispatchEvent(new Event("change", { bubbles: true })); leer(); return; }
+          if (!x.hasAttribute("data-pflicht") && b.getAttribute("aria-pressed") === "true") { b.setAttribute("aria-pressed", "false"); sel.value = ""; if (anders) anders.hidden = true; sel.dispatchEvent(new Event("change", { bubbles: true })); leer(); return; }
           $$(".sf-chip", x).forEach(function (y) { y.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); sel.value = b.textContent;
-          if (anders) { anders.hidden = sel.value !== "Anderer Grund"; if (!anders.hidden) anders.focus(); } sel.dispatchEvent(new Event("change", { bubbles: true })); x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
+          if (anders) { anders.hidden = sel.value !== anders.getAttribute("data-wenn"); if (!anders.hidden) anders.focus(); } sel.dispatchEvent(new Event("change", { bubbles: true })); x.classList.remove("fehlt"); sel.removeAttribute("aria-invalid"); leer(); }; });
       });
       function el(x) { return $("input:not([hidden]), textarea", x) || $('.sf-chip[aria-pressed="true"]', x) || $(".sf-chip", x) || $("select", x); }
-      function felder(k) { return $$(".sf-feld", gr[k]); }
+      function felder(k) { return $$(".sf-feld", gr[k]).filter(function (x) { return !x.hidden; }); }
       /* „Weiter“ wird farbig, sobald alles Nötige da ist; der Pfeil stupst dann einmal kurz nach vorn */
       function leer() {
         var war = weiter.classList.contains("sf-leer");
@@ -3377,7 +3381,7 @@
       }
       function fehler(x) {
         var m = fehlerVon(x, f), e2 = $("input, select, textarea", x), t = $(".sf-fehl", x);
-        if (m === "Bitte ausfüllen." && e2.tagName === "SELECT" && e2.hidden) m = "Bitte einen Bereich antippen.";
+        if (m === "Bitte ausfüllen." && e2.hidden) m = e2.classList.contains("sf-mehr") ? "Bitte mindestens einen Tag antippen." : /Bereich/.test(x.getAttribute("data-l")) ? "Bitte einen Bereich antippen." : "Bitte eine Antwort antippen.";
         x.classList.toggle("fehlt", !!m); if (m) { t.textContent = m; e2.setAttribute("aria-invalid", "true"); } else e2.removeAttribute("aria-invalid");
         return m;
       }
@@ -3426,22 +3430,50 @@
         if (MERK[k]) feldEls.forEach(function (x, j) { if (MERK[k][j]) { x.value = MERK[k][j]; if (x.tagName !== "SELECT") x.dispatchEvent(new Event("input", { bubbles: true })); } });
         f.addEventListener("input", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
         f.addEventListener("change", function () { MERK[k] = feldEls.map(function (x) { return x.value; }); });
-        if (vorBer) { $$("select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; MERK[k] = feldEls.map(function (x) { return x.value; }); }
+        if (vorBer) { $$(".sf-feld:not(.sf-k2) select", f).forEach(function (x) { if (x.innerHTML.indexOf("<option>" + vorBer + "</option>") > -1) x.value = vorBer; }); vorBer = ""; MERK[k] = feldEls.map(function (x) { return x.value; }); }
         if (GRUPPEN[k]) schrittweise(s, f, GRUPPEN[k]);
+        /* Mehrere Tage antippen */
+        $$(".sf-mw", f).forEach(function (c) {
+          var inp = $(".sf-mehr", c.parentNode), bs = $$(".sf-chip", c);
+          var an = function () { var w = inp.value.split(", "); bs.forEach(function (b) { b.setAttribute("aria-pressed", w.indexOf(b.textContent) > -1 ? "true" : "false"); }); };
+          an();
+          bs.forEach(function (b) { b.onclick = function () {
+            b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+            inp.value = bs.filter(function (x) { return x.getAttribute("aria-pressed") === "true"; }).map(function (x) { return x.textContent; }).join(", ");
+            inp.removeAttribute("aria-invalid"); inp.dispatchEvent(new Event("input", { bubbles: true }));
+          }; });
+        });
+        /* Geschwisterkinder: „Weiteres Kind hinzufügen“ zeigt die Felder fürs 2. Kind */
+        var k2 = $$(".sf-k2", f), plus = null;
+        if (k2.length) {
+          k2.filter(function (x) { return x.parentNode === k2[0].parentNode; }).pop().insertAdjacentHTML("afterend", '<button class="sf-plus" type="button" aria-expanded="false"></button>');
+          plus = $(".sf-plus", f);
+          var setK2 = function (an, fokus) {
+            k2.forEach(function (x) { x.hidden = !an; });
+            plus.setAttribute("aria-expanded", an ? "true" : "false"); plus.classList.toggle("sf-plus-weg", an);
+            plus.innerHTML = an ? ic("minus", 18) + "2. Kind wieder entfernen" : ic("plus", 18) + "Weiteres Kind hinzufügen";
+            MERK[k + "-k2"] = an; f.dispatchEvent(new Event("input"));
+            if (an && fokus) { var z = $("input", k2[0]); if (z) z.focus(); }
+          };
+          plus.onclick = function () { setK2(plus.getAttribute("aria-expanded") !== "true", true); };
+          setK2(!!MERK[k + "-k2"], false);
+        }
         f.addEventListener("submit", function (e) {
           e.preventDefault(); if (!pruefe(f)) return;
           var zeilen = [], name = "", nachricht = "";
           $$(".sf-feld", f).forEach(function (x) {
+            if (x.hidden) return;
             var el = $("input, select, textarea", x), v = el.value.trim(), l = x.getAttribute("data-l"), an = $(".sf-anders", x);
-            if (an && v === "Anderer Grund") v = an.value.trim();
+            if (an && !an.hidden && an.value.trim()) v = an.value.trim();
             if (el.tagName === "TEXTAREA") { nachricht = v; return; }
             if (/^(Ihr Name|Name der Eltern|Name)$/.test(l)) name = v;
             if (v || x.hasAttribute("data-pflicht")) zeilen.push(l + ": " + v);
           });
           zeilen = zeilen.filter(function (z) { return !/^Ihr Name/.test(z); });
           if (d.nach) zeilen.push(d.nach);
-          var text = ["Liebes Team,", d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
-          delete MERK[k];
+          var mehr = k2.length && !k2[0].hidden;
+          var text = ["Liebes Team,", (mehr && d.satz2) || d.satz || nachricht, zeilen.join("\n"), "Viele Grüße\n" + name].filter(function (t) { return t.trim(); }).join("\n\n");
+          delete MERK[k]; delete MERK[k + "-k2"];
           senden(d.betreff, text, "Fast geschafft");
         });
       });

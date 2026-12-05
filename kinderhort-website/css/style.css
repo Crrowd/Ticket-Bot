@@ -4472,3 +4472,11 @@ html.calm .sf-seg.neu::after { animation: none; }
 
 /* Abwesenheit: Grund antippen, bei „Anderer Grund“ Textfeld darunter */
 .sf-feld .sf-anders { margin-top: 10px; }
+
+/* Geschwisterkinder: Knopf „Weiteres Kind hinzufügen“, Felder fürs 2. Kind mit Salbei-Linie */
+.sf-plus { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; margin: 0 0 16px; border: 1.5px dashed #A8C5C0; border-radius: 16px; background: none; color: #2D6A6A; font: 700 1rem/1.2 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease-out), transform .12s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.sf-plus:active { transform: scale(.97); }
+.sf-plus:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .sf-plus:hover { background: #E2EDEB; } }
+.sf-plus.sf-plus-weg { border-style: solid; border-color: #E2EDEB; color: #4F656B; font-weight: 600; }
+.sf-feld.sf-k2 { padding-left: 14px; border-left: 3px solid #A8C5C0; }

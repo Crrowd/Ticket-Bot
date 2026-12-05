@@ -1149,3 +1149,6 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Wimpelkette am Formular-Ende und die schauende „0“ auf der Fehlerseite bleiben (Nutzerin: „passt so“).
 - „Abholung ankündigen“: Feld „Uhrzeit (optional)“ direkt nach „Abholung am“ (z. B. gegen 15 Uhr), auch in der E-Mail-Vorlage ohne Skript.
 - „Abwesenheit melden“: Grund zum Antippen (Urlaub, Arzttermin, Familienfeier, Anderer Grund). Bei „Anderer Grund“ erscheint ein Textfeld. Nochmal antippen hebt die Wahl auf (Grund bleibt freiwillig). Entwürfe: https://claude.ai/artifact/FhNGvkRnLr87hs8wvZVumx (Idee 2 Geschwisterkinder offen).
+- Geschwisterkinder (Wahl der Nutzerin): „Weiteres Kind hinzufügen“ bei Platz anfragen (Name, Geburtsdatum, Bereich fürs 2. Kind), Abwesenheit melden und Abholung ankündigen (Name, Gruppe). E-Mail dann „unsere Kinder …“. Wieder entfernbar.
+- „Abholung ankündigen“: Beziehung zum Kind antippen (Oma, Opa, Tante / Onkel, Bekannte, Andere Person → kurzes Textfeld, Pflicht).
+- „Kennenlernen“: Passende Tage antippen (Mo–Fr, mehrere) + Tageszeit (optional: Vormittags, Nachmittags, Egal). Mein Tipp B aus https://claude.ai/artifact/FhNGvkRnLr87hs8wvZVumx; A (Beginn antippen), C (Frage-Thema im Betreff), D (Rückmeldung per Anruf/E-Mail) offen.
