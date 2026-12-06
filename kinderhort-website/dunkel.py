@@ -1,0 +1,172 @@
+"""Dunkelmodus: erzeugt css/dunkel.css automatisch aus css/style.css.
+
+Jede Regel mit Farben wird als Kopie unter `html.dunkel` angelegt, mit getauschten Farben:
+helle Flächen werden Petrol, dunkle Schrift wird hell. Rosé und Salbei bleiben Akzente.
+Weil alles aus style.css abgeleitet wird, bleibt der Dunkelmodus nach Änderungen automatisch aktuell.
+Feinkorrekturen stehen unten in HANDARBEIT.
+"""
+import re
+
+# Dunkle Töne, aus der Palette abgeleitet
+SEITE = "#17313A"   # Seitengrund (Petrol, etwas tiefer)
+KARTE = "#1E3B44"   # Petrol: Karten, Papierflächen
+KARTE2 = "#24474F"  # statt Tint #E2EDEB
+ROSE_D = "#3A4049"  # statt Rosé-hell (Petrol mit Hauch Rosé)
+TEXT = "#F3F8F7"
+TEXT2 = "#C5D6D3"
+TEXT3 = "#A8C5C0"
+
+FARB = re.compile(r"^(color|fill|stroke|caret-color|text-decoration-color|accent-color|--fg|--fg-soft|--rule|border(-[a-z-]+)?|outline(-color)?|column-rule)$")
+GRUND = re.compile(r"^(-webkit-)?background(-[a-z-]+)?$")
+
+
+def _farbe(v):
+    for a, b in [("var(--ink-soft)", TEXT2), ("var(--ink)", TEXT), ("#1E3B44", TEXT), ("#1e3b44", TEXT),
+                 ("#2C4A52", TEXT2), ("#4F656B", TEXT3), ("#4f656b", TEXT3), ("#2D6A6A", TEXT3), ("#2d6a6a", TEXT3),
+                 ("var(--surface)", TEXT3), ("var(--cloud-a)", TEXT3),
+                 ("var(--ink-rgb)", "var(--white-rgb)"), ("var(--print-soft)", TEXT2),
+                 ("#5A6E74", TEXT3), ("#5a6e74", TEXT3), ("rgba(30,59,68,", "rgba(243,248,247,"), ("rgba(30, 59, 68,", "rgba(243, 248, 247,")]:
+        v = v.replace(a, b)
+    return v
+
+
+def _grund(v):
+    for a, b in [("var(--paper)", KARTE), ("#F3F8F7", KARTE), ("#f3f8f7", KARTE), ("#fff", KARTE), ("#FFF", KARTE),
+                 ("#ffffff", KARTE), (" white", " " + KARTE), ("#FBF6F5", ROSE_D), ("#E2EDEB", KARTE2), ("#e2edeb", KARTE2),
+                 ("var(--rose-soft)", ROSE_D), ("#F1E5E3", ROSE_D), ("#f1e5e3", ROSE_D),
+                 ("var(--bg-alt)", KARTE2), ("var(--bg)", SEITE), ("var(--next-tint)", KARTE2),
+                 ("#D3E4E0", "#24474F"), ("#EEDDD9", "#3A4049"),
+                 ("rgb(211 228 224", "rgb(36 71 79"), ("rgb(238 221 217", "rgb(58 64 73"),
+                 ("rgb(243 248 247", "rgb(30 59 68"), ("var(--paper-rgb)", "30 59 68")]:
+        v = v.replace(a, b)
+    v = re.sub(r"rgb\(var\(--ink-rgb\) / (0?\.[5-9]\d*|1)\)", r"rgb(13 27 32 / \1)", v)
+    v = v.replace("var(--ink-rgb)", "var(--white-rgb)")
+    v = v.replace("korn.webp", "korn-hell.webp").replace("korn-zart.webp", "korn-hell.webp")
+    return v
+
+
+HELL = re.compile(r"background(-color)?:\s*(var\(--rose\)|var\(--rose-deep\)|#D4B5B0|#C9A49E|#d4b5b0|var\(--ok\)|#A8C5C0)")
+DUNKEL = re.compile(r"background(-color)?:\s*(var\(--ink\)|#1E3B44|var\(--surface\)|#2D6A6A|var\(--deep\)|#17313A|#24474F|#3A4049)")
+
+
+def _decls(body):
+    """Zerlegt einen Regelrumpf in (Eigenschaft, Wert)-Paare."""
+    out = []
+    for teil in re.split(r";(?![^(]*\))", body):
+        if ":" not in teil: continue
+        p, v = teil.split(":", 1)
+        p = p.strip()
+        if p and re.match(r"^-?-?[a-z][a-z0-9-]*$", p): out.append((p, v.strip()))
+    return out
+
+
+def _regel(sel, body):
+    """Gibt die dunklen Deklarationen einer Regel zurück (oder None)."""
+    neu, geaendert = [], False
+    for p, v in _decls(body):
+        if FARB.match(p): w = _farbe(v)
+        elif GRUND.match(p): w = _grund(v)
+        elif p == "box-shadow":
+            w = v.replace("var(--ink-rgb)", "var(--night-rgb)")
+            if w == v: continue
+        else: continue
+        geaendert |= w != v
+        neu.append((p, w))
+    if not neu: return None
+    text = "; ".join(p + ": " + v for p, v in neu)
+    pseudo = re.search(r"::?(before|after)|:hover|mark", sel)
+    if HELL.search(text) and not re.search(r"lp-leit|lp-stimmen", sel) and not pseudo:
+        neu = [(p, v) for p, v in neu if p != "color"] + [("color", "#1E3B44"), ("--fg", "#1E3B44"), ("--fg-soft", "#2C4A52")]
+        geaendert = True
+    elif DUNKEL.search(text) and not re.search(r"(^|; )color:\s*(#F|var\(--on|var\(--paper|#fff|var\(--fg)", text) and not re.search(r"::?(before|after)", sel):
+        neu = [(p, v) for p, v in neu if p != "color"] + [("color", TEXT), ("--fg", TEXT), ("--fg-soft", TEXT2)]
+        geaendert = True
+    return neu
+
+
+def _praefix(sel):
+    teile, tiefe, start = [], 0, 0
+    for i, ch in enumerate(sel):
+        if ch == "(": tiefe += 1
+        elif ch == ")": tiefe -= 1
+        elif ch == "," and tiefe == 0: teile.append(sel[start:i]); start = i + 1
+    teile.append(sel[start:])
+    out = []
+    for s in teile:
+        s = s.strip()
+        if not s: continue
+        if s.startswith(":root"): s = "html.dunkel" + s[5:]
+        elif re.match(r"html(?![\w-])", s): s = "html.dunkel" + s[4:]
+        else: s = "html.dunkel " + s
+        out.append(s)
+    return ", ".join(out)
+
+
+def _block(css, i):
+    """Findet das Ende des Blocks, der bei css[i] == '{' beginnt."""
+    tiefe = 0
+    for j in range(i, len(css)):
+        if css[j] == "{": tiefe += 1
+        elif css[j] == "}":
+            tiefe -= 1
+            if tiefe == 0: return j
+    return len(css)
+
+
+def _wandle(css):
+    out, i = [], 0
+    while True:
+        k = css.find("{", i)
+        if k < 0: break
+        kopf = css[i:k].strip()
+        ende = _block(css, k)
+        innen = css[k + 1:ende]
+        if kopf.startswith("@"):
+            if re.match(r"@(media|supports|container|layer)\b", kopf):
+                if "print" in kopf and "screen" not in kopf: pass
+                else:
+                    sub = _wandle(innen)
+                    if sub: out.append(kopf + " {\n" + sub + "}\n")
+        elif kopf and "{" not in innen:
+            neu = _regel(kopf, innen)
+            if neu: out.append(_praefix(kopf) + " { " + "; ".join(p + ": " + v for p, v in neu) + "; }\n")
+        i = ende + 1
+    return "".join(out)
+
+
+HANDARBEIT = """
+/* ---------- Handarbeit: Feinkorrekturen ---------- */
+html.dunkel { --fg: #F3F8F7; --fg-soft: #C5D6D3; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
+html.dunkel, html.dunkel body { background-color: #17313A; color: #F3F8F7; }
+html.dunkel main .lp-h1 { background-image: linear-gradient(90deg, #F3F8F7, #A8C5C0) !important; }
+html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
+html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
+@media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
+@media (max-width: 760px) { html.dunkel .main-nav > ul > li > a.nav-cta { border-color: transparent !important; } html.dunkel .main-nav::before { background: radial-gradient(circle at 100% 12%, #3A4049 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .12) 0 140px, transparent 141px); } html.dunkel .nav-open :is(.nav-zu, .nav-dunkel) { background: #24474F; color: #F3F8F7; } }
+html.dunkel .k-wimpel .w[fill="#1E3B44"] { fill: #A8C5C0; }
+html.dunkel .start .lp-hero::after { background: rgb(168 197 192 / .08) !important; }
+html.dunkel :is(.lp-leit, .lp-stimmen) { background-color: #3A4049 !important; }
+html.dunkel .lp-leit :is(.ls-zitat, .ls-text, p, p span) { color: #F3F8F7 !important; }
+html.dunkel .lp-leit .ls-karte { background: #1E3B44 !important; }
+html.dunkel .lp-stimmen .wisch-punkte i { background: #C5D6D3 !important; }
+html.dunkel .lp-stimmen .wisch-punkte i.an { background: #D4B5B0 !important; }
+html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #3A4049 !important; color: #F3F8F7 !important; }
+html.dunkel .zk-karte.zk-gross :is(p, .zk-zitat, .ls-w) { color: #F3F8F7 !important; }
+html.dunkel .karte img { filter: brightness(.82) contrast(1.05); }
+@media (prefers-reduced-motion: no-preference) {
+  html.dunkel:not(.calm) body { transition: background-color .3s var(--ease-out, ease-out); }
+}
+"""
+
+
+def erzeuge(style_css):
+    kopf = "/* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */\n"
+    return kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT
+
+
+if __name__ == "__main__":
+    import os
+    W = os.path.dirname(os.path.abspath(__file__))
+    css = open(os.path.join(W, "css/style.css"), encoding="utf-8").read()
+    open(os.path.join(W, "css/dunkel.css"), "w", encoding="utf-8").write(erzeuge(css))
+    print("ok")

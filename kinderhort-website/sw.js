@@ -1,7 +1,7 @@
 /* Automatisch erzeugt von build.py */
-const CACHE = "kita-202612061940";
+const CACHE = "kita-202612061958";
 /* Beim Einrichten gleich alle Seiten, Schrift, CSS und JS speichern – so geht die Seite auch beim ersten Besuch offline */
-const VORAB = ["404.html", "aktuelles.html", "datenschutz.html", "downloads.html", "impressum.html", "index.html", "kindergarten.html", "kinderhort.html", "kinderkrippe.html", "kontakt.html", "leichte-sprache.html", "neu-bei-uns.html", "sprachen.html", "css/erzeugt.css", "css/style.css", "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "js/daten.js", "js/main.js"];
+const VORAB = ["404.html", "aktuelles.html", "datenschutz.html", "downloads.html", "impressum.html", "index.html", "kindergarten.html", "kinderhort.html", "kinderkrippe.html", "kontakt.html", "leichte-sprache.html", "neu-bei-uns.html", "sprachen.html", "css/dunkel.css", "css/erzeugt.css", "css/style.css", "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "js/daten.js", "js/main.js"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE)
   .then((c) => Promise.all(VORAB.map((u) => c.add(u).catch(() => null))))
   .then(() => self.skipWaiting())));

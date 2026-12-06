@@ -1170,3 +1170,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - [x] Papier-Körnung auch in der Fußzeile: helles Korn (img/korn-hell.webp, ca. 7,6 KB) auf Petrol, steht still.
 - [x] Info-Kacheln der Unterseiten: ganz zarte Papier-Körnung (img/korn-zart.webp, ca. 6,8 KB), steht still.
 - [x] Elternstimmen: linksbündig statt Blocksatz, keine großen Lücken zwischen den Wörtern mehr.
+- [x] Dunkelmodus per Knopf (nicht automatisch): Computer/Tablet Mond-Knopf in der Kopfleiste neben „Suche“; Handy im geöffneten Menü neben „Schließen“; überall auch in der Fußzeile unter „Hilfen“. Wahl wird im eigenen Browser gemerkt. css/dunkel.css wird von dunkel.py beim Bauen automatisch aus style.css abgeleitet (nicht von Hand ändern; Feinkorrekturen in dunkel.py unter HANDARBEIT). Kontrastprüfung hell und dunkel: 0 Fehler.

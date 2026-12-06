@@ -4599,3 +4599,31 @@ html.calm .ue-liste.ue-neu, html.calm .site-footer .fs-ue .ue-liste.ue-neu, html
 
 /* Info-Kacheln: ganz zarte Papier-Körnung, wie kleine Papierkärtchen; steht still */
 body:not(.start) .info-card { background-image: url("../img/korn-zart.webp"); background-size: 128px 128px; background-repeat: repeat; }
+
+/* Dunkelmodus-Knopf in der Kopfleiste: Mond bei hell, Sonne bei dunkel */
+.dunkel-btn { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-sm); background: rgb(var(--ink-rgb) / .08); color: var(--ink); cursor: pointer; transition: background var(--fast), scale var(--fast); }
+.dunkel-btn > span { display: grid; place-items: center; }
+.dunkel-btn .dm-sonne, html.dunkel .dunkel-btn .dm-mond { display: none; }
+html.dunkel .dunkel-btn .dm-sonne { display: grid; }
+@media (hover: hover) and (pointer: fine) { .dunkel-btn:hover { background: rgb(var(--ink-rgb) / .16); } }
+.dunkel-btn:active { scale: .97; }
+.header-inner > .dunkel-btn { margin-left: auto; }
+.header-inner > .dunkel-btn + .search-btn { margin-left: 8px; }
+.nav-open .header-inner > .dunkel-btn { opacity: 0; visibility: hidden; pointer-events: none; }
+@media print { .dunkel-btn { display: none !important; } }
+
+/* Dunkelmodus am Handy: Knopf im geöffneten Menü, neben „Schließen“ (Kopfleiste ist dort zu schmal) */
+.nav-unten { display: contents; }
+.nav-dunkel { display: none; }
+.nav-dunkel .dm-sonne, html.dunkel .nav-dunkel .dm-mond { display: none; }
+html.dunkel .nav-dunkel .dm-sonne { display: grid; }
+@media (max-width: 760px) {
+  .header-inner > .dunkel-btn { display: none; }
+  .nav-unten { display: flex; gap: 16px; justify-content: center; }
+  .nav-open .nav-dunkel { display: grid; place-items: center; flex: none; width: 60px; height: 60px; margin-top: 24px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; animation: menu-in .3s var(--ease-out) both; animation-delay: 120ms; }
+  .nav-dunkel > span { display: grid; place-items: center; }
+  .nav-dunkel:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .nav-dunkel:active, .nav-zu:active { scale: .97; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .nav-open .nav-dunkel { animation: none; } }
+html.calm .nav-open .nav-dunkel { animation: none; }

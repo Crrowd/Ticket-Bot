@@ -2817,6 +2817,27 @@
     addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (!v) return; var leer = function () {}; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(leer); }); if (root.classList.contains("calm")) v.skipTransition(); });
   })();
 
+  /* 9b Dunkelmodus: per Knopf, gemerkt im eigenen Browser */
+  (function () {
+    var meta = $('meta[name="theme-color"]'), hell = meta && meta.getAttribute("content");
+    var zeig = function (an) {
+      if (meta) meta.setAttribute("content", an ? "#17313A" : hell);
+      $$(".js-dunkel").forEach(function (x) {
+        x.setAttribute("aria-pressed", an);
+        var t = $(".fs-t", x); if (t) t.textContent = an ? "Hellmodus" : "Dunkelmodus";
+        if (!t) x.setAttribute("aria-label", an ? "Hellmodus" : "Dunkelmodus");
+      });
+    };
+    zeig(root.classList.contains("dunkel"));
+    $$(".js-dunkel").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var an = !root.classList.contains("dunkel");
+        root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an);
+        toast(an ? "Dunkelmodus eingeschaltet" : "Hellmodus eingeschaltet");
+      });
+    });
+  })();
+
   /* 6 Termin zur Seite wischen = merken (nur Touch) */
   (function () {
     if (!matchMedia("(pointer: coarse)").matches) return;

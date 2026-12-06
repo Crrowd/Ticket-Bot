@@ -173,6 +173,8 @@ def icon(name, size=24):
         "down": '<path d="M6 9l6 6 6-6"/>',
         "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
         "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        "mond": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+        "sonne": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/>',
         "pause": '<rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/>',
         "play": '<path d="M8 5.5v13l10.5-6.5z"/>',
         "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>',
@@ -316,8 +318,10 @@ def header(active):
       <ul>
         {"".join(items)}
       </ul>
-      <button type="button" class="nav-zu" aria-label="Menü schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="nav-unten"><button class="nav-dunkel js-dunkel" type="button" aria-pressed="false" aria-label="Dunkelmodus"><span class="dm-mond">{icon("mond", 24)}</span><span class="dm-sonne">{icon("sonne", 24)}</span></button>
+      <button type="button" class="nav-zu" aria-label="Menü schließen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     </nav>
+    <button class="dunkel-btn js-dunkel" type="button" aria-pressed="false" aria-label="Dunkelmodus" title="Dunkelmodus ein- oder ausschalten"><span class="dm-mond">{icon("mond", 20)}</span><span class="dm-sonne">{icon("sonne", 20)}</span></button>
     <button class="search-btn js-search" type="button" aria-keyshortcuts="Control+K">{icon("search", 18)}<span>Suche</span></button>
     <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"><span></span><span class="nav-badge toggle-badge" aria-hidden="true"></span></button>
   </div>
@@ -366,6 +370,7 @@ FOOTER = f'''<footer class="site-footer">
           <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
           <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t">Als App aufs Handy</span></button></li>
           <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t">Bewegung aus</span></button></li>
+          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20)}<span class="fs-t">Dunkelmodus</span></button></li>
         </ul>
       </div>
     </div>
@@ -420,7 +425,7 @@ def glossar(body):
 # Die Prüfsummen gehören zu den zwei eingebetteten Skripten in page() – ändert sich eines, rechnet build.py neu.
 import hashlib as _hl
 def _sha(t): return "'sha256-" + base64.b64encode(_hl.sha256(t.encode("utf-8")).digest()).decode() + "'"
-INLINE_JS = '(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");'
+INLINE_JS = '(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("dunkel") === "1") c += " dunkel"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");'
 SPEC_RULES = """{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}"""
 CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(SPEC_RULES) + "; "
        "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
@@ -462,6 +467,7 @@ def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/erzeugt.css">
+<link rel="stylesheet" href="css/dunkel.css">
 </head>
 <body{bcls}>
 {header(active)}
@@ -1902,10 +1908,15 @@ with open(os.path.join(W, "css/erzeugt.css"), "w", encoding="utf-8") as f:
     for i, (w, z, x, y) in enumerate(WORDS):
         f.write(f".word-cloud span:nth-child({i + 1}) {{ left: {x}%; top: {y}%; font-size: {z}rem; --d: {i * -0.45:.2f}s; }}\n")
 
+# ---------- css/dunkel.css: Dunkelmodus, automatisch aus style.css abgeleitet ----------
+import dunkel as _dunkel
+with open(os.path.join(W, "css/dunkel.css"), "w", encoding="utf-8") as f:
+    f.write(_dunkel.erzeuge(open(os.path.join(W, "css/style.css"), encoding="utf-8").read()))
+
 def _versionen():
     """Hängt an CSS/JS eine Versionsnummer (?v=…), damit Browser nach jeder Änderung sofort die neue Fassung laden."""
     import glob, hashlib
-    dateien = ["css/style.css", "css/erzeugt.css", "js/main.js", "js/daten.js"]
+    dateien = ["css/style.css", "css/erzeugt.css", "css/dunkel.css", "js/main.js", "js/daten.js"]
     v = {d: hashlib.md5(open(os.path.join(W, d), "rb").read()).hexdigest()[:8] for d in dateien}
     for f in glob.glob(os.path.join(W, "*.html")):
         if os.path.basename(f).startswith("vorschau"): continue
