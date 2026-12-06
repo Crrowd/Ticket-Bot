@@ -2433,16 +2433,16 @@
   /* ---------- Route mit der eigenen Karten-App ---------- */
   /* Karte: drei fertige Bilder (weiter weg, normal, näher); + und − wechseln, nichts lädt von fremden Seiten */
   $$(".karte").forEach(function (k) {
-    var img = $("img", k), plus = $(".karte-plus", k), minus = $(".karte-minus", k), z = 17;
-    if (!img || !plus || !minus) return;
-    var bild = function (n) { return "img/karte" + (n === 17 ? "" : "-" + n) + ".webp"; };
+    var bilder = $$("img[data-zoom]", k), plus = $(".karte-plus", k), minus = $(".karte-minus", k), z = 17;
+    if (bilder.length < 3 || !plus || !minus) return;
     var setz = function (n) {
-      z = n; k.setAttribute("data-z", n); img.src = bild(n);
+      z = n; k.setAttribute("data-z", n);
+      bilder.forEach(function (b) { b.hidden = +b.getAttribute("data-zoom") !== n; });
       plus.disabled = n >= 18; minus.disabled = n <= 16;
     };
-    var vor = function () { [16, 18].forEach(function (n) { var i = new Image(); i.src = bild(n); }); vor = function () {}; };
-    k.addEventListener("pointerenter", function () { vor(); }, { once: true });
-    k.addEventListener("focusin", function () { vor(); }, { once: true });
+    var vor = function () { bilder.forEach(function (b) { b.loading = "eager"; }); };
+    k.addEventListener("pointerenter", vor, { once: true });
+    k.addEventListener("focusin", vor, { once: true });
     plus.addEventListener("click", function () { if (z < 18) setz(z + 1); });
     minus.addEventListener("click", function () { if (z > 16) setz(z - 1); });
     setz(17);
