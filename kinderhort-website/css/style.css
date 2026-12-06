@@ -4596,3 +4596,6 @@ html.calm .ue-liste.ue-neu, html.calm .site-footer .fs-ue .ue-liste.ue-neu, html
 
 /* Fußzeile: dieselbe Papier-Körnung, hell auf Petrol, steht still */
 .site-footer { background-image: url("../img/korn-hell.webp"); background-size: 128px 128px; background-repeat: repeat; }
+
+/* Info-Kacheln: ganz zarte Papier-Körnung, wie kleine Papierkärtchen; steht still */
+body:not(.start) .info-card { background-image: url("../img/korn-zart.webp"); background-size: 128px 128px; background-repeat: repeat; }

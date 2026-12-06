@@ -1168,3 +1168,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Papier-Körnung (Entwurf A, gewählt): Kopfbereich der Startseite und aller Unterseiten mit weichem Verlauf (Salbei oben links, Rosé unten rechts) und feinem Papierkorn (img/korn.webp, 128 px Kachel, 7 KB). Steht still.
 
 - [x] Papier-Körnung auch in der Fußzeile: helles Korn (img/korn-hell.webp, ca. 7,6 KB) auf Petrol, steht still.
+- [x] Info-Kacheln der Unterseiten: ganz zarte Papier-Körnung (img/korn-zart.webp, ca. 6,8 KB), steht still.
