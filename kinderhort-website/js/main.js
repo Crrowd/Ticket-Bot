@@ -2832,7 +2832,13 @@
     $$(".js-dunkel").forEach(function (b) {
       b.addEventListener("click", function () {
         var an = !root.classList.contains("dunkel");
-        root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an);
+        var wechsel = function () { root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an); };
+        /* Weiches Überblenden der ganzen Seite (selten und gewollt); bei „Bewegung aus“ sofort */
+        if (!reduced && document.startViewTransition) {
+          root.classList.add("thema-wechsel");
+          var vt = document.startViewTransition(wechsel), weg = function () { root.classList.remove("thema-wechsel"); };
+          vt.finished.then(weg, weg);
+        } else wechsel();
         toast(an ? "Dunkelmodus eingeschaltet" : "Hellmodus eingeschaltet");
       });
     });

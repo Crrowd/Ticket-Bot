@@ -160,6 +160,25 @@ html.dunkel .karte img { filter: brightness(.82) contrast(1.05); }
 @media (prefers-reduced-motion: no-preference) {
   html.dunkel:not(.calm) body { transition: background-color .3s var(--ease-out, ease-out); }
 }
+/* Maus darüber: lesbar bleiben */
+html.dunkel .search-btn:hover { background: rgb(255 255 255 / .14); }
+html.dunkel .start .lp-eltern-links a:hover { background-color: rgb(255 255 255 / .08); }
+html.dunkel .start .lp-eltern-links a:hover svg { color: #1E3B44; }
+@media (min-width: 761px) { html.dunkel :is(.main-nav [aria-current="page"], .main-nav .drop-toggle.current):hover { background: #C9A49E; } }
+html.dunkel :is(.btn-primary, .btn-accent, .lp-btn:not(.lp-btn-tel)):hover { background-color: #C9A49E !important; }
+html.dunkel .cta-band .btn-primary, html.dunkel .cta-band .btn-primary * { background-color: #1E3B44 !important; color: #E2EDEB !important; }
+html.dunkel .cta-band .btn-primary:hover { background-color: #17313A !important; }
+html.dunkel .cta-band .btn-accent:hover { background-color: rgb(30 59 68 / .12) !important; }
+/* Rosé-Textmarker: dunkle Schrift, wie bei den rosé Knöpfen */
+html.dunkel :is(.lp-stimmen .zk-karte .ls-mark, .zk-stat b) { color: #1E3B44 !important; }
+/* Auf Rosé bleibt die Schrift dunkel: Unterseiten-Leiste, Suchtreffer, Fragen-Marker */
+html.dunkel .subnav a[aria-current="true"] { color: #1E3B44; }
+html.dunkel .search-list a[aria-selected="true"], html.dunkel .search-list a[aria-selected="true"] :is(span, small) { color: #1E3B44; }
+html.dunkel .faq summary mark { color: #1E3B44; }
+/* „Kontakt“ als aktueller Menüpunkt: Rosé wie die anderen Menüpunkte */
+@media (min-width: 761px) { html.dunkel .main-nav .nav-cta[aria-current="page"] { background: #D4B5B0; } html.dunkel .main-nav .nav-cta[aria-current="page"]:hover { background: #C9A49E; } }
+/* Kopfkarte der schlichten Unterseiten (Kontakt): dunkles Rosé-Petrol statt heller Rosé-Fläche */
+@media (min-width: 761px) { html.dunkel .page-hero.simple .page-hero-card { background: #3A4049 radial-gradient(circle, rgb(212 181 176 / .2) 1.4px, transparent 1.6px) 0 0 / 14px 14px; color: @@T@@; } html.dunkel .page-hero.simple .page-hero-content p { color: @@T@@; } }
 html.dunkel { --on-surface: @@KOPF@@; --on-surface-soft: @@KOPF@@; }
 html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: @@KOPF@@; }
 html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: @@KOPF@@; --fg-soft: @@KOPF@@; color: @@KOPF@@; }

@@ -4637,3 +4637,9 @@ html.calm .nav-open .nav-dunkel { animation: none; }
 }
 @media (max-width: 420px) { .brand { gap: 8px; } .brand-text .b-pre { font-size: .64em; } }
 @media (max-width: 359px) { .header-inner > .dunkel-btn { display: none; } .header-inner > .dunkel-btn + .search-btn { margin-left: auto; } }
+
+/* Hell/Dunkel umschalten: ruhiges Überblenden statt hartem Umspringen (nur beim Knopfdruck) */
+html.thema-wechsel::view-transition-old(*) { animation: none; }
+html.thema-wechsel::view-transition-new(*) { animation: thema-ein .32s var(--ease-out) both; }
+html.thema-wechsel::view-transition-group(*) { animation-duration: 0s; }
+@keyframes thema-ein { from { opacity: 0; } }
