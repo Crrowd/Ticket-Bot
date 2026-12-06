@@ -2424,8 +2424,9 @@
   /* ---------- Route mit der eigenen Karten-App ---------- */
   $$(".js-route").forEach(function (a) {
     var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-    if (apple) { a.href = "https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg"; $("span", a).textContent = "Route mit Apple Karten"; }
-    else $("span", a).textContent = "Route mit Google Maps";
+    var t = $(":scope > span", a);
+    if (apple) a.href = "https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg";
+    if (t) t.textContent = apple ? "Route mit Apple Karten" : "Route mit Google Maps";
   });
 
   /* ---------- Ferienplan als Jahresposter drucken ---------- */

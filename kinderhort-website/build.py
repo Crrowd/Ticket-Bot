@@ -1578,6 +1578,13 @@ kon += f'''<section class="section">
     </div>
     <aside class="address-card reveal" id="anschrift">
       <h2>Anschrift</h2>
+      <figure class="karte">
+        <a class="karte-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer" aria-label="Route zum Kinderhort öffnen (Kartenausschnitt Lindleinstraße 20)">
+          <img src="img/karte.webp" width="760" height="460" alt="" loading="lazy" decoding="async">
+          <svg class="karte-pin" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C7 30 2 23 2 16a15 15 0 0 1 30 0c0 7-5 14-15 27z" fill="#2D6A6A" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>
+        </a>
+        <figcaption>Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a></figcaption>
+      </figure>
       <address>
         <div class="contact-row">{icon("pin")}<span>{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</span></div>
       </address>
@@ -1648,7 +1655,7 @@ dsg += f'''<section class="section"><div class="container"><div class="prose rev
 <h2>6. Kontakt per E-Mail und Telefon</h2>
 <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren (z. B. für eine Krankmeldung oder Platzanfrage), verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens (§ 6 Abs. 1 lit. c KDG). Die Knöpfe „Kind krankmelden“, „Platz anfragen“ und ähnliche öffnen lediglich Ihr eigenes E-Mail-Programm mit einem vorbereiteten Text; über diese Webseite selbst werden keine Daten übertragen oder gespeichert. Gleiches gilt für „Teilen“ und „Kopieren“: Diese nutzen nur die Funktionen Ihres eigenen Geräts.</p>
 <h2>7. Externe Links</h2>
-<p>Die Links „Route öffnen“, „Route planen“, „Apple Karten“, „Google Maps“ und „OpenStreetMap“ öffnen die Wegbeschreibung beim jeweiligen Kartendienst (Apple, Google bzw. OpenStreetMap Foundation). Erst wenn Sie einen davon anklicken, wird eine Verbindung zu diesem Anbieter hergestellt; dort gelten dessen Datenschutzbestimmungen. Auf dieser Webseite selbst ist keine Karte eingebunden.</p>
+<p>Die Links „Route öffnen“, „Route planen“, „Apple Karten“, „Google Maps“ und „OpenStreetMap“ öffnen die Wegbeschreibung beim jeweiligen Kartendienst (Apple, Google bzw. OpenStreetMap Foundation). Erst wenn Sie einen davon anklicken, wird eine Verbindung zu diesem Anbieter hergestellt; dort gelten dessen Datenschutzbestimmungen. Auf dieser Webseite selbst ist keine Karte eingebunden: Der Kartenausschnitt auf der Kontaktseite ist ein Bild, das auf unserem eigenen Server liegt. Beim Anzeigen wird keine Verbindung zu OpenStreetMap hergestellt.</p>
 <h2>8. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft (§ 17 KDG), Berichtigung (§ 18 KDG), Löschung (§ 19 KDG), Einschränkung der Verarbeitung (§ 20 KDG), Datenübertragbarkeit (§ 22 KDG) sowie ein Widerspruchsrecht (§ 23 KDG). Wenden Sie sich dazu einfach an die oben genannte verantwortliche Stelle.</p>
 <p>Zudem können Sie sich bei der zuständigen kirchlichen Datenschutzaufsicht beschweren (§ 48 KDG):<br>Katholisches Datenschutzzentrum Bayern (KdöR)<br>Datenschutzaufsicht für die bayerischen (Erz-)Diözesen<br>Vordere Sterngasse 1, 90402 Nürnberg<br>Telefon: 0911 47774050 · E-Mail: post@kdsz.bayern</p>

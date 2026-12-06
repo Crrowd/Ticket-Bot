@@ -48,7 +48,7 @@ Stand: 13.11.2026
 - [ ] Wöchentlicher Speiseplan (Bild/PDF hochladen)
 - [x] Termine/Ferienplan aus einer einfachen Datei pflegen, damit das Team ohne Programmierkenntnisse aktualisieren kann (optional einfaches CMS, z. B. Decap CMS)
 - [x] Druckansicht für den Ferienplan
-- [ ] Karte mit Zwei-Klick-Lösung (Koordinaten der Einrichtung nötig) (Datenschutz) oder statisches Kartenbild
+- [x] Statisches Kartenbild auf der Kontaktseite (Entwurf 1 A, gewählt 06.12.2026)
 - [ ] Optional: Elternbereich mit Passwort (Elternbriefe), abhängig vom Webspace
 - [ ] Optional: Kerninfos auf Englisch (ggf. weitere Sprachen) für mehrsprachige Familien
 
@@ -1159,3 +1159,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Fertig-Seite bei „Abwesenheit melden“ und „Abholung ankündigen“: Knopf „In meinen Kalender“ (ganztägiger Eintrag als .ics, z. B. „Mia und Ben nicht in der Kita“ bzw. „Oma Erna holt Mia ab (gegen 15 Uhr)“). Kennenlernen bekommt keinen Eintrag, weil der Termin erst vom Team vorgeschlagen wird.
 - Ideen „Wie haben Sie von uns erfahren?“ und „Hinweis bei Krankmeldung vor 8 Uhr“: nicht gewünscht.
 - Krankmeldung: Knopf „Weiteres Kind hinzufügen“ (Name + Gruppe des 2. Kindes), wie bei den anderen Formularen. E-Mail sagt dann „unsere Kinder können leider nicht …“. Bleibt beim Zurückgehen erhalten.
+- Anfahrt: Kartenausschnitt (OpenStreetMap, einmalig als Bild img/karte.webp gespeichert, liegt auf dem eigenen Server) im Kasten „Anschrift“ der Kontaktseite, türkiser Pin auf dem Haus, Tipp öffnet die Route. Hinweis „© OpenStreetMap-Mitwirkende“ steht darunter (Pflicht). Datenschutzerklärung ergänzt: keine Verbindung zu OpenStreetMap beim Anzeigen. Noch offen vom Hort: nächste Haltestelle, Parken, welcher Eingang.
