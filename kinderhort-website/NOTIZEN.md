@@ -1169,3 +1169,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 - [x] Papier-Körnung auch in der Fußzeile: helles Korn (img/korn-hell.webp, ca. 7,6 KB) auf Petrol, steht still.
 - [x] Info-Kacheln der Unterseiten: ganz zarte Papier-Körnung (img/korn-zart.webp, ca. 6,8 KB), steht still.
+- [x] Elternstimmen: linksbündig statt Blocksatz, keine großen Lücken zwischen den Wörtern mehr.
