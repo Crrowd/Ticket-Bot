@@ -1882,12 +1882,13 @@
         qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
     /* „Als Kontakt speichern“ neben „Telefonliste drucken“ */
-    var dk = karten.length && karten[karten.length - 1].nextElementSibling, vcf = $('a[href$=".vcf"]');
-    if (dk && dk.classList.contains("tb-knopf") && vcf) {
+    var dk = karten.length && karten[karten.length - 1].nextElementSibling;
+    if (dk && dk.classList.contains("tb-knopf")) {
       var reihe = document.createElement("div"); reihe.className = "tb-reihe no-print";
       dk.parentNode.insertBefore(reihe, dk); reihe.appendChild(dk);
-      var ka = document.createElement("a"); ka.className = "tb-knopf"; ka.href = vcf.getAttribute("href"); ka.setAttribute("download", "");
-      ka.innerHTML = ($("svg", vcf) ? $("svg", vcf).outerHTML : "") + "<span>Als Kontakt speichern</span>";
+      var ka = document.createElement("a"); ka.className = "tb-knopf"; ka.href = "downloads/kinderhort-grombuehl.vcf"; ka.setAttribute("download", "");
+      ka.title = "Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.";
+      ka.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg><span>Als Kontakt speichern</span>';
       reihe.appendChild(ka);
     }
   })();

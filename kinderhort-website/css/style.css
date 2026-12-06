@@ -4555,3 +4555,22 @@ a.tb-knopf { text-decoration: none; }
 .karte[data-z="16"] .karte-link .karte-ein { display: none; }
 .karte[data-z="18"] .karte-link .karte-ein-kk { left: 60%; top: 66.1%; }
 .karte[data-z="18"] .karte-link .karte-ein-h { left: 60.8%; top: 51.7%; }
+
+/* Fußzeile: fünf Spalten in einer Reihe (Logo, Anschrift, Kontakt, Seiten, Hilfen), breiter, startet weiter links */
+.site-footer { --container: 1400px; }
+.site-footer ul.fs-hilfen { margin-top: 0; padding-top: 0; border-top: 0; }
+.site-footer .foot-hilfen ul.fs-hilfen { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  .site-footer ul.fs-links { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer-grid > div:first-child { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; }
+  .footer-grid > div:first-child .footer-logo { flex: none; width: 200px; }
+}
+@media (min-width: 1200px) {
+  .footer-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1fr); }
+  .footer-grid > div:first-child { grid-column: auto; display: block; }
+  .footer-grid > div:first-child .footer-logo { width: auto; }
+}
+@media (min-width: 901px) { .site-footer .fs-z, .site-footer .fs-ue .ue-knopf { white-space: normal; } .footer-grid > div:not(:first-child) { padding: 22px 20px 24px; } }
+@media (min-width: 1200px) { .footer-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, .8fr) minmax(0, 1.05fr); } }
+.site-footer .nw { white-space: nowrap; }

@@ -343,7 +343,7 @@ FOOTER = f'''<footer class="site-footer">
         <h2 class="foot-title">Kontakt</h2>
         <ul>
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
-          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl@t-online.de</a></li>
+          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></a></li>
           <li><a href="kontakt.html">Alle Durchwahlen</a></li>
           <li><a href="kontakt.html#krank">Kind krankmelden</a></li>
         </ul>
@@ -358,6 +358,9 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="downloads.html">Downloads</a></li>
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
         </ul>
+      </div>
+      <div class="foot-hilfen">
+        <h2 class="foot-title">Hilfen</h2>
         <ul class="fs-hilfen">
           <li><a class="fs-z" href="leichte-sprache.html">{icon("book", 20)}<span class="fs-t">Leichte Sprache</span></a></li>
           <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
@@ -1603,11 +1606,9 @@ kon += f'''<section class="section">
         <div class="contact-row">{icon("pin")}<span>{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</span></div>
       </address>
       <div class="btn-row">
-        <a class="btn btn-primary" href="downloads/kinderhort-grombuehl.vcf" download>{icon("users", 20)} Kontakt aufs Handy speichern*</a>
         <a class="btn btn-ghost js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">{icon("route", 20)} <span>Route planen</span></a>
       </div>
       <p class="route-alt muted">Route öffnen mit <a href="https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Apple Karten</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/search?query=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
-      <p class="vcf-note muted">* Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.</p>
     </aside>
   </div>
 </section>'''

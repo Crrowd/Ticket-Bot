@@ -4563,6 +4563,25 @@ a.tb-knopf { text-decoration: none; }
 .karte[data-z="18"] .karte-link .karte-ein-kk { left: 60%; top: 66.1%; }
 .karte[data-z="18"] .karte-link .karte-ein-h { left: 60.8%; top: 51.7%; }
 
+/* Fußzeile: fünf Spalten in einer Reihe (Logo, Anschrift, Kontakt, Seiten, Hilfen), breiter, startet weiter links */
+.site-footer { --container: 1400px; }
+.site-footer ul.fs-hilfen { margin-top: 0; padding-top: 0; border-top: 0; }
+.site-footer .foot-hilfen ul.fs-hilfen { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  .site-footer ul.fs-links { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer-grid > div:first-child { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; }
+  .footer-grid > div:first-child .footer-logo { flex: none; width: 200px; }
+}
+@media (min-width: 1200px) {
+  .footer-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1fr); }
+  .footer-grid > div:first-child { grid-column: auto; display: block; }
+  .footer-grid > div:first-child .footer-logo { width: auto; }
+}
+@media (min-width: 901px) { .site-footer .fs-z, .site-footer .fs-ue .ue-knopf { white-space: normal; } .footer-grid > div:not(:first-child) { padding: 22px 20px 24px; } }
+@media (min-width: 1200px) { .footer-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) minmax(0, 1.15fr) minmax(0, .8fr) minmax(0, 1.05fr); } }
+.site-footer .nw { white-space: nowrap; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -5284,11 +5303,9 @@ a.tb-knopf { text-decoration: none; }
         <div class="contact-row"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Kath. Kinder- und Jugendhort Grombühl e. V.<br>Lindleinstraße 20<br>97080 Würzburg</span></div>
       </address>
       <div class="btn-row">
-        <a class="btn btn-primary" href="downloads/kinderhort-grombuehl.vcf" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg> Kontakt aufs Handy speichern*</a>
         <a class="btn btn-ghost js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg> <span>Route planen</span></a>
       </div>
       <p class="route-alt muted">Route öffnen mit <a href="https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Apple Karten</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/search?query=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
-      <p class="vcf-note muted">* Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.</p>
     </aside>
   </div>
 </section>
@@ -5425,7 +5442,7 @@ a.tb-knopf { text-decoration: none; }
         <h2 class="foot-title">Kontakt</h2>
         <ul>
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
-          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl@t-online.de</a></li>
+          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></a></li>
           <li><a href="#kontakt">Alle Durchwahlen</a></li>
           <li><a href="#kontakt:krank">Kind krankmelden</a></li>
         </ul>
@@ -5440,6 +5457,9 @@ a.tb-knopf { text-decoration: none; }
           <li><a href="#downloads">Downloads</a></li>
           <li><a href="#neu-bei-uns">Neu bei uns</a></li>
         </ul>
+      </div>
+      <div class="foot-hilfen">
+        <h2 class="foot-title">Hilfen</h2>
         <ul class="fs-hilfen">
           <li><a class="fs-z" href="#leichte-sprache"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg><span class="fs-t">Leichte Sprache</span></a></li>
           <li class="ue-li"><div class="ue-menue fs-ue"><button class="ue-knopf js-ue" type="button" aria-expanded="false" aria-controls="ue-fuss" translate="no"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span>Übersetzen · <span lang="en">Translate</span></span></button><ul class="ue-liste" id="ue-fuss" hidden translate="no"><li><a href="#sprachen:en" data-sprache="en" lang="en" dir="ltr" hreflang="en"><span class="ue-n">English</span><span class="ue-dt" lang="de" dir="ltr">Englisch</span></a></li><li><a href="#sprachen:tr" data-sprache="tr" lang="tr" dir="ltr" hreflang="tr"><span class="ue-n">Türkçe</span><span class="ue-dt" lang="de" dir="ltr">Türkisch</span></a></li><li><a href="#sprachen:ar" data-sprache="ar" lang="ar" dir="rtl" hreflang="ar"><span class="ue-n">العربية</span><span class="ue-dt" lang="de" dir="ltr">Arabisch</span></a></li><li><a href="#sprachen:uk" data-sprache="uk" lang="uk" dir="ltr" hreflang="uk"><span class="ue-n">Українська</span><span class="ue-dt" lang="de" dir="ltr">Ukrainisch</span></a></li><li><a href="#sprachen:ru" data-sprache="ru" lang="ru" dir="ltr" hreflang="ru"><span class="ue-n">Русский</span><span class="ue-dt" lang="de" dir="ltr">Russisch</span></a></li><li><a href="#sprachen:ro" data-sprache="ro" lang="ro" dir="ltr" hreflang="ro"><span class="ue-n">Română</span><span class="ue-dt" lang="de" dir="ltr">Rumänisch</span></a></li><li><a href="#sprachen:pl" data-sprache="pl" lang="pl" dir="ltr" hreflang="pl"><span class="ue-n">Polski</span><span class="ue-dt" lang="de" dir="ltr">Polnisch</span></a></li><li><a href="#sprachen:fa" data-sprache="fa" lang="fa" dir="rtl" hreflang="fa"><span class="ue-n">فارسی</span><span class="ue-dt" lang="de" dir="ltr">Persisch</span></a></li></ul></div></li>
@@ -7913,12 +7933,13 @@ window.KITA = {
         qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
     /* „Als Kontakt speichern“ neben „Telefonliste drucken“ */
-    var dk = karten.length && karten[karten.length - 1].nextElementSibling, vcf = $('a[href$=".vcf"]');
-    if (dk && dk.classList.contains("tb-knopf") && vcf) {
+    var dk = karten.length && karten[karten.length - 1].nextElementSibling;
+    if (dk && dk.classList.contains("tb-knopf")) {
       var reihe = document.createElement("div"); reihe.className = "tb-reihe no-print";
       dk.parentNode.insertBefore(reihe, dk); reihe.appendChild(dk);
-      var ka = document.createElement("a"); ka.className = "tb-knopf"; ka.href = vcf.getAttribute("href"); ka.setAttribute("download", "");
-      ka.innerHTML = ($("svg", vcf) ? $("svg", vcf).outerHTML : "") + "<span>Als Kontakt speichern</span>";
+      var ka = document.createElement("a"); ka.className = "tb-knopf"; ka.href = "downloads/kinderhort-grombuehl.vcf"; ka.setAttribute("download", "");
+      ka.title = "Legt den Kinderhort mit allen Durchwahlen im Adressbuch an.";
+      ka.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg><span>Als Kontakt speichern</span>';
       reihe.appendChild(ka);
     }
   })();
