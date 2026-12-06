@@ -168,6 +168,8 @@ def icon(name, size=24):
         "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
         "left": '<path d="M15 5l-7 7 7 7"/>',
         "right": '<path d="M9 5l7 7-7 7"/>',
+        "plus": '<path d="M12 5v14M5 12h14"/>',
+        "minus": '<path d="M5 12h14"/>',
         "down": '<path d="M6 9l6 6 6-6"/>',
         "file": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
         "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -1578,12 +1580,16 @@ kon += f'''<section class="section">
     </div>
     <aside class="address-card reveal" id="anschrift">
       <h2>Anschrift</h2>
-      <figure class="karte">
+      <figure class="karte" data-z="17">
         <a class="karte-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer" aria-label="Route zum Kinderhort öffnen (Kartenausschnitt Lindleinstraße 20)">
           <img src="img/karte.webp" width="760" height="460" alt="" loading="lazy" decoding="async">
           <svg class="karte-pin" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C7 30 2 23 2 16a15 15 0 0 1 30 0c0 7-5 14-15 27z" fill="#2D6A6A" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>
           <i class="karte-ein karte-ein-kk" aria-hidden="true"></i><i class="karte-ein karte-ein-h" aria-hidden="true"></i>
         </a>
+        <div class="karte-zoom no-print" role="group" aria-label="Kartenausschnitt">
+          <button type="button" class="karte-plus" aria-label="Näher heranzoomen">{icon("plus", 20)}</button>
+          <button type="button" class="karte-minus" aria-label="Weiter herauszoomen">{icon("minus", 20)}</button>
+        </div>
         <figcaption>Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a></figcaption>
       </figure>
       <dl class="anfahrt">
