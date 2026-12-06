@@ -4593,3 +4593,6 @@ html.calm .ue-liste.ue-neu, html.calm .site-footer .fs-ue .ue-liste.ue-neu, html
 .start .lp-hero { background-image: url("../img/korn.webp"), radial-gradient(110% 90% at 0% 0%, #D3E4E0 0%, rgb(211 228 224 / 0) 62%), radial-gradient(90% 85% at 100% 100%, #EEDDD9 0%, rgb(238 221 217 / 0) 66%); background-size: 128px 128px, auto, auto; background-repeat: repeat, no-repeat, no-repeat; }
 /* Unterseiten: derselbe ruhige Verlauf mit Papier-Körnung im Kopfbereich */
 .page-hero { background-image: url("../img/korn.webp"), radial-gradient(110% 90% at 0% 0%, #D3E4E0 0%, rgb(211 228 224 / 0) 62%), radial-gradient(90% 85% at 100% 100%, #EEDDD9 0%, rgb(238 221 217 / 0) 66%); background-size: 128px 128px, auto, auto; background-repeat: repeat, no-repeat, no-repeat; }
+
+/* Fußzeile: dieselbe Papier-Körnung, hell auf Petrol, steht still */
+.site-footer { background-image: url("../img/korn-hell.webp"); background-size: 128px 128px; background-repeat: repeat; }
