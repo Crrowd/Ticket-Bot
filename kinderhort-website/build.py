@@ -1582,9 +1582,15 @@ kon += f'''<section class="section">
         <a class="karte-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer" aria-label="Route zum Kinderhort öffnen (Kartenausschnitt Lindleinstraße 20)">
           <img src="img/karte.webp" width="760" height="460" alt="" loading="lazy" decoding="async">
           <svg class="karte-pin" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 43C7 30 2 23 2 16a15 15 0 0 1 30 0c0 7-5 14-15 27z" fill="#2D6A6A" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>
+          <i class="karte-ein karte-ein-kk" aria-hidden="true"></i><i class="karte-ein karte-ein-h" aria-hidden="true"></i>
         </a>
         <figcaption>Karte: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a></figcaption>
       </figure>
+      <dl class="anfahrt">
+        <div><dt>Eingänge</dt><dd><span class="ein-zeile"><i class="karte-ein karte-ein-kk"></i>Kinderkrippe und Kindergarten</span><span class="ein-zeile"><i class="karte-ein karte-ein-h"></i>Kinderhort</span></dd></div>
+        <div><dt>Haltestelle</dt><dd>Linie 5 Richtung Grombühl, aussteigen am Wagnerplatz</dd></div>
+        <div><dt>Parken</dt><dd>In der Straße möglich. Eigene Parkplätze haben wir nicht.</dd></div>
+      </dl>
       <address>
         <div class="contact-row">{icon("pin")}<span>{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</span></div>
       </address>

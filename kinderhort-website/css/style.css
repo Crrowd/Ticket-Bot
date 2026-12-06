@@ -4525,3 +4525,21 @@ html.calm .sf-seg.neu::after { animation: none; }
 .karte figcaption { font-size: .8rem; color: #4F656B; margin-top: 6px; }
 .karte figcaption a { color: inherit; }
 @media (hover: hover) and (pointer: fine) { .karte-link img { transition: transform .3s cubic-bezier(.23, 1, .32, 1); } .karte-link:hover img { transform: scale(1.03); } }
+
+/* Eingänge auf der Karte (Angabe vom Hort) + Anfahrt-Angaben */
+.karte-ein { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 3px rgba(30, 59, 68, .45); flex: none; }
+.karte-link .karte-ein { position: absolute; transform: translate(-50%, -50%); }
+.karte-ein-kk { background: #1E3B44; }
+.karte-ein-h { background: #D4B5B0; }
+.karte-link .karte-ein-kk { left: 55%; top: 58%; }
+.karte-link .karte-ein-h { left: 55.4%; top: 50.9%; }
+.anfahrt { margin: 0 0 18px; }
+.anfahrt div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid #C5D6D3; }
+.anfahrt dt { color: #4F656B; }
+.anfahrt dd { margin: 0; }
+.ein-zeile { display: flex; align-items: center; gap: 8px; }
+.ein-zeile + .ein-zeile { margin-top: 4px; }
+.tb-reihe { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.contact-grid .tb-reihe .tb-knopf { margin: 4px 0 8px; }
+a.tb-knopf { text-decoration: none; }
+.tb-knopf svg { width: 18px; height: 18px; }

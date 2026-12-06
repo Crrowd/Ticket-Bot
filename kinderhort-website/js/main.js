@@ -1881,6 +1881,15 @@
         '<div class="db-gruppen">' + drei + '</div><div class="db-unten"><div class="db-notiz"><span>Name Ihres Kindes und Gruppe:</span><i></i><i></i></div>' +
         qrbox("qr-kontakt.svg", "Alle Nummern ins Handy", "Scannen, dann „Kontakt hinzufügen“.") + "</div>");
     });
+    /* „Als Kontakt speichern“ neben „Telefonliste drucken“ */
+    var dk = karten.length && karten[karten.length - 1].nextElementSibling, vcf = $('a[href$=".vcf"]');
+    if (dk && dk.classList.contains("tb-knopf") && vcf) {
+      var reihe = document.createElement("div"); reihe.className = "tb-reihe no-print";
+      dk.parentNode.insertBefore(reihe, dk); reihe.appendChild(dk);
+      var ka = document.createElement("a"); ka.className = "tb-knopf"; ka.href = vcf.getAttribute("href"); ka.setAttribute("download", "");
+      ka.innerHTML = ($("svg", vcf) ? $("svg", vcf).outerHTML : "") + "<span>Als Kontakt speichern</span>";
+      reihe.appendChild(ka);
+    }
   })();
   (function () {
     var w = getParam("druck"); if (!w) return;
