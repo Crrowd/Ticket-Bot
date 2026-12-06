@@ -9523,16 +9523,31 @@ window.KITA = {
     }
     function k3(r) {
       var zeit = c.von === c.bis ? c.von : c.von + " – " + c.bis;
-      wechsle(kopf("Zurück", "Fast fertig", ["Gruppe", "Zeitraum", "Name und Absenden"], 2) + '<form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
+      wechsle(kopf("Zurück", "Fast fertig", ["Gruppe", "Zeitraum", "Name und Absenden"], 2) + '<form class="sf-form" novalidate>' + feld(["Name des Kindes", "text", 1]) +
+        feld(["Name des 2. Kindes", "text", 1, "", "", "", "", "k2"]) + feld(["Gruppe / Bereich (2. Kind)", "gruppe", 1, "", "", "", "", "k2"]) +
+        '<button class="sf-plus sf-st" type="button" aria-expanded="false"></button>' + feld(["Grund", "text", 0, "", "z. B. Fieber …"]) +
         '<dl class="sf-zus sf-st"><div><dt>Gruppe</dt><dd>' + esc(c.gruppe) + "</dd></div><div><dt>Zeitraum</dt><dd>" + esc(zeit) + "</dd></div></dl>" +
         '<button class="sf-btn sf-senden sf-st" type="submit">' + ic("mail") + "Krankmeldung vorbereiten</button>" +
         '<p class="sf-klein sf-st">Lieber anrufen? ' + esc(c.gruppe) + ': <a href="tel:+499312789892' + esc(c.nr) + '">' + ic("phone", 15) + "0931&nbsp;2789892&nbsp;" + esc(c.nr) + "</a></p></form>", r, function (s) {
         $(".sf-zurueck", s).onclick = function () { k2(-1); }; kSegs(s, 2);
         var f = $("form", s); nimmFehlerWeg(f);
+        /* Geschwisterkind: wie bei den anderen Formularen ein- und ausklappen */
+        var k2 = $$(".sf-k2", f), plus = $(".sf-plus", f);
+        var setK2 = function (an, fokus) {
+          k2.forEach(function (x) { x.hidden = !an; });
+          plus.setAttribute("aria-expanded", an ? "true" : "false"); plus.classList.toggle("sf-plus-weg", an);
+          plus.innerHTML = an ? ic("minus", 18) + "2. Kind wieder entfernen" : ic("plus", 18) + "Weiteres Kind hinzufügen";
+          c.k2 = an; if (an && fokus) $("input", k2[0]).focus();
+        };
+        plus.onclick = function () { setK2(plus.getAttribute("aria-expanded") !== "true", true); };
+        setK2(!!c.k2, false);
         f.addEventListener("submit", function (e) {
           e.preventDefault(); if (!pruefe(f)) return;
-          var w = $$(".sf-feld input", f), grund = w[1].value.trim();
-          var text = "Liebes Team,\n\nunser Kind kann leider nicht in die Einrichtung kommen.\n\nName des Kindes: " + w[0].value.trim() + "\nGruppe / Bereich: " + c.gruppe + "\nAbwesend von – bis: " + c.von + " – " + c.bis + (grund ? "\nGrund: " + grund : "") + "\n\nViele Grüße\n";
+          var wert = function (l) { var x = $$(".sf-feld", f).filter(function (y) { return y.getAttribute("data-l") === l && !y.hidden; })[0]; return x ? $("input, select", x).value.trim() : ""; };
+          var grund = wert("Grund"), zwei = wert("Name des 2. Kindes");
+          var text = "Liebes Team,\n\n" + (zwei ? "unsere Kinder können" : "unser Kind kann") + " leider nicht in die Einrichtung kommen.\n\nName des Kindes: " + wert("Name des Kindes") + "\nGruppe / Bereich: " + c.gruppe +
+            (zwei ? "\nName des 2. Kindes: " + zwei + "\nGruppe / Bereich (2. Kind): " + wert("Gruppe / Bereich (2. Kind)") : "") +
+            "\nAbwesend von – bis: " + c.von + " – " + c.bis + (grund ? "\nGrund: " + grund : "") + "\n\nViele Grüße\n";
           senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
         });
       });

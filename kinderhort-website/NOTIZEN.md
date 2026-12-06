@@ -1158,3 +1158,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Fertig-Seite („Fast geschafft“): Kasten „Das steht in Ihrer E-Mail“ mit allen Angaben (Bezeichnung links, Wert rechts), auch bei der Krankmeldung.
 - Fertig-Seite bei „Abwesenheit melden“ und „Abholung ankündigen“: Knopf „In meinen Kalender“ (ganztägiger Eintrag als .ics, z. B. „Mia und Ben nicht in der Kita“ bzw. „Oma Erna holt Mia ab (gegen 15 Uhr)“). Kennenlernen bekommt keinen Eintrag, weil der Termin erst vom Team vorgeschlagen wird.
 - Ideen „Wie haben Sie von uns erfahren?“ und „Hinweis bei Krankmeldung vor 8 Uhr“: nicht gewünscht.
+- Krankmeldung: Knopf „Weiteres Kind hinzufügen“ (Name + Gruppe des 2. Kindes), wie bei den anderen Formularen. E-Mail sagt dann „unsere Kinder können leider nicht …“. Bleibt beim Zurückgehen erhalten.
