@@ -12,8 +12,9 @@ SEITE = "#17313A"   # Seitengrund (Petrol, etwas tiefer)
 KARTE = "#1E3B44"   # Petrol: Karten, Papierflächen
 KARTE2 = "#24474F"  # statt Tint #E2EDEB
 ROSE_D = "#3A4049"  # statt Rosé-hell (Petrol mit Hauch Rosé)
-TEXT = "#F3F8F7"
-TEXT2 = "#C5D6D3"
+TEXT = "#C5D6D3"   # Fließtext: weiches Salbei-Hell statt Weiß (blendet nicht)
+TEXT2 = "#A8C5C0"  # Nebentext: Salbei
+KOPF = "#E2EDEB"   # Überschriften: etwas heller
 TEXT3 = "#A8C5C0"
 
 FARB = re.compile(r"^(color|fill|stroke|caret-color|text-decoration-color|accent-color|--fg|--fg-soft|--rule|border(-[a-z-]+)?|outline(-color)?|column-rule)$")
@@ -75,11 +76,14 @@ def _regel(sel, body):
     if not neu: return None
     text = "; ".join(p + ": " + v for p, v in neu)
     pseudo = re.search(r"::?(before|after)|:hover|mark", sel)
+    imp = " !important" if any(p == "color" and "!important" in v for p, v in neu) else ""
     if HELL.search(text) and not re.search(r"lp-leit|lp-stimmen", sel) and not pseudo:
-        neu = [(p, v) for p, v in neu if p != "color"] + [("color", "#1E3B44"), ("--fg", "#1E3B44"), ("--fg-soft", "#2C4A52")]
+        neu = [(p, v) for p, v in neu if p != "color"] + [("color", "#1E3B44" + imp), ("--fg", "#1E3B44"), ("--fg-soft", "#2C4A52")]
         geaendert = True
     elif DUNKEL.search(text) and not re.search(r"(^|; )color:\s*(#F|var\(--on|var\(--paper|#fff|var\(--fg)", text) and not re.search(r"::?(before|after)", sel):
-        neu = [(p, v) for p, v in neu if p != "color"] + [("color", TEXT), ("--fg", TEXT), ("--fg-soft", TEXT2)]
+        t = KOPF if re.search(r"background(-color)?:\s*(var\(--surface\)|#2D6A6A)", text) else TEXT
+        t2 = KOPF if t == KOPF else TEXT2
+        neu = [(p, v) for p, v in neu if p != "color"] + [("color", t + imp), ("--fg", t), ("--fg-soft", t2)]
         geaendert = True
     return neu
 
@@ -136,32 +140,36 @@ def _wandle(css):
 
 HANDARBEIT = """
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
-html.dunkel { --fg: #F3F8F7; --fg-soft: #C5D6D3; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
-html.dunkel, html.dunkel body { background-color: #17313A; color: #F3F8F7; }
-html.dunkel main .lp-h1 { background-image: linear-gradient(90deg, #F3F8F7, #A8C5C0) !important; }
+html.dunkel { --fg: @@T@@; --fg-soft: @@T2@@; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
+html.dunkel, html.dunkel body { background-color: #17313A; color: @@T@@; }
+html.dunkel main .lp-h1 { background-image: linear-gradient(90deg, @@KOPF@@, #A8C5C0) !important; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
-@media (max-width: 760px) { html.dunkel .main-nav > ul > li > a.nav-cta { border-color: transparent !important; } html.dunkel .main-nav::before { background: radial-gradient(circle at 100% 12%, #3A4049 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .12) 0 140px, transparent 141px); } html.dunkel .nav-open :is(.nav-zu, .nav-dunkel) { background: #24474F; color: #F3F8F7; } }
+@media (max-width: 760px) { html.dunkel .main-nav > ul > li > a.nav-cta { border-color: transparent !important; } html.dunkel .main-nav::before { background: radial-gradient(circle at 100% 12%, #3A4049 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .12) 0 140px, transparent 141px); } html.dunkel .nav-open :is(.nav-zu, .nav-dunkel) { background: #24474F; color: @@T@@; } }
 html.dunkel .k-wimpel .w[fill="#1E3B44"] { fill: #A8C5C0; }
 html.dunkel .start .lp-hero::after { background: rgb(168 197 192 / .08) !important; }
 html.dunkel :is(.lp-leit, .lp-stimmen) { background-color: #3A4049 !important; }
-html.dunkel .lp-leit :is(.ls-zitat, .ls-text, p, p span) { color: #F3F8F7 !important; }
+html.dunkel .lp-leit :is(.ls-zitat, .ls-text, p, p span) { color: @@T@@ !important; }
 html.dunkel .lp-leit .ls-karte { background: #1E3B44 !important; }
 html.dunkel .lp-stimmen .wisch-punkte i { background: #C5D6D3 !important; }
 html.dunkel .lp-stimmen .wisch-punkte i.an { background: #D4B5B0 !important; }
-html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #3A4049 !important; color: #F3F8F7 !important; }
-html.dunkel .zk-karte.zk-gross :is(p, .zk-zitat, .ls-w) { color: #F3F8F7 !important; }
+html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #3A4049 !important; color: @@T@@ !important; }
+html.dunkel .zk-karte.zk-gross :is(p, .zk-zitat, .ls-w) { color: @@T@@ !important; }
 html.dunkel .karte img { filter: brightness(.82) contrast(1.05); }
 @media (prefers-reduced-motion: no-preference) {
   html.dunkel:not(.calm) body { transition: background-color .3s var(--ease-out, ease-out); }
 }
+html.dunkel { --on-surface: @@KOPF@@; --on-surface-soft: @@KOPF@@; }
+html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: @@KOPF@@; }
+html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: @@KOPF@@; --fg-soft: @@KOPF@@; color: @@KOPF@@; }
+html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
 """
 
 
 def erzeuge(style_css):
     kopf = "/* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */\n"
-    return kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT
+    return kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT)
 
 
 if __name__ == "__main__":
