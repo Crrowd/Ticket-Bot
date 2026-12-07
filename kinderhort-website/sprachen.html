@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j+HWbENT/U2EGD2deFRpKy8+bHLhxm+JqB29iFmEQMQ=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<script>(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; if (localStorage.getItem("dunkel") === "1") c += " dunkel"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VrA2j1+XMWe7RxA1A1KLFjC08V3GCkrRnLF7N7zZRAE=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; var d = localStorage.getItem("dunkel"); if (d === "1" || (d === null && matchMedia("(prefers-color-scheme: dark)").matches)) c += " dunkel"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");</script>
 <title>Sprachen · Languages – Kath. Kinder- und Jugendhort Grombühl e. V.</title>
 <meta name="description" content="Kath. Kinder- und Jugendhort Grombühl, Würzburg: short information in English, Türkçe, العربية, Українська, Русский, Română, Polski, فارسی.">
 <meta name="theme-color" content="#A8C5C0">
@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=c5e50129">
 <link rel="stylesheet" href="css/erzeugt.css?v=a99e8c06">
-<link rel="stylesheet" href="css/dunkel.css?v=a1275fbf">
+<link rel="stylesheet" href="css/dunkel.css?v=4e5e4e8e">
 </head>
 <body class="seite-leicht">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -105,7 +105,7 @@
   </div>
 </footer>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
-<script src="js/daten.js?v=9d71dfe6" defer></script>
-<script src="js/main.js?v=64803e59" defer></script>
+<script src="js/daten.js?v=5888da87" defer></script>
+<script src="js/main.js?v=a8ec5689" defer></script>
 </body>
 </html>

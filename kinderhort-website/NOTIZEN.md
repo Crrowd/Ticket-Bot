@@ -1194,3 +1194,9 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - „Tiefe Nacht“ gefiel nicht (zu eintönig, zu dunkel, nicht mehr nach Kita, Schrift unangenehm). Neue Ansätze gezeigt: Abend-Petrol (farbig) und Abendlicht (helle Seite gedimmt).
 - Tipp eingebaut: Abend-Petrol. Mittleres Petrol #2B4A52 statt Nacht, Karten #34565E, Salbei-Flächen gedämpft #3E605B, Rosé-Flächen gedämpft #6B5258 (bleiben farbig), Schrift weiches Papierweiß #E6EEEC, Überschriften #F3F8F7. Punktmuster auf Rosé leiser.
 - Fehler behoben: Wer im Dunkelmodus druckte, bekam helle Schrift auf weißem Papier. dunkel.css gilt jetzt nur am Bildschirm (@media screen); Ausdrucke sind immer hell.
+
+## Dunkelmodus-Feinschliff (Dezember 2026)
+- Suche: Schließtage-Treffer heißen jetzt „Schließtage der Kinderkrippe / des Kindergartens / des Kinderhorts“ (build.py `_bereich`).
+- Fotos im Dunkelmodus um 8 % gedämpft (`brightness(.92)`), Karten-Bilder ausgenommen.
+- Weiße Wimpel im Dunkelmodus in #C5D6D3.
+- Beim ersten Besuch folgt die Seite der Handy-/Computer-Einstellung (hell/dunkel), auch wenn diese sich später umstellt. Sobald jemand den Knopf drückt, wird die eigene Wahl gemerkt („1“ = dunkel, „0“ = hell) und gilt dann immer.

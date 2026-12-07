@@ -186,7 +186,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage der Kinderkrippe",
    "s": "Kinderkrippe",
    "u": "kinderkrippe.html#ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"
@@ -240,7 +240,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage des Kindergartens",
    "s": "Kindergarten",
    "u": "kindergarten.html#ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"
@@ -294,7 +294,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage des Kinderhorts",
    "s": "Kinderhort",
    "u": "kinderhort.html#ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"

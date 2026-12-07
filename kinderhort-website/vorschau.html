@@ -6281,6 +6281,9 @@ html.dunkel { --on-surface: #F3F8F7; --on-surface-soft: #F3F8F7; }
 html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: #F3F8F7; }
 html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: #F3F8F7; --fg-soft: #F3F8F7; color: #F3F8F7; }
 html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
+/* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
+html.dunkel main img:not(.karte img) { filter: brightness(.92); }
+html.dunkel :is(.w, .flag)[fill="#F3F8F7"] { fill: #C5D6D3; }
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
@@ -7282,7 +7285,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage der Kinderkrippe",
    "s": "Kinderkrippe",
    "u": "#kinderkrippe:ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"
@@ -7336,7 +7339,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage des Kindergartens",
    "s": "Kindergarten",
    "u": "#kindergarten:ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"
@@ -7390,7 +7393,7 @@ window.KITA = {
    "k": "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"
   },
   {
-   "t": "Schließtage",
+   "t": "Schließtage des Kinderhorts",
    "s": "Kinderhort",
    "u": "#kinderhort:ferienplan",
    "k": "ferien ferienplan schließtage urlaub geschlossen"
@@ -10534,11 +10537,17 @@ window.KITA = {
       });
     };
     zeig(root.classList.contains("dunkel"));
+    /* Ohne eigene Wahl folgt die Seite der Handy-Einstellung, auch wenn diese sich abends umstellt */
+    try {
+      var sys = matchMedia("(prefers-color-scheme: dark)");
+      var folge = function () { if (store("dunkel") === null) { root.classList.toggle("dunkel", sys.matches); zeig(sys.matches); } };
+      if (sys.addEventListener) sys.addEventListener("change", folge);
+    } catch (e) { /* alter Browser */ }
     $$(".js-dunkel").forEach(function (b) {
       b.addEventListener("click", function () {
         var an = !root.classList.contains("dunkel");
         var wechsel = function () {
-          root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an);
+          root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : "0"); zeig(an);
           /* Mond bzw. Sonne dreht sich beim Erscheinen kurz ein */
           if (!reduced) $$(".js-dunkel").forEach(function (x) { x.classList.remove("dreht"); void x.offsetWidth; x.classList.add("dreht"); setTimeout(function () { x.classList.remove("dreht"); }, 400); });
         };

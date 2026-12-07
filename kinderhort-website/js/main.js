@@ -2868,11 +2868,17 @@
       });
     };
     zeig(root.classList.contains("dunkel"));
+    /* Ohne eigene Wahl folgt die Seite der Handy-Einstellung, auch wenn diese sich abends umstellt */
+    try {
+      var sys = matchMedia("(prefers-color-scheme: dark)");
+      var folge = function () { if (store("dunkel") === null) { root.classList.toggle("dunkel", sys.matches); zeig(sys.matches); } };
+      if (sys.addEventListener) sys.addEventListener("change", folge);
+    } catch (e) { /* alter Browser */ }
     $$(".js-dunkel").forEach(function (b) {
       b.addEventListener("click", function () {
         var an = !root.classList.contains("dunkel");
         var wechsel = function () {
-          root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an);
+          root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : "0"); zeig(an);
           /* Mond bzw. Sonne dreht sich beim Erscheinen kurz ein */
           if (!reduced) $$(".js-dunkel").forEach(function (x) { x.classList.remove("dreht"); void x.offsetWidth; x.classList.add("dreht"); setTimeout(function () { x.classList.remove("dreht"); }, 400); });
         };
