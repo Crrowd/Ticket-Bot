@@ -1189,3 +1189,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 ## Dunkelmodus „Tiefe Nacht“ (Dezember 2026)
 - Fünf Entwürfe gezeigt (Heute, Tiefe Nacht, Petrol hell, Abendrosé, Schiefer). Tipp „Tiefe Nacht“ eingebaut: Seitengrund #0F2228, Flächen #17313A/#1E3B44, Rosé-Flächen #2C3036, Überschriften Papier #F3F8F7. Rosé-Knöpfe und -Akzente bleiben.
 - dunkel.py: Töne oben als Konstanten; UMSETZEN setzt die in der Handarbeit noch alten Töne beim Erzeugen um.
+
+## Dunkelmodus „Abend-Petrol“ (Dezember 2026)
+- „Tiefe Nacht“ gefiel nicht (zu eintönig, zu dunkel, nicht mehr nach Kita, Schrift unangenehm). Neue Ansätze gezeigt: Abend-Petrol (farbig) und Abendlicht (helle Seite gedimmt).
+- Tipp eingebaut: Abend-Petrol. Mittleres Petrol #2B4A52 statt Nacht, Karten #34565E, Salbei-Flächen gedämpft #3E605B, Rosé-Flächen gedämpft #6B5258 (bleiben farbig), Schrift weiches Papierweiß #E6EEEC, Überschriften #F3F8F7. Punktmuster auf Rosé leiser.

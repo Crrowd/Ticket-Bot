@@ -8,16 +8,16 @@ Feinkorrekturen stehen unten in HANDARBEIT.
 import re
 
 # Dunkle Töne, aus der Palette abgeleitet
-SEITE = "#0F2228"   # Seitengrund: „Tiefe Nacht“ (Petrol, deutlich tiefer)
-KARTE = "#17313A"   # Karten, Papierflächen
-KARTE2 = "#1E3B44"  # statt Tint #E2EDEB
-ROSE_D = "#2C3036"  # statt Rosé-hell (Petrol mit Hauch Rosé)
+SEITE = "#2B4A52"   # Seitengrund: „Abend-Petrol“ – mittleres Petrol, nicht nachtschwarz
+KARTE = "#34565E"   # Karten, Papierflächen
+KARTE2 = "#3E605B"  # statt Tint #E2EDEB: gedämpftes Salbei
+ROSE_D = "#6B5258"  # statt Rosé-hell: gedämpftes Rosé (Flächen bleiben farbig)
 # Die Handarbeit und einige feste Verläufe sind in den alten Tönen geschrieben; erzeuge() setzt sie auf die neuen um
 UMSETZEN = [("#24474F", KARTE2), ("#3A4049", ROSE_D), ("#17313A", SEITE)]
-TEXT = "#C5D6D3"   # Fließtext: weiches Salbei-Hell statt Weiß (blendet nicht)
-TEXT2 = "#A8C5C0"  # Nebentext: Salbei
+TEXT = "#E6EEEC"   # Fließtext: weiches Papierweiß
+TEXT2 = "#D2DEDB"  # Nebentext
 KOPF = "#F3F8F7"   # Überschriften: Papier
-TEXT3 = "#A8C5C0"
+TEXT3 = "#D2DEDB"
 
 FARB = re.compile(r"^(color|fill|stroke|caret-color|text-decoration-color|accent-color|--fg|--fg-soft|--rule|border(-[a-z-]+)?|outline(-color)?|column-rule)$")
 GRUND = re.compile(r"^(-webkit-)?background(-[a-z-]+)?$")
@@ -49,7 +49,7 @@ def _grund(v):
 
 
 HELL = re.compile(r"background(-color)?:\s*(var\(--rose\)|var\(--rose-deep\)|#D4B5B0|#C9A49E|#d4b5b0|var\(--ok\)|#A8C5C0)")
-DUNKEL = re.compile(r"background(-color)?:\s*(var\(--ink\)|#1E3B44|var\(--surface\)|#2D6A6A|var\(--deep\)|#17313A|#24474F|#3A4049|#0F2228|#2C3036)")
+DUNKEL = re.compile(r"background(-color)?:\s*(var\(--ink\)|#1E3B44|var\(--surface\)|#2D6A6A|var\(--deep\)|#17313A|#24474F|#3A4049|#2B4A52|#34565E|#3E605B|#6B5258)")
 
 
 def _decls(body):
@@ -185,6 +185,9 @@ html.dunkel { --on-surface: @@KOPF@@; --on-surface-soft: @@KOPF@@; }
 html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: @@KOPF@@; }
 html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: @@KOPF@@; --fg-soft: @@KOPF@@; color: @@KOPF@@; }
 html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
+/* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
+html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
+html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
 """
 
 
