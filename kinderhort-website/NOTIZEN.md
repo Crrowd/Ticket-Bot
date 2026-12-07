@@ -1175,7 +1175,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - [x] Dunkelmodus Schriftfarben weicher: Fließtext Linien-Salbei #C5D6D3 statt Weiß, Nebentext Salbei #A8C5C0, Überschriften Tint #E2EDEB; auf türkisen Flächen Tint für genug Kontrast. Kontrastprüfung hell und dunkel: 0 Fehler.
 
 ## Dunkelmodus: Überblenden und Feinschliff (Dezember 2026)
-- Beim Umschalten blendet die Seite in 0,32 s weich über (View Transition). Bei „Bewegung aus“ und reduzierter Bewegung schaltet sie sofort um.
+- Beim Umschalten blendet die Seite in 0,25 s weich über (View Transition). Bei „Bewegung aus“ und reduzierter Bewegung schaltet sie sofort um.
 - Auf Rosé bleibt die Schrift überall dunkel: Textmarker, Unterseiten-Leiste, gewählter Suchtreffer, Marker in der Fragen-Suche.
 - Hover-Zustände im Dunkelmodus angepasst (Suche, Eltern-Links, Hauptknöpfe, Knöpfe im Rosé-Band).
 - „Kontakt“ als aktueller Menüpunkt ist jetzt Rosé wie die anderen; die Kopfkarte der Kontaktseite ist am großen Bildschirm dunkles Rosé-Petrol.
