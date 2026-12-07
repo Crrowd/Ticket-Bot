@@ -1185,3 +1185,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Übersetzen-Blatt am Handy: dunkler Hintergrund blendet ein und aus, das Blatt gleitet beim Schließen nach unten hinaus (0,22 s). Am Griff nach unten ziehen schließt es (kurzes Wischen reicht), sonst federt es zurück.
 - Hinweis mit „Rückgängig“ (7 s): eine feine Rosé-Linie läuft ab und zeigt die verbleibende Zeit; Maus, Fokus oder Finger darauf hält sie an. Bei „Bewegung aus“ ohne Linie.
 - Suche: die Fragen-Treffer heißen jetzt wie auf der Seite („Häufige Fragen zur Kinderkrippe / zum Kindergarten / zum Kinderhort“).
+
+## Dunkelmodus „Tiefe Nacht“ (Dezember 2026)
+- Fünf Entwürfe gezeigt (Heute, Tiefe Nacht, Petrol hell, Abendrosé, Schiefer). Tipp „Tiefe Nacht“ eingebaut: Seitengrund #0F2228, Flächen #17313A/#1E3B44, Rosé-Flächen #2C3036, Überschriften Papier #F3F8F7. Rosé-Knöpfe und -Akzente bleiben.
+- dunkel.py: Töne oben als Konstanten; UMSETZEN setzt die in der Handarbeit noch alten Töne beim Erzeugen um.

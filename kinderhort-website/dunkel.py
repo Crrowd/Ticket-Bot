@@ -8,13 +8,15 @@ Feinkorrekturen stehen unten in HANDARBEIT.
 import re
 
 # Dunkle Töne, aus der Palette abgeleitet
-SEITE = "#17313A"   # Seitengrund (Petrol, etwas tiefer)
-KARTE = "#1E3B44"   # Petrol: Karten, Papierflächen
-KARTE2 = "#24474F"  # statt Tint #E2EDEB
-ROSE_D = "#3A4049"  # statt Rosé-hell (Petrol mit Hauch Rosé)
+SEITE = "#0F2228"   # Seitengrund: „Tiefe Nacht“ (Petrol, deutlich tiefer)
+KARTE = "#17313A"   # Karten, Papierflächen
+KARTE2 = "#1E3B44"  # statt Tint #E2EDEB
+ROSE_D = "#2C3036"  # statt Rosé-hell (Petrol mit Hauch Rosé)
+# Die Handarbeit und einige feste Verläufe sind in den alten Tönen geschrieben; erzeuge() setzt sie auf die neuen um
+UMSETZEN = [("#24474F", KARTE2), ("#3A4049", ROSE_D), ("#17313A", SEITE)]
 TEXT = "#C5D6D3"   # Fließtext: weiches Salbei-Hell statt Weiß (blendet nicht)
 TEXT2 = "#A8C5C0"  # Nebentext: Salbei
-KOPF = "#E2EDEB"   # Überschriften: etwas heller
+KOPF = "#F3F8F7"   # Überschriften: Papier
 TEXT3 = "#A8C5C0"
 
 FARB = re.compile(r"^(color|fill|stroke|caret-color|text-decoration-color|accent-color|--fg|--fg-soft|--rule|border(-[a-z-]+)?|outline(-color)?|column-rule)$")
@@ -47,7 +49,7 @@ def _grund(v):
 
 
 HELL = re.compile(r"background(-color)?:\s*(var\(--rose\)|var\(--rose-deep\)|#D4B5B0|#C9A49E|#d4b5b0|var\(--ok\)|#A8C5C0)")
-DUNKEL = re.compile(r"background(-color)?:\s*(var\(--ink\)|#1E3B44|var\(--surface\)|#2D6A6A|var\(--deep\)|#17313A|#24474F|#3A4049)")
+DUNKEL = re.compile(r"background(-color)?:\s*(var\(--ink\)|#1E3B44|var\(--surface\)|#2D6A6A|var\(--deep\)|#17313A|#24474F|#3A4049|#0F2228|#2C3036)")
 
 
 def _decls(body):
@@ -186,9 +188,16 @@ html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
 """
 
 
+def _umsetzen(out):
+    rgb = lambda h: " ".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+    for alt, neu in UMSETZEN:
+        if alt != neu:
+            out = out.replace(alt, neu).replace("rgb(" + rgb(alt), "rgb(" + rgb(neu))
+    return out
+
 def erzeuge(style_css):
     kopf = "/* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */\n"
-    return kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT)
+    return _umsetzen(kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT))
 
 
 if __name__ == "__main__":
