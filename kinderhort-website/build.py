@@ -65,6 +65,17 @@ def bereiche(r, n=None):
 for _n, _r in enumerate(TERMINE, start=2): _r["_b"] = bereiche(_r, _n)
 FEIERTAGE = gueltig("feiertage.csv", read_csv("feiertage.csv"), ["Datum"], ["Datum", "Feiertag"])
 HINWEISE = gueltig("hinweise.csv", read_csv("hinweise.csv"), ["Datum"], ["Datum", "Titel"])
+# Offene Stellen für „Arbeiten bei uns“ (Spalten: Stelle; Bereich; Umfang; ab; Text). Leer = „folgen in Kürze“.
+STELLEN = gueltig("stellen.csv", read_csv("stellen.csv"), [], ["Stelle"]) if os.path.exists(os.path.join(W, "daten/stellen.csv")) else []
+def stellen_html():
+    if not STELLEN:
+        return "<p>Aktuelle Stellenangebote folgen in Kürze.</p>"
+    out = []
+    for r in STELLEN:
+        info = " · ".join(e(x.strip()) for x in (r.get("Bereich") or "", r.get("Umfang") or "", ("ab " + r["ab"].strip()) if (r.get("ab") or "").strip() else "") if x.strip())
+        txt = (r.get("Text") or "").strip()
+        out.append(f'<li><b>{e(r["Stelle"].strip())}</b>' + (f"<span>{info}</span>" if info else "") + (f"<small>{e(txt)}</small>" if txt else "") + "</li>")
+    return '<ul class="ab-stellen">' + "".join(out) + "</ul>"
 # Speiseplan der Woche (Spalten: Datum; Gericht). Mehrere Gänge mit || trennen.
 SPEISEPLAN = sorted(gueltig("speiseplan.csv", read_csv("speiseplan.csv"), ["Datum"], ["Datum", "Gericht"]), key=lambda r: d(r["Datum"])) if os.path.exists(os.path.join(W, "daten/speiseplan.csv")) else []
 # Wichtiger Hinweis (kurzfristige Schließung, Streik …): erscheint von–bis oben auf allen Seiten und in der Status-Anzeige
@@ -361,6 +372,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="aktuelles.html">Aktuelles</a></li>
           <li><a href="downloads.html">Downloads</a></li>
           <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
+          <li><a href="kontakt.html#arbeiten">Arbeiten bei uns</a></li>
         </ul>
       </div>
       <div class="foot-hilfen">
@@ -1617,6 +1629,28 @@ kon += f'''<section class="section">
       <p class="route-alt muted">Route öffnen mit <a href="https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Apple Karten</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/search?query=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
     </aside>
   </div>
+</section>
+<section class="section alt" id="arbeiten">
+  <div class="container">
+    <div class="section-head reveal"><h2>Arbeiten bei uns</h2></div>
+    <div class="ab-job reveal">
+      <div class="ab-txt">
+        <p>Bei uns sind Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Sie begleiten Kinder von 11 Monaten bis 16 Jahren, in einer katholischen Einrichtung mitten in Würzburg-Grombühl.</p>
+        <ul>
+          <li>Kinderkrippe: Sonnen- und Sternengruppe</li>
+          <li>Kindergarten: Bären-, Bienen- und Spatzengruppe</li>
+          <li>Kinderhort: Schulkinder aller Schulformen</li>
+        </ul>
+      </div>
+      <div class="ab-karte">
+        <h3>Offene Stellen</h3>
+        {stellen_html()}
+        <p>Sie können sich auch ohne Ausschreibung bewerben. Praktika und Ausbildungsplätze sind bei uns ebenfalls möglich.</p>
+        <p>Ihre Bewerbung schicken Sie bitte per E-Mail an Petra Lachnit, Einrichtungsleitung: <a href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">kinderhort.grombuehl<wbr>@t-online.de</a></p>
+        <a class="btn btn-primary" href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">{icon("mail", 20)} Bewerbung per E-Mail</a>
+      </div>
+    </div>
+  </div>
 </section>'''
 page("kontakt.html", "Kontakt", "Kontakt zum Kath. Kinder- und Jugendhort Grombühl, Lindleinstraße 20, 97080 Würzburg – Telefonnummern aller Gruppen und E-Mail.", "kontakt.html", kon)
 
@@ -1777,6 +1811,7 @@ SUCHE = [("Startseite", "Überblick", "index.html", "home start willkommen")]
 SUCHE += _bereich("kinderkrippe.html", "Kinderkrippe", "krippe baby kleinkind 11 monate sonnengruppe sternengruppe u3")
 SUCHE += _bereich("kindergarten.html", "Kindergarten", "kiga 3 jahre vorschule bärengruppe bienengruppe spatzengruppe englisch")
 SUCHE += _bereich("kinderhort.html", "Kinderhort", "hort schulkind schule hausaufgaben ferienbetreuung mittagsbetreuung")
+SUCHE += [("Arbeiten bei uns", "Kontakt", "kontakt.html#arbeiten", "arbeiten job jobs stelle stellen stellenangebot bewerbung bewerben praktikum ausbildung erzieher erzieherin kinderpfleger kinderpflegerin karriere mitarbeiten")]
 SUCHE += [
     ("Zusammenarbeit mit den Schulen", "Kinderhort", "kinderhort.html#schulen", "schule josefschule grundschule"),
     ("Aktuelle Termine", "Aktuelles", "aktuelles.html#termine", "termine veranstaltungen kalender weihnachtsmarkt nikolaus martin"),

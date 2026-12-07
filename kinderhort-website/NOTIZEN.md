@@ -1216,3 +1216,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 ## Arbeiten bei uns – Entwurf (07.12.2026)
 - Entwurf gezeigt: Abschnitt unten auf der Kontaktseite + Link im Fußbereich unter „Seiten“. Noch nicht eingebaut; offene Stellen, Initiativbewerbung/Praktikum und Bewerbungs-Adresse muss die Kita liefern.
 - Abgelehnt: Konzeption als PDF, Elternbeirat bei Krippe/Kindergarten.
+
+## Arbeiten bei uns eingebaut (07.12.2026)
+- Abschnitt unten auf der Kontaktseite (#arbeiten), Link im Fußbereich unter „Seiten“, Suchbegriff „Bewerbung/Stelle/Job …“, Kurzadressen /jobs, /arbeiten, /stellen, /bewerbung, Fehlerseiten-Vorschlag.
+- Inhalt laut Nutzerin: Stellen „folgen in Kürze“; Initiativbewerbung, Praktika und Ausbildung möglich; Bewerbungen per E-Mail (Hort-Adresse) an Petra Lachnit, Einrichtungsleitung.
+- Offene Stellen pflegt das Team in daten/stellen.csv (Stelle; Bereich; Umfang; ab; Text); leer = „folgen in Kürze“. In LIESMICH und Team-Anleitung beschrieben.

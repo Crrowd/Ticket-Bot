@@ -300,6 +300,12 @@ window.KITA = {
    "k": "ferien ferienplan schließtage urlaub geschlossen"
   },
   {
+   "t": "Arbeiten bei uns",
+   "s": "Kontakt",
+   "u": "kontakt.html#arbeiten",
+   "k": "arbeiten job jobs stelle stellen stellenangebot bewerbung bewerben praktikum ausbildung erzieher erzieherin kinderpfleger kinderpflegerin karriere mitarbeiten"
+  },
+  {
    "t": "Zusammenarbeit mit den Schulen",
    "s": "Kinderhort",
    "u": "kinderhort.html#schulen",

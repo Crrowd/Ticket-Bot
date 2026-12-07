@@ -185,6 +185,7 @@ html.dunkel { --on-surface: @@KOPF@@; --on-surface-soft: @@KOPF@@; }
 html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: @@KOPF@@; }
 html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: @@KOPF@@; --fg-soft: @@KOPF@@; color: @@KOPF@@; }
 html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
+html.dunkel .ab-job li::before { background: #A8C5C0; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
 html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }

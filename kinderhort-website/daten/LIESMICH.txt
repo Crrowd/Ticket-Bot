@@ -23,6 +23,11 @@ speiseplan.csv    – Speiseplan der Woche auf „Aktuelles“ (Spalten: Datum; 
                     Mehrere Gänge mit || trennen. Jede Woche die alten Zeilen durch die neuen ersetzen.
                     Der heutige Tag wird hervorgehoben. Ist die Woche vorbei, verschwindet der Abschnitt
                     von selbst, bis ein neuer Plan eingetragen ist.
+stellen.csv       – Offene Stellen für „Arbeiten bei uns“ auf der Kontaktseite.
+                    Spalten: Stelle; Bereich; Umfang; ab; Text. Nur „Stelle“ ist Pflicht.
+                    Beispiel: Erzieher/in (m/w/d);Kindergarten;30 Stunden pro Woche;01.03.2027;Zur Verstärkung der Bärengruppe.
+                    Ist die Tabelle leer, steht dort „Aktuelle Stellenangebote folgen in Kürze.“
+                    Besetzte Stellen einfach wieder löschen.
 elternstimmen.csv – Zitate von Eltern für die Startseite (Spalten: Zitat; Von, z. B. "Mutter, Kindergarten").
                     Nur echte Zitate mit Einverständnis der Eltern, ohne Namen.
                     Solange die Datei leer ist, erscheint der Abschnitt nicht.

@@ -1458,6 +1458,11 @@ html.dunkel .mc-head button:hover:not(:disabled) { background: rgb(var(--white-r
 }
 html.dunkel .toast.mit-zeit::after { border-radius: 2px; background: var(--rose); }
 html.dunkel .e404-card .e404-meinten { border-radius: 18px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .ab-txt p { color: var(--fg-soft); }
+html.dunkel .ab-job li::before { border-radius: 50%; background: #2B4A52; }
+html.dunkel .ab-karte { background: #34565E; border: 1px solid #C5D6D3; border-radius: 24px; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .ab-karte .ab-stellen li { border-radius: 14px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .ab-stellen span { color: var(--fg-soft); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -1503,6 +1508,7 @@ html.dunkel { --on-surface: #F3F8F7; --on-surface-soft: #F3F8F7; }
 html.dunkel main :is(h1, h2, h3, h4):not(.lp-h1) { color: #F3F8F7; }
 html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: #F3F8F7; --fg-soft: #F3F8F7; color: #F3F8F7; }
 html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
+html.dunkel .ab-job li::before { background: #A8C5C0; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
 html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }

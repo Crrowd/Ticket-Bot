@@ -29,6 +29,7 @@ RewriteRule ^essen/?$       /aktuelles.html#speiseplan [R=302,L,NE,NC]
 RewriteRule ^speiseplan/?$  /aktuelles.html#speiseplan [R=302,L,NE,NC]
 RewriteRule ^neu/?$         /neu-bei-uns.html [R=302,L,NC]
 RewriteRule ^leicht/?$      /leichte-sprache.html [R=302,L,NC]
+RewriteRule ^(jobs|arbeiten|stellen|bewerbung)/?$ /kontakt.html#arbeiten [R=302,L,NE,NC]
 
 # Alte PDF-Links
 RewriteRule ^wp-content/uploads/.*/Ferienplan_2026_27\.pdf$   /downloads/Ferienplan_2026_27.pdf [R=301,L]

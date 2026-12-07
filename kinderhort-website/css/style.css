@@ -4680,3 +4680,21 @@ html.calm .toast.mit-zeit::after { display: none; }
 /* Kurzadresse unter „Kind krankmelden“ im Fußbereich; Meinten-Sie-Kasten auf der Fehlerseite */
 .foot-kurz { display: block; margin-top: 2px; font-size: .85rem; opacity: .85; }
 .e404-card .e404-meinten { margin: 0; max-width: none; padding: 14px 18px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; font-weight: 600; }
+
+/* Arbeiten bei uns (Kontaktseite) */
+.ab-job { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.ab-txt p { color: var(--fg-soft); font-size: 1.1rem; margin: 0 0 14px; max-width: 52ch; }
+.ab-job ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ab-job li { display: flex; gap: 10px; align-items: baseline; font-weight: 600; }
+.ab-job li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); flex: none; translate: 0 -1px; }
+.ab-karte { background: #fff; border: 1px solid #C5D6D3; border-radius: 24px; padding: 22px; display: grid; gap: 12px; }
+.ab-karte h3 { margin: 0; font-size: 1.2rem; }
+.ab-karte p { margin: 0; }
+.ab-karte p a { overflow-wrap: anywhere; }
+.ab-karte .btn { justify-self: start; margin-top: 4px; }
+@media (max-width: 760px) { .ab-job { grid-template-columns: minmax(0, 1fr); } }
+.ab-stellen { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ab-karte .ab-stellen li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--rose-soft); font-weight: 400; }
+.ab-karte .ab-stellen li::before { content: none; }
+.ab-stellen span { color: var(--fg-soft); font-weight: 600; font-size: .95rem; }
+.ab-stellen small { font-size: .95rem; }
