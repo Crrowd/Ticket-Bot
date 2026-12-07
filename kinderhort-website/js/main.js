@@ -880,7 +880,13 @@
              (z.von === z.bis ? fmtLong(v) : fmt(v) + " – " + fmt(b)) + " (" + z.tage + (z.tage === 1 ? " Schließtag)" : " Schließtage)");
       break;
     }
-    return { open: open, today: today, sub: sub, next: next };
+    /* Vorwarnung: Ist morgen zu, steht das schon heute da – damit niemand vor verschlossener Tür steht */
+    var mo = null;
+    if (!reason) {
+      var mt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), mr = closedReason(mt);
+      if (mr) { mo = "Morgen geschlossen (" + mr + "). Wieder da am " + fmtLong(nextOpen(mt)) + "."; sub += " " + mo; }
+    }
+    return { open: open, today: today, sub: sub, next: next, morgen: mo };
   }
   if (K) {
     var st = status();
@@ -2301,7 +2307,7 @@
       var rows = [["Kinderkrippe", o, kk], ["Kindergarten", o, kk], ["Kinderhort", o, h]].map(function (r) {
         return '<div class="row' + (!reason && m >= r[2] ? " done" : "") + '"><span>' + r[0] + "</span><b>" + hm(r[1]) + " – " + hm(r[2]) + " Uhr</b></div>"; }).join("");
       var st = status();
-      pop.innerHTML = "<strong>" + escH(st.today) + "</strong>" + rows + '<p class="next">' + escH(reason || m >= h ? st.sub : st.next) + "</p>";
+      pop.innerHTML = "<strong>" + escH(st.today) + "</strong>" + rows + '<p class="next">' + escH(reason || m >= h ? st.sub : st.morgen || st.next) + "</p>";
     }
     function setOpen(on) {
       pop.hidden = !on; pill.setAttribute("aria-expanded", on);

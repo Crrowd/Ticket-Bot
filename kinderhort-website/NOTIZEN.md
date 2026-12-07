@@ -1200,3 +1200,6 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Fotos im Dunkelmodus um 8 % gedämpft (`brightness(.92)`), Karten-Bilder ausgenommen.
 - Weiße Wimpel im Dunkelmodus in #C5D6D3.
 - Beim ersten Besuch folgt die Seite der Handy-/Computer-Einstellung (hell/dunkel), auch wenn diese sich später umstellt. Sobald jemand den Knopf drückt, wird die eigene Wahl gemerkt („1“ = dunkel, „0“ = hell) und gilt dann immer.
+
+## „Morgen geschlossen“ (07.12.2026)
+- Ist morgen ein Schließtag, steht im Öffnungszeiten-Kasten (Kontakt) und in der Antwort des Fragefelds schon heute: „Morgen geschlossen (Grund). Wieder da am …“.
