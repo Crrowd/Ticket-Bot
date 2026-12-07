@@ -1236,3 +1236,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 ## Bauen per Doppelklick (07.12.2026)
 - Webseite-bauen.bat (Windows) und Webseite-bauen.command (Mac) im Ordner: bauen und Fenster offen lassen. Nicht im Upload-Paket, in .htaccess gesperrt. Team-Anleitung Kapitel 7 ergänzt.
 - Abgelehnt: Aushang „Unsere neue Webseite“, Elternbrief zur Webseite, E-Mail-Signatur.
+
+## Für später vorgemerkt (07.12.2026)
+- Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
+- Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
+- Hochladen per Doppelklick (nur geänderte Dateien, vorher Prüfung, danach Online-Check) – erst wenn der Hoster feststeht; Zugangsdaten nur lokal.
