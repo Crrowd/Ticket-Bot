@@ -1457,6 +1457,7 @@ html.dunkel .nav-dunkel:focus-visible { outline: 3px solid #E6EEEC; }
 html.dunkel .mc-head button:hover:not(:disabled) { background: rgb(var(--white-rgb) / .14); }
 }
 html.dunkel .toast.mit-zeit::after { border-radius: 2px; background: var(--rose); }
+html.dunkel .e404-card .e404-meinten { border-radius: 18px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

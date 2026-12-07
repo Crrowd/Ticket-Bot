@@ -1207,3 +1207,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 ## Kurzadressen (07.12.2026)
 - In .htaccess: /krank, /platz, /ferien, /schliesstage, /termine, /essen, /speiseplan, /neu, /leicht leiten auf die passende Stelle (Groß-/Kleinschreibung egal). Für Aushänge, Elternbriefe und am Telefon: „kinderhort-grombuehl.de/krank“.
 - Funktioniert erst auf dem echten Server (Apache), nicht in der Vorschau.
+
+## Kurzadressen sichtbar + Fehlerseite „Meinten Sie“ (07.12.2026)
+- Druckblatt „Neu bei uns“ nennt /neu, /krank und /ferien; im Fußbereich steht unter „Kind krankmelden“ klein die Kurzadresse.
+- Fehlerseite vergleicht die getippte Adresse mit Seiten und Kurzadressen (auch mit kleinen Tippfehlern, z. B. /kontackt, /Kinderkripe, /speisplan) und zeigt „Meinten Sie: …“ mit Knopf. Ohne passenden Treffer bleibt alles wie bisher.
+- Abgelehnt: Link-Knopf an einzelnen Fragen.

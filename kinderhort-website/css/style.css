@@ -4676,3 +4676,7 @@ html.calm :is(.ue-auf-seite, .site-footer .fs-ue)::before { animation: none !imp
 @keyframes toast-zeit { from { scale: 1 1; } to { scale: 0 1; } }
 @media (prefers-reduced-motion: reduce) { .toast.mit-zeit::after { display: none; } }
 html.calm .toast.mit-zeit::after { display: none; }
+
+/* Kurzadresse unter „Kind krankmelden“ im Fußbereich; Meinten-Sie-Kasten auf der Fehlerseite */
+.foot-kurz { display: block; margin-top: 2px; font-size: .85rem; opacity: .85; }
+.e404-card .e404-meinten { margin: 0; max-width: none; padding: 14px 18px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; font-weight: 600; }

@@ -1907,7 +1907,7 @@
         var alle = $$(".nb-alle a").map(function (a) { var bb = $("b", a), rest = txt(a).replace(txt(bb), "").trim(); return "<div><b>" + esc(txt(bb)) + "</b><span>" + esc(rest) + "</span></div>"; }).join("");
         drucken("Für Familien, die neu bei uns sind", "Schön, dass Sie <mark>da</mark> sind",
           '<p class="fp-intro">Was in den ersten Wochen wichtig ist, je nach Bereich.</p><div class="db-drei">' + drei + '</div><h3 class="db-zw">Für alle Bereiche</h3><div class="db-alle">' + alle + "</div>" +
-          '<div class="db-qr"><img src="img/qr-neu-bei-uns.svg" alt="" width="100" height="100"><p><b>Alles online:</b><br>kinderhort-grombuehl.de/neu-bei-uns.html<br>E-Mail: kinderhort.grombuehl@t-online.de</p></div>');
+          '<div class="db-qr"><img src="img/qr-neu-bei-uns.svg" alt="" width="100" height="100"><p><b>Alles online:</b><br>kinderhort-grombuehl.de/neu<br>E-Mail: kinderhort.grombuehl@t-online.de<br>Krankmelden: kinderhort-grombuehl.de/krank<br>Ferienplan: kinderhort-grombuehl.de/ferien</p></div>');
       });
     });
 
@@ -2751,6 +2751,35 @@
     if (!header) return; var raf = 0, fest = null;
     function upd() { raf = 0; var f = scrollY > 24; if (f === fest) return; fest = f; header.style.setProperty("--hp", f ? "1" : "0"); }
     addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd();
+  })();
+
+  /* Fehlerseite: „Meinten Sie …?“ – vertippte Adresse (z. B. /kontackt) mit unseren Seiten und Kurzadressen vergleichen */
+  (function () {
+    var card = $(".e404-card"), row = card && $(".btn-row", card); if (!row) return;
+    var teile = location.pathname.toLowerCase().split("/").filter(Boolean);
+    var w = normDe(decodeURIComponent(teile.pop() || "").replace(/\.(html?|php)$/, "")).replace(/ /g, "");
+    if (!w || w === "404") return;
+    var ZIELE = [
+      ["kontakt", "Kontakt", "kontakt.html"], ["krank", "Kind krankmelden", "kontakt.html#krank"], ["krankmelden", "Kind krankmelden", "kontakt.html#krank"],
+      ["krankmeldung", "Kind krankmelden", "kontakt.html#krank"], ["platz", "Platz anfragen", "kontakt.html#platz"], ["anmeldung", "Platz anfragen", "kontakt.html#platz"],
+      ["kinderkrippe", "Kinderkrippe", "kinderkrippe.html"], ["krippe", "Kinderkrippe", "kinderkrippe.html"],
+      ["kindergarten", "Kindergarten", "kindergarten.html"], ["kiga", "Kindergarten", "kindergarten.html"],
+      ["kinderhort", "Kinderhort", "kinderhort.html"], ["hort", "Kinderhort", "kinderhort.html"],
+      ["aktuelles", "Aktuelles", "aktuelles.html"], ["termine", "Termine", "aktuelles.html#termine"],
+      ["ferien", "Ferienplan", "aktuelles.html#ferienplan"], ["ferienplan", "Ferienplan", "aktuelles.html#ferienplan"], ["schliesstage", "Ferienplan", "aktuelles.html#ferienplan"],
+      ["speiseplan", "Speiseplan", "aktuelles.html#speiseplan"], ["essen", "Speiseplan", "aktuelles.html#speiseplan"],
+      ["downloads", "Downloads", "downloads.html"], ["formulare", "Downloads", "downloads.html"],
+      ["neubeiuns", "Neu bei uns", "neu-bei-uns.html"], ["leichtesprache", "Leichte Sprache", "leichte-sprache.html"], ["sprachen", "Sprachen", "sprachen.html"],
+      ["impressum", "Impressum", "impressum.html"], ["datenschutz", "Datenschutz", "datenschutz.html"], ["startseite", "Startseite", "index.html"]
+    ];
+    var treffer = null;
+    [function (k) { return w === k; }, function (k) { return nah(w, k); }, function (k) { return k.length >= 4 && w.indexOf(k) === 0; }].some(function (f) {
+      ZIELE.some(function (z) { if (f(z[0])) { treffer = z; return true; } return false; }); return !!treffer;
+    });
+    if (!treffer) return;
+    var p = document.createElement("p"); p.className = "e404-meinten";
+    p.innerHTML = 'Meinten Sie: <a class="btn btn-primary" href="' + treffer[2] + '">' + escH(treffer[1]) + "</a>";
+    row.parentNode.insertBefore(p, row);
   })();
 
   /* Fehlerseite: heruntergefallenen Wimpel antippen, dann hängt er wieder (ohne Bewegung) */

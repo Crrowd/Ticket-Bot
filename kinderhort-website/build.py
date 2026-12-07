@@ -349,7 +349,7 @@ FOOTER = f'''<footer class="site-footer">
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
           <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></a></li>
           <li><a href="kontakt.html">Alle Durchwahlen</a></li>
-          <li><a href="kontakt.html#krank">Kind krankmelden</a></li>
+          <li><a href="kontakt.html#krank">Kind krankmelden</a><span class="foot-kurz">kurz: kinderhort-grombuehl.de/krank</span></li>
         </ul>
       </div>
       <div>
