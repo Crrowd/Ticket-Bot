@@ -4651,3 +4651,11 @@ html.thema-wechsel::view-transition-group(*) { animation-duration: 0s; }
 @media (hover: hover) and (pointer: fine) { .mc-head button:hover:not(:disabled) { background: rgb(var(--ink-rgb) / .14); } }
 .fs-z, .fs-ue .ue-knopf { transition: background-color .2s var(--ease-out), color .2s, scale 160ms var(--ease-out); }
 :is(.fs-z, .fs-ue .ue-knopf):active { scale: .97; }
+
+/* Dunkelmodus-Knopf: das neue Zeichen (Mond/Sonne) dreht sich kurz ein */
+.js-dunkel.dreht :is(.dm-mond, .dm-sonne) svg, .fs-z.js-dunkel.dreht > svg { animation: dm-dreh .3s var(--ease-out) both; }
+@keyframes dm-dreh { from { rotate: -90deg; scale: .8; opacity: 0; } }
+/* Suchtreffer: beim Tippen gleiten nur neue Treffer kurz versetzt ein */
+.search-list li.neu { animation: row-in .2s var(--ease-out) both; animation-delay: calc(var(--k, 0) * var(--stagger)); }
+@media (prefers-reduced-motion: reduce) { .js-dunkel.dreht svg, .search-list li.neu { animation: none !important; } }
+html.calm :is(.js-dunkel.dreht svg, .search-list li.neu) { animation: none !important; }

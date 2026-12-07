@@ -1180,4 +1180,5 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Hover-Zustände im Dunkelmodus angepasst (Suche, Eltern-Links, Hauptknöpfe, Knöpfe im Rosé-Band).
 - „Kontakt“ als aktueller Menüpunkt ist jetzt Rosé wie die anderen; die Kopfkarte der Kontaktseite ist am großen Bildschirm dunkles Rosé-Petrol.
 - Kalender-Pfeile und die Hilfen-Knöpfe in der Fußzeile geben beim Drücken leicht nach (wie alle anderen Knöpfe).
-- Geprüft und bewusst nicht eingebaut (Entwurf zum Ausprobieren gezeigt): Mond/Sonne drehen, Fragen gleiten beim Suchen ein, Suchtreffer nacheinander, Abschnitte beim Scrollen.
+- Nach Ansicht des Entwurfs gewünscht: Mond/Sonne dreht sich beim Umschalten kurz ein (0,3 s). Suchtreffer: beim Tippen gleiten nur neu hinzukommende Treffer versetzt ein (0,2 s, 30 ms versetzt), gleiche bleiben stehen. Abschnitte blenden beim Scrollen weiterhin ein (war schon so).
+- Nicht gewünscht: Fragen gleiten beim Durchsuchen ein.

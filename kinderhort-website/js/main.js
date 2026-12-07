@@ -597,10 +597,14 @@
         $$(".sl-chip", list).forEach(function (c) { c.addEventListener("click", function () { input.value = c.textContent; render(); input.focus(); }); });
         bindMeant(); return;
       }
+      /* Beim Tippen gleiten nur Treffer ein, die neu dazukommen; gleiche Treffer bleiben ruhig stehen */
+      var vorher = {}; $$("a", list).forEach(function (a) { vorher[a.getAttribute("href") + "|" + $("span", a).textContent.replace(/^Zuletzt/, "")] = 1; });
+      var hatteTreffer = $$("a", list).length > 0 || $(".sl-leer", list);
       list.innerHTML = hits.map(function (h, i) {
         return '<li role="presentation"><a role="option" id="treffer-' + i + '" href="' + escH(h.u) + '" aria-selected="' + (i === 0) + '"><span></span><small></small></a></li>';
       }).join("");
       $$("li", list).forEach(function (li, i) { li.style.setProperty("--n", i); });
+      if (hatteTreffer && !reduced) { var k = 0; $$("li", list).forEach(function (li, i) { if (!vorher[hits[i].u + "|" + hits[i].t]) { li.classList.add("neu"); li.style.setProperty("--k", Math.min(k++, 5)); } }); }
       $$("a", list).forEach(function (a, i) {
         $("span", a).textContent = hits[i].t; $("small", a).textContent = hits[i].s;
         if (hits[i].recent) { var tg = document.createElement("span"); tg.className = "recent-tag"; tg.textContent = "Zuletzt"; $("span", a).prepend(tg); }
@@ -2832,7 +2836,11 @@
     $$(".js-dunkel").forEach(function (b) {
       b.addEventListener("click", function () {
         var an = !root.classList.contains("dunkel");
-        var wechsel = function () { root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an); };
+        var wechsel = function () {
+          root.classList.toggle("dunkel", an); store("dunkel", an ? "1" : null); zeig(an);
+          /* Mond bzw. Sonne dreht sich beim Erscheinen kurz ein */
+          if (!reduced) $$(".js-dunkel").forEach(function (x) { x.classList.remove("dreht"); void x.offsetWidth; x.classList.add("dreht"); setTimeout(function () { x.classList.remove("dreht"); }, 400); });
+        };
         /* Weiches Überblenden der ganzen Seite (selten und gewollt); bei „Bewegung aus“ sofort */
         if (!reduced && document.startViewTransition) {
           root.classList.add("thema-wechsel");
