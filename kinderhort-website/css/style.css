@@ -4644,3 +4644,10 @@ html.thema-wechsel::view-transition-old(*) { animation: none; }
 html.thema-wechsel::view-transition-new(*) { animation: thema-ein .25s var(--ease-out) both; }
 html.thema-wechsel::view-transition-group(*) { animation-duration: 0s; }
 @keyframes thema-ein { from { opacity: 0; } }
+
+/* Druck-Rückmeldung: Kalender-Pfeile und Hilfen in der Fußzeile geben leicht nach */
+.mc-head button { transition: scale 160ms var(--ease-out), background var(--fast); }
+.mc-head button:active:not(:disabled) { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .mc-head button:hover:not(:disabled) { background: rgb(var(--ink-rgb) / .14); } }
+.fs-z, .fs-ue .ue-knopf { transition: background-color .2s var(--ease-out), color .2s, scale 160ms var(--ease-out); }
+:is(.fs-z, .fs-ue .ue-knopf):active { scale: .97; }

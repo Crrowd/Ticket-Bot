@@ -1179,3 +1179,5 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Auf Rosé bleibt die Schrift überall dunkel: Textmarker, Unterseiten-Leiste, gewählter Suchtreffer, Marker in der Fragen-Suche.
 - Hover-Zustände im Dunkelmodus angepasst (Suche, Eltern-Links, Hauptknöpfe, Knöpfe im Rosé-Band).
 - „Kontakt“ als aktueller Menüpunkt ist jetzt Rosé wie die anderen; die Kopfkarte der Kontaktseite ist am großen Bildschirm dunkles Rosé-Petrol.
+- Kalender-Pfeile und die Hilfen-Knöpfe in der Fußzeile geben beim Drücken leicht nach (wie alle anderen Knöpfe).
+- Geprüft und bewusst nicht eingebaut (Entwurf zum Ausprobieren gezeigt): Mond/Sonne drehen, Fragen gleiten beim Suchen ein, Suchtreffer nacheinander, Abschnitte beim Scrollen.

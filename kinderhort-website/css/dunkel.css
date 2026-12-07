@@ -1452,6 +1452,9 @@ html.dunkel .dunkel-btn:hover { background: rgb(var(--white-rgb) / .16); }
 html.dunkel .nav-open .nav-dunkel { border: 0; border-radius: 50%; background: #1E3B44; color: #C5D6D3; --fg: #C5D6D3; --fg-soft: #A8C5C0; }
 html.dunkel .nav-dunkel:focus-visible { outline: 3px solid #C5D6D3; }
 }
+@media (hover: hover) and (pointer: fine) {
+html.dunkel .mc-head button:hover:not(:disabled) { background: rgb(var(--white-rgb) / .14); }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #C5D6D3; --fg-soft: #A8C5C0; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
