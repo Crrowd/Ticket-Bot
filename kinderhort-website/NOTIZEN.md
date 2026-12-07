@@ -1203,3 +1203,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 ## „Morgen geschlossen“ (07.12.2026)
 - Ist morgen ein Schließtag, steht im Öffnungszeiten-Kasten (Kontakt) und in der Antwort des Fragefelds schon heute: „Morgen geschlossen (Grund). Wieder da am …“.
+
+## Kurzadressen (07.12.2026)
+- In .htaccess: /krank, /platz, /ferien, /schliesstage, /termine, /essen, /speiseplan, /neu, /leicht leiten auf die passende Stelle (Groß-/Kleinschreibung egal). Für Aushänge, Elternbriefe und am Telefon: „kinderhort-grombuehl.de/krank“.
+- Funktioniert erst auf dem echten Server (Apache), nicht in der Vorschau.

@@ -19,6 +19,17 @@ RewriteRule ^downloads/?$     /downloads.html [R=301,L]
 RewriteRule ^kontakt/?$       /kontakt.html [R=301,L]
 RewriteRule ^impressum/?$     /impressum.html [R=301,L]
 
+# Kurzadressen zum Weitersagen und für Aushänge (z. B. „kinderhort-grombuehl.de/krank“); NE behält das #
+RewriteRule ^krank/?$       /kontakt.html#krank [R=302,L,NE,NC]
+RewriteRule ^platz/?$       /kontakt.html#platz [R=302,L,NE,NC]
+RewriteRule ^ferien/?$      /aktuelles.html#ferienplan [R=302,L,NE,NC]
+RewriteRule ^schliesstage/?$ /aktuelles.html#ferienplan [R=302,L,NE,NC]
+RewriteRule ^termine/?$     /aktuelles.html#termine [R=302,L,NE,NC]
+RewriteRule ^essen/?$       /aktuelles.html#speiseplan [R=302,L,NE,NC]
+RewriteRule ^speiseplan/?$  /aktuelles.html#speiseplan [R=302,L,NE,NC]
+RewriteRule ^neu/?$         /neu-bei-uns.html [R=302,L,NC]
+RewriteRule ^leicht/?$      /leichte-sprache.html [R=302,L,NC]
+
 # Alte PDF-Links
 RewriteRule ^wp-content/uploads/.*/Ferienplan_2026_27\.pdf$   /downloads/Ferienplan_2026_27.pdf [R=301,L]
 RewriteRule ^wp-content/uploads/.*/HortABC\.pdf$              /downloads/HortABC.pdf [R=301,L]
