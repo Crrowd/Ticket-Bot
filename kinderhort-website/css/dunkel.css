@@ -1505,7 +1505,7 @@ html.dunkel :is(.announce, .amp-tag, .dg-gruppe > summary) { --fg: #F3F8F7; --fg
 html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
-html.dunkel :is(.w, .flag)[fill="#F3F8F7"] { fill: #C5D6D3; }
+html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
