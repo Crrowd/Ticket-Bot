@@ -1241,6 +1241,14 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Ist die Woche vorbei, bleibt der Abschnitt wie bisher ausgeblendet. Kommt jemand aber gezielt zum Speiseplan (Kurzadresse /essen, Suche, Untermenü, Link), steht dort jetzt „Der Speiseplan für diese Woche ist noch nicht eingetragen. Bitte schauen Sie später noch einmal vorbei.“ Vorher landete man oben auf „Aktuelles“ ohne Erklärung.
 - Fotos ohne Beschreibung geprüft: Es sind nur die Bilder im großen Menü, die für Vorleseprogramme absichtlich ausgeblendet sind. Nichts zu tun.
 
+## Abgelehnt (07.12.2026)
+- „Heute“/„Morgen“-Schildchen an Terminen, Hinweis zur Barrierefreiheit im Impressum.
+
+## Excel-Zeichensatz abgefangen (07.12.2026)
+- Speichert Excel eine Tabelle als normales „CSV (Trennzeichen-getrennt)“ (alter Windows-Zeichensatz), brach das Bauen bisher mit einer Fehlermeldung ab. Jetzt wird die Datei beim Bauen still nach UTF-8 umgewandelt; die Prüfung meldet es nur zur Info.
+- Alle Tabellen in daten/ beginnen jetzt mit der UTF-8-Kennung (BOM). So zeigt Excel beim Öffnen per Doppelklick „ä“ statt „Ã¤“.
+- LIESMICH.txt und Anleitung (Kapitel Tabellen) angepasst, PDF neu erzeugt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

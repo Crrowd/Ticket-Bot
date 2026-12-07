@@ -1,8 +1,10 @@
 So pflegen Sie Termine, Schließtage und Feiertage
 =================================================
 
-Die drei Dateien in diesem Ordner können mit jedem Texteditor oder mit Excel/LibreOffice
-(als "CSV, Trennzeichen Semikolon, UTF-8" speichern) bearbeitet werden.
+Die Dateien in diesem Ordner können mit jedem Texteditor oder mit Excel/LibreOffice
+bearbeitet werden. Am besten als "CSV UTF-8 (durch Trennzeichen getrennt)" speichern.
+Hat Excel als normales "CSV (Trennzeichen-getrennt)" gespeichert, ist das auch in Ordnung:
+Beim Bauen wird die Datei automatisch umgewandelt, Umlaute bleiben erhalten.
 
 termine.csv       – Termine für die Seite "Aktuelles" und die Kalenderdatei.
                     Vergangene Termine werden auf der Webseite automatisch ausgeblendet.

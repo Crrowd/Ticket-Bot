@@ -13,7 +13,15 @@ e = html.escape
 
 # ---------- Daten aus daten/*.csv ----------
 def read_csv(name):
-    with open(os.path.join(W, "daten", name), encoding="utf-8-sig", newline="") as f:
+    pfad = os.path.join(W, "daten", name)
+    roh = open(pfad, "rb").read()
+    try:
+        roh.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        # Excel speichert „CSV (Trennzeichen-getrennt)“ im alten Windows-Zeichensatz: still umwandeln statt abbrechen (07.12.2026)
+        with open(pfad, "w", encoding="utf-8-sig", newline="") as f: f.write(roh.decode("cp1252", errors="replace"))
+        (_melde if "_melde" in globals() else lambda *x: CSV_HINWEISE.append(x))("i", name, 0, "War im alten Excel-Zeichensatz gespeichert – automatisch umgewandelt, Umlaute bleiben erhalten. Nichts zu tun.")
+    with open(pfad, encoding="utf-8-sig", newline="") as f:
         rd = csv.DictReader(f, delimiter=";")
         rows = []
         for n, r in enumerate(rd, start=2):
