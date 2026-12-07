@@ -4700,3 +4700,6 @@ html.calm .toast.mit-zeit::after { display: none; }
 .ab-stellen small { font-size: .95rem; }
 .lp-jobs { margin: 8px 0 0; }
 .lp-jobs a { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose-deep); }
+
+/* Speiseplan noch nicht eingetragen (07.12.2026) */
+.sp-folgt { margin: 0; padding: 18px 22px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); max-width: 60ch; }

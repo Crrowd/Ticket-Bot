@@ -1237,6 +1237,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Webseite-bauen.bat (Windows) und Webseite-bauen.command (Mac) im Ordner: bauen und Fenster offen lassen. Nicht im Upload-Paket, in .htaccess gesperrt. Team-Anleitung Kapitel 7 ergänzt.
 - Abgelehnt: Aushang „Unsere neue Webseite“, Elternbrief zur Webseite, E-Mail-Signatur.
 
+## Speiseplan: Hinweis statt Leere (07.12.2026)
+- Ist die Woche vorbei, bleibt der Abschnitt wie bisher ausgeblendet. Kommt jemand aber gezielt zum Speiseplan (Kurzadresse /essen, Suche, Untermenü, Link), steht dort jetzt „Der Speiseplan für diese Woche ist noch nicht eingetragen. Bitte schauen Sie später noch einmal vorbei.“ Vorher landete man oben auf „Aktuelles“ ohne Erklärung.
+- Fotos ohne Beschreibung geprüft: Es sind nur die Bilder im großen Menü, die für Vorleseprogramme absichtlich ausgeblendet sind. Nichts zu tun.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

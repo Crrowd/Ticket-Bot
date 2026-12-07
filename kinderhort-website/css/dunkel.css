@@ -1464,6 +1464,7 @@ html.dunkel .ab-karte { background: #34565E; border: 1px solid #C5D6D3; border-r
 html.dunkel .ab-karte .ab-stellen li { border-radius: 14px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .ab-stellen span { color: var(--fg-soft); }
 html.dunkel .lp-jobs a { border-radius: 999px; background: #34565E; text-decoration-color: var(--rose-deep); color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .sp-folgt { border-radius: 18px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

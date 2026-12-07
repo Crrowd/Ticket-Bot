@@ -1714,7 +1714,17 @@
     /* Ist die Woche vorbei (ab Montag danach), verschwindet der Abschnitt samt Eintrag im Untermenü */
     var bis = new Date(woche.getAttribute("data-bis") + "T00:00:00"); bis.setDate(bis.getDate() + 3);
     if (jetzt >= bis) {
-      var sec = woche.closest("section"); if (sec) sec.hidden = true;
+      var sec = woche.closest("section");
+      /* Kommt jemand gezielt zum Speiseplan (/essen, Suche, Link), steht statt der alten Woche ein kurzer Hinweis (07.12.2026) */
+      if (sec && location.hash === "#speiseplan") {
+        woche.hidden = true;
+        var kopf = $(".section-head p", sec); if (kopf) kopf.hidden = true;
+        var hin = document.createElement("p"); hin.className = "sp-folgt";
+        hin.textContent = "Der Speiseplan für diese Woche ist noch nicht eingetragen. Bitte schauen Sie später noch einmal vorbei.";
+        woche.after(hin);
+        return;
+      }
+      if (sec) sec.hidden = true;
       $$('a[href="#speiseplan"]').forEach(function (a) { var li = a.closest("li"); (li || a).hidden = true; });
       return;
     }
