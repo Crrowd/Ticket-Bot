@@ -174,7 +174,7 @@ window.KITA = {
    "k": "vorteile besonderheiten konzept fachkraft"
   },
   {
-   "t": "Häufige Fragen",
+   "t": "Häufige Fragen zur Kinderkrippe",
    "s": "Kinderkrippe",
    "u": "kinderkrippe.html#fragen",
    "k": "faq fragen antworten windeln eingewöhnung brotzeit krank ferien katholisch"
@@ -228,7 +228,7 @@ window.KITA = {
    "k": "vorteile besonderheiten konzept fachkraft"
   },
   {
-   "t": "Häufige Fragen",
+   "t": "Häufige Fragen zum Kindergarten",
    "s": "Kindergarten",
    "u": "kindergarten.html#fragen",
    "k": "faq fragen antworten windeln eingewöhnung brotzeit krank ferien katholisch"
@@ -282,7 +282,7 @@ window.KITA = {
    "k": "vorteile besonderheiten konzept fachkraft"
   },
   {
-   "t": "Häufige Fragen",
+   "t": "Häufige Fragen zum Kinderhort",
    "s": "Kinderhort",
    "u": "kinderhort.html#fragen",
    "k": "faq fragen antworten windeln eingewöhnung brotzeit krank ferien katholisch"

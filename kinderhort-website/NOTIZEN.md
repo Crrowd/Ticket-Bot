@@ -1183,3 +1183,5 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Nach Ansicht des Entwurfs gewünscht: Mond/Sonne dreht sich beim Umschalten kurz ein (0,3 s). Suchtreffer: beim Tippen gleiten nur neu hinzukommende Treffer versetzt ein (0,2 s, 30 ms versetzt), gleiche bleiben stehen. Abschnitte blenden beim Scrollen weiterhin ein (war schon so).
 - Nicht gewünscht: Fragen gleiten beim Durchsuchen ein.
 - Übersetzen-Blatt am Handy: dunkler Hintergrund blendet ein und aus, das Blatt gleitet beim Schließen nach unten hinaus (0,22 s). Am Griff nach unten ziehen schließt es (kurzes Wischen reicht), sonst federt es zurück.
+- Hinweis mit „Rückgängig“ (7 s): eine feine Rosé-Linie läuft ab und zeigt die verbleibende Zeit; Maus, Fokus oder Finger darauf hält sie an. Bei „Bewegung aus“ ohne Linie.
+- Suche: die Fragen-Treffer heißen jetzt wie auf der Seite („Häufige Fragen zur Kinderkrippe / zum Kindergarten / zum Kinderhort“).

@@ -4668,3 +4668,11 @@ html.calm :is(.js-dunkel.dreht svg, .search-list li.neu) { animation: none !impo
 @keyframes ue-dim { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ue-auf-seite::before, .site-footer .fs-ue::before { animation: none !important; } }
 html.calm :is(.ue-auf-seite, .site-footer .fs-ue)::before { animation: none !important; }
+
+/* Hinweis mit „Rückgängig“: feine Linie zeigt die verbleibende Zeit, hält an, solange man darauf ist */
+.toast.mit-zeit { position: relative; overflow: hidden; }
+.toast.mit-zeit::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 5px; height: 2px; border-radius: 2px; background: var(--rose); transform-origin: left; animation: toast-zeit var(--dauer, 7s) linear both; }
+.toast.mit-zeit.haelt::after { animation-play-state: paused; }
+@keyframes toast-zeit { from { scale: 1 1; } to { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .toast.mit-zeit::after { display: none; } }
+html.calm .toast.mit-zeit::after { display: none; }

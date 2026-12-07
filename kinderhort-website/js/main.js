@@ -277,7 +277,15 @@
     }
     while (toasts.children.length > 1) toasts.firstChild.remove();
     toasts.appendChild(t);
-    setTimeout(leave, undo ? 7000 : 2600);
+    if (!undo) { setTimeout(leave, 2600); return; }
+    /* Mit „Rückgängig“: eine feine Linie zeigt die verbleibende Zeit; Maus oder Finger darauf hält sie an */
+    var rest = 7000, seit = Date.now(), uhr = setTimeout(leave, rest);
+    t.classList.add("mit-zeit"); t.style.setProperty("--dauer", rest + "ms");
+    var halt = function () { if (!uhr) return; clearTimeout(uhr); uhr = null; rest -= Date.now() - seit; t.classList.add("haelt"); };
+    var weiter = function () { if (uhr || !t.isConnected || t.classList.contains("leaving")) return; seit = Date.now(); uhr = setTimeout(leave, Math.max(rest, 1500)); t.classList.remove("haelt"); };
+    t.addEventListener("pointerenter", halt); t.addEventListener("pointerleave", weiter);
+    t.addEventListener("focusin", halt); t.addEventListener("focusout", weiter);
+    t.addEventListener("touchstart", halt, { passive: true }); t.addEventListener("touchend", function () { setTimeout(weiter, 1200); });
   }
 
   /* ---------- Kopieren mit sofortiger Rückmeldung ---------- */

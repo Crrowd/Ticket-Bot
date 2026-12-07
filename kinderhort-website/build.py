@@ -1767,7 +1767,9 @@ def _bereich(page, name, extra):
             ("anmeldung", "Platz anfragen & Kennenlernen", "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"),
             ("ferienplan", "Schließtage", "ferien ferienplan schließtage urlaub geschlossen")]
     out = [(name, "Bereich", page, extra)]
-    out += [(t, name, f"{page}#{a}", k) for a, t, k in secs]
+    zu = {"Kinderkrippe": "zur Kinderkrippe", "Kindergarten": "zum Kindergarten", "Kinderhort": "zum Kinderhort"}
+    # gleiche Titel in allen drei Bereichen: bei den Fragen wie die Überschrift auf der Seite („Häufige Fragen zur Kinderkrippe“)
+    out += [((f"{t} {zu[name]}" if a == "fragen" else t), name, f"{page}#{a}", k) for a, t, k in secs]
     return out
 
 SUCHE = [("Startseite", "Überblick", "index.html", "home start willkommen")]
