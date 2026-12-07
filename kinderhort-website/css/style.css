@@ -4659,3 +4659,12 @@ html.thema-wechsel::view-transition-group(*) { animation-duration: 0s; }
 .search-list li.neu { animation: row-in .2s var(--ease-out) both; animation-delay: calc(var(--k, 0) * var(--stagger)); }
 @media (prefers-reduced-motion: reduce) { .js-dunkel.dreht svg, .search-list li.neu { animation: none !important; } }
 html.calm :is(.js-dunkel.dreht svg, .search-list li.neu) { animation: none !important; }
+
+/* Übersetzen-Blatt am Handy: der dunkle Hintergrund blendet weich ein */
+@media (max-width: 600px) {
+  .ue-auf-seite:has(> .ue-liste:not([hidden]))::before, .site-footer .fs-ue:has(> .ue-liste:not([hidden]))::before { animation: ue-dim .2s var(--ease-out) both; }
+  .ue-auf-seite .ue-liste:not([hidden]), .site-footer .fs-ue .ue-liste:not([hidden]) { touch-action: pan-y; }
+}
+@keyframes ue-dim { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ue-auf-seite::before, .site-footer .fs-ue::before { animation: none !important; } }
+html.calm :is(.ue-auf-seite, .site-footer .fs-ue)::before { animation: none !important; }

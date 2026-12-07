@@ -1714,12 +1714,39 @@
   /* ---------- Übersetzen · Translate: Sprachliste im Stil des Handy-Menüs ---------- */
   $$(".js-ue").forEach(function (b) {
     var p = document.getElementById(b.getAttribute("aria-controls")); if (!p) return;
-    function zu() { p.hidden = true; b.setAttribute("aria-expanded", "false"); }
-    b.addEventListener("click", function () { var auf = p.hidden; p.hidden = !auf; b.setAttribute("aria-expanded", auf ? "true" : "false"); if (auf) p.classList.add("ue-neu"); });
+    function zu() { p.hidden = true; b.setAttribute("aria-expanded", "false"); p.style.translate = ""; }
+    /* Am Handy ist die Liste ein Blatt von unten: es gleitet beim Schließen hinaus, der dunkle Hintergrund blendet aus */
+    var blatt = function () { return matchMedia("(max-width: 600px)").matches && getComputedStyle(p).position === "fixed"; };
+    function zuSanft(von) {
+      if (p.hidden) return;
+      if (reduced || !blatt() || !p.animate) { zu(); return; }
+      b.setAttribute("aria-expanded", "false");
+      var dim = p.parentElement;
+      try { dim.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out", fill: "forwards", pseudoElement: "::before" }); } catch (x) {}
+      p.animate([{ translate: "0 " + (von || 0) + "px" }, { translate: "0 100%" }], { duration: 220, easing: "cubic-bezier(.32, .72, 0, 1)", fill: "forwards" }).onfinish = function () {
+        zu(); p.getAnimations().forEach(function (an) { an.cancel(); }); try { dim.getAnimations({ subtree: true }).forEach(function (an) { an.cancel(); }); } catch (x) {}
+      };
+    }
+    /* Am Griff nach unten ziehen schließt das Blatt; kurzes Wischen reicht (Tempo zählt), sonst federt es zurück */
+    var w0 = null;
+    p.addEventListener("touchstart", function (e) { if (!blatt() || reduced || p.scrollTop > 0) { w0 = null; return; } w0 = { y: e.touches[0].clientY, t: Date.now(), zieht: false, dy: 0 }; }, { passive: true });
+    p.addEventListener("touchmove", function (e) {
+      if (!w0) return; var dy = e.touches[0].clientY - w0.y;
+      if (!w0.zieht) { if (dy > 8) { w0.zieht = true; w0.y += 8; dy -= 8; } else if (dy < -4) { w0 = null; return; } else return; }
+      w0.dy = Math.max(0, dy); p.style.translate = "0 " + w0.dy + "px";
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    p.addEventListener("touchend", function () {
+      if (!w0 || !w0.zieht) { w0 = null; return; }
+      var dy = w0.dy, tempo = dy / Math.max(1, Date.now() - w0.t); w0 = null;
+      if (dy > 90 || tempo > .11) { zuSanft(dy); return; }
+      p.style.translate = ""; p.animate([{ translate: "0 " + dy + "px" }, { translate: "0 0" }], { duration: 200, easing: EASE_OUT });
+    });
+    b.addEventListener("click", function () { var auf = p.hidden; if (!auf) { zuSanft(); return; } p.hidden = !auf; b.setAttribute("aria-expanded", auf ? "true" : "false"); if (auf) p.classList.add("ue-neu"); });
     p.addEventListener("animationend", function () { p.classList.remove("ue-neu"); });
     $$("a", p).forEach(function (a) { a.addEventListener("click", zu); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { zu(); b.focus(); } });
-    document.addEventListener("click", function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) zu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { zuSanft(); b.focus(); } });
+    document.addEventListener("click", function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) zuSanft(); });
   });
 
   /* ---------- Druckblätter im Salbei-Stil (Tagesablauf, Ferienplan, Neu bei uns, Telefonliste) ---------- */

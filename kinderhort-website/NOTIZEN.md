@@ -1182,3 +1182,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Kalender-Pfeile und die Hilfen-Knöpfe in der Fußzeile geben beim Drücken leicht nach (wie alle anderen Knöpfe).
 - Nach Ansicht des Entwurfs gewünscht: Mond/Sonne dreht sich beim Umschalten kurz ein (0,3 s). Suchtreffer: beim Tippen gleiten nur neu hinzukommende Treffer versetzt ein (0,2 s, 30 ms versetzt), gleiche bleiben stehen. Abschnitte blenden beim Scrollen weiterhin ein (war schon so).
 - Nicht gewünscht: Fragen gleiten beim Durchsuchen ein.
+- Übersetzen-Blatt am Handy: dunkler Hintergrund blendet ein und aus, das Blatt gleitet beim Schließen nach unten hinaus (0,22 s). Am Griff nach unten ziehen schließt es (kurzes Wischen reicht), sonst federt es zurück.
