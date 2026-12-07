@@ -1212,3 +1212,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Druckblatt „Neu bei uns“ nennt /neu, /krank und /ferien; im Fußbereich steht unter „Kind krankmelden“ klein die Kurzadresse.
 - Fehlerseite vergleicht die getippte Adresse mit Seiten und Kurzadressen (auch mit kleinen Tippfehlern, z. B. /kontackt, /Kinderkripe, /speisplan) und zeigt „Meinten Sie: …“ mit Knopf. Ohne passenden Treffer bleibt alles wie bisher.
 - Abgelehnt: Link-Knopf an einzelnen Fragen.
+
+## Arbeiten bei uns – Entwurf (07.12.2026)
+- Entwurf gezeigt: Abschnitt unten auf der Kontaktseite + Link im Fußbereich unter „Seiten“. Noch nicht eingebaut; offene Stellen, Initiativbewerbung/Praktikum und Bewerbungs-Adresse muss die Kita liefern.
+- Abgelehnt: Konzeption als PDF, Elternbeirat bei Krippe/Kindergarten.
