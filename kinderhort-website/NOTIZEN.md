@@ -1222,3 +1222,5 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Inhalt laut Nutzerin: Stellen „folgen in Kürze“; Initiativbewerbung, Praktika und Ausbildung möglich; Bewerbungen per E-Mail (Hort-Adresse) an Petra Lachnit, Einrichtungsleitung.
 - Offene Stellen pflegt das Team in daten/stellen.csv (Stelle; Bereich; Umfang; ab; Text); leer = „folgen in Kürze“. In LIESMICH und Team-Anleitung beschrieben.
 - Startseite: Sobald stellen.csv Einträge hat, erscheint unter „Lernen Sie uns kennen“ der Hinweis „Wir suchen Verstärkung: N offene Stellen“ (Link zu #arbeiten). Leer = kein Hinweis.
+- Google-Jobsuche: Für jede Zeile in stellen.csv steht auf kontakt.html automatisch ein JobPosting (schema.org), mit datePosted aus erstmals.json, Ort, Arbeitgeber, Umfang (Teilzeit/Vollzeit/Praktikum erkannt). Leer = nichts.
+- Abgelehnt: Aushang „Wir suchen Verstärkung“, Speiseplan als Druckblatt.

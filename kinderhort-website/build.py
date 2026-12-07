@@ -1658,7 +1658,32 @@ kon += f'''<section class="section">
     </div>
   </div>
 </section>'''
-page("kontakt.html", "Kontakt", "Kontakt zum Kath. Kinder- und Jugendhort Grombühl, Lindleinstraße 20, 97080 Würzburg – Telefonnummern aller Gruppen und E-Mail.", "kontakt.html", kon)
+def stellen_ld():
+    """Offene Stellen aus stellen.csv auch für die Google-Jobsuche (schema.org JobPosting). Leer = nichts."""
+    out = ""
+    for r in STELLEN:
+        titel = r["Stelle"].strip(); umfang = (r.get("Umfang") or "").strip(); bereich = (r.get("Bereich") or "").strip()
+        teile = [(r.get("Text") or "").strip(), f"Bereich: {bereich}." if bereich else "", f"Umfang: {umfang}." if umfang else "",
+                 f"Beginn: ab {r['ab'].strip()}." if (r.get("ab") or "").strip() else "",
+                 f"Bewerbung per E-Mail an Petra Lachnit, Einrichtungsleitung: {MAIL}."]
+        job = {"@context": "https://schema.org", "@type": "JobPosting", "title": titel,
+               "description": "<p>" + "</p><p>".join(html.escape(t) for t in teile if t) + "</p>",
+               "datePosted": erstmals("s|" + titel),
+               "hiringOrganization": {"@type": "Organization", "name": ORG, "sameAs": SITE, "logo": SITE + "img/apple-touch-icon.png"},
+               "jobLocation": {"@type": "Place", "address": JSONLD["address"]},
+               "directApply": False, "url": SITE + "kontakt.html#arbeiten"}
+        u = umfang.lower()
+        art = ["FULL_TIME"] if "vollzeit" in u else ["PART_TIME"] if ("teilzeit" in u or "minijob" in u) else []
+        m = re.search(r"(\d+)\s*(std|stunden)", u)
+        if not art and m: art = ["FULL_TIME"] if int(m.group(1)) >= 38 else ["PART_TIME"]
+        if "ausbildung" in titel.lower(): art = ["OTHER"]
+        if "praktik" in titel.lower(): art = ["INTERN"]
+        if art: job["employmentType"] = art
+        try: job["jobStartDate"] = d(r["ab"]).isoformat()
+        except (ValueError, KeyError, AttributeError): pass   # z. B. „sofort“ – steht dann nur im Text
+        out += '\n<script type="application/ld+json">' + json.dumps(job, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    return out
+page("kontakt.html", "Kontakt", "Kontakt zum Kath. Kinder- und Jugendhort Grombühl, Lindleinstraße 20, 97080 Würzburg – Telefonnummern aller Gruppen und E-Mail.", "kontakt.html", kon + stellen_ld())
 
 # =====================================================================
 # IMPRESSUM
