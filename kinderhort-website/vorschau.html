@@ -4708,6 +4708,93 @@ html.calm .toast.mit-zeit::after { display: none; }
 .lp-jobs { margin: 8px 0 0; }
 .lp-jobs a { display: inline-flex; padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose-deep); }
 
+/* Speiseplan noch nicht eingetragen (07.12.2026) */
+.sp-folgt { margin: 0; padding: 18px 22px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); max-width: 60ch; }
+
+/* ===== Startseite am Computer: „Das Haus im Mittelpunkt“ (Entwurf A, 07.12.2026) =====
+   Nur ab 1001 px Breite. Handy und Tablet bleiben wie bisher. */
+.hs-stufen { display: none; }
+@media (min-width: 1001px) {
+  .start .lp-hero::before, .start .lp-hero::after { display: none; }
+  .start .lp-hero { background-image: url("../img/korn.webp"); background-size: 128px 128px; background-repeat: repeat; }
+  .start .lp-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 56px; row-gap: 0; align-items: end; }
+  .start .lp-hero-grid > .k-wimpel-hero { grid-row: 1; margin-bottom: 30px; }
+  .start .lp-hero-txt { display: contents; }
+  .start .lp-hero .eyebrow { grid-column: 1; grid-row: 2; justify-self: start; display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0; background: none; box-shadow: none; color: var(--surface); font-size: 14px; font-weight: 600; }
+  .start .lp-hero .eyebrow svg { display: none; }
+  .start .lp-hero .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--rose-deep); }
+  .start main .lp-h1 { grid-column: 1; grid-row: 3 / 5; align-self: start; max-width: none; margin: 0; font-size: clamp(56px, 5.2vw, 76px); line-height: 1; font-weight: 600; letter-spacing: -.045em; background: none; color: var(--ink); }
+  .start .lp-h1 br { display: none; }
+  .start .lp-h1 .hz { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .start .lp-h1 .hz > span { display: inline-block; }
+  .start .lp-h1 .hz-2 { color: var(--surface); }
+  .start .lp-hero .lp-lead { grid-column: 2; grid-row: 2 / 4; align-self: end; max-width: 46ch; margin: 0; font-size: 19px; line-height: 1.6; }
+  .start .lp-hero .lp-aktion { grid-column: 2; grid-row: 4; align-self: end; margin: 26px 0 6px; }
+  .start .lp-hero .lp-btn { border-radius: 999px; padding: 12px 28px; background: var(--ink); color: #fff; box-shadow: none; }
+  .start .lp-hero .lp-btn svg { color: var(--rose); }
+  .start .lp-hero-bild { grid-column: 1 / -1; grid-row: 5; order: 0; height: clamp(320px, 32vw, 470px); margin-top: 36px; }
+  .start .lp-hero-gross { display: block; height: 100%; }
+  .start .lp-hero-bild img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 28px; box-shadow: none; filter: saturate(.88) contrast(1.03); }
+  .start .lp-hero-bild .k-sticker, .start .lp-hero-bild .lp-kreis { display: none; }
+  .start .hs-stufen { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-radius: 20px; overflow: hidden; background: rgb(255 255 255 / .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .start .hs-stufen li + li { border-left: 1px solid rgb(var(--ink-rgb) / .14); }
+  .start .hs-stufen a { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 18px 22px 18px 24px; color: var(--ink); text-decoration: none; transition: background-color .2s var(--ease-out); }
+  .start .hs-stufen b { font-size: 18px; line-height: 1.3; }
+  .start .hs-stufen span { grid-column: 1; font-size: 14px; color: var(--ink-soft); }
+  .start .hs-stufen svg { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--rose-deep); transition: translate .25s var(--ease-out); }
+  .start .hs-stufen a:focus-visible { outline: 3px solid var(--surface); outline-offset: -3px; border-radius: 20px; }
+  /* „Schon bei uns?“ als ruhige Zeile zwischen zwei Linien */
+  .start .lp-eltern { margin-top: 36px; padding: 6px 0; border-radius: 0; background: none; box-shadow: none; border-top: 1px solid rgb(var(--ink-rgb) / .14); border-bottom: 1px solid rgb(var(--ink-rgb) / .14); }
+  .start .lp-eltern b { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--surface); }
+  .start .lp-eltern-links svg { width: 22px; height: 22px; padding: 0; border-radius: 0; background: none; color: var(--rose-deep); }
+  /* Nächster Termin: helle Karte statt Band */
+  .start .announce { --fg: var(--ink); --fg-soft: var(--ink-soft); --rule: rgb(var(--ink-rgb) / .16); background: none; color: var(--ink); }
+  .start .announce-inner { margin-top: 20px; padding: 8px 10px 8px 20px; border: 1px solid rgb(var(--ink-rgb) / .14); border-radius: 16px; background: #fff; }
+  .start .announce-inner > svg { color: var(--rose-deep); }
+  .start .announce a { border-color: transparent; background: var(--tint); color: var(--ink); }
+  .start .announce button { color: var(--ink-soft); background: none; }
+  /* Bereichskarten im gleichen ruhigen Stil */
+  .start .lp-kopf { border-top: 1px solid rgb(var(--ink-rgb) / .14); padding-top: 28px; }
+  .start main .lp-h2 { font-weight: 600; letter-spacing: -.04em; }
+  .start #bereiche .lp-karte:nth-child(n) { padding: 0; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: none; border: 1px solid rgb(var(--ink-rgb) / .14); }
+  .start #bereiche .lp-bf, .start #bereiche .lp-karte img { border-radius: 0; }
+  .start #bereiche .lp-karte img { filter: saturate(.88) contrast(1.03); }
+  .start #bereiche .lp-in { padding: 22px 26px 26px; }
+  .start #bereiche .lp-alter { position: static; display: block; margin: 0 0 6px; padding: 0; background: none; box-shadow: none; rotate: 0deg; font-size: 13px; font-weight: 600; color: var(--surface); }
+  .start #bereiche .lp-gruppen li { background: none; box-shadow: none; border: 0; padding: 0 12px 0 0; color: var(--ink-soft); }
+  .start #bereiche .lp-karte .lp-link { min-height: 0; padding: 0 0 2px; border-radius: 0; background: none; box-shadow: none; color: var(--ink); border-bottom: 1px solid var(--rose-deep); }
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  .start .lp-hero .lp-btn:hover { background: var(--ink-soft); }
+  .start .hs-stufen a:hover { background: var(--paper); }
+  .start .hs-stufen a:hover svg { translate: 4px 0; }
+}
+/* Start-Animation: nur beim ersten Öffnen der Webseite, nie bei „Bewegung aus“ */
+@media (min-width: 1001px) {
+  html.js .start .lp-hero-txt > .lp-e, html.js .start .lp-hero-bild img { animation: none; }
+}
+@media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm):not(.wimpel-da) .start .lp-hero .eyebrow { animation: hs-ein .7s var(--ease-out) both; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-h1 .hz > span { animation: hs-zeile .9s var(--ease-out) both; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-h1 .hz:nth-of-type(1) > span { animation-delay: 80ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-h1 .hz:nth-of-type(2) > span { animation-delay: 170ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-h1 .hz:nth-of-type(3) > span { animation-delay: 260ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-hero .lp-lead { animation: hs-ein .8s var(--ease-out) 450ms both; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-hero .lp-aktion { animation: hs-ein .8s var(--ease-out) 560ms both; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-hero-gross { animation: hs-fenster 1.2s var(--ease-out) 250ms both; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-hero-bild img { animation: hs-zoom 1.6s var(--ease-out) 250ms both; }
+  html.js:not(.calm):not(.wimpel-da) .start .hs-stufen { animation: hs-ein .7s var(--ease-out) 850ms both; }
+  html.js:not(.calm):not(.wimpel-da) .start .hs-stufen li { animation: hs-ein .7s var(--ease-out) both; }
+  html.js:not(.calm):not(.wimpel-da) .start .hs-stufen li:nth-child(1) { animation-delay: 900ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .hs-stufen li:nth-child(2) { animation-delay: 980ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .hs-stufen li:nth-child(3) { animation-delay: 1060ms; }
+  html.js:not(.calm):not(.wimpel-da) .start .lp-eltern { animation: hs-ein .8s var(--ease-out) 1100ms both; }
+}
+@keyframes hs-ein { from { opacity: 0; translate: 0 14px; } }
+@keyframes hs-zeile { from { translate: 0 105%; } }
+@keyframes hs-fenster { from { clip-path: inset(10% 8% 10% 8% round 28px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+@keyframes hs-zoom { from { scale: 1.12; } }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6267,6 +6354,41 @@ html.dunkel .ab-karte { background: #34565E; border: 1px solid #C5D6D3; border-r
 html.dunkel .ab-karte .ab-stellen li { border-radius: 14px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .ab-stellen span { color: var(--fg-soft); }
 html.dunkel .lp-jobs a { border-radius: 999px; background: #34565E; text-decoration-color: var(--rose-deep); color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .sp-folgt { border-radius: 18px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+@media (min-width: 1001px) {
+html.dunkel .start .lp-hero { background-image: url("../img/korn-hell.webp"); background-size: 128px 128px; background-repeat: repeat; }
+html.dunkel .start .lp-hero .eyebrow { background: none; color: #D2DEDB; }
+html.dunkel .start .lp-hero .eyebrow::before { background: var(--rose-deep); }
+html.dunkel .start main .lp-h1 { background: none; color: #E6EEEC; }
+html.dunkel .start .lp-h1 .hz-2 { color: #D2DEDB; }
+html.dunkel .start .lp-hero .lp-btn { border-radius: 999px; background: var(--ink); color: #fff; }
+html.dunkel .start .lp-hero .lp-btn svg { color: var(--rose); }
+html.dunkel .start .lp-hero-bild img { border-radius: 28px; }
+html.dunkel .start .hs-stufen { border-radius: 20px; background: rgb(255 255 255 / .94); }
+html.dunkel .start .hs-stufen li + li { border-left: 1px solid rgb(var(--white-rgb) / .14); }
+html.dunkel .start .hs-stufen a { color: #E6EEEC; }
+html.dunkel .start .hs-stufen span { color: #D2DEDB; }
+html.dunkel .start .hs-stufen svg { color: var(--rose-deep); }
+html.dunkel .start .hs-stufen a:focus-visible { outline: 3px solid #D2DEDB; border-radius: 20px; }
+html.dunkel .start .lp-eltern { border-radius: 0; background: none; border-top: 1px solid rgb(var(--white-rgb) / .14); border-bottom: 1px solid rgb(var(--white-rgb) / .14); }
+html.dunkel .start .lp-eltern b { color: #D2DEDB; }
+html.dunkel .start .lp-eltern-links svg { border-radius: 0; background: none; color: var(--rose-deep); }
+html.dunkel .start .announce { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(var(--white-rgb) / .16); background: none; color: #E6EEEC; }
+html.dunkel .start .announce-inner { border: 1px solid rgb(var(--white-rgb) / .14); border-radius: 16px; background: #34565E; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .start .announce-inner > svg { color: var(--rose-deep); }
+html.dunkel .start .announce a { border-color: transparent; background: var(--tint); color: #E6EEEC; }
+html.dunkel .start .announce button { color: #D2DEDB; background: none; }
+html.dunkel .start .lp-kopf { border-top: 1px solid rgb(var(--white-rgb) / .14); }
+html.dunkel .start #bereiche .lp-karte:nth-child(n) { border-radius: 20px; background: #34565E; border: 1px solid rgb(var(--white-rgb) / .14); color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .start #bereiche .lp-bf, html.dunkel .start #bereiche .lp-karte img { border-radius: 0; }
+html.dunkel .start #bereiche .lp-alter { background: none; color: #D2DEDB; }
+html.dunkel .start #bereiche .lp-gruppen li { background: none; border: 0; color: #D2DEDB; }
+html.dunkel .start #bereiche .lp-karte .lp-link { border-radius: 0; background: none; color: #E6EEEC; border-bottom: 1px solid var(--rose-deep); }
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+html.dunkel .start .lp-hero .lp-btn:hover { background: var(--ink-soft); }
+html.dunkel .start .hs-stufen a:hover { background: #34565E; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6316,6 +6438,25 @@ html.dunkel .ab-job li::before { background: #A8C5C0; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
 html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }
+/* Startseite am Computer, Entwurf A (07.12.2026) */
+@media (min-width: 1001px) {
+  html.dunkel .start main .lp-h1 { background: none; background-image: none !important; color: #F3F8F7; }
+  html.dunkel .start .lp-h1 .hz-2 { color: #A8C5C0; }
+  html.dunkel .start .hs-stufen { background: rgb(52 86 94 / .94); }
+  html.dunkel .start .hs-stufen li + li { border-color: rgb(255 255 255 / .14); }
+  html.dunkel .start .hs-stufen a { color: #F3F8F7; }
+  html.dunkel .start .hs-stufen span { color: #D2DEDB; }
+  html.dunkel .start .hs-stufen svg { color: #D4B5B0; }
+  html.dunkel .start .lp-hero .lp-btn { background: #F3F8F7; color: #1E3B44; }
+  html.dunkel .start .lp-hero .lp-btn svg { color: #2D6A6A; }
+  html.dunkel .start .lp-hero .eyebrow, html.dunkel .start .lp-eltern b { color: #A8C5C0; }
+  html.dunkel .start #bereiche .lp-alter { color: #C5D6D3; }
+  html.dunkel .start #bereiche .lp-karte:nth-child(n) { background: #34565E; border-color: rgb(255 255 255 / .14); }
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  html.dunkel .start .hs-stufen a:hover { background: #3E605B; }
+  html.dunkel .start .lp-hero .lp-btn:hover { background: #D2DEDB; }
+}
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
@@ -6359,11 +6500,11 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
     <svg class="k-wimpel k-wimpel-hero" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="schnur" pathLength="1" d="M0 3 Q150 18 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><path class="w" d="M3.0 3.3 L24.3 5.2 L13.6 21.3Z" fill="#D4B5B0"/><path class="w" d="M30.3 5.7 L51.5 7.3 L40.9 23.5Z" fill="#F3F8F7"/><path class="w" d="M57.5 7.7 L78.8 8.8 L68.2 25.2Z" fill="#1E3B44"/><path class="w" d="M84.8 9.1 L106.1 9.9 L95.5 26.5Z" fill="#D4B5B0"/><path class="w" d="M112.1 10.0 L133.4 10.4 L122.7 27.2Z" fill="#F3F8F7"/><path class="w" d="M139.4 10.5 L160.6 10.5 L150.0 27.5Z" fill="#1E3B44"/><path class="w" d="M166.6 10.4 L187.9 10.0 L177.3 27.2Z" fill="#D4B5B0"/><path class="w" d="M193.9 9.9 L215.2 9.1 L204.5 26.5Z" fill="#F3F8F7"/><path class="w" d="M221.2 8.8 L242.5 7.7 L231.8 25.2Z" fill="#1E3B44"/><path class="w" d="M248.5 7.3 L269.7 5.7 L259.1 23.5Z" fill="#D4B5B0"/><path class="w" d="M275.7 5.2 L297.0 3.3 L286.4 21.3Z" fill="#F3F8F7"/></svg>
     <div class="lp-hero-txt">
       <span class="eyebrow lp-e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Lindleinstraße 20 · Würzburg-Grombühl</span>
-      <h1 class="lp-h1 lp-e">Eine Kita für Kinder<br> von 11 Monaten<br> bis 16 Jahren</h1>
+      <h1 class="lp-h1 lp-e"><span class="hz"><span>Eine Kita für Kinder</span></span><br> <span class="hz hz-2"><span>von 11 Monaten</span></span><br> <span class="hz hz-2"><span>bis 16 Jahren</span></span></h1>
       <p class="lp-lead lp-e">Kinderkrippe, Kindergarten und Kinderhort unter einem Dach. Ihr Kind kann bei uns bleiben, von der ersten Eingewöhnung bis weit in die Schulzeit.</p>
       <div class="lp-aktion lp-e"><a class="lp-btn" href="#kontakt:platz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Platz anfragen</a><a class="lp-link lp-weiter" href="#index:bereiche">Unsere Bereiche ansehen <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
     </div>
-    <figure class="lp-hero-bild"><a class="lp-hero-gross" href="#" data-href-img="i20" data-full="" data-full-img="i20" data-group="haus" data-title="Unser Haus in der Lindleinstraße 20" data-text="Das Haus mit Garten, Treppe und Rutsche." aria-label="Foto vom Haus groß ansehen"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i20" alt="Das Haus des Kinder- und Jugendhorts Grombühl mit Garten und Rutsche" width="1600" height="836" class="ph lq-haus-panorama" fetchpriority="high"></a><a class="lp-kreis" href="#index:bereiche"><span><b>3</b>Bereiche unter einem Dach</span></a><span class="k-sticker k-s1" aria-hidden="true">ab 11 Monaten</span><span class="k-sticker k-s2" aria-hidden="true">bis 16 Jahre</span></figure>
+    <figure class="lp-hero-bild"><a class="lp-hero-gross" href="#" data-href-img="i20" data-full="" data-full-img="i20" data-group="haus" data-title="Unser Haus in der Lindleinstraße 20" data-text="Das Haus mit Garten, Treppe und Rutsche." aria-label="Foto vom Haus groß ansehen"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-img="i20" alt="Das Haus des Kinder- und Jugendhorts Grombühl mit Garten und Rutsche" width="1600" height="836" class="ph lq-haus-panorama" fetchpriority="high"></a><a class="lp-kreis" href="#index:bereiche"><span><b>3</b>Bereiche unter einem Dach</span></a><span class="k-sticker k-s1" aria-hidden="true">ab 11 Monaten</span><span class="k-sticker k-s2" aria-hidden="true">bis 16 Jahre</span><ul class="hs-stufen" aria-label="Unsere Bereiche"><li><a href="#kinderkrippe"><b>Kinderkrippe</b><span>ab 11 Monaten</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#kindergarten"><b>Kindergarten</b><span>3 Jahre bis Einschulung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li><li><a href="#kinderhort"><b>Kinderhort</b><span>ab der Einschulung</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li></ul></figure>
   </div>
   <div class="container"><nav class="lp-eltern" aria-label="Für Eltern, die schon bei uns sind"><b>Schon bei uns?</b><div class="lp-eltern-links"><a href="#kontakt:krank"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Kind krank&shy;melden</span></a><a href="#aktuelles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Termine</span></a><a href="#aktuelles:ferienplan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Schließ&shy;tage</span></a><a href="#downloads"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>Down&shy;loads</span></a></div></nav></div>
 </section>
@@ -6470,7 +6611,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
 </section>
 <nav class="subnav no-print" aria-label="Auf dieser Seite"><div class="container"><ul><li><a href="#aktuelles:termine">Termine</a></li><li><a href="#aktuelles:speiseplan">Speiseplan</a></li><li><a href="#aktuelles:elternbrief">Liebe Eltern</a></li><li><a href="#aktuelles:ferienplan">Schließtage</a></li></ul></div></nav><section class="section " id="termine">
   <div class="container">
-    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
+    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
 
 <div class="ev-tools reveal">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
@@ -6513,7 +6654,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   </div>
 </section><section class="section " id="ferienplan">
   <div class="container">
-    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
+    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
     <div class="yearline reveal" data-yearline></div><div class="table-wrap reveal" tabindex="0" role="region" aria-label="Ferienplan – Tabelle, seitlich scrollbar">
 <table class="plan">
   <caption>Die Ferienzeiten Ihres Kindes für Krippe, Kindergarten und Kinderhort im Jahr 2026/2027</caption>
@@ -6610,7 +6751,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   </div>
 </section><section class="section " id="ferienplan">
   <div class="container">
-    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
+    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
     <div class="btn-row no-print plan-knoepfe reveal"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
@@ -6697,7 +6838,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   </div>
 </section><section class="section " id="ferienplan">
   <div class="container">
-    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
+    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
     <div class="btn-row no-print plan-knoepfe reveal"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
@@ -6803,7 +6944,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   </div>
 </section><section class="section " id="ferienplan">
   <div class="container">
-    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-01">1. Dezember 2026</time></span></p></div>
+    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
     <div class="btn-row no-print plan-knoepfe reveal"><a class="btn btn-primary" href="#aktuelles:ferienplan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Ganzen Ferienplan ansehen</a><a class="btn btn-ghost" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Schließtage abonnieren</a><button class="btn btn-ghost js-print-plan" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg> Ferienplan drucken</button></div><div class="yearline reveal" data-yearline data-liste></div><table class="plan plan-druck" hidden><tbody><tr data-von="2026-11-02" data-bis="2026-11-03"><th scope="row">Herbstferien</th><td data-l="Geöffnet bis">30.10.2026</td><td data-l="Erster Schließtag">02.11.2026</td><td data-l="Letzter Schließtag">03.11.2026</td><td data-l="Wieder offen">04.11.2026</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2026-12-24" data-bis="2027-01-08"><th scope="row">Weihnachten</th><td data-l="Geöffnet bis">23.12.2026</td><td data-l="Erster Schließtag">24.12.2026</td><td data-l="Letzter Schließtag">08.01.2027</td><td data-l="Wieder offen">11.01.2027</td><td class="num" data-l="Schließtage">07</td></tr><tr data-von="2027-02-08" data-bis="2027-02-09"><th scope="row">Fasching</th><td data-l="Geöffnet bis">05.02.2027</td><td data-l="Erster Schließtag">08.02.2027<small>(Rosenmontag)</small></td><td data-l="Letzter Schließtag">09.02.2027<small>(Faschingsdienstag)</small></td><td data-l="Wieder offen">10.02.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-03-25" data-bis="2027-03-30"><th scope="row">Ostern</th><td data-l="Geöffnet bis">24.03.2027</td><td data-l="Erster Schließtag">25.03.2027</td><td data-l="Letzter Schließtag">30.03.2027</td><td data-l="Wieder offen">31.03.2027</td><td class="num" data-l="Schließtage">02</td></tr><tr data-von="2027-05-18" data-bis="2027-05-18"><th scope="row">Pfingsten</th><td data-l="Geöffnet bis">14.05.2027</td><td data-l="Erster Schließtag">18.05.2027</td><td data-l="Letzter Schließtag">18.05.2027</td><td data-l="Wieder offen">19.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-05-28" data-bis="2027-05-28"><th scope="row">Brückentag nach Fronleichnam</th><td data-l="Geöffnet bis">26.05.2027</td><td data-l="Erster Schließtag">28.05.2027</td><td data-l="Letzter Schließtag">28.05.2027</td><td data-l="Wieder offen">31.05.2027</td><td class="num" data-l="Schließtage">01</td></tr><tr data-von="2027-08-09" data-bis="2027-08-27"><th scope="row">Sommerferien</th><td data-l="Geöffnet bis">06.08.2027</td><td data-l="Erster Schließtag">09.08.2027</td><td data-l="Letzter Schließtag">27.08.2027</td><td data-l="Wieder offen">30.08.2027</td><td class="num" data-l="Schließtage">15</td></tr></tbody></table>
   </div>
 </section>
@@ -9447,7 +9588,17 @@ window.KITA = {
     /* Ist die Woche vorbei (ab Montag danach), verschwindet der Abschnitt samt Eintrag im Untermenü */
     var bis = new Date(woche.getAttribute("data-bis") + "T00:00:00"); bis.setDate(bis.getDate() + 3);
     if (jetzt >= bis) {
-      var sec = woche.closest("section"); if (sec) sec.hidden = true;
+      var sec = woche.closest("section");
+      /* Kommt jemand gezielt zum Speiseplan (/essen, Suche, Link), steht statt der alten Woche ein kurzer Hinweis (07.12.2026) */
+      if (sec && location.hash === "#speiseplan") {
+        woche.hidden = true;
+        var kopf = $(".section-head p", sec); if (kopf) kopf.hidden = true;
+        var hin = document.createElement("p"); hin.className = "sp-folgt";
+        hin.textContent = "Der Speiseplan für diese Woche ist noch nicht eingetragen. Bitte schauen Sie später noch einmal vorbei.";
+        woche.after(hin);
+        return;
+      }
+      if (sec) sec.hidden = true;
       $$('a[href="#speiseplan"]').forEach(function (a) { var li = a.closest("li"); (li || a).hidden = true; });
       return;
     }
