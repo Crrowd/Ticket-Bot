@@ -40,7 +40,7 @@ RewriteRule ^wp-content/uploads/.*/Medikamentenvereinbarung\.pdf$ /downloads/Med
 # Interne Arbeitsordner und -dateien nicht ausliefern
 RewriteRule ^(entwurf|daten|plans|\.impeccable)(/|$) - [F,L]
 RewriteCond %{REQUEST_URI} !^/(robots\.txt|\.well-known/security\.txt)$
-RewriteRule \.(py|md|json|txt|csv|log|sh)$ - [F,L]
+RewriteRule \.(py|md|json|txt|csv|log|sh|bat|command)$ - [F,L]
 RewriteRule ^vorschau\.html$ - [F,L]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 

@@ -2068,7 +2068,7 @@ def _upload_paket():
     import zipfile
     ziel = os.path.join(os.path.dirname(W), "kinderhort-webseite.zip")
     intern_ordner = {"entwurf", "daten", "plans", ".impeccable", "__pycache__", ".git"}
-    intern_endung = (".py", ".md", ".csv", ".json", ".zip", ".log", ".sh")
+    intern_endung = (".py", ".md", ".csv", ".json", ".zip", ".log", ".sh", ".bat", ".command")
     n = 0; gespart = [0]
     with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as z:
         for wurzel, ordner, dateien in os.walk(W):

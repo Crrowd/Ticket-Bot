@@ -1232,3 +1232,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 ## Erinnerungen beim Bauen (07.12.2026)
 - Daten-Prüfung erinnert: Ferienplan endet in weniger als 90 Tagen, keine kommenden Termine, Feiertage reichen weniger als 60 Tage, Speiseplan veraltet (ab dem Montag nach der letzten Zeile). In der Team-Anleitung unter „Wenn etwas nicht klappt“.
+
+## Bauen per Doppelklick (07.12.2026)
+- Webseite-bauen.bat (Windows) und Webseite-bauen.command (Mac) im Ordner: bauen und Fenster offen lassen. Nicht im Upload-Paket, in .htaccess gesperrt. Team-Anleitung Kapitel 7 ergänzt.
+- Abgelehnt: Aushang „Unsere neue Webseite“, Elternbrief zur Webseite, E-Mail-Signatur.
