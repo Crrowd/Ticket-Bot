@@ -1221,3 +1221,4 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Abschnitt unten auf der Kontaktseite (#arbeiten), Link im Fußbereich unter „Seiten“, Suchbegriff „Bewerbung/Stelle/Job …“, Kurzadressen /jobs, /arbeiten, /stellen, /bewerbung, Fehlerseiten-Vorschlag.
 - Inhalt laut Nutzerin: Stellen „folgen in Kürze“; Initiativbewerbung, Praktika und Ausbildung möglich; Bewerbungen per E-Mail (Hort-Adresse) an Petra Lachnit, Einrichtungsleitung.
 - Offene Stellen pflegt das Team in daten/stellen.csv (Stelle; Bereich; Umfang; ab; Text); leer = „folgen in Kürze“. In LIESMICH und Team-Anleitung beschrieben.
+- Startseite: Sobald stellen.csv Einträge hat, erscheint unter „Lernen Sie uns kennen“ der Hinweis „Wir suchen Verstärkung: N offene Stellen“ (Link zu #arbeiten). Leer = kein Hinweis.

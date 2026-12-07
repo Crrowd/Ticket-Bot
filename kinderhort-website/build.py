@@ -76,6 +76,11 @@ def stellen_html():
         txt = (r.get("Text") or "").strip()
         out.append(f'<li><b>{e(r["Stelle"].strip())}</b>' + (f"<span>{info}</span>" if info else "") + (f"<small>{e(txt)}</small>" if txt else "") + "</li>")
     return '<ul class="ab-stellen">' + "".join(out) + "</ul>"
+def jobs_hinweis():
+    """Startseite: kleiner Hinweis, sobald in stellen.csv etwas steht – sonst nichts."""
+    if not STELLEN: return ""
+    n = len(STELLEN)
+    return f'<p class="lp-jobs"><a href="kontakt.html#arbeiten">Wir suchen Verstärkung: {"1 offene Stelle" if n == 1 else f"{n} offene Stellen"}</a></p>'
 # Speiseplan der Woche (Spalten: Datum; Gericht). Mehrere Gänge mit || trennen.
 SPEISEPLAN = sorted(gueltig("speiseplan.csv", read_csv("speiseplan.csv"), ["Datum"], ["Datum", "Gericht"]), key=lambda r: d(r["Datum"])) if os.path.exists(os.path.join(W, "daten/speiseplan.csv")) else []
 # Wichtiger Hinweis (kurzfristige Schließung, Streik …): erscheint von–bis oben auf allen Seiten und in der Status-Anzeige
@@ -939,6 +944,7 @@ home = f'''
     <p class="lp-lead">Sie haben Fragen zu Krippe, Kindergarten oder Hort? Schreiben Sie uns oder rufen Sie an.</p>
     <div class="lp-aktion"><a class="lp-btn" href="kontakt.html#nachricht">{icon("mail", 20)} Nachricht schreiben</a><a class="lp-btn lp-btn-tel" href="tel:+4993127898920">{icon("phone", 20)} Anrufen: 0931&nbsp;2789892&nbsp;0</a></div>
     <p class="lp-adresse"><span>{icon("pin", 20)} Lindleinstraße 20, 97080 Würzburg</span><a class="lp-link js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer"><span>Route planen</span> {icon("right", 18)}</a></p>
+    {jobs_hinweis()}
   </div>
 </section>
 '''
