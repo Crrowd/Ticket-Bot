@@ -189,6 +189,25 @@ html.dunkel .ab-job li::before { background: #A8C5C0; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
 html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }
+/* Startseite am Computer, Entwurf A (07.12.2026) */
+@media (min-width: 1001px) {
+  html.dunkel .start main .lp-h1 { background: none; background-image: none !important; color: #F3F8F7; }
+  html.dunkel .start .lp-h1 .hz-2 { color: #A8C5C0; }
+  html.dunkel .start .hs-stufen { background: rgb(52 86 94 / .94); }
+  html.dunkel .start .hs-stufen li + li { border-color: rgb(255 255 255 / .14); }
+  html.dunkel .start .hs-stufen a { color: #F3F8F7; }
+  html.dunkel .start .hs-stufen span { color: #D2DEDB; }
+  html.dunkel .start .hs-stufen svg { color: #D4B5B0; }
+  html.dunkel .start .lp-hero .lp-btn { background: #F3F8F7; color: #1E3B44; }
+  html.dunkel .start .lp-hero .lp-btn svg { color: #2D6A6A; }
+  html.dunkel .start .lp-hero .eyebrow, html.dunkel .start .lp-eltern b { color: #A8C5C0; }
+  html.dunkel .start #bereiche .lp-alter { color: #C5D6D3; }
+  html.dunkel .start #bereiche .lp-karte:nth-child(n) { background: #34565E; border-color: rgb(255 255 255 / .14); }
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  html.dunkel .start .hs-stufen a:hover { background: #3E605B; }
+  html.dunkel .start .lp-hero .lp-btn:hover { background: #D2DEDB; }
+}
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
