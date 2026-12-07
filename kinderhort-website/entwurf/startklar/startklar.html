@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Startklar-Liste – neue Webseite</title>
+<style>
+.liste { list-style: none; padding: 0; margin: 0 0 3mm; } .liste li { display: grid; grid-template-columns: 6mm 1fr; gap: 3mm; padding: 2.2mm 0; border-bottom: .3mm solid #d5e2df; break-inside: avoid; } .liste li::before { content: ""; width: 5mm; height: 5mm; border: .5mm solid var(--ink); border-radius: 1.2mm; margin-top: .4mm; } .liste small { display: block; color: var(--soft); font-size: 9pt; }
+
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+:root { --ink: #1E3B44; --soft: #3E5A63; --sage: #A8C5C0; --paper: #F3F8F7; --rose: #D4B5B0; --rose-soft: #F1E5E3; --teal: #2D6A6A; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.55 "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); }
+h1 { font-size: 24pt; line-height: 1.1; margin: 0 0 4mm; letter-spacing: -.02em; }
+h2 { font-size: 15pt; margin: 0 0 3mm; display: flex; align-items: center; gap: 3mm; break-after: avoid; }
+h2 .n { display: inline-grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11pt; flex: none; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+.titel { background: var(--sage); border-radius: 6mm; padding: 12mm 12mm 10mm; margin-bottom: 8mm; }
+.titel p { font-size: 12pt; max-width: 140mm; }
+.kicker { display: inline-block; background: var(--rose); border-radius: 99px; padding: 1mm 4mm; font-weight: 700; font-size: 9pt; margin-bottom: 4mm; }
+section { margin-bottom: 8mm; }
+.neu-seite { break-before: page; }
+.uebersicht { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.uebersicht th, .uebersicht td { text-align: left; padding: 2mm 3mm; border-bottom: .3mm solid #d5e2df; vertical-align: top; }
+.uebersicht th { background: var(--paper); }
+code, .datei { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 9pt; background: var(--paper); border-radius: 1.2mm; padding: .3mm 1.2mm; }
+.tabelle { width: 100%; border-collapse: collapse; font: 8.5pt/1.35 ui-monospace, "DejaVu Sans Mono", monospace; margin: 2mm 0 3mm; }
+.tabelle th { background: #e2ecea; font-weight: 700; }
+.tabelle th, .tabelle td { border: .3mm solid #c3d4d1; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+.tabelle td.neu { background: #fff5d6; }
+.tabelle caption { caption-side: top; text-align: left; font: 600 8.5pt "Plus Jakarta Sans", sans-serif; color: var(--soft); padding-bottom: 1mm; }
+.foto { display: block; max-width: 100%; border-radius: 3mm; border: .3mm solid #d5e2df; margin: 2mm 0 1mm; }
+.foto.halb { max-width: 74mm; }
+.unter { font-size: 8.5pt; color: var(--soft); margin-bottom: 4mm; }
+.tipp, .achtung { border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; break-inside: avoid; }
+.tipp { background: var(--paper); border-left: 1.5mm solid var(--teal); }
+.achtung { background: var(--rose-soft); border-left: 1.5mm solid #B8574A; }
+.tipp b, .achtung b { display: block; margin-bottom: 1mm; }
+.terminal { background: #142A31; color: #E3EEEC; border-radius: 3mm; padding: 3mm 4mm; font: 8.5pt/1.5 ui-monospace, "DejaVu Sans Mono", monospace; white-space: pre-wrap; margin: 2mm 0 3mm; break-inside: avoid; }
+.terminal .ok { color: #8FE0B0; } .terminal .fehl { color: #F2A196; } .terminal .ein { color: #D4B5B0; }
+ol.schritte { padding-left: 6mm; margin: 0 0 3mm; } ol.schritte li { margin-bottom: 1.5mm; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.fuss { font-size: 8.5pt; color: var(--soft); border-top: .3mm solid #d5e2df; padding-top: 3mm; margin-top: 8mm; }
+.mini-hinweis { background: var(--teal); color: #F3F8F7; border-radius: 4mm; padding: 4mm 5mm; max-width: 105mm; margin: 2mm 0 1mm; }
+.mini-hinweis small { display: block; opacity: .8; font-size: 8.5pt; } .mini-hinweis b { display: block; font-size: 11pt; }
+</style>
+</head>
+<body>
+<div class="titel">
+  <span class="kicker">Zum Abhaken</span>
+  <h1>Startklar-Liste</h1>
+  <p>Alles, was vor und direkt nach dem Freischalten der neuen Webseite zu tun ist. Der Reihe nach abhaken.</p>
+</div>
+<section><h2><span class="n">1</span>Vor dem Hochladen</h2>
+<ul class="liste"><li><span>Datenschutz: <b>Name und Anschrift des Hosting-Anbieters</b> eintragen.</span></li><li><span>Datenschutz: <b>Aufbewahrungsfrist für Bewerbungen</b> festlegen.<small>Üblich sind 6 Monate nach Abschluss des Verfahrens.</small></span></li><li><span>Datenschutz: <b>Stand-Datum</b> eintragen.</span></li><li><span>Datenschutzerklärung und Impressum fachlich prüfen lassen.</span></li><li><span>Webseite bauen (<code>python3 build.py</code>). Die Daten-Prüfung meldet keine „Lücke noch offen“ mehr.</span></li></ul>
+</section>
+<section><h2><span class="n">2</span>Hochladen</h2>
+<ul class="liste"><li><span>Nur die Datei <span class="datei">kinderhort-webseite.zip</span> entpacken und deren Inhalt hochladen – nicht den ganzen Projektordner.</span></li><li><span>Die versteckte Datei <span class="datei">.htaccess</span> mit hochladen.<small>In FileZilla: Menü „Server“ → „Anzeige versteckter Dateien erzwingen“.</small></span></li></ul>
+</section>
+<section><h2><span class="n">3</span>Sichere Verbindung (HTTPS)</h2>
+<ul class="liste"><li><span>Prüfen, ob die Seite mit <b>https://</b> und Schloss-Symbol erreichbar ist (SSL-Zertifikat beim Hoster).</span></li><li><span>Dann in <span class="datei">.htaccess</span> die drei vorbereiteten Zeilen für die HTTPS-Weiterleitung einschalten (# am Zeilenanfang entfernen).</span></li><li><span>Wenn alles läuft: auch die Zeile „Strict-Transport-Security“ einschalten.</span></li><li><span>Zeigt die Seite „Fehler 500“: die Zeile „Options -Indexes“ mit # ausschalten.</span></li></ul>
+</section>
+<section class="neu-seite"><h2><span class="n">4</span>Ausprobieren</h2>
+<ul class="liste"><li><span>Startseite am Handy und am Computer öffnen.</span></li><li><span><b>kinderhort-grombuehl.de/krank</b> führt zu „Kind krankmelden“.</span></li><li><span><b>kinderhort-grombuehl.de/kontackt</b> (absichtlich falsch) zeigt „Meinten Sie: Kontakt“.</span></li><li><span>Eine alte Adresse, z. B. <b>kinderhort-grombuehl.de/kinderkrippe/</b>, führt zur neuen Seite.</span></li><li><span>Über „Schreiben Sie uns“ eine Test-Nachricht vorbereiten und senden. Kommt sie im Postfach der Kita an?</span></li><li><span>Auf „Downloads“ das Kalender-Abo mit einem Handy ausprobieren.</span></li><li><span>Dunkelmodus und „Übersetzen“ einmal antippen.</span></li></ul>
+</section>
+<section><h2><span class="n">5</span>Bei Google</h2>
+<ul class="liste"><li><span>In der <b>Google Search Console</b> die Seite anmelden und <span class="datei">sitemap.xml</span> einreichen.</span></li><li><span>Das <b>Google-Unternehmensprofil</b> prüfen: Öffnungszeiten 6:45–18:00 Uhr, Fotos, Link zur Webseite.</span></li></ul>
+</section>
+<section><h2><span class="n">6</span>Danach regelmäßig</h2>
+<ul class="liste"><li><span>Speiseplan jede Woche eintragen.</span></li><li><span>Neue Termine und Elternbriefe eintragen.</span></li><li><span>Vor jedem neuen Kita-Jahr die Schließtage eintragen.</span></li><li><span>Offene Stellen in <span class="datei">stellen.csv</span> eintragen – und besetzte wieder löschen.</span></li></ul>
+<div class="tipp"><b>Wie das geht</b>Steht Schritt für Schritt in der „Anleitung: Webseite pflegen“.</div>
+<p class="fuss">Kath. Kinder- und Jugendhort Grombühl e. V. · Startklar-Liste zur neuen Webseite · Stand Dezember 2026</p>
+</section>
+</body>
+</html>

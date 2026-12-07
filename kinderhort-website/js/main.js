@@ -2771,7 +2771,7 @@
       ["downloads", "Downloads", "downloads.html"], ["formulare", "Downloads", "downloads.html"],
       ["neubeiuns", "Neu bei uns", "neu-bei-uns.html"], ["leichtesprache", "Leichte Sprache", "leichte-sprache.html"], ["sprachen", "Sprachen", "sprachen.html"],
       ["impressum", "Impressum", "impressum.html"], ["datenschutz", "Datenschutz", "datenschutz.html"], ["startseite", "Startseite", "index.html"],
-      ["jobs", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["arbeiten", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["stellen", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["bewerbung", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["karriere", "Arbeiten bei uns", "kontakt.html#arbeiten"]
+      ["jobs", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["arbeiten", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["stellen", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["bewerbung", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["karriere", "Arbeiten bei uns", "kontakt.html#arbeiten"], ["briefe", "Elternbriefe", "aktuelles.html#elternbrief"], ["elternbrief", "Elternbriefe", "aktuelles.html#elternbrief"], ["elternbriefe", "Elternbriefe", "aktuelles.html#elternbrief"]
     ];
     var treffer = null;
     [function (k) { return w === k; }, function (k) { return nah(w, k); }, function (k) { return k.length >= 4 && w.indexOf(k) === 0; }].some(function (f) {

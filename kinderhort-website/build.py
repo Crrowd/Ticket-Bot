@@ -1,5 +1,6 @@
 # Erzeugt die statischen HTML-Seiten der Kinderhort-Webseite.
 import base64
+import glob
 import os, re, html, csv, json, datetime as dt
 from urllib.parse import quote
 from PIL import Image
@@ -2078,6 +2079,11 @@ _upload_paket()
 # ---------- am Ende: erstmals.json sichern, Daten-Prüfung ausgeben ----------
 with open(_ERST_DATEI, "w", encoding="utf-8") as f:
     json.dump(ERSTMALS, f, ensure_ascii=False, indent=1, sort_keys=True)
+# Lücken-Wächter: gelb markierte Platzhalter wie „[Datum ergänzen]“ dürfen nicht unbemerkt online gehen
+for _f in sorted(glob.glob(os.path.join(W, "*.html"))):
+    if os.path.basename(_f) == "vorschau.html": continue
+    for _m in re.findall(r"<mark>\[([^\]<]{3,200})\]</mark>", open(_f, encoding="utf-8").read()):
+        _melde("!", os.path.basename(_f), None, f"Lücke noch offen: [{_m}] – vor dem Freischalten ausfüllen")
 if PRUEFUNG:
     print("\nDaten-Prüfung:")
     for art, datei, zeile, text in PRUEFUNG:

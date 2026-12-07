@@ -1224,3 +1224,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Startseite: Sobald stellen.csv Einträge hat, erscheint unter „Lernen Sie uns kennen“ der Hinweis „Wir suchen Verstärkung: N offene Stellen“ (Link zu #arbeiten). Leer = kein Hinweis.
 - Google-Jobsuche: Für jede Zeile in stellen.csv steht auf kontakt.html automatisch ein JobPosting (schema.org), mit datePosted aus erstmals.json, Ort, Arbeitgeber, Umfang (Teilzeit/Vollzeit/Praktikum erkannt). Leer = nichts.
 - Abgelehnt: Aushang „Wir suchen Verstärkung“, Speiseplan als Druckblatt.
+
+## Lücken-Wächter, Startklar-Liste, /briefe (07.12.2026)
+- build.py meldet in der Daten-Prüfung jede gelb markierte Lücke <mark>[…]</mark> auf den öffentlichen Seiten („Lücke noch offen“). Zurzeit 3 im Datenschutz.
+- Startklar-Liste.pdf (neben dem Ordner, Quelle entwurf/startklar/startklar.html): Abhak-Liste vor/nach dem Freischalten.
+- Kurzadressen /briefe, /elternbrief(e) → aktuelles.html#elternbrief; auch Fehlerseiten-Vorschlag und Team-Anleitung.
