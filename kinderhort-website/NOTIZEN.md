@@ -1229,3 +1229,6 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - build.py meldet in der Daten-Prüfung jede gelb markierte Lücke <mark>[…]</mark> auf den öffentlichen Seiten („Lücke noch offen“). Zurzeit 3 im Datenschutz.
 - Startklar-Liste.pdf (neben dem Ordner, Quelle entwurf/startklar/startklar.html): Abhak-Liste vor/nach dem Freischalten.
 - Kurzadressen /briefe, /elternbrief(e) → aktuelles.html#elternbrief; auch Fehlerseiten-Vorschlag und Team-Anleitung.
+
+## Erinnerungen beim Bauen (07.12.2026)
+- Daten-Prüfung erinnert: Ferienplan endet in weniger als 90 Tagen, keine kommenden Termine, Feiertage reichen weniger als 60 Tage, Speiseplan veraltet (ab dem Montag nach der letzten Zeile). In der Team-Anleitung unter „Wenn etwas nicht klappt“.

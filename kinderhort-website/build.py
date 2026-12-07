@@ -109,6 +109,20 @@ for n, r in enumerate(SCHLIESSTAGE, start=2):
     except ValueError:
         _melde("✗", "schliesstage.csv", n, f"„{r['Anlass']}“: Schließtage „{r['Schließtage']}“ ist keine Zahl")
 if _summe > 30: _melde("!", "schliesstage.csv", 0, f"zusammen {_summe} Schließtage – erlaubt sind höchstens 30")
+# Erinnerungen: Tabellen, die bald auslaufen (nur Hinweise, die Webseite wird trotzdem gebaut)
+def _dat(x): return x.strftime("%d.%m.%Y")
+if SCHLIESSTAGE:
+    _ende = max(d(r["letzter Schließtag"]) for r in SCHLIESSTAGE)
+    if _ende < _heute + dt.timedelta(days=90):
+        _melde("!", "schliesstage.csv", 0, f"Der Ferienplan reicht nur bis {_dat(_ende)} – bitte die Schließtage für das nächste Kita-Jahr eintragen")
+else:
+    _melde("!", "schliesstage.csv", 0, "Kein Ferienplan eingetragen")
+if not any(d(r["bis"] or r["von"]) >= _heute for r in TERMINE):
+    _melde("!", "termine.csv", 0, "Keine kommenden Termine – auf „Aktuelles“ steht dann nur ein Hinweis")
+if FEIERTAGE and max(d(r["Datum"]) for r in FEIERTAGE) < _heute + dt.timedelta(days=60):
+    _melde("!", "feiertage.csv", 0, f"Die Feiertage reichen nur bis {_dat(max(d(r['Datum']) for r in FEIERTAGE))} – bitte die Feiertage des nächsten Jahres ergänzen")
+if SPEISEPLAN and max(d(r["Datum"]) for r in SPEISEPLAN) + dt.timedelta(days=3) <= _heute:   # wie im Skript: ab dem Montag danach ausgeblendet
+    _melde("!", "speiseplan.csv", 0, f"Der Speiseplan ist von der Woche bis {_dat(max(d(r['Datum']) for r in SPEISEPLAN))} – der Abschnitt ist ausgeblendet, bis der neue Plan eingetragen ist")
 def kita_jahr(t):
     """Kita-Jahr (September bis August), in dem ein Datum liegt."""
     return t.year if t.month >= 9 else t.year - 1
