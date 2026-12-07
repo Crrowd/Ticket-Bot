@@ -1,3 +1,4 @@
+@media screen {
 /* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(var(--white-rgb) / .16); }
 html.dunkel body { color: var(--fg); background: #2B4A52; }
@@ -1504,3 +1505,5 @@ html.dunkel :is(.announce, .dg-gruppe > summary) * { color: inherit; }
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
+
+}

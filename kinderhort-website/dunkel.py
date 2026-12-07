@@ -200,7 +200,8 @@ def _umsetzen(out):
 
 def erzeuge(style_css):
     kopf = "/* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */\n"
-    return _umsetzen(kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT))
+    # nur am Bildschirm: Ausdrucke sind immer hell (sonst helle Schrift auf weißem Papier)
+    return "@media screen {\n" + _umsetzen(kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT)) + "\n}\n"
 
 
 if __name__ == "__main__":
