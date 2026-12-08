@@ -903,11 +903,28 @@
   }
 
   /* ---------- Wichtiger Hinweis (daten/dringend.csv): oben auf jeder Seite und in der Status-Anzeige ---------- */
+  /* Telefonnummern, E-Mail- und Internetadressen in Tabellentext antippbar machen, ohne innerHTML (08.12.2026) */
+  function verlinke(el, text) {
+    var re = /(https?:\/\/[^\s<]+[^\s<.,;:!?)])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:\+49|0)\d[\d \/-]{5,}\d)/g, m, pos = 0;
+    el.textContent = "";
+    while ((m = re.exec(text))) {
+      if (m.index > pos) el.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      var a = document.createElement("a");
+      a.href = m[1] ? m[1] : m[2] ? "mailto:" + m[2] : "tel:" + m[3].replace(/[^\d+]/g, "");
+      if (m[1]) a.rel = "noopener noreferrer";
+      if (m[2]) { /* nach dem @ umbrechen, nicht am Bindestrich von „t-online“ */
+        var at = m[2].indexOf("@"), dom = document.createElement("span"); dom.className = "nw"; dom.textContent = m[2].slice(at + 1);
+        a.append(m[2].slice(0, at + 1), document.createElement("wbr"), dom);
+      } else a.textContent = m[0];
+      el.appendChild(a); pos = m.index + m[0].length;
+    }
+    if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+  }
   var dringend = K && K.dringend ? K.dringend.filter(function (x) { return x.von <= heute && x.bis >= heute; })[0] : null;
   if (dringend) {
     var dBand = document.createElement("div"); dBand.className = "dringend"; dBand.setAttribute("role", "status");
     dBand.innerHTML = '<div class="container dringend-in"><span class="dringend-ic" aria-hidden="true">!</span><p><strong>Wichtiger Hinweis:</strong> <span></span></p></div>';
-    $("p span", dBand).textContent = dringend.text;
+    verlinke($("p span", dBand), dringend.text);
     var mainEl = document.querySelector("main"); if (mainEl) mainEl.prepend(dBand);
     /* langer Hinweis: auf schmalen Bildschirmen drei Zeilen, Rest hinter „Weiterlesen“ */
     var dP = $("p", dBand);
@@ -918,7 +935,7 @@
         if (!reduced) dP.animate([{ height: von + "px" }, { height: dP.offsetHeight + "px" }], { duration: auf ? 220 : 190, easing: EIO_ }); });
       $(".dringend-in", dBand).appendChild(mehr);
     });
-    ["status", "status-kontakt"].forEach(function (id) { var bx = document.getElementById(id); if (!bx) return; var sub = $(".status-sub", bx); if (sub) { sub.textContent = dringend.text; sub.classList.add("ist-dringend"); } });
+    ["status", "status-kontakt"].forEach(function (id) { var bx = document.getElementById(id); if (!bx) return; var sub = $(".status-sub", bx); if (sub) { verlinke(sub, dringend.text); sub.classList.add("ist-dringend"); } });
   }
 
   /* ---------- Hinweis auf den nächsten Termin, ausblendbar mit „Rückgängig“ ---------- */

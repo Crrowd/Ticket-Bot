@@ -2239,7 +2239,8 @@ main p a:not([class]), .prose a:not([class]), .foot-route { font-weight: 500; te
 .plan-knoepfe { margin: 0 0 24px; }
 /* d am Handy: Knopf „Alle Termine“ in eigener Zeile unter dem Text, damit der Text die volle Breite behält */
 @media (max-width: 700px) {
-  .announce-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; align-items: center; }
+  .announce-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; align-items: start; }
+  .announce-inner > svg { margin-top: 2px; }  /* Symbol und Kreuz an der ersten Zeile, auch bei langem Titel (08.12.2026) */
   .announce-inner > svg { grid-column: 1; grid-row: 1; }
   .announce-inner > p { grid-column: 2; grid-row: 1; }
   .announce-inner > a { grid-column: 2; grid-row: 2; justify-self: start; }
@@ -4719,3 +4720,16 @@ table.plan tr.past > * { color: rgb(var(--ink-rgb) / .7); }
 table.plan tr.past th::after { content: "vorbei"; display: inline-block; margin-left: 10px; padding: 1px 8px; border-radius: 6px; background: rgb(var(--ink-rgb) / .08); color: var(--ink); font: 600 .72rem/1.5 var(--font-body); vertical-align: 1px; }
 /* Bereichsseiten: „Was uns besonders macht“ – Karten einer Reihe gleich hoch, wie bei den Downloads (08.12.2026) */
 .feature-groups { align-items: stretch; }
+
+/* Belastungstest 08.12.2026 */
+/* Kontaktseite: langer dringender Hinweis in eigener Zeile, Öffnungszeit und Punkt bleiben heil */
+.kz-status { flex-wrap: wrap; }
+.kz-status::before { flex: none; }
+html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%; margin: 2px 0 0 17px; font-weight: 500; }
+/* Kalender: Schließtag bleibt rosé, auch wenn ein Termin darauf liegt; der Termin zeigt sich als Punkt oben */
+.mc-grid .ev.zu, .mc-grid .ev.fe:not(.we) { background: var(--rose-soft); color: var(--ink); }
+.mc-grid .ev.zu::before, .mc-grid .ev.fe:not(.we)::before { content: ""; position: absolute; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+/* Bereichs-Schildchen: eigene Zeile über dem Text, mit Abstand zueinander */
+.ev-bereiche { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.ev-bereiche .ev-bereich { margin: 0; }
+.dringend a .nw, .ev a .nw, .status-sub a .nw { white-space: nowrap; }

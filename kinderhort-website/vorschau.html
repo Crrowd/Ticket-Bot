@@ -2246,7 +2246,8 @@ main p a:not([class]), .prose a:not([class]), .foot-route { font-weight: 500; te
 .plan-knoepfe { margin: 0 0 24px; }
 /* d am Handy: Knopf „Alle Termine“ in eigener Zeile unter dem Text, damit der Text die volle Breite behält */
 @media (max-width: 700px) {
-  .announce-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; align-items: center; }
+  .announce-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; align-items: start; }
+  .announce-inner > svg { margin-top: 2px; }  /* Symbol und Kreuz an der ersten Zeile, auch bei langem Titel (08.12.2026) */
   .announce-inner > svg { grid-column: 1; grid-row: 1; }
   .announce-inner > p { grid-column: 2; grid-row: 1; }
   .announce-inner > a { grid-column: 2; grid-row: 2; justify-self: start; }
@@ -4727,6 +4728,19 @@ table.plan tr.past th::after { content: "vorbei"; display: inline-block; margin-
 /* Bereichsseiten: „Was uns besonders macht“ – Karten einer Reihe gleich hoch, wie bei den Downloads (08.12.2026) */
 .feature-groups { align-items: stretch; }
 
+/* Belastungstest 08.12.2026 */
+/* Kontaktseite: langer dringender Hinweis in eigener Zeile, Öffnungszeit und Punkt bleiben heil */
+.kz-status { flex-wrap: wrap; }
+.kz-status::before { flex: none; }
+html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%; margin: 2px 0 0 17px; font-weight: 500; }
+/* Kalender: Schließtag bleibt rosé, auch wenn ein Termin darauf liegt; der Termin zeigt sich als Punkt oben */
+.mc-grid .ev.zu, .mc-grid .ev.fe:not(.we) { background: var(--rose-soft); color: var(--ink); }
+.mc-grid .ev.zu::before, .mc-grid .ev.fe:not(.we)::before { content: ""; position: absolute; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+/* Bereichs-Schildchen: eigene Zeile über dem Text, mit Abstand zueinander */
+.ev-bereiche { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.ev-bereiche .ev-bereich { margin: 0; }
+.dringend a .nw, .ev a .nw, .status-sub a .nw { white-space: nowrap; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6290,6 +6304,8 @@ html.dunkel .sp-folgt { border-radius: 18px; background: #6B5258; color: #E6EEEC
 html.dunkel .dl-link .new, html.dunkel .new-tag { background: var(--surface); color: var(--on-surface); }
 html.dunkel table.plan tr.past > * { color: rgb(var(--white-rgb) / .7); }
 html.dunkel table.plan tr.past th::after { border-radius: 6px; background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
+html.dunkel .mc-grid .ev.zu, html.dunkel .mc-grid .ev.fe:not(.we) { background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .mc-grid .ev.zu::before, html.dunkel .mc-grid .ev.fe:not(.we)::before { border-radius: 50%; background: var(--ink); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6506,7 +6522,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   <div>
   <div class="month-cal" hidden></div>
   <ul class="event-list">
-    <li class="event reveal" data-bereich="" data-neu="2026-11-16" data-ende="2026-12-04" data-von="2026-12-04" data-titel="Weihnachtsmarkt mit Christbaumverkauf" data-text="Freitag, 04.12.2026, ab 16:30 Uhr."><div class="date"><b>04</b><span>Dez 2026</span></div><p><strong>Weihnachtsmarkt mit Christbaumverkauf</strong>Freitag, 04.12.2026, ab 16:30 Uhr.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2026-12-04|Weihnachtsmarkt mit Christbaumverkauf" aria-label="Weihnachtsmarkt mit Christbaumverkauf merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Weihnachtsmarkt mit Christbaumverkauf teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li><li class="event reveal" data-bereich="" data-neu="2026-11-16" data-ende="2026-12-07" data-von="2026-12-07" data-titel="Der Nikolaus besucht uns" data-text="Am 07.12.2026."><div class="date"><b>07</b><span>Dez 2026</span></div><p><strong>Der Nikolaus besucht uns</strong>Am 07.12.2026.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2026-12-07|Der Nikolaus besucht uns" aria-label="Der Nikolaus besucht uns merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Der Nikolaus besucht uns teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li><li class="event reveal" data-bereich="hort" data-neu="2026-11-16" data-ende="2027-09-10" data-von="2027-09-06" data-titel="Österreich-Ferienfreizeit" data-text="Die Ferienfreizeit der Hortkinder findet vom 06.09. bis 10.09.2027 statt."><div class="date"><b>06.–10.</b><span>Sep 2027</span></div><p><strong>Österreich-Ferienfreizeit</strong><span class="ev-bereich">Hort</span>Die Ferienfreizeit der Hortkinder findet vom 06.09. bis 10.09.2027 statt.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2027-09-06|Österreich-Ferienfreizeit" aria-label="Österreich-Ferienfreizeit merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Österreich-Ferienfreizeit teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li>
+    <li class="event reveal" data-bereich="" data-neu="2026-11-16" data-ende="2026-12-04" data-von="2026-12-04" data-titel="Weihnachtsmarkt mit Christbaumverkauf" data-text="Freitag, 04.12.2026, ab 16:30 Uhr."><div class="date"><b>04</b><span>Dez 2026</span></div><p><strong>Weihnachtsmarkt mit Christbaumverkauf</strong>Freitag, 04.12.2026, ab 16:30 Uhr.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2026-12-04|Weihnachtsmarkt mit Christbaumverkauf" aria-label="Weihnachtsmarkt mit Christbaumverkauf merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Weihnachtsmarkt mit Christbaumverkauf teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li><li class="event reveal" data-bereich="" data-neu="2026-11-16" data-ende="2026-12-07" data-von="2026-12-07" data-titel="Der Nikolaus besucht uns" data-text="Am 07.12.2026."><div class="date"><b>07</b><span>Dez 2026</span></div><p><strong>Der Nikolaus besucht uns</strong>Am 07.12.2026.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2026-12-07|Der Nikolaus besucht uns" aria-label="Der Nikolaus besucht uns merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Der Nikolaus besucht uns teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li><li class="event reveal" data-bereich="hort" data-neu="2026-11-16" data-ende="2027-09-10" data-von="2027-09-06" data-titel="Österreich-Ferienfreizeit" data-text="Die Ferienfreizeit der Hortkinder findet vom 06.09. bis 10.09.2027 statt."><div class="date"><b>06.–10.</b><span>Sep 2027</span></div><p><strong>Österreich-Ferienfreizeit</strong><span class="ev-bereiche"><span class="ev-bereich">Hort</span></span>Die Ferienfreizeit der Hortkinder findet vom 06.09. bis 10.09.2027 statt.</p><div class="ev-acts"><button class="save" type="button" aria-pressed="false" data-key="2027-09-06|Österreich-Ferienfreizeit" aria-label="Österreich-Ferienfreizeit merken"><span class="a">Merken</span><span class="b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Gemerkt</span></button><button class="share" type="button" aria-label="Österreich-Ferienfreizeit teilen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div></li>
   </ul>
   <p class="events-empty muted" hidden>Aktuell stehen keine weiteren Termine an.</p>
   <p class="ev-filter-empty muted" hidden>Für diesen Bereich stehen gerade keine eigenen Termine an. Termine für das ganze Haus sehen Sie unter „Alle“.</p>
@@ -8661,11 +8677,28 @@ window.KITA = {
   }
 
   /* ---------- Wichtiger Hinweis (daten/dringend.csv): oben auf jeder Seite und in der Status-Anzeige ---------- */
+  /* Telefonnummern, E-Mail- und Internetadressen in Tabellentext antippbar machen, ohne innerHTML (08.12.2026) */
+  function verlinke(el, text) {
+    var re = /(https?:\/\/[^\s<]+[^\s<.,;:!?)])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|((?:\+49|0)\d[\d \/-]{5,}\d)/g, m, pos = 0;
+    el.textContent = "";
+    while ((m = re.exec(text))) {
+      if (m.index > pos) el.appendChild(document.createTextNode(text.slice(pos, m.index)));
+      var a = document.createElement("a");
+      a.href = m[1] ? m[1] : m[2] ? "mailto:" + m[2] : "tel:" + m[3].replace(/[^\d+]/g, "");
+      if (m[1]) a.rel = "noopener noreferrer";
+      if (m[2]) { /* nach dem @ umbrechen, nicht am Bindestrich von „t-online“ */
+        var at = m[2].indexOf("@"), dom = document.createElement("span"); dom.className = "nw"; dom.textContent = m[2].slice(at + 1);
+        a.append(m[2].slice(0, at + 1), document.createElement("wbr"), dom);
+      } else a.textContent = m[0];
+      el.appendChild(a); pos = m.index + m[0].length;
+    }
+    if (pos < text.length) el.appendChild(document.createTextNode(text.slice(pos)));
+  }
   var dringend = K && K.dringend ? K.dringend.filter(function (x) { return x.von <= heute && x.bis >= heute; })[0] : null;
   if (dringend) {
     var dBand = document.createElement("div"); dBand.className = "dringend"; dBand.setAttribute("role", "status");
     dBand.innerHTML = '<div class="container dringend-in"><span class="dringend-ic" aria-hidden="true">!</span><p><strong>Wichtiger Hinweis:</strong> <span></span></p></div>';
-    $("p span", dBand).textContent = dringend.text;
+    verlinke($("p span", dBand), dringend.text);
     var mainEl = document.querySelector("main"); if (mainEl) mainEl.prepend(dBand);
     /* langer Hinweis: auf schmalen Bildschirmen drei Zeilen, Rest hinter „Weiterlesen“ */
     var dP = $("p", dBand);
@@ -8676,7 +8709,7 @@ window.KITA = {
         if (!reduced) dP.animate([{ height: von + "px" }, { height: dP.offsetHeight + "px" }], { duration: auf ? 220 : 190, easing: EIO_ }); });
       $(".dringend-in", dBand).appendChild(mehr);
     });
-    ["status", "status-kontakt"].forEach(function (id) { var bx = document.getElementById(id); if (!bx) return; var sub = $(".status-sub", bx); if (sub) { sub.textContent = dringend.text; sub.classList.add("ist-dringend"); } });
+    ["status", "status-kontakt"].forEach(function (id) { var bx = document.getElementById(id); if (!bx) return; var sub = $(".status-sub", bx); if (sub) { verlinke(sub, dringend.text); sub.classList.add("ist-dringend"); } });
   }
 
   /* ---------- Hinweis auf den nächsten Termin, ausblendbar mit „Rückgängig“ ---------- */

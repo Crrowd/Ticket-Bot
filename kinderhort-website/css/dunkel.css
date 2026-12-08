@@ -1468,6 +1468,8 @@ html.dunkel .sp-folgt { border-radius: 18px; background: #6B5258; color: #E6EEEC
 html.dunkel .dl-link .new, html.dunkel .new-tag { background: var(--surface); color: var(--on-surface); }
 html.dunkel table.plan tr.past > * { color: rgb(var(--white-rgb) / .7); }
 html.dunkel table.plan tr.past th::after { border-radius: 6px; background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
+html.dunkel .mc-grid .ev.zu, html.dunkel .mc-grid .ev.fe:not(.we) { background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .mc-grid .ev.zu::before, html.dunkel .mc-grid .ev.fe:not(.we)::before { border-radius: 50%; background: var(--ink); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

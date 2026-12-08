@@ -1280,6 +1280,15 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Tipp, gleich eingebaut: Bereichsseiten „Was … besonders macht“ – die drei Karten gleich hoch.
 - Abgelehnt (Optik Runde 2): Grün durch Türkis/Salbei ersetzen, doppelten Abonnieren-Knopf streichen, Tagesablauf zweispaltig, Fragefeld neben Text, kleinere Abschnittsabstände.
 
+## Belastungstest mit ungünstigen Daten (08.12.2026), alle fünf Funde behoben
+- Testkopien liegen nur im Scratchpad (bruch/worst, leer, eins), nicht im Projekt.
+- Kontaktseite: langer dringender Hinweis steht in eigener Zeile unter „Jetzt geöffnet …“ (.kz-status flex-wrap, Punkt flex:none).
+- Kalender: Schließtag/Feiertag bleibt rosé, auch wenn ein Termin darauf liegt; Termin dann als Punkt oben (.ev.zu / .ev.fe).
+- Leiste „Nächster Termin“ am Handy: Symbol und Kreuz oben an der ersten Zeile (align-items: start).
+- Bereichs-Schildchen: eigene Zeile (.ev-bereiche) mit 4px Abstand, nicht mehr am Text klebend.
+- Dringender Hinweis und Statuszeile: Telefonnummer, E-Mail und Internetadresse als Link (verlinke() in main.js, ohne innerHTML); E-Mail bricht nach dem @ statt am Bindestrich.
+- Gehalten hat: lange Titel/Adressen in der Terminliste, Termin über zwei Monate, 26 Termine, keine Termine, „in 1 Tag“, lange Gerichte, Elternbrief-, Stellen- und Schließzeit-Titel, Dunkelmodus.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

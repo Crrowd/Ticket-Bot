@@ -879,6 +879,7 @@ def ev(r):
     mon = f"{MONATE[b.month - 1]} {b.year}" if not lang else (f"bis {b:%d.%m.}" if a.year == b.year else f"bis {b:%d.%m.%y}")
     key = f'{a.isoformat()}|{r["Titel"]}'
     tag = "".join(f'<span class="ev-bereich">{BEREICH_LABEL[b]}</span>' for b in r.get("_b", []))
+    if tag: tag = f'<span class="ev-bereiche">{tag}</span>'
     return (f'<li class="event reveal" data-bereich="{" ".join(r.get("_b", []))}" data-neu="{erstmals("t|" + key)}" data-ende="{b.isoformat()}" data-von="{a.isoformat()}" data-titel="{e(r["Titel"])}" data-text="{e(r["Beschreibung"])}">'
             f'<div class="date{" lang" if lang else ""}"><b>{day}</b><span>{mon}</span></div>'
             f'<p><strong>{e(r["Titel"])}{gruppen_zeichen(r["Titel"] + " " + r["Beschreibung"])}</strong>{tag}{rich(r["Beschreibung"])}</p>'
