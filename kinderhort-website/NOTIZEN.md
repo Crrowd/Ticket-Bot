@@ -1249,13 +1249,8 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Alle Tabellen in daten/ beginnen jetzt mit der UTF-8-Kennung (BOM). So zeigt Excel beim Öffnen per Doppelklick „ä“ statt „Ã¤“.
 - LIESMICH.txt und Anleitung (Kapitel Tabellen) angepasst, PDF neu erzeugt.
 
-## Startseite am Computer: „Das Haus im Mittelpunkt“ (07.12.2026)
-- Nur ab 1001 px Breite. Handy und Tablet bleiben ausdrücklich wie bisher (Wunsch der Leitung).
-- Oben: Adresse mit feiner Linie, große Überschrift links (Zeilen 2 und 3 in Türkis), Text und Knopf rechts. Knopf „Platz anfragen“ in Petrol.
-- Darunter das Hausfoto über die ganze Breite mit runden Ecken (randlose Variante abgelehnt zugunsten des Tipps). Im Foto eine helle Leiste mit Krippe, Kindergarten, Hort und Alter, jeweils als Link.
-- „Schon bei uns?“ als ruhige Zeile zwischen zwei Linien, nächster Termin als helle Karte, Bereichskarten weiß mit feiner Linie.
-- Startanimation nur beim ersten Öffnen der Webseite (Klasse wimpel-da), nie bei „Bewegung aus“ oder reduzierter Bewegung: Überschrift zeilenweise, Foto öffnet sich wie ein Fenster, dann die Leiste. Nach knapp 2 Sekunden steht alles still.
-- Dunkelmodus in dunkel.py HANDARBEIT ergänzt.
+## Zurückgenommen (08.12.2026)
+- „Das Haus im Mittelpunkt“ am Computer gefiel nicht und ist wieder entfernt. Die drei neuen Richtungen (Fotomosaik, dunkle Bühne, große Schrift) wurden ebenfalls nicht gewünscht. Die Startseite ist wieder wie vorher.
 
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
