@@ -60,6 +60,16 @@ Sonst: Krippe, Kindergarten oder Hort – mehrere mit Komma, z. B. „Krippe, Ki
 Sobald ein Termin einen Bereich hat, erscheinen auf „Aktuelles“ die Knöpfe
 Alle · Krippe · Kindergarten · Hort, und der Termin bekommt ein kleines Etikett.
 
+ÖFFENTLICHE TERMINE (Spalte „öffentlich“ in termine.csv)
+Leer lassen = normaler Termin, nur für unsere Familien gedacht.
+„ja“ eintragen = Termin ist für alle offen (z. B. Weihnachtsmarkt, Tag der offenen Tür).
+Dann kann Google ihn bei der Suche als Veranstaltung mit Datum und Adresse zeigen.
+Es wird nur übernommen, was in Titel, Datum und Beschreibung steht.
+
+TERMIN IN DER SCHLIESSZEIT
+Fällt ein Termin in eine Schließzeit, steht in der Daten-Prüfung eine Erinnerung (!).
+Stimmt der Termin so (z. B. eine Fortbildung), einfach so lassen.
+
 HOCHLADEN AUF DEN WEBSPACE
 Nach python3 build.py liegt neben dem Ordner die Datei kinderhort-webseite.zip.
 Sie enthält nur die öffentlichen Dateien. Genau diesen Inhalt hochladen –

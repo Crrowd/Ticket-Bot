@@ -1256,6 +1256,11 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Beim Bauen wird in termine.csv (Titel, Beschreibung) und hinweise.csv (Titel, Text) jedes Datum der Form TT.MM.JJJJ gesucht. Liegt es nicht im Zeitraum der Datumsspalte oder passt der davorstehende Wochentag nicht, kommt eine Erinnerung („!“). Die Seite wird trotzdem gebaut.
 - Anleitung Kapitel 10 um diese Meldung ergänzt, PDF neu erzeugt.
 
+## Leiste, Schließzeit-Prüfung, öffentliche Termine (08.12.2026)
+- Leiste oben: Steht in den nächsten 3 Tagen kein Termin an, zeigt sie die nächste Schließzeit, sobald diese in höchstens 14 Tagen beginnt („Nächste Schließzeit: Weihnachten – … in X Tagen“, Link „Alle Schließtage“). Ausblendbar wie bisher.
+- Prüfbericht: „!“-Erinnerung, wenn ein Termin in eine Schließzeit fällt (erster bis letzter Schließtag).
+- termine.csv: neue Spalte „öffentlich“ (optional). Bei „ja“ steht der Termin als Veranstaltung (schema.org Event) im Kopf von aktuelles.html – nur Titel, Datum, Beschreibung, Adresse. LIESMICH und Anleitung ergänzt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

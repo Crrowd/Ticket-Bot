@@ -927,13 +927,23 @@
     var nextEv = K.termine.filter(function (t) { return t.bis >= heute; })[0];
     /* das Band nur, wenn der nächste Termin in höchstens 3 Tagen ist; sonst steht er schon unter „Termine & Unterlagen“ */
     if (nextEv && (parse(nextEv.von) - new Date()) / 864e5 > 3) nextEv = null;
+    var bandKopf = "Nächster Termin:", bandZiel = "aktuelles.html#termine", bandLink = "Alle Termine";
+    /* kein Termin in Sicht: dann die nächste Schließzeit, wenn sie in höchstens 14 Tagen beginnt (08.12.2026) */
+    if (!nextEv && K.schliesszeiten) {
+      var nSz = K.schliesszeiten.filter(function (z) { return z.von > heute; })[0];
+      if (nSz && (parse(nSz.von) - new Date()) / 864e5 <= 14) {
+        nextEv = { titel: nSz.name, von: nSz.von, bis: nSz.bis };
+        bandKopf = "Nächste Schließzeit:"; bandZiel = "aktuelles.html#ferienplan"; bandLink = "Alle Schließtage";
+      }
+    }
     if (nextEv) {
       var key = "hinweis-aus", id = nextEv.von + nextEv.titel;
       var a = parse(nextEv.von), b2 = parse(nextEv.bis);
       note.innerHTML = '<div class="container announce-inner">' + svg(ICON.calendar, 20) +
-        '<p><strong></strong> <span></span></p><a href="aktuelles.html#termine">Alle Termine</a>' +
+        '<p><strong></strong> <span></span></p><a href="' + bandZiel + '"></a>' +
         '<button type="button" class="icon-btn" aria-label="Hinweis ausblenden">' + svg(ICON.x, 18) + "</button></div>";
-      $("strong", note).textContent = "Nächster Termin:";
+      $("strong", note).textContent = bandKopf;
+      $(".announce-inner > a", note).textContent = bandLink;
       $("p span", note).textContent = nextEv.titel + " – " + (nextEv.von === nextEv.bis ? fmtLong(a) : fmt(a) + " bis " + fmt(b2));
       var jetzt = new Date();
       var dleft = Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())) / 864e5);

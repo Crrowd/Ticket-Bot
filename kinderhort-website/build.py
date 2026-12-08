@@ -122,6 +122,15 @@ for n, r in enumerate(TERMINE, start=2):
     _text_datum("termine.csv", n, r["Titel"], (r.get("Titel") or "") + " " + (r.get("Beschreibung") or ""), d(r["von"]), d(r["bis"] or r["von"]))
 for n, r in enumerate(HINWEISE, start=2):
     _text_datum("hinweise.csv", n, r["Titel"], (r.get("Titel") or "") + " " + (r.get("Text") or ""), d(r["Datum"]), d(r["Datum"]))
+# Termin an einem Schließtag? Nur als Erinnerung, manches findet bewusst in der Schließzeit statt (08.12.2026)
+for n, r in enumerate(TERMINE, start=2):
+    a, b = d(r["von"]), d(r["bis"] or r["von"])
+    if b < _heute: continue
+    for z in SCHLIESSTAGE:
+        z1, z2 = d(z["erster Schließtag"]), d(z["letzter Schließtag"])
+        if a <= z2 and b >= z1:
+            _melde("!", "termine.csv", n, f"„{r['Titel']}“ fällt in die Schließzeit „{z['Anlass']}“ ({_dat(z1)} bis {_dat(z2)}) – bitte prüfen, ob das so stimmt")
+            break
 _summe = 0
 for n, r in enumerate(SCHLIESSTAGE, start=2):
     a, b, w = d(r["erster Schließtag"]), d(r["letzter Schließtag"]), d(r["wieder geöffnet"])
@@ -1465,7 +1474,20 @@ if BRIEFE: akt += section("elternbrief", "Elternbriefe", "Liebe Eltern!", "Alle 
   <p class="brief-empty muted" hidden>Kein Elternbrief gefunden.</p>
 </div>''', cls="alt")
 akt += ferienplan_section(cls="", kicker="")
-page("aktuelles.html", "Aktuelles", "Aktuelle Termine, Speiseplan der Woche und Schließtage des Kath. Kinder- und Jugendhorts Grombühl in Würzburg.", "aktuelles.html", akt)
+# Öffentliche Termine (Spalte „öffentlich“ = ja) als Veranstaltung für Suchmaschinen (08.12.2026). Nur was in der Tabelle steht.
+_events = []
+for r in TERMINE:
+    if (r.get("öffentlich") or "").strip().lower() not in ("ja", "x", "j"): continue
+    a, b = d(r["von"]), d(r["bis"] or r["von"])
+    if b < _heute: continue
+    ev = {"@context": "https://schema.org", "@type": "Event", "name": r["Titel"].strip(), "startDate": a.isoformat(), "endDate": b.isoformat(),
+          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {"@type": "Place", "name": ORG, "address": JSONLD["address"]},
+          "organizer": {"@type": "Organization", "name": ORG, "url": SITE}, "url": SITE + "aktuelles.html#termine"}
+    if (r.get("Beschreibung") or "").strip(): ev["description"] = r["Beschreibung"].strip()
+    _events.append(ev)
+page("aktuelles.html", "Aktuelles", "Aktuelle Termine, Speiseplan der Woche und Schließtage des Kath. Kinder- und Jugendhorts Grombühl in Würzburg.", "aktuelles.html", akt,
+     head="".join('\n<script type="application/ld+json">' + json.dumps(ev, ensure_ascii=False).replace("</", "<\\/") + "</script>" for ev in _events))
 
 # =====================================================================
 # DOWNLOADS
