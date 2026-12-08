@@ -1261,6 +1261,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Prüfbericht: „!“-Erinnerung, wenn ein Termin in eine Schließzeit fällt (erster bis letzter Schließtag).
 - termine.csv: neue Spalte „öffentlich“ (optional). Bei „ja“ steht der Termin als Veranstaltung (schema.org Event) im Kopf von aktuelles.html – nur Titel, Datum, Beschreibung, Adresse. LIESMICH und Anleitung ergänzt.
 - Prüfbericht: „!“, wenn ein eintägiger Termin auf einen Feiertag fällt (nur wenn er nicht schon in einer Schließzeit liegt). Tipp aus der Ideenrunde, gleich eingebaut.
+- Leiste oben während einer Schließzeit: „Weihnachten: Wir sind ab Montag, 11.01.2027 wieder für Sie da – in X Tagen“ (Datum über nextOpen, also mit Wochenende und Feiertagen). Hat Vorrang vor Terminen.
+- Abgelehnt (08.12.2026): Speiseplan an geschlossenen Tagen prüfen, alte Hinweise melden, Kalenderdatei je Bereich, „läuft gerade“ bei mehrtägigen Terminen.
+- Prüfbericht: feiertage.csv wird gegen die selbst berechneten Feiertage in Bayern geprüft (Osterformel, mit Mariä Himmelfahrt). Falsches Datum oder fehlender Feiertag -> „!“. Tipp, gleich eingebaut.
+- Verworfen beim Prüfen: Spalte „Schließtage“ nachzählen – die Zählweise der Kita ist unklar (Weihnachten: 7 eingetragen, nachgezählt 9 Werktage), das gäbe falsche Meldungen.
 
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW

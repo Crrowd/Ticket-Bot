@@ -157,6 +157,29 @@ if not any(d(r["bis"] or r["von"]) >= _heute for r in TERMINE):
     _melde("!", "termine.csv", 0, "Keine kommenden Termine – auf „Aktuelles“ steht dann nur ein Hinweis")
 if FEIERTAGE and max(d(r["Datum"]) for r in FEIERTAGE) < _heute + dt.timedelta(days=60):
     _melde("!", "feiertage.csv", 0, f"Die Feiertage reichen nur bis {_dat(max(d(r['Datum']) for r in FEIERTAGE))} – bitte die Feiertage des nächsten Jahres ergänzen")
+# Feiertagsliste gegen die gesetzlichen Feiertage in Bayern (Würzburg, mit Mariä Himmelfahrt) nachrechnen (08.12.2026)
+def _ostern(j):
+    a, b, c = j % 19, j // 100, j % 100
+    f = (b + 8) // 25; g = (b - f + 1) // 3
+    h = (19 * a + b - b // 4 - g + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    return dt.date(j, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+def _feiertage_by(j):
+    o = _ostern(j); t = dt.timedelta
+    return {dt.date(j, 1, 1): "Neujahr", dt.date(j, 1, 6): "Heilige Drei Könige", o - t(2): "Karfreitag", o + t(1): "Ostermontag",
+            dt.date(j, 5, 1): "Tag der Arbeit", o + t(39): "Christi Himmelfahrt", o + t(50): "Pfingstmontag", o + t(60): "Fronleichnam",
+            dt.date(j, 8, 15): "Mariä Himmelfahrt", dt.date(j, 10, 3): "Tag der Deutschen Einheit", dt.date(j, 11, 1): "Allerheiligen",
+            dt.date(j, 12, 25): "1. Weihnachtsfeiertag", dt.date(j, 12, 26): "2. Weihnachtsfeiertag"}
+if FEIERTAGE:
+    _fd = {d(r["Datum"]): (n, r["Feiertag"]) for n, r in enumerate(FEIERTAGE, start=2)}
+    _f1, _f2 = min(_fd), max(_fd)
+    _soll = {}
+    for _j in range(_f1.year, _f2.year + 1): _soll.update(_feiertage_by(_j))
+    for _t, (_n, _name) in sorted(_fd.items()):
+        if _t not in _soll: _melde("!", "feiertage.csv", _n, f"„{_name}“ am {_dat(_t)} ist kein gesetzlicher Feiertag in Bayern – bitte das Datum prüfen")
+    for _t, _name in sorted(_soll.items()):
+        if _f1 <= _t <= _f2 and _t not in _fd: _melde("!", "feiertage.csv", 0, f"„{_name}“ am {_dat(_t)} fehlt in der Liste")
 if SPEISEPLAN and max(d(r["Datum"]) for r in SPEISEPLAN) + dt.timedelta(days=3) <= _heute:   # wie im Skript: ab dem Montag danach ausgeblendet
     _melde("!", "speiseplan.csv", 0, f"Der Speiseplan ist von der Woche bis {_dat(max(d(r['Datum']) for r in SPEISEPLAN))} – der Abschnitt ist ausgeblendet, bis der neue Plan eingetragen ist")
 def kita_jahr(t):

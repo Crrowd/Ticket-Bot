@@ -71,6 +71,11 @@ Fällt ein Termin in eine Schließzeit, steht in der Daten-Prüfung eine Erinner
 Stimmt der Termin so (z. B. eine Fortbildung), einfach so lassen.
 Dasselbe gilt, wenn ein eintägiger Termin auf einen Feiertag fällt.
 
+FEIERTAGE NACHGERECHNET
+Beim Bauen rechnet die Webseite die gesetzlichen Feiertage in Bayern selbst aus
+(mit Mariä Himmelfahrt, wie in Würzburg). Steht in feiertage.csv ein falsches Datum
+oder fehlt ein Feiertag, kommt in der Daten-Prüfung eine Erinnerung (!).
+
 HOCHLADEN AUF DEN WEBSPACE
 Nach python3 build.py liegt neben dem Ordner die Datei kinderhort-webseite.zip.
 Sie enthält nur die öffentlichen Dateien. Genau diesen Inhalt hochladen –
