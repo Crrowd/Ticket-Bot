@@ -131,6 +131,11 @@ for n, r in enumerate(TERMINE, start=2):
         if a <= z2 and b >= z1:
             _melde("!", "termine.csv", n, f"„{r['Titel']}“ fällt in die Schließzeit „{z['Anlass']}“ ({_dat(z1)} bis {_dat(z2)}) – bitte prüfen, ob das so stimmt")
             break
+    else:
+        # eintägiger Termin an einem Feiertag? Oft ein Tippfehler im Datum (08.12.2026)
+        for f in FEIERTAGE:
+            if a == b == d(f["Datum"]):
+                _melde("!", "termine.csv", n, f"„{r['Titel']}“ liegt am {_dat(a)} – das ist ein Feiertag ({f['Feiertag']}). Bitte das Datum prüfen")
 _summe = 0
 for n, r in enumerate(SCHLIESSTAGE, start=2):
     a, b, w = d(r["erster Schließtag"]), d(r["letzter Schließtag"]), d(r["wieder geöffnet"])

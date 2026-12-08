@@ -69,6 +69,7 @@ Es wird nur übernommen, was in Titel, Datum und Beschreibung steht.
 TERMIN IN DER SCHLIESSZEIT
 Fällt ein Termin in eine Schließzeit, steht in der Daten-Prüfung eine Erinnerung (!).
 Stimmt der Termin so (z. B. eine Fortbildung), einfach so lassen.
+Dasselbe gilt, wenn ein eintägiger Termin auf einen Feiertag fällt.
 
 HOCHLADEN AUF DEN WEBSPACE
 Nach python3 build.py liegt neben dem Ordner die Datei kinderhort-webseite.zip.

@@ -6474,7 +6474,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
 </section>
 <nav class="subnav no-print" aria-label="Auf dieser Seite"><div class="container"><ul><li><a href="#aktuelles:termine">Termine</a></li><li><a href="#aktuelles:speiseplan">Speiseplan</a></li><li><a href="#aktuelles:elternbrief">Liebe Eltern</a></li><li><a href="#aktuelles:ferienplan">Schließtage</a></li></ul></div></nav><section class="section " id="termine">
   <div class="container">
-    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
+    <div class="section-head"><h2>Aktuelle Termine</h2><p>Vormerktermine für Sie, liebe Eltern: <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-08">8. Dezember 2026</time></span></p><p class="no-print"><button type="button" class="tb-knopf js-termine-druck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Termine drucken</span></button></p></div>
 
 <div class="ev-tools reveal">
 <div class="view-switch no-print" role="group" aria-label="Ansicht der Termine"><span class="vs-knob" aria-hidden="true"></span>
@@ -8664,13 +8664,23 @@ window.KITA = {
     var nextEv = K.termine.filter(function (t) { return t.bis >= heute; })[0];
     /* das Band nur, wenn der nächste Termin in höchstens 3 Tagen ist; sonst steht er schon unter „Termine & Unterlagen“ */
     if (nextEv && (parse(nextEv.von) - new Date()) / 864e5 > 3) nextEv = null;
+    var bandKopf = "Nächster Termin:", bandZiel = "#aktuelles:termine", bandLink = "Alle Termine";
+    /* kein Termin in Sicht: dann die nächste Schließzeit, wenn sie in höchstens 14 Tagen beginnt (08.12.2026) */
+    if (!nextEv && K.schliesszeiten) {
+      var nSz = K.schliesszeiten.filter(function (z) { return z.von > heute; })[0];
+      if (nSz && (parse(nSz.von) - new Date()) / 864e5 <= 14) {
+        nextEv = { titel: nSz.name, von: nSz.von, bis: nSz.bis };
+        bandKopf = "Nächste Schließzeit:"; bandZiel = "aktuelles.html#ferienplan"; bandLink = "Alle Schließtage";
+      }
+    }
     if (nextEv) {
       var key = "hinweis-aus", id = nextEv.von + nextEv.titel;
       var a = parse(nextEv.von), b2 = parse(nextEv.bis);
       note.innerHTML = '<div class="container announce-inner">' + svg(ICON.calendar, 20) +
-        '<p><strong></strong> <span></span></p><a href="#aktuelles:termine">Alle Termine</a>' +
+        '<p><strong></strong> <span></span></p><a href="' + bandZiel + '"></a>' +
         '<button type="button" class="icon-btn" aria-label="Hinweis ausblenden">' + svg(ICON.x, 18) + "</button></div>";
-      $("strong", note).textContent = "Nächster Termin:";
+      $("strong", note).textContent = bandKopf;
+      $(".announce-inner > a", note).textContent = bandLink;
       $("p span", note).textContent = nextEv.titel + " – " + (nextEv.von === nextEv.bis ? fmtLong(a) : fmt(a) + " bis " + fmt(b2));
       var jetzt = new Date();
       var dleft = Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())) / 864e5);

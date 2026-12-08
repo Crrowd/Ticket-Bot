@@ -1260,6 +1260,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Leiste oben: Steht in den nächsten 3 Tagen kein Termin an, zeigt sie die nächste Schließzeit, sobald diese in höchstens 14 Tagen beginnt („Nächste Schließzeit: Weihnachten – … in X Tagen“, Link „Alle Schließtage“). Ausblendbar wie bisher.
 - Prüfbericht: „!“-Erinnerung, wenn ein Termin in eine Schließzeit fällt (erster bis letzter Schließtag).
 - termine.csv: neue Spalte „öffentlich“ (optional). Bei „ja“ steht der Termin als Veranstaltung (schema.org Event) im Kopf von aktuelles.html – nur Titel, Datum, Beschreibung, Adresse. LIESMICH und Anleitung ergänzt.
+- Prüfbericht: „!“, wenn ein eintägiger Termin auf einen Feiertag fällt (nur wenn er nicht schon in einer Schließzeit liegt). Tipp aus der Ideenrunde, gleich eingebaut.
 
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
