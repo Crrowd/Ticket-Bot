@@ -1278,6 +1278,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Schließtage-Tabelle: vergangene Zeilen nicht mehr durchgestrichen, sondern blasser (Petrol 70 %) mit Schildchen „vorbei“.
 - Aktuelles: Schildchen „Ferienplan“ über „Schließtage“.
 - Tipp, gleich eingebaut: Bereichsseiten „Was … besonders macht“ – die drei Karten gleich hoch.
+- Abgelehnt (Optik Runde 2): Grün durch Türkis/Salbei ersetzen, doppelten Abonnieren-Knopf streichen, Tagesablauf zweispaltig, Fragefeld neben Text, kleinere Abschnittsabstände.
 
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
