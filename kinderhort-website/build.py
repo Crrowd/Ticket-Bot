@@ -1501,7 +1501,7 @@ if BRIEFE: akt += section("elternbrief", "Elternbriefe", "Liebe Eltern!", "Alle 
   {"".join(brief(i, r) for i, r in enumerate(BRIEFE))}
   <p class="brief-empty muted" hidden>Kein Elternbrief gefunden.</p>
 </div>''', cls="alt")
-akt += ferienplan_section(cls="", kicker="")
+akt += ferienplan_section(cls="", kicker="Ferienplan")
 # Öffentliche Termine (Spalte „öffentlich“ = ja) als Veranstaltung für Suchmaschinen (08.12.2026). Nur was in der Tabelle steht.
 _events = []
 for r in TERMINE:

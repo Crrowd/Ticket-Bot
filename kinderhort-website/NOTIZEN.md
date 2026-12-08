@@ -1271,6 +1271,14 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 - Downloads: Karten im Raster „Informationsblätter“ sind je Reihe gleich hoch (align-items: stretch). Tipp aus der Optik-Runde, gleich eingebaut.
 
+## Optik Unterseiten (08.12.2026), alle fünf freigegeben
+- Elternbrief-Karte max. 660px (so breit wie der Text).
+- Downloads: „Was möchten Sie tun?“ und „Zum Ausdrucken“ ab 901px zweispaltig, am Handy unverändert.
+- „neu“-Schildchen in Türkis (--surface / --on-surface), abends in Rosé (dunkel.py), weil Türkis auf den Abend-Karten untergeht.
+- Schließtage-Tabelle: vergangene Zeilen nicht mehr durchgestrichen, sondern blasser (Petrol 70 %) mit Schildchen „vorbei“.
+- Aktuelles: Schildchen „Ferienplan“ über „Schließtage“.
+- Tipp, gleich eingebaut: Bereichsseiten „Was … besonders macht“ – die drei Karten gleich hoch.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

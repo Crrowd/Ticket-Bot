@@ -4711,6 +4711,22 @@ html.calm .toast.mit-zeit::after { display: none; }
 /* Speiseplan noch nicht eingetragen (07.12.2026) */
 .sp-folgt { margin: 0; padding: 18px 22px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); max-width: 60ch; }
 
+/* Optik-Runde 08.12.2026 */
+/* 1 Elternbrief-Karte so breit wie der Text */
+.briefe { max-width: 660px; }
+/* 2 Downloads: Wegweiser und Druckblätter am Computer in zwei Spalten */
+@media (min-width: 901px) {
+  .lotse, .dg { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; align-items: start; }
+}
+/* 3 „neu“-Schildchen in Türkis statt Hellgrün */
+.dl-link .new, .new-tag { background: var(--surface); color: var(--on-surface); }
+/* 4 vergangene Ferien blasser mit „vorbei“ statt durchgestrichen */
+table.plan tr.past th, table.plan tr.past td:not(.num) { text-decoration: none; }
+table.plan tr.past > * { color: rgb(var(--ink-rgb) / .7); }
+table.plan tr.past th::after { content: "vorbei"; display: inline-block; margin-left: 10px; padding: 1px 8px; border-radius: 6px; background: rgb(var(--ink-rgb) / .08); color: var(--ink); font: 600 .72rem/1.5 var(--font-body); vertical-align: 1px; }
+/* Bereichsseiten: „Was uns besonders macht“ – Karten einer Reihe gleich hoch, wie bei den Downloads (08.12.2026) */
+.feature-groups { align-items: stretch; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6271,6 +6287,9 @@ html.dunkel .ab-karte .ab-stellen li { border-radius: 14px; background: #6B5258;
 html.dunkel .ab-stellen span { color: var(--fg-soft); }
 html.dunkel .lp-jobs a { border-radius: 999px; background: #34565E; text-decoration-color: var(--rose-deep); color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .sp-folgt { border-radius: 18px; background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .dl-link .new, html.dunkel .new-tag { background: var(--surface); color: var(--on-surface); }
+html.dunkel table.plan tr.past > * { color: rgb(var(--white-rgb) / .7); }
+html.dunkel table.plan tr.past th::after { border-radius: 6px; background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6320,6 +6339,8 @@ html.dunkel .ab-job li::before { background: #A8C5C0; }
 /* Fotos minimal gedämpft, weiße Wimpel in weichem Salbei-Hell, damit abends nichts blendet */
 html.dunkel main img:not(.karte img) { filter: brightness(.92); }
 html.dunkel :is(.w, .flag, .kf)[fill="#F3F8F7"] { fill: #C5D6D3; }
+/* „neu“-Schildchen abends in Rosé, Türkis ginge auf den Karten unter (08.12.2026) */
+html.dunkel :is(.dl-link .new, .new-tag) { background: #D4B5B0; color: #1E3B44; }
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
@@ -6517,7 +6538,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   </div>
 </section><section class="section " id="ferienplan">
   <div class="container">
-    <div class="section-head"><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
+    <div class="section-head"><span class="kicker">Ferienplan</span><h2>Schließtage 2026/2027</h2><p>In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. <span class="stand-chip"><i aria-hidden="true"></i>Stand: <time datetime="2026-12-07">7. Dezember 2026</time></span></p></div>
     <div class="yearline reveal" data-yearline></div><div class="table-wrap reveal" tabindex="0" role="region" aria-label="Ferienplan – Tabelle, seitlich scrollbar">
 <table class="plan">
   <caption>Die Ferienzeiten Ihres Kindes für Krippe, Kindergarten und Kinderhort im Jahr 2026/2027</caption>
