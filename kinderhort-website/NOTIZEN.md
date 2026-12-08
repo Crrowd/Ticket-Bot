@@ -1265,6 +1265,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Abgelehnt (08.12.2026): Speiseplan an geschlossenen Tagen prüfen, alte Hinweise melden, Kalenderdatei je Bereich, „läuft gerade“ bei mehrtägigen Terminen.
 - Prüfbericht: feiertage.csv wird gegen die selbst berechneten Feiertage in Bayern geprüft (Osterformel, mit Mariä Himmelfahrt). Falsches Datum oder fehlender Feiertag -> „!“. Tipp, gleich eingebaut.
 - Verworfen beim Prüfen: Spalte „Schließtage“ nachzählen – die Zählweise der Kita ist unklar (Weihnachten: 7 eingetragen, nachgezählt 9 Werktage), das gäbe falsche Meldungen.
+- Prüfbericht wird zusätzlich in daten/PRUEFBERICHT.txt geschrieben (Datum, Uhrzeit, Zeichenerklärung; Windows-Zeilenenden, BOM). Steht in .gitignore, kommt nicht ins Upload-Paket. Tipp, gleich eingebaut.
 
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW

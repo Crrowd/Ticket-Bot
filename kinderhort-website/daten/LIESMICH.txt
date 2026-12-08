@@ -80,3 +80,7 @@ HOCHLADEN AUF DEN WEBSPACE
 Nach python3 build.py liegt neben dem Ordner die Datei kinderhort-webseite.zip.
 Sie enthält nur die öffentlichen Dateien. Genau diesen Inhalt hochladen –
 nicht den ganzen Projektordner (dort liegen auch Notizen, Tabellen und Entwürfe).
+
+PRÜFBERICHT ZUM NACHLESEN
+Nach jedem Bauen steht der Bericht der Daten-Prüfung auch in daten/PRUEFBERICHT.txt
+(mit Datum und Uhrzeit). Die Datei wird jedes Mal neu geschrieben und nicht hochgeladen.

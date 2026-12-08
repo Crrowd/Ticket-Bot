@@ -2170,9 +2170,17 @@ for _f in sorted(glob.glob(os.path.join(W, "*.html"))):
     if os.path.basename(_f) == "vorschau.html": continue
     for _m in re.findall(r"<mark>\[([^\]<]{3,200})\]</mark>", open(_f, encoding="utf-8").read()):
         _melde("!", os.path.basename(_f), None, f"Lücke noch offen: [{_m}] – vor dem Freischalten ausfüllen")
+_bericht = [f"  {art} {datei}" + (f" Zeile {zeile}" if zeile else "") + f": {text}" for art, datei, zeile, text in PRUEFUNG]
 if PRUEFUNG:
     print("\nDaten-Prüfung:")
-    for art, datei, zeile, text in PRUEFUNG:
-        print(f"  {art} {datei}" + (f" Zeile {zeile}" if zeile else "") + f": {text}")
+    for _z in _bericht: print(_z)
 else:
     print("Daten-Prüfung: alles in Ordnung.")
+# Bericht auch als Datei, zum Nachlesen nach dem Schließen des Fensters (08.12.2026). Liegt in daten/, kommt nicht ins Upload-Paket.
+try:
+    with open(os.path.join(W, "daten", "PRUEFBERICHT.txt"), "w", encoding="utf-8-sig", newline="\r\n") as _f:
+        _f.write(f"Daten-Prüfung vom {dt.datetime.now():%d.%m.%Y um %H:%M} Uhr\n\n")
+        _f.write("\n".join(_bericht) + "\n" if _bericht else "Alles in Ordnung.\n")
+        if _bericht: _f.write("\n✗ = Fehler, bitte beheben   ! = bitte prüfen   · und i = nur zur Info\n")
+    print("Den Bericht finden Sie auch in daten/PRUEFBERICHT.txt.")
+except OSError: pass
