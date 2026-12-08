@@ -1267,6 +1267,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Verworfen beim Prüfen: Spalte „Schließtage“ nachzählen – die Zählweise der Kita ist unklar (Weihnachten: 7 eingetragen, nachgezählt 9 Werktage), das gäbe falsche Meldungen.
 - Prüfbericht wird zusätzlich in daten/PRUEFBERICHT.txt geschrieben (Datum, Uhrzeit, Zeichenerklärung; Windows-Zeilenenden, BOM). Steht in .gitignore, kommt nicht ins Upload-Paket. Tipp, gleich eingebaut.
 
+- Abgelehnt (08.12.2026): Uhrzeit in der Kalenderdatei, zu lange Termintitel melden, Speiseplan unvollständig melden, Termine lange nicht gepflegt.
+
+- Downloads: Karten im Raster „Informationsblätter“ sind je Reihe gleich hoch (align-items: stretch). Tipp aus der Optik-Runde, gleich eingebaut.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
