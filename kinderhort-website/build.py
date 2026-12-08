@@ -98,6 +98,7 @@ for _n, _r in enumerate(DRINGEND, start=2):
     if len(_r["Text"]) > 220:
         _melde("!", "dringend.csv", _n, f"Hinweis ist {len(_r['Text'])} Zeichen lang – auf dem Handy erscheinen nur die ersten drei Zeilen, der Rest hinter „Weiterlesen“. Kürzer ist besser (bis etwa 200 Zeichen).")
 _heute = dt.date.today()
+def _dat(x): return x.strftime("%d.%m.%Y")
 for n, r in enumerate(TERMINE, start=2):
     a, b = d(r["von"]), d(r["bis"] or r["von"])
     if b < a: _melde("✗", "termine.csv", n, f"„{r['Titel']}“: Ende ({r['bis']}) liegt vor dem Anfang ({r['von']})")
@@ -107,6 +108,20 @@ for r in TERMINE:
     k = (r["von"], r["Titel"].strip().lower())
     if k in _seen: _melde("!", "termine.csv", 0, f"„{r['Titel']}“ am {r['von']} steht doppelt")
     _seen[k] = 1
+# Datum im Text gegen die Datumsspalte prüfen (08.12.2026): steht im Text ein anderes Datum oder ein falscher Wochentag?
+_WT = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+def _text_datum(datei, n, titel, text, a, b):
+    for m in re.finditer(r"(?:\b(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag),?\s*(?:den\s+)?)?\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", text or ""):
+        try: t = dt.date(int(m.group(4)), int(m.group(3)), int(m.group(2)))
+        except ValueError: _melde("!", datei, n, f"„{titel}“: im Text steht „{m.group(0).strip()}“ – dieses Datum gibt es nicht"); continue
+        if not (a <= t <= b):
+            _melde("!", datei, n, f"„{titel}“: im Text steht {_dat(t)}, in der Datumsspalte aber {_dat(a)}" + (f" bis {_dat(b)}" if b != a else "") + " – bitte angleichen")
+        elif m.group(1) and m.group(1) != _WT[t.weekday()]:
+            _melde("!", datei, n, f"„{titel}“: im Text steht „{m.group(1)}, {_dat(t)}“, der {_dat(t)} ist aber ein {_WT[t.weekday()]}")
+for n, r in enumerate(TERMINE, start=2):
+    _text_datum("termine.csv", n, r["Titel"], (r.get("Titel") or "") + " " + (r.get("Beschreibung") or ""), d(r["von"]), d(r["bis"] or r["von"]))
+for n, r in enumerate(HINWEISE, start=2):
+    _text_datum("hinweise.csv", n, r["Titel"], (r.get("Titel") or "") + " " + (r.get("Text") or ""), d(r["Datum"]), d(r["Datum"]))
 _summe = 0
 for n, r in enumerate(SCHLIESSTAGE, start=2):
     a, b, w = d(r["erster Schließtag"]), d(r["letzter Schließtag"]), d(r["wieder geöffnet"])
@@ -118,7 +133,6 @@ for n, r in enumerate(SCHLIESSTAGE, start=2):
         _melde("✗", "schliesstage.csv", n, f"„{r['Anlass']}“: Schließtage „{r['Schließtage']}“ ist keine Zahl")
 if _summe > 30: _melde("!", "schliesstage.csv", 0, f"zusammen {_summe} Schließtage – erlaubt sind höchstens 30")
 # Erinnerungen: Tabellen, die bald auslaufen (nur Hinweise, die Webseite wird trotzdem gebaut)
-def _dat(x): return x.strftime("%d.%m.%Y")
 if SCHLIESSTAGE:
     _ende = max(d(r["letzter Schließtag"]) for r in SCHLIESSTAGE)
     if _ende < _heute + dt.timedelta(days=90):

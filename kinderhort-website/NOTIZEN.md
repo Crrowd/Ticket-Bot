@@ -1252,6 +1252,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 ## Zurückgenommen (08.12.2026)
 - „Das Haus im Mittelpunkt“ am Computer gefiel nicht und ist wieder entfernt. Die drei neuen Richtungen (Fotomosaik, dunkle Bühne, große Schrift) wurden ebenfalls nicht gewünscht. Die Startseite ist wieder wie vorher.
 
+## Datum im Text prüfen (08.12.2026)
+- Beim Bauen wird in termine.csv (Titel, Beschreibung) und hinweise.csv (Titel, Text) jedes Datum der Form TT.MM.JJJJ gesucht. Liegt es nicht im Zeitraum der Datumsspalte oder passt der davorstehende Wochentag nicht, kommt eine Erinnerung („!“). Die Seite wird trotzdem gebaut.
+- Anleitung Kapitel 10 um diese Meldung ergänzt, PDF neu erzeugt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
