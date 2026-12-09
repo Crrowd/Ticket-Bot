@@ -2511,7 +2511,7 @@ button, .btn, .round-btn, .copy-btn, .icon-btn, .subnav a, .nav-toggle, [role="t
   .dringend-in { flex-wrap: wrap; }
   .dringend:not(.offen) .dringend-in p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .dringend-in p { flex: 1 1 0; min-width: 0; }
-  .dringend-mehr { flex-basis: 100%; margin-left: 44px; align-self: flex-start; text-align: left; min-height: 36px; }
+  .dringend-mehr { flex-basis: calc(100% - 44px); margin-left: 44px; align-self: flex-start; text-align: left; min-height: 36px; }
 }
 @media (min-width: 701px) { .dringend-mehr { display: none; } }
 /* 3 Rückmeldung beim Antippen statt hängendem Hover */
@@ -4748,6 +4748,12 @@ html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%
 .t-kachel.lang b { font-size: .95em; letter-spacing: -.03em; }
 .t-mehr { margin: 4mm 0 0; font-size: .9em; font-weight: 600; }
 .fp-hinweis { grid-column: 2 / -1; margin-top: -1.8mm; font-size: .82em; color: rgb(30 59 68 / .8); }
+
+/* Belastungstest Runde 3: schmale Handys, lange Wörter */
+table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-hyphens: auto; hyphens: auto; }
+.dringend p, .kz-status .status-sub, .status-sub { overflow-wrap: anywhere; min-width: 0; }
+#speiseplan.sp-leer:not(:target) { display: none; }
+.nw { white-space: nowrap; }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -7026,7 +7032,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
         <p>Aktuelle Stellenangebote folgen in Kürze.</p>
         <p>Sie können sich auch ohne Ausschreibung bewerben. Praktika und Ausbildungsplätze sind bei uns ebenfalls möglich.</p>
         <p>Ihre Bewerbung schicken Sie bitte per E-Mail an Petra Lachnit, Einrichtungsleitung: <a href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">kinderhort.grombuehl<wbr>@t-online.de</a></p>
-        <a class="btn btn-primary" href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Bewerbung per E-Mail</a>
+        <a class="btn btn-primary" href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> <span>Bewerbung per <span class="nw">E-Mail</span></span></a>
       </div>
     </div>
   </div>
@@ -7166,7 +7172,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
         <h2 class="foot-title">Kontakt</h2>
         <ul>
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
-          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></a></li>
+          <li><a href="mailto:kinderhort.grombuehl@t-online.de"><span>kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></span></a></li>
           <li><a href="#kontakt">Alle Durchwahlen</a></li>
           <li><a href="#kontakt:krank">Kind krankmelden</a><span class="foot-kurz">kurz: kinderhort-grombuehl.de/krank</span></li>
         </ul>

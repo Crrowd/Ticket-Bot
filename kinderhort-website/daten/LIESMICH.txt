@@ -56,7 +56,8 @@ Links zu fremden Webseiten werden dabei nicht geprüft.
 
 TERMINE NACH BEREICH (Spalte „Bereich“ in termine.csv)
 Leer lassen = Termin für das ganze Haus (immer sichtbar).
-Sonst: Krippe, Kindergarten oder Hort – mehrere mit Komma, z. B. „Krippe, Kindergarten“.
+Sonst: Krippe, Kindergarten oder Hort – mehrere mit Komma oder „und“, z. B. „Krippe, Kindergarten“ oder „Krippe und Hort“.
+Die Reihenfolge der Zeilen in termine.csv ist egal: Die Webseite sortiert nach Datum.
 Sobald ein Termin einen Bereich hat, erscheinen auf „Aktuelles“ die Knöpfe
 Alle · Krippe · Kindergarten · Hort, und der Termin bekommt ein kleines Etikett.
 

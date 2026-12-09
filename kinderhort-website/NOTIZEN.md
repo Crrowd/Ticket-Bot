@@ -1297,6 +1297,16 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Schließtage-Druckblatt: „Hinweis erster/letzter Tag“ klein unter dem Datum (.fp-hinweis) – Entscheidung der Nutzerin: ja.
 - Gehalten: drei Termine an einem Tag, lange Hinweise, Ferienplan am Handy, lange Brieftitel, Briefsuche, lange Stellentitel, lange Links im Druckblatt.
 
+## Belastungstest Runde 3 (09.12.2026), alle acht Funde behoben
+- Schmale Handys (320 px): E-Mail im Fußbereich als ein Stück (span um Text, sonst zerlegt inline-flex), „E-Mail“ im Bewerbungsknopf nicht trennbar, .nw jetzt überall nowrap.
+- Silbentrennung (hyphens: auto) für Ferienplan-Hinweise, Termintitel und Hinweise.
+- termine.csv wird beim Bauen nach Datum sortiert; Zeilennummern im Prüfbericht bleiben die aus der Tabelle (_TZ).
+- Leerer Speiseplan: Abschnitt #speiseplan.sp-leer nur beim gezielten Hinspringen (:target) mit „noch nicht eingetragen“.
+- Dringender Hinweis: „Weiterlesen“ war am Handy 100 % + 44 px breit und schob die Seite 28 px zur Seite (auch mit kurzem Text) – jetzt calc(100% - 44px); lange Stücke ohne Leerzeichen brechen um.
+- Lange Links in Tabellentexten: Anzeige gekürzt auf Seitennamen + „/…“ (kurz_url), Link bleibt vollständig.
+- Bereich: auch „und“, /, +, & und ; als Trenner (Entscheidung der Nutzerin: ja).
+- Gehalten: fremde Schriften, Emojis, leere Felder, leere Elternbriefe, veralteter Speiseplan, Poster und Druckblatt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

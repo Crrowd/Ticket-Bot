@@ -60,18 +60,21 @@ def gueltig(datei, rows, felder, pflicht=()):
 SCHLIESSTAGE = sorted(gueltig("schliesstage.csv", read_csv("schliesstage.csv"), ["geöffnet bis", "erster Schließtag", "letzter Schließtag", "wieder geöffnet"],
                               ["Anlass", "erster Schließtag", "letzter Schließtag", "wieder geöffnet", "Schließtage"]), key=lambda r: d(r["erster Schließtag"]))
 TERMINE = gueltig("termine.csv", read_csv("termine.csv"), ["von", "bis"], ["von", "Titel"])
+# Reihenfolge in der Tabelle egal: auf der Webseite immer nach Datum (Belastungstest Runde 3)
+_TZ = {id(_r): _i + 2 for _i, _r in enumerate(TERMINE)}
+TERMINE = sorted(TERMINE, key=lambda r: (d(r["von"]), d(r["bis"] or r["von"])))
 BEREICH_NAMEN = {"krippe": "krippe", "kinderkrippe": "krippe", "kindergarten": "kiga", "kiga": "kiga", "hort": "hort", "kinderhort": "hort"}
 BEREICH_LABEL = {"krippe": "Krippe", "kiga": "Kindergarten", "hort": "Hort"}
 def bereiche(r, n=None):
-    """Spalte „Bereich“: leer = ganzes Haus, sonst Krippe / Kindergarten / Hort (mehrere mit Komma)."""
+    """Spalte „Bereich“: leer = ganzes Haus, sonst Krippe / Kindergarten / Hort (mehrere mit Komma, „und“, / oder +)."""
     out = []
-    for teil in re.split(r"[,/]", r.get("Bereich") or ""):
+    for teil in re.split(r"[,/+&;]|\bund\b", r.get("Bereich") or "", flags=re.I):
         t = teil.strip().lower()
         if not t: continue
         if t in BEREICH_NAMEN: out.append(BEREICH_NAMEN[t])
         else: _melde("!", "termine.csv", n, f"Bereich „{teil.strip()}“ unbekannt – bitte Krippe, Kindergarten oder Hort (oder leer für alle)")
     return out
-for _n, _r in enumerate(TERMINE, start=2): _r["_b"] = bereiche(_r, _n)
+for _r in TERMINE: _r["_b"] = bereiche(_r, _TZ[id(_r)])
 FEIERTAGE = gueltig("feiertage.csv", read_csv("feiertage.csv"), ["Datum"], ["Datum", "Feiertag"])
 HINWEISE = gueltig("hinweise.csv", read_csv("hinweise.csv"), ["Datum"], ["Datum", "Titel"])
 # Offene Stellen für „Arbeiten bei uns“ (Spalten: Stelle; Bereich; Umfang; ab; Text). Leer = „folgen in Kürze“.
@@ -437,7 +440,7 @@ FOOTER = f'''<footer class="site-footer">
         <h2 class="foot-title">Kontakt</h2>
         <ul>
           <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
-          <li><a href="mailto:kinderhort.grombuehl@t-online.de">kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></a></li>
+          <li><a href="mailto:kinderhort.grombuehl@t-online.de"><span>kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></span></a></li>
           <li><a href="kontakt.html">Alle Durchwahlen</a></li>
           <li><a href="kontakt.html#krank">Kind krankmelden</a><span class="foot-kurz">kurz: kinderhort-grombuehl.de/krank</span></li>
         </ul>
@@ -827,12 +830,20 @@ WEISSER_RAUM = ("Dieser Raum steht ganz im Zeichen der Ruhe und Entspannung. Hie
 _URL = re.compile(r'https?://[^\s<]+[^\s<.,;:!?)\]“"]')
 _MAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 
+def kurz_url(u):
+    """Lange Internetadressen nur mit Seitennamen zeigen (z. B. „gesundheitsamt.de/…“)."""
+    a = re.sub(r"^https?://", "", u).rstrip("/")
+    if len(a) <= 40: return a.replace("/", "/<wbr>")
+    host = a.split("/")[0]
+    if host.startswith("www."): host = host[4:]
+    return host + ("/…" if "/" in a else "")
+
 def rich(t):
     """Text aus den Tabellen sicher ausgeben: maskieren, **fett**, Adressen und Links anklickbar."""
     t = t.replace("<strong>", "**").replace("</strong>", "**")
     s = e(t)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-    s = _URL.sub(lambda m: f'<a href="{m.group(0)}" rel="noopener noreferrer">{m.group(0).replace("/", "/<wbr>")}</a>', s)
+    s = _URL.sub(lambda m: f'<a href="{m.group(0)}" rel="noopener noreferrer">{kurz_url(m.group(0))}</a>', s)
     s = _MAIL.sub(lambda m: m.group(0) if "href=" in s[max(0, m.start() - 60):m.start()] else f'<a href="mailto:{m.group(0)}">{m.group(0).replace("@", "<wbr>@")}</a>', s)
     return s
 
@@ -852,7 +863,9 @@ WOCHENTAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag
 WOTAG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 def speiseplan_section():
     """Speiseplan der Woche auf „Aktuelles“. Heute wird hervorgehoben; ist die Woche vorbei, blendet das Skript den Abschnitt aus."""
-    if not SPEISEPLAN: return ""
+    if not SPEISEPLAN:
+        return section("speiseplan", "Küche", "Speiseplan der Woche", "",
+            '<p class="sp-folgt">Der Speiseplan für diese Woche ist noch nicht eingetragen. Bitte schauen Sie später noch einmal vorbei.</p>', cls="speiseplan-sec sp-leer")
     erster, letzter = d(SPEISEPLAN[0]["Datum"]), d(SPEISEPLAN[-1]["Datum"])
     tage = "".join(
         f'<li class="sp-tag" data-datum="{d(r["Datum"]).isoformat()}"><p class="sp-wann"><b>{WOTAG[d(r["Datum"]).weekday()]}</b> {d(r["Datum"]).day}.{d(r["Datum"]).month}.<span class="sp-heute" hidden>Heute</span></p>'
@@ -1741,7 +1754,7 @@ kon += f'''<section class="section">
         {stellen_html()}
         <p>Sie können sich auch ohne Ausschreibung bewerben. Praktika und Ausbildungsplätze sind bei uns ebenfalls möglich.</p>
         <p>Ihre Bewerbung schicken Sie bitte per E-Mail an Petra Lachnit, Einrichtungsleitung: <a href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">kinderhort.grombuehl<wbr>@t-online.de</a></p>
-        <a class="btn btn-primary" href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">{icon("mail", 20)} Bewerbung per E-Mail</a>
+        <a class="btn btn-primary" href="mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung">{icon("mail", 20)} <span>Bewerbung per <span class="nw">E-Mail</span></span></a>
       </div>
     </div>
   </div>

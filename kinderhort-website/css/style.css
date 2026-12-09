@@ -2504,7 +2504,7 @@ button, .btn, .round-btn, .copy-btn, .icon-btn, .subnav a, .nav-toggle, [role="t
   .dringend-in { flex-wrap: wrap; }
   .dringend:not(.offen) .dringend-in p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .dringend-in p { flex: 1 1 0; min-width: 0; }
-  .dringend-mehr { flex-basis: 100%; margin-left: 44px; align-self: flex-start; text-align: left; min-height: 36px; }
+  .dringend-mehr { flex-basis: calc(100% - 44px); margin-left: 44px; align-self: flex-start; text-align: left; min-height: 36px; }
 }
 @media (min-width: 701px) { .dringend-mehr { display: none; } }
 /* 3 Rückmeldung beim Antippen statt hängendem Hover */
@@ -4741,3 +4741,9 @@ html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%
 .t-kachel.lang b { font-size: .95em; letter-spacing: -.03em; }
 .t-mehr { margin: 4mm 0 0; font-size: .9em; font-weight: 600; }
 .fp-hinweis { grid-column: 2 / -1; margin-top: -1.8mm; font-size: .82em; color: rgb(30 59 68 / .8); }
+
+/* Belastungstest Runde 3: schmale Handys, lange Wörter */
+table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-hyphens: auto; hyphens: auto; }
+.dringend p, .kz-status .status-sub, .status-sub { overflow-wrap: anywhere; min-width: 0; }
+#speiseplan.sp-leer:not(:target) { display: none; }
+.nw { white-space: nowrap; }
