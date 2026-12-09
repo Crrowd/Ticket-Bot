@@ -2198,3 +2198,82 @@ try:
         if _bericht: _f.write("\n✗ = Fehler, bitte beheben   ! = bitte prüfen   · und i = nur zur Info\n")
     print("Den Bericht finden Sie auch in daten/PRUEFBERICHT.txt.")
 except OSError: pass
+# Prüfbericht als Seite im Browser (09.12.2026, Entwurf vom 07.12.). Liegt in daten/, kommt nicht ins Upload-Paket.
+def _bericht_seite():
+    e = html.escape
+    def code(t):  # [Lücken] und Dateinamen als Schreibmaschinenschrift
+        t = e(t)
+        t = re.sub(r"\[([^\]]+)\]", r"<code>[\1]</code>", t)
+        return re.sub(r"\b([\w-]+\.(?:csv|html))\b", r"<code>\1</code>", t)
+    gruppen = {"fehler": [], "technik": [], "frei": [], "pruefen": [], "info": []}
+    for art, datei, zeile, text in PRUEFUNG:
+        wo = f"{datei}, Zeile {zeile}" if zeile else datei
+        if art == "✗": gruppen["fehler"].append(("✗", wo, text))
+        elif art in ("Sicherheit", "Link"): gruppen["technik"].append(("✗", f"{art}: {wo}", text))
+        elif art == "!" and text.startswith("Lücke noch offen"):
+            gruppen["frei"].append(("!", f"{datei}: Lücke noch offen", re.sub(r"^Lücke noch offen: (\[.*\]) – .*$", r"Dort steht noch \1. Bitte ausfüllen.", text)))
+        elif art == "!": gruppen["pruefen"].append(("!", wo, text))
+        else: gruppen["info"].append(("i", wo, text))
+    titel = {"fehler": "Bitte korrigieren", "technik": "Technik (bitte Bescheid geben)", "frei": "Vor dem Freischalten",
+             "pruefen": "Bitte prüfen", "info": "Zur Info – nichts zu tun"}
+    nf = len(gruppen["fehler"]) + len(gruppen["technik"]); ne = len(gruppen["frei"]) + len(gruppen["pruefen"])
+    if nf:
+        stufe, kopf = "rot", f"{nf} Fehler – bitte korrigieren"
+        unter = "Die Webseite wurde gebaut. Fehlerhafte Zeilen werden weggelassen, der Rest funktioniert. Zeile korrigieren, speichern, noch einmal bauen."
+    elif ne:
+        stufe, kopf = "rose", f"Fertig – {ne} Erinnerung" + ("en" if ne > 1 else "")
+        unter = "Die Webseite ist gebaut. Bitte die Punkte unten ansehen."
+    else:
+        stufe, kopf = "gruen", "Alles in Ordnung"
+        unter = "Die Webseite ist gebaut. Es gibt nichts zu tun."
+    teile = []
+    for k, liste in gruppen.items():
+        if not liste: continue
+        teile.append(f'<h2>{titel[k]}</h2><ul>' + "".join(
+            f'<li class="m {"f" if z == "✗" else "e" if z == "!" else "i"}"><span class="z" aria-hidden="true">{"!" if z != "i" else "i"}</span>'
+            f'<div><b>{code(wo)}</b><p>{code(t)}</p></div></li>' for z, wo, t in liste) + "</ul>")
+    anl = os.path.join(os.path.dirname(W), "Anleitung-Webseite-pflegen.pdf")
+    knopf_anl = f'<a class="k zwei" href="{e(quote(os.path.relpath(anl, os.path.join(W, "daten")).replace(os.sep, "/")))}">Anleitung öffnen</a>' if os.path.exists(anl) else ""
+    seite = f"""<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfbericht zur Webseite</title><meta name="robots" content="noindex">
+<style>
+@font-face{{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 800}}
+:root{{--bg:#F3F8F7;--card:#fff;--ink:#1E3B44;--soft:#4F656B;--line:#C5D6D3;--gruen:#E2EDEB;--rose:#F1E5E3;--rot:#D4B5B0;--zf:#1E3B44;--ze:#C9A49E;--zi:#A8C5C0}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#2B4A52;--card:#34565E;--ink:#F3F8F7;--soft:#D2DEDB;--line:rgb(255 255 255 / .14);--gruen:#3E605B;--rose:#6B5258;--rot:#8A5F5A;--zf:#F3F8F7;--ze:#D4B5B0;--zi:#A8C5C0}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}}
+main{{max-width:820px;margin:0 auto;padding:40px 16px 64px}}
+.kopf{{display:flex;gap:14px;align-items:center;margin-bottom:24px}}
+.kopf img{{width:44px;height:44px}} .kopf b{{display:block;font-size:17px}} .kopf small{{color:var(--soft);font-size:14px}}
+.lage{{border-radius:22px;padding:22px 26px;margin-bottom:28px}}
+.lage.gruen{{background:var(--gruen)}} .lage.rose{{background:var(--rose)}} .lage.rot{{background:var(--rot)}}
+.rot,.rot p{{color:#1E3B44}}
+h1{{margin:0 0 4px;font-size:26px;line-height:1.2;letter-spacing:-.01em}} .lage p{{margin:0;color:inherit}}
+h2{{font-size:15px;font-weight:700;color:var(--soft);margin:26px 0 10px}}
+ul{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}
+.m{{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}}
+.m p{{margin:2px 0 0;color:var(--soft);overflow-wrap:anywhere}}
+.z{{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:1px;color:#fff;background:var(--zi)}}
+.f .z{{background:var(--zf);color:var(--bg)}} .e .z{{background:var(--ze);color:#1E3B44}} .i .z{{color:#1E3B44}}
+code{{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--gruen);border-radius:6px;padding:1px 5px}}
+.knoepfe{{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}}
+.k{{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;background:#D4B5B0;color:#1E3B44}}
+.k.zwei{{background:var(--card);color:var(--ink);border:1px solid var(--line)}}
+.k:focus-visible{{outline:3px solid var(--ink);outline-offset:3px}}
+.fuss{{margin-top:28px;font-size:14px;color:var(--soft)}}
+</style></head><body><main>
+<div class="kopf"><img src="../img/favicon.svg" alt=""><div><b>Prüfbericht zur Webseite</b><small>Gebaut am {dt.datetime.now():%d.%m.%Y um %H:%M} Uhr</small></div></div>
+<div class="lage {stufe}" role="status"><h1>{kopf}</h1><p>{unter}</p></div>
+{"".join(teile)}
+<div class="knoepfe"><a class="k" href="../index.html">Vorschau ansehen</a>{knopf_anl}</div>
+<p class="fuss">Diese Seite wird bei jedem Bauen neu geschrieben und nicht hochgeladen.</p>
+</main></body></html>
+"""
+    with open(os.path.join(W, "daten", "PRUEFBERICHT.html"), "w", encoding="utf-8") as f: f.write(seite)
+try:
+    _bericht_seite()
+    if "--oeffnen" in sys.argv:
+        import webbrowser, pathlib
+        webbrowser.open(pathlib.Path(W, "daten", "PRUEFBERICHT.html").resolve().as_uri())
+        print("Der Prüfbericht öffnet sich im Browser.")
+except OSError: pass

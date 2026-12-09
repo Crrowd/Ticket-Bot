@@ -1326,6 +1326,13 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 - Überschrift der Eltern-Leiste auf der Startseite: Computer 13 → 16 px, Handy 12 → 16 px (Variante A aus dem Vorher-nachher-Entwurf).
 
+## Prüfbericht als Seite (09.12.2026)
+
+- build.py schreibt zusätzlich daten/PRUEFBERICHT.html (nach Entwurf vom 07.12.): farbiger Kopf (grün = alles gut, rosé = Erinnerungen, dunkleres Rosé = Fehler), Gruppen „Bitte korrigieren“, „Technik“, „Vor dem Freischalten“ (offene Lücken), „Bitte prüfen“, „Zur Info“; Knöpfe „Vorschau ansehen“ (../index.html) und „Anleitung öffnen“ (nur wenn die PDF neben dem Ordner liegt). Hell und dunkel.
+- Mit `--oeffnen` öffnet build.py die Seite im Browser; Webseite-bauen.bat/.command geben das mit. Von Hand gebaut öffnet sich nichts.
+- In .gitignore, nicht im Upload-Paket (daten/ wird ausgelassen). LIESMICH und Anleitung (Schritt 7) ergänzt, PDF neu.
+- Getestet: heutiger Stand (4 Erinnerungen) und absichtlicher Tippfehler in termine.csv (1 Fehler), danach zurückgesetzt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

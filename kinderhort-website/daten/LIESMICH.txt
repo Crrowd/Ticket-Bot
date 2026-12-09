@@ -84,4 +84,6 @@ nicht den ganzen Projektordner (dort liegen auch Notizen, Tabellen und Entwürfe
 
 PRÜFBERICHT ZUM NACHLESEN
 Nach jedem Bauen steht der Bericht der Daten-Prüfung auch in daten/PRUEFBERICHT.txt
-(mit Datum und Uhrzeit). Die Datei wird jedes Mal neu geschrieben und nicht hochgeladen.
+(mit Datum und Uhrzeit) und als Seite in daten/PRUEFBERICHT.html. Beim Bauen per Doppelklick
+öffnet sich diese Seite von selbst im Browser. Beide Dateien werden jedes Mal neu geschrieben
+und nicht hochgeladen.
