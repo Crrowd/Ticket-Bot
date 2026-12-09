@@ -79,7 +79,6 @@ html.dunkel .btn-ghost { background: transparent; color: var(--fg); border-color
 html.dunkel .btn-ghost:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 }
 html.dunkel .eyebrow, html.dunkel .kicker { border-radius: 8px; background: var(--rose); color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
-html.dunkel .hero::before { background: radial-gradient(circle 380px at var(--gx, 88%) var(--gy, 0%), var(--glow, rgba(241, 229, 227, .75)) 0%, transparent 68%) no-repeat; }
 html.dunkel .hero h1 .hl { background: linear-gradient(var(--rose), var(--rose)) no-repeat 0 88% / 100% .22em; }
 html.dunkel .hero .lead { color: var(--fg); }
 html.dunkel .hero-collage figure { border-radius: var(--r-lg); border: 6px solid #fff; }
@@ -116,7 +115,6 @@ html.dunkel .area-card .bar { background: var(--rose); color: #1E3B44; --fg: #1E
 html.dunkel .area-card .body p { color: var(--fg-soft); }
 html.dunkel .area-card .more svg { color: var(--rose); }
 html.dunkel .welcome-photo img { border-radius: 50%; background: var(--rose); color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
-html.dunkel .welcome-photo::before { border-radius: 50%; border: 2px dashed #E6EEEC; }
 html.dunkel .signature { color: var(--fg-soft); }
 html.dunkel .signature strong { color: var(--fg); }
 html.dunkel .features li { border-radius: var(--r-sm); }
@@ -317,9 +315,6 @@ html.dunkel .to-top { border-radius: 50%; border: 0; background: var(--ink); col
 html.dunkel .to-top .ring circle { fill: none; stroke: var(--rose); }
 html.dunkel body.nav-loading .read-progress { background: linear-gradient(90deg, transparent, var(--rose-deep), transparent) 0 0 / 40% 100% no-repeat; }
 html.dunkel .date.flyer { background: var(--rose); border-radius: 10px; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
-@media (hover: hover) and (pointer: fine) {
-html.dunkel :is(.info-card, .room, .area-card, .quick-card, .dl-group, .phone-card, .note-card, .stat, .pill-list > div, .tl-body, .event, .address-card, .status-card, .faq summary) { background-image: radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), rgb(var(--white-rgb) / .035), transparent 62%); }
-}
 html.dunkel .announce-in { color: var(--on-surface-soft); }
 html.dunkel .term { border: 0; background: none; color: inherit; text-decoration-color: currentColor; }
 html.dunkel .term[aria-expanded="true"] { text-decoration-color: var(--rose-deep); }
@@ -780,7 +775,7 @@ html.dunkel body .areas .area-card .thumb { border-radius: 14px; }
 html.dunkel body .areas .area-card .more { border-top: 0; }
 }
 html.dunkel .quick-grid > .quick-card::before { border-radius: 14px; background: var(--rose); }
-html.dunkel main .lp-h1 { background: linear-gradient(90deg, var(--ink), var(--surface)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.dunkel main .lp-h1 { color: #E6EEEC; }
 html.dunkel .lp-btn { border-radius: 12px; background: var(--rose); box-shadow: inset 0 0 0 1.5px rgb(var(--night-rgb) / .35); color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
 html.dunkel .lp-link { color: #E6EEEC; text-decoration-color: var(--rose-deep); }
 html.dunkel .lp-btn:focus-visible, html.dunkel .lp-link:focus-visible, html.dunkel .lp-eltern a:focus-visible { outline: 3px solid #D2DEDB; border-radius: 6px; }
@@ -1475,7 +1470,7 @@ html.dunkel .fp-hinweis { color: rgb(30 59 68 / .8); }
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #2B4A52; color: #E6EEEC; }
-html.dunkel main .lp-h1 { background-image: linear-gradient(90deg, #F3F8F7, #A8C5C0) !important; }
+html.dunkel main .lp-h1 { color: #F3F8F7; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }

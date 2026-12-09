@@ -1380,27 +1380,6 @@
   });
 
 
-  /* ---------- Licht folgt der Maus auf dunklen Karten ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
-    var SPOT = ".info-card, .room, .area-card, .quick-card, .dl-group, .phone-card, .note-card, .stat, .pill-list > div, .tl-body, .event, .address-card, .status-card, .faq summary";
-    var lit = null, raf = 0, pe = null;
-    document.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      pe = e;
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var el = pe.target.closest && pe.target.closest(SPOT);
-        if (lit && lit !== el) { lit.style.removeProperty("--mx"); lit.style.removeProperty("--my"); }
-        lit = el;
-        if (!el) return;
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (pe.clientX - r.left) + "px");
-        el.style.setProperty("--my", (pe.clientY - r.top) + "px");
-      });
-    }, { passive: true });
-  }
-
   /* ---------- Magnetische Hauptknöpfe (bewusst schwach) ---------- */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
     $$(".js-magnet").forEach(function (m) {
@@ -1413,23 +1392,6 @@
       zone.addEventListener("pointerleave", function () { m.classList.remove("near"); m.style.translate = ""; });
     });
   }
-
-  /* ---------- Licht nach Tageszeit im Auftakt der Startseite ---------- */
-  (function () {
-    var hero = $(".hero");
-    if (!hero) return;
-    var d = new Date(), m = d.getHours() * 60 + d.getMinutes(), p = Math.min(1, Math.max(0, (m - 405) / (1080 - 405)));
-    var night = m < 405 || m >= 1080;
-    /* Das Licht wandert im Bogen von links (morgens) über oben (mittags) nach rechts (abends) */
-    hero.style.setProperty("--gx", (10 + p * 80).toFixed(1) + "%");
-    hero.style.setProperty("--gy", (8 - Math.sin(p * Math.PI) * 26).toFixed(1) + "%");
-    var warm = [255, 226, 196], noon = [241, 229, 227], eve = [214, 210, 236], c;
-    if (night) c = [196, 212, 232];
-    else if (p < .5) c = warm.map(function (v, i) { return Math.round(v + (noon[i] - v) * p * 2); });
-    else c = noon.map(function (v, i) { return Math.round(v + (eve[i] - v) * (p - .5) * 2); });
-    hero.style.setProperty("--glow", "rgba(" + c.join(",") + "," + (night ? .45 : .8) + ")");
-    hero.classList.add("lit");
-  })();
 
   /* ---------- Fachbegriffe: Erklärung wächst aus dem Wort ---------- */
   (function () {

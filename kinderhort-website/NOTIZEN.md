@@ -1307,6 +1307,14 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Bereich: auch „und“, /, +, & und ; als Trenner (Entscheidung der Nutzerin: ja).
 - Gehalten: fremde Schriften, Emojis, leere Felder, leere Elternbriefe, veralteter Speiseplan, Poster und Druckblatt.
 
+## Unslop-Prüfung (09.12.2026), alle fünf Punkte umgesetzt
+- Startseiten-Überschrift .lp-h1 einfarbig (kein Text-Farbverlauf mehr, auch im Dunkelmodus).
+- Keine Großbuchstaben mit Sperrung mehr: „Schon bei uns?“ und Zwischenüberschriften der Druckblätter in normaler Schreibweise.
+- Mauslicht auf Karten (CSS + Skript) entfernt.
+- Ausrufezeichen raus: „Was möchten Sie wissen?“, „… virtuellen Rundgang.“ Bleiben bewusst: „Weil Qualität zählt!“ (Leitspruch), „Liebe Eltern!“ (Briefanrede).
+- Toter Code entfernt: alter Startseiten-Kopf mit Tageslicht (.hero::before, Skript) und drehender Fotoring (.welcome-photo::before, @keyframes turn).
+- Bewusst behalten: fette Überschriften (Erscheinungsbild).
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

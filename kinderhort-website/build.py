@@ -1111,7 +1111,7 @@ krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", 
     ("Außenbereich", "Die Kinderkrippe hat direkt vor dem Eingang einen eigenen Außenspielbereich mit Sandkasten, Nestschaukel, Tipi, Terrasse und Rasenfläche. Am Vormittag nutzt die Kinderkrippe gerne auch die restliche, sehr weitläufige Spielfläche mit dem großen, teils überdachten Sandkasten, der Ruheinsel und dem Fußballhof.", "img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus"),
 ]), cls="alt")
 krippe += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr von der Kinderkrippe sehen?",
-                  "Herzlich willkommen bei unserem virtuellen Rundgang! Klicken Sie auf ein Bild, um es groß anzusehen.", tour("krippe", krippe_tour))
+                  "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("krippe", krippe_tour))
 krippe += section("tagesablauf", "", "Der Tagesablauf der Kinderkrippe", "", timeline([
     ("6:45 – 9:00 Uhr", "Bringzeit, die Kinder kommen in der Kita an."),
     ("9:00 Uhr", "Freispiel"),
@@ -1209,7 +1209,7 @@ kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "",
     ("Außenbereich", "Am Schiff, im Tipi, im Sandkasten und auf dem Fußballhof kann sich das Kind täglich an der frischen Luft bewegen. Für den Sandkasten gibt es Spielsachen, die dem Kind täglich zur Verfügung gestellt werden, und es hat die Möglichkeit, mit dem Laufrad, Fahrrad oder anderen Fahrzeugen zu fahren. Das sehr große Außengelände mit altem Baumbestand nutzen alle Bereiche des Hauses.", "img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus"),
 ]), cls="alt")
 kiga += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr von unserem Kindergarten sehen?",
-                "Herzlich willkommen bei unserem virtuellen Rundgang! Klicken Sie auf ein Bild, um es groß anzusehen.", tour("kiga", kiga_tour))
+                "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("kiga", kiga_tour))
 kiga += section("tagesablauf", "", "Der Tagesablauf des Kindergartens", "", timeline([
     ("6:45 – 8:00 Uhr", "Gruppenübergreifende Frühbetreuung in wechselnden Gruppen"),
     ("8:00 – 9:00 Uhr", "Bringzeit, Ankommen in der eigenen Gruppe, Freispiel, begleitendes Frühstück; jedes Kind darf entscheiden, wann es in dieser Zeit frühstücken möchte"),
@@ -1405,7 +1405,7 @@ hort += section("raeume", "", "Räume für Hausaufgaben, Kreativität und Erholu
     ("Außenbereich", "Nach der Schule können die Kinder draußen spielen, toben und sich ausruhen. Das sehr große Außengelände mit altem Baumbestand nutzen alle Bereiche des Hauses: mit Rutsche, dem großen, teils überdachten Sandkasten, der Ruheinsel und dem Fußballhof.", "img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus"),
 ]), cls="alt")
 hort += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr vom Kinderhort sehen?",
-                "Herzlich willkommen bei unserem virtuellen Rundgang! Klicken Sie auf ein Bild, um es groß anzusehen.", tour("hort", hort_tour))
+                "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("hort", hort_tour))
 hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", timeline([
     ("6:45 – 8:00 Uhr", "In der Frühbetreuung können die Kinder vor der Schule schon spielen oder sich noch ein wenig ausruhen. Gemeinsam gehen die Schulkinder dann zu Unterrichtsbeginn in die Schule."),
     ("11:15 Uhr", "Jetzt haben die ersten Kinder bereits Schulschluss und im Hort die Möglichkeit, draußen zu spielen, das Gespräch mit den Erzieherinnen und Erziehern zu suchen oder sich nach dem anstrengenden Schultag erst einmal auszuruhen und zu entspannen."),
@@ -1679,7 +1679,7 @@ kon += f'''<section class="section tight" id="schnell">
 </section>'''
 kon += section("frag", "Schnelle Antwort", "Fragen Sie einfach", "Tippen Sie Ihre Frage ein, zum Beispiel „Haben Sie am 24.12. offen?“, „Darf die Oma mein Kind abholen?“ oder „Nummer der Spatzengruppe“. Findet sich nichts, rufen Sie uns gern an.", f'''
 <div class="ask reveal">
-  <div class="ask-log" aria-live="polite"><div class="msg bot">Hallo! Was möchten Sie wissen?<div class="sugg"><button type="button">Brotzeit</button><button type="button">Eingewöhnung</button><button type="button">Schulferien</button><button type="button">Windeln</button></div></div></div>
+  <div class="ask-log" aria-live="polite"><div class="msg bot">Was möchten Sie wissen?<div class="sugg"><button type="button">Brotzeit</button><button type="button">Eingewöhnung</button><button type="button">Schulferien</button><button type="button">Windeln</button></div></div></div>
   <label class="feld-label" for="ask-in">Ihre Frage</label><form class="ask-form"><input id="ask-in" name="frage" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ihre Frage, z. B. „Braucht mein Kind eine Brotzeit?“ …"><button class="btn btn-primary" type="submit">Fragen</button></form>
 </div>
 <p class="frag-weiter">Ausführliche Antworten nach Bereich: <a href="kinderkrippe.html#fragen">Kinderkrippe</a> · <a href="kindergarten.html#fragen">Kindergarten</a> · <a href="kinderhort.html#fragen">Kinderhort</a></p>''', cls="tight alt")
