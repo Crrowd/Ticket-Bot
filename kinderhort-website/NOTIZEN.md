@@ -1322,6 +1322,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Nachweis: Ganzseiten-Aufnahmen aller Seiten (1280 hell/dunkel, 390) vorher/nachher; Unterschiede nur an den zwei gewollten Stellen und bei noch ladenden Fotos (wechselt zufällig zwischen alt und neu).
 - Bewusst nicht: Dunkelmodus-Flächen (gewählter Stil „Abend-Petrol“), fette Überschriften, schräge Etiketten, 2–4 px Anheben beim Überfahren, Schriftgrößen vereinheitlichen.
 
+## „Schon bei uns?“ größer (09.12.2026)
+
+- Überschrift der Eltern-Leiste auf der Startseite: Computer 13 → 16 px, Handy 12 → 16 px (Variante A aus dem Vorher-nachher-Entwurf).
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

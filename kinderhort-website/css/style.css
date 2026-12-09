@@ -3214,7 +3214,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   .start .lp-hero .lp-aktion .lp-btn { width: 100%; justify-content: center; border-radius: 16px; box-shadow: 0 10px 24px -14px rgb(var(--ink-rgb) / .45); }
   /* Schon bei uns? als helle Karte mit vier Symbolen */
   .start .lp-eltern { margin-top: 26px; display: grid; gap: 12px; padding: 18px 12px; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px -28px rgb(var(--ink-rgb) / .5); }
-  .start .lp-eltern b { text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; }
+  .start .lp-eltern b { text-align: center; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0; }
   .start .lp-eltern-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .start .lp-eltern-links a { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 0; padding: 2px 0; border-radius: 12px; background: none; box-shadow: none; font-size: 12px; line-height: 15px; font-weight: 600; text-align: center; text-decoration: none; }
   .start .lp-eltern-links svg { display: block; width: 54px; height: 54px; padding: 16px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); }
@@ -3454,7 +3454,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   .start .k-s2 { right: 22px; top: -14px; rotate: 5deg; background: #fff; }
   .start .lp-hero .lp-btn { border-radius: 16px; box-shadow: 0 12px 26px -14px rgb(var(--ink-rgb) / .45); }
   .start .lp-eltern { display: flex; align-items: center; gap: 28px; padding: 18px 28px; border-radius: 28px; background: #fff; box-shadow: 0 22px 44px -30px rgb(var(--ink-rgb) / .5); }
-  .start .lp-eltern b { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+  .start .lp-eltern b { font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
   .start .lp-eltern-links { display: flex; flex: 1; justify-content: space-between; gap: 12px; }
   .start .lp-eltern-links a { display: flex; align-items: center; gap: 12px; padding: 4px 8px 4px 4px; border-radius: 16px; background: none; box-shadow: none; font-size: 16px; font-weight: 600; text-decoration: none; }
   .start .lp-eltern-links svg { display: block; width: 48px; height: 48px; padding: 13px; border-radius: 16px; background: var(--rose-soft); color: var(--ink); }
