@@ -1653,6 +1653,9 @@
     /* Fotoansicht: Tab bleibt in der Ansicht */
     var lb = $(".lightbox");
     if (lb) document.addEventListener("keydown", function (e) { if (lb.classList.contains("open")) fangen(e, lb); });
+    /* Rundgang als Geschichte: Tab bleibt ebenfalls drin (Tastatur-Durchgang 09.12.2026) */
+    var sv = $(".story-view");
+    if (sv) document.addEventListener("keydown", function (e) { if (sv.classList.contains("open")) fangen(e, sv); });
   })();
 
   /* ---------- Wischreihen auf dem Handy: Punkte, Bedienhilfe, einmaliger Hinweis (Durchsicht 02.12.2026) ---------- */

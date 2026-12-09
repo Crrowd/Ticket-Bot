@@ -2169,7 +2169,10 @@ def _upload_paket():
                 pfad = os.path.join(wurzel, d)
                 ziel_name = os.path.join("kinderhort-website", os.path.relpath(pfad, W))
                 klein = _verkleinert(pfad) if d.endswith((".css", ".js")) else None
-                if klein is not None: z.writestr(ziel_name, klein); gespart[0] += os.path.getsize(pfad) - len(klein)
+                if klein is not None:
+                    # Rechte wie die übrigen Dateien (lesbar für den Webserver); writestr setzt sonst nur 600 (09.12.2026)
+                    info = zipfile.ZipInfo.from_file(pfad, ziel_name); info.compress_type = zipfile.ZIP_DEFLATED
+                    z.writestr(info, klein); gespart[0] += os.path.getsize(pfad) - len(klein)
                 else: z.write(pfad, ziel_name)
                 n += 1
     print(f"Upload-Paket: {n} Dateien in {os.path.basename(ziel)} (ohne Notizen, Tabellen, Entwürfe)"

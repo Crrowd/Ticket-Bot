@@ -1333,6 +1333,20 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - In .gitignore, nicht im Upload-Paket (daten/ wird ausgelassen). LIESMICH und Anleitung (Schritt 7) ergänzt, PDF neu.
 - Getestet: heutiger Stand (4 Erinnerungen) und absichtlicher Tippfehler in termine.csv (1 Fehler), danach zurückgesetzt.
 
+## Ladezeit am Handy (09.12.2026)
+
+- Lighthouse 12, Handy-Profil (gedrosseltes 4G, langsamer Prozessor), Upload-Paket mit Komprimierung wie in .htaccess:
+  Startseite 93 · Kontakt 98 · Krippe 93 · Hort 90 · Kindergarten 92 · Aktuelles 98 · Downloads 97 · Neu bei uns 96.
+  Erster Inhalt überall 1,4–1,5 s; größtes Bild 2,4–3,2 s; kein Verspringen (CLS 0–0,007); Seitengewicht 254–573 KB.
+- Bremsen: drei CSS-Dateien blockieren den ersten Aufbau (style 281 KB, dunkel 106 KB, erzeugt 14 KB, verkleinert); dunkel.css lädt auch im hellen Modus mit. Nur als Vorschlag notiert, nicht geändert.
+- Fehler behoben: verkleinerte CSS/JS-Dateien standen im Upload-Paket mit Rechten 600 (nur Besitzer lesbar). Beim Entpacken auf dem Server hätte der Webserver sie evtl. nicht lesen können. Jetzt 644 wie alle anderen Dateien.
+
+## Tastatur-Durchgang (09.12.2026)
+
+- Alle 13 Seiten, 1280 und 390 px, mit Tab bis zum Ende: Sprunglink immer zuerst, keine Falle, kein unsichtbarer oder verdeckter Stopp, überall Fokusrahmen (Suchfelder zeigen ihn an der Hülle).
+- Durchgespielt: Sprunglink, Suche (Enter, „/“, Pfeiltasten, Esc → zurück zum Knopf), Bereiche-Menü, Handy-Menü (Fokus bleibt drin, Esc), Bildansicht (Pfeile, Tab bleibt drin, Esc), Rundgang, Termin merken, Merkliste, Fragen aufklappen, Durchwahl.
+- Behoben: Im Rundgang „Als Geschichte ansehen“ lief Tab aus dem Fenster heraus. Jetzt bleibt der Fokus drin wie bei der Bildansicht.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
