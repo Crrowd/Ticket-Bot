@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VrA2j1+XMWe7RxA1A1KLFjC08V3GCkrRnLF7N7zZRAE=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VrA2j1+XMWe7RxA1A1KLFjC08V3GCkrRnLF7N7zZRAE=' 'sha256-5fc0A8pBCBOaHvYOVKlDl+d08mnW92E1TnLKBS8QAc0=' 'sha256-K5AI2SspvypGW+xUJ3X9k2pD477toX6prchVOopkwME='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script>(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; var d = localStorage.getItem("dunkel"); if (d === "1" || (d === null && matchMedia("(prefers-color-scheme: dark)").matches)) c += " dunkel"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");</script>
 <title>Kinderhort – Kath. Kinder- und Jugendhort Grombühl e. V.</title>
 <meta name="description" content="Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.">
@@ -28,7 +28,8 @@
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=c6256665">
 <link rel="stylesheet" href="css/erzeugt.css?v=a99e8c06">
-<link rel="stylesheet" href="css/dunkel.css?v=687292c2">
+<link rel="stylesheet" href="css/dunkel.css?v=687292c2" id="dunkel-css" media="(prefers-color-scheme: dark)">
+<script>if (document.documentElement.classList.contains("dunkel")) document.getElementById("dunkel-css").media = "all";</script>
 </head>
 <body class="theme-hort">
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -211,6 +212,6 @@
 </footer>
 <script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}</script>
 <script src="js/daten.js?v=23ccdd6d" defer></script>
-<script src="js/main.js?v=8b90da86" defer></script>
+<script src="js/main.js?v=c9a02b75" defer></script>
 </body>
 </html>

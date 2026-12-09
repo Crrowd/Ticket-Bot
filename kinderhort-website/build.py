@@ -520,8 +520,10 @@ def glossar(body):
 import hashlib as _hl
 def _sha(t): return "'sha256-" + base64.b64encode(_hl.sha256(t.encode("utf-8")).digest()).decode() + "'"
 INLINE_JS = '(function (c) { try { if (localStorage.getItem("hinweis-aus")) c += " no-hint"; if (localStorage.getItem("ruhig") === "1") c += " calm"; var d = localStorage.getItem("dunkel"); if (d === "1" || (d === null && matchMedia("(prefers-color-scheme: dark)").matches)) c += " dunkel"; if (localStorage.getItem("besuch")) c += " revisit"; } catch (e) {} try { if (sessionStorage.getItem("wimpel")) c += " wimpel-da"; else sessionStorage.setItem("wimpel", "1"); } catch (e) {} document.documentElement.className = c; })("js");'
+# Selbst dunkel gewählt bei heller Handy-Einstellung: dunkel.css gleich voll einschalten, bevor etwas zu sehen ist (09.12.2026)
+DUNKEL_JS = 'if (document.documentElement.classList.contains("dunkel")) document.getElementById("dunkel-css").media = "all";'
 SPEC_RULES = """{"prerender":[{"where":{"selector_matches":"a[href$='.html'], a[href*='.html#']"},"eagerness":"moderate"}]}"""
-CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(SPEC_RULES) + "; "
+CSP = ("default-src 'self'; script-src 'self' " + _sha(INLINE_JS) + " " + _sha(DUNKEL_JS) + " " + _sha(SPEC_RULES) + "; "
        "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
        "manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
 
@@ -561,7 +563,8 @@ def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/erzeugt.css">
-<link rel="stylesheet" href="css/dunkel.css">
+<link rel="stylesheet" href="css/dunkel.css" id="dunkel-css" media="(prefers-color-scheme: dark)">
+<script>{DUNKEL_JS}</script>
 </head>
 <body{bcls}>
 {header(active)}
@@ -2099,7 +2102,7 @@ _versionen()
 
 def _sicherheits_pruefung():
     import glob
-    erlaubt = {_sha(INLINE_JS), _sha(SPEC_RULES)}
+    erlaubt = {_sha(INLINE_JS), _sha(DUNKEL_JS), _sha(SPEC_RULES)}
     for f in sorted(glob.glob(os.path.join(W, "*.html"))):
         n = os.path.basename(f)
         if n.startswith(("vorschau", "google")): continue

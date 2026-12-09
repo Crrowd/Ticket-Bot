@@ -1347,6 +1347,18 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Durchgespielt: Sprunglink, Suche (Enter, „/“, Pfeiltasten, Esc → zurück zum Knopf), Bereiche-Menü, Handy-Menü (Fokus bleibt drin, Esc), Bildansicht (Pfeile, Tab bleibt drin, Esc), Rundgang, Termin merken, Merkliste, Fragen aufklappen, Durchwahl.
 - Behoben: Im Rundgang „Als Geschichte ansehen“ lief Tab aus dem Fenster heraus. Jetzt bleibt der Fokus drin wie bei der Bildansicht.
 
+## Dunkel-Datei bremst den hellen Aufbau nicht mehr (09.12.2026)
+
+- dunkel.css hat jetzt media="(prefers-color-scheme: dark)" und id="dunkel-css": bei heller Handy-Einstellung lädt sie nebenbei, ohne den ersten Aufbau aufzuhalten.
+- Kleines eingebettetes Skript direkt danach (DUNKEL_JS, Hash in der CSP): wer selbst „dunkel“ gewählt hat, bekommt die Datei sofort voll eingeschaltet – kein helles Aufblitzen. main.js schaltet sie beim Umschalten (Knopf oder Handy-Einstellung) ebenfalls ein.
+- Geprüft: 6 Fälle (hell/dunkel am Handy × keine Wahl/selbst gewählt/Knopf), Farbe schon beim ersten Bild richtig, keine Konsolenfehler; CSP, axe hell/dunkel, Leichte Sprache grün.
+- Messung (Lighthouse Handy, Median aus 3 Läufen), vorher → nachher:
+  Startseite: erster Inhalt 1,36 → 1,20 s, größtes Bild 3,22 → 3,22 s, Note 93 → 93
+  Kinderhort: 1,50 → 1,35 s, 2,79 → 2,76 s, 95 → 96
+  Krippe: 1,36 → 1,20 s, 3,06 → 3,03 s, 93 → 93
+  Kontakt: 1,36 → 1,20 s, 2,43 → 2,23 s, 97 → 98
+- Das größte Bild hängt vor allem am Foto selbst, nicht an den CSS-Dateien.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
