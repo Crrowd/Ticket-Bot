@@ -1315,6 +1315,13 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Toter Code entfernt: alter Startseiten-Kopf mit Tageslicht (.hero::before, Skript) und drehender Fotoring (.welcome-photo::before, @keyframes turn).
 - Bewusst behalten: fette Überschriften (Erscheinungsbild).
 
+## Unslop-Prüfung Runde 2 (09.12.2026), alle drei Punkte umgesetzt
+- Schatten unter „Platz anfragen“ (Startseite) neutral statt rosé-braun.
+- Downloads: „A4-Blätter für …“ statt „Schöne A4-Blätter …“.
+- 245 ungenutzte CSS-Regeln (55 Klassen, u. a. alte Teaser, Bereichskarten, Collage, Jahresleiste, Willkommensfoto) und das Magnet-Skript entfernt; style.css rund 24 KB kleiner. Selektoren mit toten Klassen in :not()/:has() bewusst unangetastet.
+- Nachweis: Ganzseiten-Aufnahmen aller Seiten (1280 hell/dunkel, 390) vorher/nachher; Unterschiede nur an den zwei gewollten Stellen und bei noch ladenden Fotos (wechselt zufällig zwischen alt und neu).
+- Bewusst nicht: Dunkelmodus-Flächen (gewählter Stil „Abend-Petrol“), fette Überschriften, schräge Etiketten, 2–4 px Anheben beim Überfahren, Schriftgrößen vereinheitlichen.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

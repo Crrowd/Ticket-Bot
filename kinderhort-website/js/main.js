@@ -1380,19 +1380,6 @@
   });
 
 
-  /* ---------- Magnetische Hauptknöpfe (bewusst schwach) ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
-    $$(".js-magnet").forEach(function (m) {
-      var zone = m.parentNode;
-      zone.addEventListener("pointermove", function (e) {
-        var r = m.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy), R = 90;
-        if (d < R) { var k = 1 - d / R; m.classList.add("near"); m.style.translate = (dx * .1 * k).toFixed(1) + "px " + (dy * .14 * k).toFixed(1) + "px"; }
-        else { m.classList.remove("near"); m.style.translate = ""; }
-      });
-      zone.addEventListener("pointerleave", function () { m.classList.remove("near"); m.style.translate = ""; });
-    });
-  }
-
   /* ---------- Fachbegriffe: Erklärung wächst aus dem Wort ---------- */
   (function () {
     var terms = $$(".term");
