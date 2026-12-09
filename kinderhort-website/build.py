@@ -1477,7 +1477,7 @@ akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, lieb
   <p class="events-empty muted" hidden>Aktuell stehen keine weiteren Termine an.</p>
   <p class="ev-filter-empty muted" hidden>Für diesen Bereich stehen gerade keine eigenen Termine an. Termine für das ganze Haus sehen Sie unter „Alle“.</p>
   <div class="btn-row"><a class="btn btn-ghost js-ics-all" href="downloads.html#abo">{icon("calendar", 20)} Termine abonnieren</a></div>
-  <div class="saved-row" hidden><button class="btn btn-primary js-saved-ics" type="button">{icon("calendar", 20)} Gemerkte Termine in den Kalender (<span class="saved-n">0</span>)</button> <button class="btn btn-ghost js-saved-sheet" type="button">Gemerkte ansehen</button></div>
+  <div class="saved-row" hidden><button class="btn btn-primary js-saved-ics" type="button">{icon("calendar", 20)} <span>Gemerkte Termine in den Kalender (<span class="saved-n">0</span>)</span></button> <button class="btn btn-ghost js-saved-sheet" type="button">Gemerkte ansehen</button></div>
   </div>
   <div class="note-card reveal">
     {hinweise_html()}

@@ -3143,9 +3143,9 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 
 /* ===== Druckblätter Termine + Jahresposter (01.12.2026) ===== */
 #termine .section-head .tb-knopf { margin-left: 0; }
-.t-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4mm; }
-.t-liste li { display: grid; grid-template-columns: 24mm 1fr; gap: 5mm; align-items: center; }
-.t-kachel { display: grid; place-items: center; align-content: center; height: 14mm; border-radius: 3mm; background: #F3F8F7; text-align: center; line-height: 1.1; }
+.t-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .65em; }
+.t-liste li { display: grid; grid-template-columns: 6.4em 1fr; gap: 5mm; align-items: center; }
+.t-kachel { display: grid; place-items: center; align-content: center; height: 3.7em; border-radius: 3mm; background: #F3F8F7; text-align: center; line-height: 1.1; }
 .t-kachel b { font-size: 1.25em; letter-spacing: -.02em; }
 .t-kachel small { font-size: .76em; font-weight: 600; color: rgb(30 59 68 / .75); }
 .t-liste li.zu .t-kachel { background: #D4B5B0; }
@@ -4741,6 +4741,14 @@ html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%
 .ev-bereiche .ev-bereich { margin: 0; }
 .dringend a .nw, .ev a .nw, .status-sub a .nw { white-space: nowrap; }
 
+/* Belastungstest Runde 2: Druckblätter */
+.t-ber { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.t-text .t-ber i { justify-self: auto; }
+.t-text small b { font-size: inherit; }
+.t-kachel.lang b { font-size: .95em; letter-spacing: -.03em; }
+.t-mehr { margin: 4mm 0 0; font-size: .9em; font-weight: 600; }
+.fp-hinweis { grid-column: 2 / -1; margin-top: -1.8mm; font-size: .82em; color: rgb(30 59 68 / .8); }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6306,6 +6314,7 @@ html.dunkel table.plan tr.past > * { color: rgb(var(--white-rgb) / .7); }
 html.dunkel table.plan tr.past th::after { border-radius: 6px; background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 html.dunkel .mc-grid .ev.zu, html.dunkel .mc-grid .ev.fe:not(.we) { background: #6B5258; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .mc-grid .ev.zu::before, html.dunkel .mc-grid .ev.fe:not(.we)::before { border-radius: 50%; background: var(--ink); }
+html.dunkel .fp-hinweis { color: rgb(30 59 68 / .8); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6527,7 +6536,7 @@ html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(c
   <p class="events-empty muted" hidden>Aktuell stehen keine weiteren Termine an.</p>
   <p class="ev-filter-empty muted" hidden>Für diesen Bereich stehen gerade keine eigenen Termine an. Termine für das ganze Haus sehen Sie unter „Alle“.</p>
   <div class="btn-row"><a class="btn btn-ghost js-ics-all" href="#downloads:abo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Termine abonnieren</a></div>
-  <div class="saved-row" hidden><button class="btn btn-primary js-saved-ics" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Gemerkte Termine in den Kalender (<span class="saved-n">0</span>)</button> <button class="btn btn-ghost js-saved-sheet" type="button">Gemerkte ansehen</button></div>
+  <div class="saved-row" hidden><button class="btn btn-primary js-saved-ics" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> <span>Gemerkte Termine in den Kalender (<span class="saved-n">0</span>)</span></button> <button class="btn btn-ghost js-saved-sheet" type="button">Gemerkte ansehen</button></div>
   </div>
   <div class="note-card reveal">
 
@@ -9593,7 +9602,7 @@ window.KITA = {
       return '<svg class="tb-wimpel" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width=".8"/>' + out + "</svg>";
     }
     /* baut ein A4-Blatt, verkleinert die Schrift nur so weit wie nötig und druckt es */
-    function drucken(ueber, titel, inhalt) {
+    function drucken(ueber, titel, inhalt, kuerze) {
       var alt = $(".tagesblatt"); if (alt) alt.remove();
       var bl = document.createElement("div"); bl.className = "tagesblatt"; bl.setAttribute("aria-hidden", "true");
       bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + ueber + '</p><h2 class="tb-titel">' + titel + '</h2><div class="tb-inhalt">' + inhalt + '</div>' +
@@ -9602,7 +9611,9 @@ window.KITA = {
       var innen = $(".tb-innen", bl), ih = $(".tb-inhalt", bl), fu = $(".tb-fuss", bl), gr = 10.5;
       var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ih.offsetTop + ih.offsetHeight) < 16; };
       bl.classList.add("messen");
-      while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      while (zuVoll() && gr > (kuerze ? 9 : 7.5)) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      /* passt es trotz kleinster Schrift nicht, nimmt kuerze() Einträge vom Ende weg */
+      if (kuerze) while (zuVoll() && kuerze(bl)) {}
       bl.classList.remove("messen");
       document.body.classList.add("print-tagesblatt");
       var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
@@ -9651,7 +9662,10 @@ window.KITA = {
           var von = txt(c[2]).replace(/\s*\(.*\)/, ""), bis = txt(c[3]).replace(/\s*\(.*\)/, ""), t = parseInt(txt(c[5]), 10) || 0;
           summe += t;
           var zeit = von === bis ? von : von.slice(0, 6) + " – " + bis;
-          z += '<li><span class="fp-name">' + esc(name) + "</span><time>" + esc(zeit) + '</time><span class="fp-wieder">wieder offen ab ' + esc(txt(c[4]).slice(0, 6)) + '</span><span class="fp-tage">' + t + (t === 1 ? " Tag" : " Tage") + "</span></li>";
+          var h1 = (txt(c[2]).match(/\((.*)\)/) || [])[1], h2 = (txt(c[3]).match(/\((.*)\)/) || [])[1], hw = [];
+          if (h1) hw.push(von.slice(0, 6) + " " + h1);
+          if (h2 && bis !== von) hw.push(bis.slice(0, 6) + " " + h2);
+          z += '<li><span class="fp-name">' + esc(name) + "</span><time>" + esc(zeit) + '</time><span class="fp-wieder">wieder offen ab ' + esc(txt(c[4]).slice(0, 6)) + '</span><span class="fp-tage">' + t + (t === 1 ? " Tag" : " Tage") + "</span>" + (hw.length ? '<small class="fp-hinweis">' + esc(hw.join(" · ")) + "</small>" : "") + "</li>";
         });
         var jahr = (txt($(".section-head h2", fp)).match(/\d{4}\/\d{2,4}/) || [""])[0].replace(/\/(\d\d)(\d\d)$/, "/$2");
         var stand = txt($(".stand-chip", fp));
@@ -9664,6 +9678,9 @@ window.KITA = {
     /* Termine + Schließzeiten (Aktuelles) */
     var MK = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
     var MLANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    var BER = { krippe: "Krippe", kiga: "Kindergarten", hort: "Hort" };
+    /* **fett** aus den Tabellen auch auf dem Blatt fett */
+    function fett(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, ""); }
     function isoD(s) { var t = s.split("-"); return new Date(+t[0], +t[1] - 1, +t[2]); }
     function zz(n) { return (n < 10 ? "0" : "") + n; }
     var tsec = $("#termine");
@@ -9673,8 +9690,9 @@ window.KITA = {
       $$(".event[data-von]", tsec).forEach(function (ev) {
         if ((ev.getAttribute("data-ende") || ev.getAttribute("data-von")) < heute) return;
         var v = isoD(ev.getAttribute("data-von")), e2 = isoD(ev.getAttribute("data-ende") || ev.getAttribute("data-von"));
-        var tag = zz(v.getDate()) + (+e2 !== +v && e2.getMonth() === v.getMonth() ? ".–" + zz(e2.getDate()) + "." : "");
-        liste.push({ d: ev.getAttribute("data-von"), tag: tag, mon: MK[v.getMonth()] + " " + v.getFullYear(), titel: ev.getAttribute("data-titel"), text: ev.getAttribute("data-text") || "", ber: ev.getAttribute("data-bereich") || "", zu: false });
+        var mehrM = +e2 !== +v && (e2.getMonth() !== v.getMonth() || e2.getFullYear() !== v.getFullYear());
+        var tag = mehrM ? zz(v.getDate()) + "." + zz(v.getMonth() + 1) + ".–" + zz(e2.getDate()) + "." + zz(e2.getMonth() + 1) + "." : zz(v.getDate()) + (+e2 !== +v ? ".–" + zz(e2.getDate()) + "." : "");
+        liste.push({ d: ev.getAttribute("data-von"), tag: tag, lang: mehrM, mon: mehrM ? MK[v.getMonth()] + " – " + MK[e2.getMonth()] + " " + e2.getFullYear() : MK[v.getMonth()] + " " + v.getFullYear(), titel: ev.getAttribute("data-titel"), text: ev.getAttribute("data-text") || "", ber: ev.getAttribute("data-bereich") || "", zu: false });
       });
       K.schliesszeiten.forEach(function (z) {
         if (z.bis < heute) return;
@@ -9686,9 +9704,19 @@ window.KITA = {
       var stand = txt($(".stand-chip", tsec));
       drucken("Für die Pinnwand", "Was bei uns <mark>ansteht</mark>",
         '<ul class="t-liste">' + liste.map(function (x) {
-          return '<li class="' + (x.zu ? "zu" : "") + '"><span class="t-kachel"><b>' + esc(x.tag) + "</b><small>" + esc(x.mon) + '</small></span><span class="t-text"><b>' + esc(x.titel) + "</b>" + (x.ber ? "<i>" + esc(x.ber.charAt(0).toUpperCase() + x.ber.slice(1)) + "</i>" : "") + "<small>" + esc(x.text) + "</small></span></li>";
-        }).join("") + '</ul><p class="t-leg"><span class="lz"></span> rosé = an diesem Tag geschlossen' + (stand ? " · " + esc(stand) : "") + "</p>" +
-        qrbox("qr-abo.svg", "Alle Termine im Handy-Kalender", "Scannen und das kostenlose Abo antippen. Neue Termine kommen von selbst."));
+          var ber = x.ber.split(/\s+/).filter(Boolean).map(function (b) { return "<i>" + esc(BER[b] || b.charAt(0).toUpperCase() + b.slice(1)) + "</i>"; }).join("");
+          return '<li class="' + (x.zu ? "zu" : "") + '"><span class="t-kachel' + (x.lang ? " lang" : "") + '"><b>' + esc(x.tag) + "</b><small>" + esc(x.mon) + '</small></span><span class="t-text"><b>' + esc(x.titel) + "</b>" + (ber ? '<span class="t-ber">' + ber + "</span>" : "") + (x.text ? "<small>" + fett(x.text) + "</small>" : "") + "</span></li>";
+        }).join("") + '</ul><p class="t-mehr" hidden></p><p class="t-leg"><span class="lz"></span> rosé = an diesem Tag geschlossen' + (stand ? " · " + esc(stand) : "") + "</p>" +
+        qrbox("qr-abo.svg", "Alle Termine im Handy-Kalender", "Scannen und das kostenlose Abo antippen. Neue Termine kommen von selbst."),
+        function (bl) {
+          /* späteste Termine zuerst weglassen, Schließzeiten bleiben möglichst stehen */
+          var alle = $$(".t-liste li", bl), opfer = alle.filter(function (li) { return !li.classList.contains("zu"); }).pop() || alle[alle.length - 1];
+          if (!opfer || alle.length < 4) return false;
+          opfer.parentNode.removeChild(opfer); bl.weg = (bl.weg || 0) + 1;
+          var m = $(".t-mehr", bl); m.hidden = false;
+          m.textContent = "… und " + (bl.weg === 1 ? "ein weiterer Termin" : bl.weg + " weitere Termine") + " unter kinderhort-grombuehl.de/aktuelles.html";
+          return true;
+        });
     });
 
     /* Jahresposter: alle zwölf Monate mit Schließ- und Feiertagen */
@@ -10793,7 +10821,9 @@ window.KITA = {
       $$(".event[data-von]", src).forEach(function (li) {
         var k = $(".save", li).getAttribute("data-key"); if (list.indexOf(k) < 0 || seen[k]) return; seen[k] = 1;
         var row = document.createElement("li"), t = document.createElement("span"), d = document.createElement("small"), x = document.createElement("button");
-        t.textContent = li.getAttribute("data-titel"); d.textContent = fmtLong(parse(li.getAttribute("data-von")));
+        t.textContent = li.getAttribute("data-titel");
+        var von = li.getAttribute("data-von"), bis = li.getAttribute("data-ende") || von;
+        d.textContent = fmtLong(parse(von)) + (bis !== von ? " bis " + fmtLong(parse(bis)) : "");
         x.type = "button"; x.className = "ss-del"; x.setAttribute("aria-label", li.getAttribute("data-titel") + " nicht mehr merken"); x.innerHTML = svg(ICON.x, 18);
         x.addEventListener("click", function () {
           $(".save", li).click();

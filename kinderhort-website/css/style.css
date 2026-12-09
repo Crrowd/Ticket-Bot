@@ -3136,9 +3136,9 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 
 /* ===== Druckblätter Termine + Jahresposter (01.12.2026) ===== */
 #termine .section-head .tb-knopf { margin-left: 0; }
-.t-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4mm; }
-.t-liste li { display: grid; grid-template-columns: 24mm 1fr; gap: 5mm; align-items: center; }
-.t-kachel { display: grid; place-items: center; align-content: center; height: 14mm; border-radius: 3mm; background: #F3F8F7; text-align: center; line-height: 1.1; }
+.t-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .65em; }
+.t-liste li { display: grid; grid-template-columns: 6.4em 1fr; gap: 5mm; align-items: center; }
+.t-kachel { display: grid; place-items: center; align-content: center; height: 3.7em; border-radius: 3mm; background: #F3F8F7; text-align: center; line-height: 1.1; }
 .t-kachel b { font-size: 1.25em; letter-spacing: -.02em; }
 .t-kachel small { font-size: .76em; font-weight: 600; color: rgb(30 59 68 / .75); }
 .t-liste li.zu .t-kachel { background: #D4B5B0; }
@@ -4733,3 +4733,11 @@ html body .kz-status .status-sub.ist-dringend { display: block; flex-basis: 100%
 .ev-bereiche { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 .ev-bereiche .ev-bereich { margin: 0; }
 .dringend a .nw, .ev a .nw, .status-sub a .nw { white-space: nowrap; }
+
+/* Belastungstest Runde 2: Druckblätter */
+.t-ber { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.t-text .t-ber i { justify-self: auto; }
+.t-text small b { font-size: inherit; }
+.t-kachel.lang b { font-size: .95em; letter-spacing: -.03em; }
+.t-mehr { margin: 4mm 0 0; font-size: .9em; font-weight: 600; }
+.fp-hinweis { grid-column: 2 / -1; margin-top: -1.8mm; font-size: .82em; color: rgb(30 59 68 / .8); }

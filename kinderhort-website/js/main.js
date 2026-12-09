@@ -1819,7 +1819,7 @@
       return '<svg class="tb-wimpel" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width=".8"/>' + out + "</svg>";
     }
     /* baut ein A4-Blatt, verkleinert die Schrift nur so weit wie nötig und druckt es */
-    function drucken(ueber, titel, inhalt) {
+    function drucken(ueber, titel, inhalt, kuerze) {
       var alt = $(".tagesblatt"); if (alt) alt.remove();
       var bl = document.createElement("div"); bl.className = "tagesblatt"; bl.setAttribute("aria-hidden", "true");
       bl.innerHTML = '<div class="tb-innen">' + wimpel() + '<p class="tb-ueber">' + ueber + '</p><h2 class="tb-titel">' + titel + '</h2><div class="tb-inhalt">' + inhalt + '</div>' +
@@ -1828,7 +1828,9 @@
       var innen = $(".tb-innen", bl), ih = $(".tb-inhalt", bl), fu = $(".tb-fuss", bl), gr = 10.5;
       var zuVoll = function () { return innen.scrollHeight > innen.clientHeight + 1 || fu.offsetTop - (ih.offsetTop + ih.offsetHeight) < 16; };
       bl.classList.add("messen");
-      while (zuVoll() && gr > 7.5) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      while (zuVoll() && gr > (kuerze ? 9 : 7.5)) { gr -= .25; bl.style.setProperty("--tb-gr", gr + "pt"); }
+      /* passt es trotz kleinster Schrift nicht, nimmt kuerze() Einträge vom Ende weg */
+      if (kuerze) while (zuVoll() && kuerze(bl)) {}
       bl.classList.remove("messen");
       document.body.classList.add("print-tagesblatt");
       var weg = function () { document.body.classList.remove("print-tagesblatt"); removeEventListener("afterprint", weg); };
@@ -1877,7 +1879,10 @@
           var von = txt(c[2]).replace(/\s*\(.*\)/, ""), bis = txt(c[3]).replace(/\s*\(.*\)/, ""), t = parseInt(txt(c[5]), 10) || 0;
           summe += t;
           var zeit = von === bis ? von : von.slice(0, 6) + " – " + bis;
-          z += '<li><span class="fp-name">' + esc(name) + "</span><time>" + esc(zeit) + '</time><span class="fp-wieder">wieder offen ab ' + esc(txt(c[4]).slice(0, 6)) + '</span><span class="fp-tage">' + t + (t === 1 ? " Tag" : " Tage") + "</span></li>";
+          var h1 = (txt(c[2]).match(/\((.*)\)/) || [])[1], h2 = (txt(c[3]).match(/\((.*)\)/) || [])[1], hw = [];
+          if (h1) hw.push(von.slice(0, 6) + " " + h1);
+          if (h2 && bis !== von) hw.push(bis.slice(0, 6) + " " + h2);
+          z += '<li><span class="fp-name">' + esc(name) + "</span><time>" + esc(zeit) + '</time><span class="fp-wieder">wieder offen ab ' + esc(txt(c[4]).slice(0, 6)) + '</span><span class="fp-tage">' + t + (t === 1 ? " Tag" : " Tage") + "</span>" + (hw.length ? '<small class="fp-hinweis">' + esc(hw.join(" · ")) + "</small>" : "") + "</li>";
         });
         var jahr = (txt($(".section-head h2", fp)).match(/\d{4}\/\d{2,4}/) || [""])[0].replace(/\/(\d\d)(\d\d)$/, "/$2");
         var stand = txt($(".stand-chip", fp));
@@ -1890,6 +1895,9 @@
     /* Termine + Schließzeiten (Aktuelles) */
     var MK = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
     var MLANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    var BER = { krippe: "Krippe", kiga: "Kindergarten", hort: "Hort" };
+    /* **fett** aus den Tabellen auch auf dem Blatt fett */
+    function fett(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, ""); }
     function isoD(s) { var t = s.split("-"); return new Date(+t[0], +t[1] - 1, +t[2]); }
     function zz(n) { return (n < 10 ? "0" : "") + n; }
     var tsec = $("#termine");
@@ -1899,8 +1907,9 @@
       $$(".event[data-von]", tsec).forEach(function (ev) {
         if ((ev.getAttribute("data-ende") || ev.getAttribute("data-von")) < heute) return;
         var v = isoD(ev.getAttribute("data-von")), e2 = isoD(ev.getAttribute("data-ende") || ev.getAttribute("data-von"));
-        var tag = zz(v.getDate()) + (+e2 !== +v && e2.getMonth() === v.getMonth() ? ".–" + zz(e2.getDate()) + "." : "");
-        liste.push({ d: ev.getAttribute("data-von"), tag: tag, mon: MK[v.getMonth()] + " " + v.getFullYear(), titel: ev.getAttribute("data-titel"), text: ev.getAttribute("data-text") || "", ber: ev.getAttribute("data-bereich") || "", zu: false });
+        var mehrM = +e2 !== +v && (e2.getMonth() !== v.getMonth() || e2.getFullYear() !== v.getFullYear());
+        var tag = mehrM ? zz(v.getDate()) + "." + zz(v.getMonth() + 1) + ".–" + zz(e2.getDate()) + "." + zz(e2.getMonth() + 1) + "." : zz(v.getDate()) + (+e2 !== +v ? ".–" + zz(e2.getDate()) + "." : "");
+        liste.push({ d: ev.getAttribute("data-von"), tag: tag, lang: mehrM, mon: mehrM ? MK[v.getMonth()] + " – " + MK[e2.getMonth()] + " " + e2.getFullYear() : MK[v.getMonth()] + " " + v.getFullYear(), titel: ev.getAttribute("data-titel"), text: ev.getAttribute("data-text") || "", ber: ev.getAttribute("data-bereich") || "", zu: false });
       });
       K.schliesszeiten.forEach(function (z) {
         if (z.bis < heute) return;
@@ -1912,9 +1921,19 @@
       var stand = txt($(".stand-chip", tsec));
       drucken("Für die Pinnwand", "Was bei uns <mark>ansteht</mark>",
         '<ul class="t-liste">' + liste.map(function (x) {
-          return '<li class="' + (x.zu ? "zu" : "") + '"><span class="t-kachel"><b>' + esc(x.tag) + "</b><small>" + esc(x.mon) + '</small></span><span class="t-text"><b>' + esc(x.titel) + "</b>" + (x.ber ? "<i>" + esc(x.ber.charAt(0).toUpperCase() + x.ber.slice(1)) + "</i>" : "") + "<small>" + esc(x.text) + "</small></span></li>";
-        }).join("") + '</ul><p class="t-leg"><span class="lz"></span> rosé = an diesem Tag geschlossen' + (stand ? " · " + esc(stand) : "") + "</p>" +
-        qrbox("qr-abo.svg", "Alle Termine im Handy-Kalender", "Scannen und das kostenlose Abo antippen. Neue Termine kommen von selbst."));
+          var ber = x.ber.split(/\s+/).filter(Boolean).map(function (b) { return "<i>" + esc(BER[b] || b.charAt(0).toUpperCase() + b.slice(1)) + "</i>"; }).join("");
+          return '<li class="' + (x.zu ? "zu" : "") + '"><span class="t-kachel' + (x.lang ? " lang" : "") + '"><b>' + esc(x.tag) + "</b><small>" + esc(x.mon) + '</small></span><span class="t-text"><b>' + esc(x.titel) + "</b>" + (ber ? '<span class="t-ber">' + ber + "</span>" : "") + (x.text ? "<small>" + fett(x.text) + "</small>" : "") + "</span></li>";
+        }).join("") + '</ul><p class="t-mehr" hidden></p><p class="t-leg"><span class="lz"></span> rosé = an diesem Tag geschlossen' + (stand ? " · " + esc(stand) : "") + "</p>" +
+        qrbox("qr-abo.svg", "Alle Termine im Handy-Kalender", "Scannen und das kostenlose Abo antippen. Neue Termine kommen von selbst."),
+        function (bl) {
+          /* späteste Termine zuerst weglassen, Schließzeiten bleiben möglichst stehen */
+          var alle = $$(".t-liste li", bl), opfer = alle.filter(function (li) { return !li.classList.contains("zu"); }).pop() || alle[alle.length - 1];
+          if (!opfer || alle.length < 4) return false;
+          opfer.parentNode.removeChild(opfer); bl.weg = (bl.weg || 0) + 1;
+          var m = $(".t-mehr", bl); m.hidden = false;
+          m.textContent = "… und " + (bl.weg === 1 ? "ein weiterer Termin" : bl.weg + " weitere Termine") + " unter kinderhort-grombuehl.de/aktuelles.html";
+          return true;
+        });
     });
 
     /* Jahresposter: alle zwölf Monate mit Schließ- und Feiertagen */
@@ -3019,7 +3038,9 @@
       $$(".event[data-von]", src).forEach(function (li) {
         var k = $(".save", li).getAttribute("data-key"); if (list.indexOf(k) < 0 || seen[k]) return; seen[k] = 1;
         var row = document.createElement("li"), t = document.createElement("span"), d = document.createElement("small"), x = document.createElement("button");
-        t.textContent = li.getAttribute("data-titel"); d.textContent = fmtLong(parse(li.getAttribute("data-von")));
+        t.textContent = li.getAttribute("data-titel");
+        var von = li.getAttribute("data-von"), bis = li.getAttribute("data-ende") || von;
+        d.textContent = fmtLong(parse(von)) + (bis !== von ? " bis " + fmtLong(parse(bis)) : "");
         x.type = "button"; x.className = "ss-del"; x.setAttribute("aria-label", li.getAttribute("data-titel") + " nicht mehr merken"); x.innerHTML = svg(ICON.x, 18);
         x.addEventListener("click", function () {
           $(".save", li).click();

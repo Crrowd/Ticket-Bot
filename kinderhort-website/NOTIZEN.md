@@ -1289,6 +1289,14 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Dringender Hinweis und Statuszeile: Telefonnummer, E-Mail und Internetadresse als Link (verlinke() in main.js, ohne innerHTML); E-Mail bricht nach dem @ statt am Bindestrich.
 - Gehalten hat: lange Titel/Adressen in der Terminliste, Termin über zwei Monate, 26 Termine, keine Termine, „in 1 Tag“, lange Gerichte, Elternbrief-, Stellen- und Schließzeit-Titel, Dunkelmodus.
 
+## Belastungstest Runde 2 (09.12.2026), alle sechs Funde behoben
+- Termin-Druckblatt: Schrift schrumpft nur bis 9 pt; passt es dann nicht, fallen die spätesten Termine weg (Schließzeiten zuletzt), darunter „… und X weitere Termine unter kinderhort-grombuehl.de/aktuelles.html“ (drucken(…, kuerze)). Datumskacheln wachsen mit der Schrift (em statt mm).
+- Druckblatt: **fett** wird fett (fett()), Bereiche ausgeschrieben als eigene Schildchen (.t-ber), Termin über Monatsgrenze als „14.12.–15.01.“.
+- Merkliste: Zeitraum „Montag, 14.12.2026 bis Freitag, 15.01.2027“.
+- Knopf „Gemerkte Termine in den Kalender (12)“: Text und Zahl in einem span, bricht normal um.
+- Schließtage-Druckblatt: „Hinweis erster/letzter Tag“ klein unter dem Datum (.fp-hinweis) – Entscheidung der Nutzerin: ja.
+- Gehalten: drei Termine an einem Tag, lange Hinweise, Ferienplan am Handy, lange Brieftitel, Briefsuche, lange Stellentitel, lange Links im Druckblatt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
