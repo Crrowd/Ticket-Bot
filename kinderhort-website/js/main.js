@@ -1252,6 +1252,18 @@
     addEventListener("scroll", upd, { passive: true });
     addEventListener("resize", upd);
     upd();
+    /* Handy: „Anrufen“ unten links in Daumenreichweite, sobald man weiter unten liest (Fitts, 10.12.2026).
+       Verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist. */
+    var ruf = document.createElement("a");
+    ruf.className = "anruf-fab"; ruf.href = "tel:+4993127898920";
+    ruf.setAttribute("aria-label", "Anrufen: 0931 2789892 0");
+    ruf.innerHTML = svg(ICON.phone, 20) + "<span>Anrufen</span>";
+    var rufHuelle = document.createElement("aside"); rufHuelle.setAttribute("aria-label", "Schnell anrufen");
+    rufHuelle.appendChild(ruf); document.body.appendChild(rufHuelle);
+    var fussDa = false, fuss = $(".site-footer");
+    if (fuss && "IntersectionObserver" in window) new IntersectionObserver(function (es) { fussDa = es[0].isIntersecting; rufUpd(); }).observe(fuss);
+    function rufUpd() { var an = scrollY > innerHeight * .9 && !fussDa; ruf.classList.toggle("show", an); if (an) ruf.removeAttribute("tabindex"); else ruf.setAttribute("tabindex", "-1"); }
+    addEventListener("scroll", rufUpd, { passive: true }); rufUpd();
     up.addEventListener("click", function () {
       scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       /* Tastatur-Nutzer landen wieder am Seitenanfang */
@@ -3508,7 +3520,10 @@
       var a = document.createElement("a"); a.href = url; a.download = kal.datei + ".ics"; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     }
+    var gesendet = 0;
     function senden(betreff, text, titel, gruss, kal) {
+      /* Doppelt getippt? Innerhalb von 2 s nicht noch einmal öffnen */
+      if (Date.now() - gesendet < 2000) return; gesendet = Date.now();
       getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
       wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +

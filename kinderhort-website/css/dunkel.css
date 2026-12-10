@@ -285,6 +285,10 @@ html.dunkel .to-top { border-radius: 50%; border: 0; background: var(--ink); col
 html.dunkel .to-top .ring circle { fill: none; stroke: var(--rose); }
 html.dunkel body.nav-loading .read-progress { background: linear-gradient(90deg, transparent, var(--rose-deep), transparent) 0 0 / 40% 100% no-repeat; }
 html.dunkel .date.flyer { background: var(--rose); border-radius: 10px; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
+@media (max-width: 700px) {
+html.dunkel .anruf-fab { border-radius: 999px; background: var(--ink); color: var(--on-surface); }
+html.dunkel .anruf-fab:focus-visible { outline: 3px solid var(--rose-deep); }
+}
 html.dunkel .announce-in { color: var(--on-surface-soft); }
 html.dunkel .term { border: 0; background: none; color: inherit; text-decoration-color: currentColor; }
 html.dunkel .term[aria-expanded="true"] { text-decoration-color: var(--rose-deep); }
@@ -1367,6 +1371,8 @@ html.dunkel .fp-hinweis { color: rgb(30 59 68 / .8); }
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #2B4A52; color: #E6EEEC; }
 html.dunkel main .lp-h1 { color: #F3F8F7; }
+html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
+html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }

@@ -145,6 +145,8 @@ HANDARBEIT = """
 html.dunkel { --fg: @@T@@; --fg-soft: @@T2@@; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #17313A; color: @@T@@; }
 html.dunkel main .lp-h1 { color: @@KOPF@@; }
+html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
+html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
