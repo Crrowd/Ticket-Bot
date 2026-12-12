@@ -1108,21 +1108,6 @@ body.nav-loading .read-progress { scale: 1 1 !important; /* schlägt die Fortsch
 .to-top { transition-property: opacity, scale, translate, bottom; }
 @media (max-width: 700px) { body:has(.toast) .to-top { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
 
-/* Handy: „Anrufen“ unten links in Daumenreichweite (Fitts) */
-.anruf-fab { display: none; }
-@media (max-width: 700px) {
-  .anruf-fab { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 95;
-    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px;
-    background: var(--ink); color: var(--on-surface); font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow-lg);
-    opacity: 0; scale: .95; translate: 0 10px; pointer-events: none;
-    transition: opacity var(--t-exit) var(--ease-out), scale var(--t-exit) var(--ease-out), translate var(--t-exit) var(--ease-out), bottom var(--t-exit) var(--ease-out); }
-  .anruf-fab.show { opacity: 1; scale: 1; translate: 0 0; pointer-events: auto; transition-duration: var(--t-enter); }
-  .anruf-fab:active { scale: .97; }
-  .anruf-fab:focus-visible { outline: 3px solid var(--rose-deep); outline-offset: 3px; }
-  body:has(.toast) .anruf-fab { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-  .kb-open .anruf-fab, body.nav-open .anruf-fab { display: none; }
-}
-@media print { .anruf-fab { display: none !important; } }
 
 /* ==========================================================
    Ideenkatalog 2: eingebaute Animationen und Funktionen
@@ -1759,7 +1744,7 @@ p, li, dd, td, figcaption, summary { overflow-wrap: break-word; }
   .swap-in, .offline-note.show, .toast { animation: rm-fade .2s ease both !important; }
   .draw-check path, .js .sig-swash path { stroke-dashoffset: 0 !important; }
   @keyframes rm-fade { from { opacity: 0; } }
-  .mega, .search-panel, .app-dialog, .term-pop, .open-pop, .to-top, .anruf-fab { translate: none !important; scale: 1 !important; }
+  .mega, .search-panel, .app-dialog, .term-pop, .open-pop, .to-top { translate: none !important; scale: 1 !important; }
 }
 @media (max-width: 700px) {
   .page-hero-card::after { background: linear-gradient(180deg, rgb(var(--deep-rgb) / .1) 0%, rgb(var(--deep-rgb) / .55) 38%, rgb(var(--deep-rgb) / .9) 100%); }
@@ -2765,7 +2750,7 @@ a.lp-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 .nb-druck-knopf { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .nb-druck-fuss { display: none; }
 @media print {
-  .seite-neu .page-hero-card > img, .seite-neu .page-hero-card::after, .seite-neu .site-footer, .seite-neu .subnav, .seite-neu .to-top, .seite-neu .anruf-fab { display: none !important; }
+  .seite-neu .page-hero-card > img, .seite-neu .page-hero-card::after, .seite-neu .site-footer, .seite-neu .subnav, .seite-neu .to-top { display: none !important; }
   .seite-neu .page-hero-card { min-height: 0; color: #000; box-shadow: none; background: none; }
   .seite-neu .page-hero-content { padding: 0 !important; }
   .seite-neu .page-hero-content .eyebrow { display: none; }

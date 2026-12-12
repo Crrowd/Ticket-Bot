@@ -1115,21 +1115,6 @@ body.nav-loading .read-progress { scale: 1 1 !important; /* schlägt die Fortsch
 .to-top { transition-property: opacity, scale, translate, bottom; }
 @media (max-width: 700px) { body:has(.toast) .to-top { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
 
-/* Handy: „Anrufen“ unten links in Daumenreichweite (Fitts) */
-.anruf-fab { display: none; }
-@media (max-width: 700px) {
-  .anruf-fab { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 95;
-    display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px 0 16px; border-radius: 999px;
-    background: var(--ink); color: var(--on-surface); font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow-lg);
-    opacity: 0; scale: .95; translate: 0 10px; pointer-events: none;
-    transition: opacity var(--t-exit) var(--ease-out), scale var(--t-exit) var(--ease-out), translate var(--t-exit) var(--ease-out), bottom var(--t-exit) var(--ease-out); }
-  .anruf-fab.show { opacity: 1; scale: 1; translate: 0 0; pointer-events: auto; transition-duration: var(--t-enter); }
-  .anruf-fab:active { scale: .97; }
-  .anruf-fab:focus-visible { outline: 3px solid var(--rose-deep); outline-offset: 3px; }
-  body:has(.toast) .anruf-fab { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-  .kb-open .anruf-fab, body.nav-open .anruf-fab { display: none; }
-}
-@media print { .anruf-fab { display: none !important; } }
 
 /* ==========================================================
    Ideenkatalog 2: eingebaute Animationen und Funktionen
@@ -1766,7 +1751,7 @@ p, li, dd, td, figcaption, summary { overflow-wrap: break-word; }
   .swap-in, .offline-note.show, .toast { animation: rm-fade .2s ease both !important; }
   .draw-check path, .js .sig-swash path { stroke-dashoffset: 0 !important; }
   @keyframes rm-fade { from { opacity: 0; } }
-  .mega, .search-panel, .app-dialog, .term-pop, .open-pop, .to-top, .anruf-fab { translate: none !important; scale: 1 !important; }
+  .mega, .search-panel, .app-dialog, .term-pop, .open-pop, .to-top { translate: none !important; scale: 1 !important; }
 }
 @media (max-width: 700px) {
   .page-hero-card::after { background: linear-gradient(180deg, rgb(var(--deep-rgb) / .1) 0%, rgb(var(--deep-rgb) / .55) 38%, rgb(var(--deep-rgb) / .9) 100%); }
@@ -2772,7 +2757,7 @@ a.lp-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 .nb-druck-knopf { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .nb-druck-fuss { display: none; }
 @media print {
-  .seite-neu .page-hero-card > img, .seite-neu .page-hero-card::after, .seite-neu .site-footer, .seite-neu .subnav, .seite-neu .to-top, .seite-neu .anruf-fab { display: none !important; }
+  .seite-neu .page-hero-card > img, .seite-neu .page-hero-card::after, .seite-neu .site-footer, .seite-neu .subnav, .seite-neu .to-top { display: none !important; }
   .seite-neu .page-hero-card { min-height: 0; color: #000; box-shadow: none; background: none; }
   .seite-neu .page-hero-content { padding: 0 !important; }
   .seite-neu .page-hero-content .eyebrow { display: none; }
@@ -5103,10 +5088,6 @@ html.dunkel .to-top { border-radius: 50%; border: 0; background: var(--ink); col
 html.dunkel .to-top .ring circle { fill: none; stroke: var(--rose); }
 html.dunkel body.nav-loading .read-progress { background: linear-gradient(90deg, transparent, var(--rose-deep), transparent) 0 0 / 40% 100% no-repeat; }
 html.dunkel .date.flyer { background: var(--rose); border-radius: 10px; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
-@media (max-width: 700px) {
-html.dunkel .anruf-fab { border-radius: 999px; background: var(--ink); color: var(--on-surface); }
-html.dunkel .anruf-fab:focus-visible { outline: 3px solid var(--rose-deep); }
-}
 html.dunkel .announce-in { color: var(--on-surface-soft); }
 html.dunkel .term { border: 0; background: none; color: inherit; text-decoration-color: currentColor; }
 html.dunkel .term[aria-expanded="true"] { text-decoration-color: var(--rose-deep); }
@@ -6195,12 +6176,10 @@ html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circ
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #2B4A52; color: #E6EEEC; }
 html.dunkel main .lp-h1 { color: #F3F8F7; }
-html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
 html.dunkel .brand-mark .wm-s { stroke: #A8C5C0; } html.dunkel .brand-mark circle.wm-s { fill: #A8C5C0; }
 html.dunkel .brand-mark .wm-2 { fill: #A8C5C0; stroke: #A8C5C0; } html.dunkel .brand-mark .wm-2h { fill: #C2D6D2; stroke: #C2D6D2; }
 html.dunkel .brand-mark .wm-3 { fill: #F3F8F7; stroke: #F3F8F7; } html.dunkel .brand-mark .wm-3h { fill: #fff; stroke: #fff; }
 html.dunkel .lp-licht { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .12), transparent 55%); }
-html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
@@ -8954,18 +8933,6 @@ window.KITA = {
     addEventListener("scroll", upd, { passive: true });
     addEventListener("resize", upd);
     upd();
-    /* Handy: „Anrufen“ unten links in Daumenreichweite, sobald man weiter unten liest (Fitts, 10.12.2026).
-       Verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist. */
-    var ruf = document.createElement("a");
-    ruf.className = "anruf-fab"; ruf.href = "tel:+4993127898920";
-    ruf.setAttribute("aria-label", "Anrufen: 0931 2789892 0");
-    ruf.innerHTML = svg(ICON.phone, 20) + "<span>Anrufen</span>";
-    var rufHuelle = document.createElement("aside"); rufHuelle.setAttribute("aria-label", "Schnell anrufen");
-    rufHuelle.appendChild(ruf); document.body.appendChild(rufHuelle);
-    var fussDa = false, fuss = $(".site-footer");
-    if (fuss && "IntersectionObserver" in window) new IntersectionObserver(function (es) { fussDa = es[0].isIntersecting; rufUpd(); }).observe(fuss);
-    function rufUpd() { var an = scrollY > innerHeight * .9 && !fussDa; ruf.classList.toggle("show", an); if (an) ruf.removeAttribute("tabindex"); else ruf.setAttribute("tabindex", "-1"); }
-    addEventListener("scroll", rufUpd, { passive: true }); rufUpd();
     up.addEventListener("click", function () {
       scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       /* Tastatur-Nutzer landen wieder am Seitenanfang */

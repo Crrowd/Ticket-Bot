@@ -1290,18 +1290,6 @@
     addEventListener("scroll", upd, { passive: true });
     addEventListener("resize", upd);
     upd();
-    /* Handy: „Anrufen“ unten links in Daumenreichweite, sobald man weiter unten liest (Fitts, 10.12.2026).
-       Verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist. */
-    var ruf = document.createElement("a");
-    ruf.className = "anruf-fab"; ruf.href = "tel:+4993127898920";
-    ruf.setAttribute("aria-label", "Anrufen: 0931 2789892 0");
-    ruf.innerHTML = svg(ICON.phone, 20) + "<span>Anrufen</span>";
-    var rufHuelle = document.createElement("aside"); rufHuelle.setAttribute("aria-label", "Schnell anrufen");
-    rufHuelle.appendChild(ruf); document.body.appendChild(rufHuelle);
-    var fussDa = false, fuss = $(".site-footer");
-    if (fuss && "IntersectionObserver" in window) new IntersectionObserver(function (es) { fussDa = es[0].isIntersecting; rufUpd(); }).observe(fuss);
-    function rufUpd() { var an = scrollY > innerHeight * .9 && !fussDa; ruf.classList.toggle("show", an); if (an) ruf.removeAttribute("tabindex"); else ruf.setAttribute("tabindex", "-1"); }
-    addEventListener("scroll", rufUpd, { passive: true }); rufUpd();
     up.addEventListener("click", function () {
       scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       /* Tastatur-Nutzer landen wieder am Seitenanfang */

@@ -1361,7 +1361,7 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 
 ## 40 Regeln erneut geprüft (10.12.2026)
 - Die 40 Regeln (20 Grundsätze für Bedienung und Bewegung, 20 Tipps für die Oberfläche) mit dem heutigen Stand verglichen: 37 erfüllt, 1 teilweise (Fitts am Handy, seit die Handy-Leiste weg ist), 2 passen nicht (Code aus SMS, Schutz vor doppeltem Absenden an einen Server).
-- **Fitts:** Am Handy erscheint unten links ein Knopf „Anrufen“, sobald man etwas weiter als einen Bildschirm gescrollt hat. Er verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist, und bei offenem Menü oder offener Tastatur. Er weicht Kurzmeldungen nach oben aus. Hell: Petrol, dunkel: rosé. Am Computer gibt es ihn nicht. Er steht in einem eigenen Bereich „Schnell anrufen“ für Vorlesehilfen.
+- **Fitts (am 12.12.2026 auf Wunsch wieder entfernt):** Am Handy erschien unten links ein Knopf „Anrufen“, sobald man etwas weiter als einen Bildschirm gescrollt hat. Er verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist, und bei offenem Menü oder offener Tastatur. Er weicht Kurzmeldungen nach oben aus. Hell: Petrol, dunkel: rosé. Am Computer gibt es ihn nicht. Er steht in einem eigenen Bereich „Schnell anrufen“ für Vorlesehilfen.
 - **Doppeltes Absenden:** Ein schneller Doppelklick auf „E-Mail vorbereiten“ öffnete das E-Mail-Programm zweimal (Gegenprobe). Jetzt wird ein zweites Absenden innerhalb von 2 Sekunden übergangen.
 
 ## Übergänge aus dem Video „20 High Craft Transitions“ (12.12.2026)
