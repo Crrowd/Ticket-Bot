@@ -4714,3 +4714,12 @@ table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-
 .sf-pm .v { transform-origin: 12px 12px; transition: rotate .25s var(--ease-out); }
 .sf-plus-weg .sf-pm .v { rotate: 90deg; }
 @media print { .feld-x { display: none !important; } }
+
+/* Bereichskarten: Lichtschein folgt der Maus (12.12.2026) */
+.lp-karte-link { position: relative; }
+.lp-licht { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease-out);
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
+.lp-karte-link.leuchtet .lp-licht { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lp-licht { display: none; } }
+html.calm .lp-licht { display: none; }
+@media print { .lp-licht { display: none !important; } }

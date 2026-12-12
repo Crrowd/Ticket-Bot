@@ -1371,6 +1371,10 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - **5 Plus wird Minus:** „Weiteres Kind hinzufügen“: der senkrechte Strich legt sich hin, der Text blendet weich.
 - **19 Pfeil am Link:** war schon da (Bereichs-Knöpfe „Zur Kinderkrippe →“ usw., Pfeil rückt beim Überfahren vor). Der Entwurf hatte einen veralteten Stand gezeigt; nichts geändert.
 
+## Bereichskarten neigen sich zur Maus (12.12.2026)
+- Wunsch nach Entwurf https://claude.ai/artifact/BEEa2X3qUBA9tT6nadFx1d, aber schwächer: Die Bereichskarten (Startseite und „Auch bei uns im Haus“) neigen sich höchstens 2,5° zur Maus, ein weicher Lichtschein folgt dem Zeiger (dunkel schwächer). Beim Verlassen legen sie sich in 0,5 s zurück. Nur mit Maus; aus bei „Bewegung reduzieren“ und Ruhig-Schalter.
+- Menü, das sich verwandelt: nicht gewählt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

@@ -1371,12 +1371,14 @@ html.dunkel .feld-x:focus-visible { outline: 3px solid #D2DEDB; }
 @media (hover: hover) and (pointer: fine) {
 html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 }
+html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #2B4A52; color: #E6EEEC; }
 html.dunkel main .lp-h1 { color: #F3F8F7; }
 html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
+html.dunkel .lp-licht { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .12), transparent 55%); }
 html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }

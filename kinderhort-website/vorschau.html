@@ -4722,6 +4722,15 @@ table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-
 .sf-plus-weg .sf-pm .v { rotate: 90deg; }
 @media print { .feld-x { display: none !important; } }
 
+/* Bereichskarten: Lichtschein folgt der Maus (12.12.2026) */
+.lp-karte-link { position: relative; }
+.lp-licht { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease-out);
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
+.lp-karte-link.leuchtet .lp-licht { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lp-licht { display: none; } }
+html.calm .lp-licht { display: none; }
+@media print { .lp-licht { display: none !important; } }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6188,12 +6197,14 @@ html.dunkel .feld-x:focus-visible { outline: 3px solid #D2DEDB; }
 @media (hover: hover) and (pointer: fine) {
 html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 }
+html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
 html.dunkel, html.dunkel body { background-color: #2B4A52; color: #E6EEEC; }
 html.dunkel main .lp-h1 { color: #F3F8F7; }
 html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
+html.dunkel .lp-licht { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .12), transparent 55%); }
 html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
@@ -10325,7 +10336,32 @@ window.KITA = {
     input.addEventListener("input", function (e) { if (e.isTrusted && on) setTimeout(function () { items.forEach(function (d) { if (!on[1].test(d.textContent.toLowerCase())) d.hidden = true; }); }, 0); });
   })();
 
-  /* Idee 92 (Karten kippen zur Maus) entfernt: Feinschliff 18.11.2026 */
+  /* Bereichskarten neigen sich sanft zur Maus (höchstens 2,5°), ein weicher Lichtschein folgt – Wunsch 12.12.2026.
+     Nur mit Maus, nicht bei „Bewegung reduzieren“ oder Ruhig-Schalter. */
+  (function () {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var MAX = 2.5, ZURUECK = "transform .5s cubic-bezier(.23, 1, .32, 1)", MIT = "transform .12s linear";
+    $$(".lp-karte-link").forEach(function (k) {
+      var l = document.createElement("span"); l.className = "lp-licht"; l.setAttribute("aria-hidden", "true"); k.appendChild(l);
+      var basis = null, t = null;
+      function ruhig() { return reduced || root.classList.contains("calm"); }
+      k.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || ruhig()) return;
+        if (basis === null) basis = getComputedStyle(k).transition;
+        clearTimeout(t);
+        var r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        k.style.transition = MIT + ", " + basis;
+        k.style.transform = "perspective(900px) rotateX(" + (-y * MAX * 2).toFixed(2) + "deg) rotateY(" + (x * MAX * 2).toFixed(2) + "deg)";
+        k.style.setProperty("--lx", ((x + .5) * 100).toFixed(1) + "%"); k.style.setProperty("--ly", ((y + .5) * 100).toFixed(1) + "%");
+        k.classList.add("leuchtet");
+      });
+      k.addEventListener("pointerleave", function () {
+        if (basis === null) return;
+        k.classList.toggle("leuchtet", false); k.style.transition = ZURUECK + ", " + basis; k.style.transform = "";
+        clearTimeout(t); t = setTimeout(function () { k.style.transition = ""; }, 520);
+      });
+    });
+  })();
 
   /* Idee 97 – Hinweis ohne Internet */
   (function () {

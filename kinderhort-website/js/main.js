@@ -2667,7 +2667,32 @@
     input.addEventListener("input", function (e) { if (e.isTrusted && on) setTimeout(function () { items.forEach(function (d) { if (!on[1].test(d.textContent.toLowerCase())) d.hidden = true; }); }, 0); });
   })();
 
-  /* Idee 92 (Karten kippen zur Maus) entfernt: Feinschliff 18.11.2026 */
+  /* Bereichskarten neigen sich sanft zur Maus (höchstens 2,5°), ein weicher Lichtschein folgt – Wunsch 12.12.2026.
+     Nur mit Maus, nicht bei „Bewegung reduzieren“ oder Ruhig-Schalter. */
+  (function () {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var MAX = 2.5, ZURUECK = "transform .5s cubic-bezier(.23, 1, .32, 1)", MIT = "transform .12s linear";
+    $$(".lp-karte-link").forEach(function (k) {
+      var l = document.createElement("span"); l.className = "lp-licht"; l.setAttribute("aria-hidden", "true"); k.appendChild(l);
+      var basis = null, t = null;
+      function ruhig() { return reduced || root.classList.contains("calm"); }
+      k.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse" || ruhig()) return;
+        if (basis === null) basis = getComputedStyle(k).transition;
+        clearTimeout(t);
+        var r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        k.style.transition = MIT + ", " + basis;
+        k.style.transform = "perspective(900px) rotateX(" + (-y * MAX * 2).toFixed(2) + "deg) rotateY(" + (x * MAX * 2).toFixed(2) + "deg)";
+        k.style.setProperty("--lx", ((x + .5) * 100).toFixed(1) + "%"); k.style.setProperty("--ly", ((y + .5) * 100).toFixed(1) + "%");
+        k.classList.add("leuchtet");
+      });
+      k.addEventListener("pointerleave", function () {
+        if (basis === null) return;
+        k.classList.toggle("leuchtet", false); k.style.transition = ZURUECK + ", " + basis; k.style.transform = "";
+        clearTimeout(t); t = setTimeout(function () { k.style.transition = ""; }, 520);
+      });
+    });
+  })();
 
   /* Idee 97 – Hinweis ohne Internet */
   (function () {
