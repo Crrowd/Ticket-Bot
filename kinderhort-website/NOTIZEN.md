@@ -1364,6 +1364,13 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - **Fitts:** Am Handy erscheint unten links ein Knopf „Anrufen“, sobald man etwas weiter als einen Bildschirm gescrollt hat. Er verschwindet, sobald der Fußbereich mit der Nummer zu sehen ist, und bei offenem Menü oder offener Tastatur. Er weicht Kurzmeldungen nach oben aus. Hell: Petrol, dunkel: rosé. Am Computer gibt es ihn nicht. Er steht in einem eigenen Bereich „Schnell anrufen“ für Vorlesehilfen.
 - **Doppeltes Absenden:** Ein schneller Doppelklick auf „E-Mail vorbereiten“ öffnete das E-Mail-Programm zweimal (Gegenprobe). Jetzt wird ein zweites Absenden innerhalb von 2 Sekunden übergangen.
 
+## Übergänge aus dem Video „20 High Craft Transitions“ (12.12.2026)
+- Geprüft: 11 schon da, 6 passen nicht (3D-Kippen war am 18.11. entfernt, Konfetti doppelt zur Wimpelkette, keine Profilbilder, keine Kartenstapel am Computer, Ladetexte fast nie sichtbar, nur ein Aufklappmenü). Entwurf: https://claude.ai/artifact/45s1zQj8VZD7GCxhpz7DEe
+- **2 Zahl rollt:** Zähler an „Aktuelles“/Menü-Knopf und „N gemerkt“: alte Zahl gleitet weg, neue kommt (hoch beim Merken, runter beim Entfernen), 0,25 s. Bei ruhiger Bewegung springt sie einfach um.
+- **11 Suchfelder leeren:** In den Fragen (Krippe, Kindergarten, Hort), bei den Elternbriefen und bei „Durchwahl finden“ erscheint ein ✕, sobald Text drin steht; die Buchstaben lösen sich kurz auf, der Fokus bleibt im Feld.
+- **5 Plus wird Minus:** „Weiteres Kind hinzufügen“: der senkrechte Strich legt sich hin, der Text blendet weich.
+- **19 Pfeil am Link:** war schon da (Bereichs-Knöpfe „Zur Kinderkrippe →“ usw., Pfeil rückt beim Überfahren vor). Der Entwurf hatte einen veralteten Stand gezeigt; nichts geändert.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

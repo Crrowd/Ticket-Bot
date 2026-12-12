@@ -4695,3 +4695,22 @@ table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-
 .dringend p, .kz-status .status-sub, .status-sub { overflow-wrap: anywhere; min-width: 0; }
 #speiseplan.sp-leer:not(:target) { display: none; }
 .nw { white-space: nowrap; }
+
+/* ===== Übergänge aus dem Video (12.12.2026) ===== */
+/* 2 Zahl rollt */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; }
+.roll > span { grid-area: 1 / 1; }
+/* 11 Suchfelder leeren */
+.feld-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 10px; background: none; color: var(--fg-soft, #4F656B); cursor: pointer;
+  opacity: 0; scale: .8; visibility: hidden; transition: opacity .15s var(--ease-out), scale .15s var(--ease-out), visibility .15s; }
+.feld-x.da { opacity: 1; scale: 1; visibility: visible; }
+.feld-x:active { scale: .92; }
+.feld-x:focus-visible { outline: 3px solid var(--surface); outline-offset: 0; }
+@media (hover: hover) and (pointer: fine) { .feld-x:hover { background: rgb(var(--ink-rgb) / .08); color: var(--ink); } }
+.feld-staub { position: fixed; z-index: 3000; display: flex; align-items: center; white-space: pre; pointer-events: none; }
+.feld-staub span { display: inline-block; }
+/* 5 Plus wird Minus */
+.sf-pm { flex: none; }
+.sf-pm .v { transform-origin: 12px 12px; transition: rotate .25s var(--ease-out); }
+.sf-plus-weg .sf-pm .v { rotate: 90deg; }
+@media print { .feld-x { display: none !important; } }

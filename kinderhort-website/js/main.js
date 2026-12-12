@@ -1004,10 +1004,26 @@
     if (m && m.getBoundingClientRect().width) return m;
     return $(".nav-toggle") || m;   /* Handy: Menü zu – der Zähler sitzt am Menü-Knopf */
   }
+  /* Zahl rollt: alte nach oben weg, neue von unten (beim Weniger-Werden umgekehrt) – Übergang 2, 12.12.2026 */
+  function rollen(el, n) {
+    n = String(n); var alt = el.hasAttribute("data-n") ? el.getAttribute("data-n") : el.textContent;
+    el.setAttribute("data-n", n);
+    if (el._roll) { el._roll.forEach(function (x) { x.cancel(); }); el._roll = null; }
+    if (alt === n) { el.textContent = n; return; }
+    if (reduced || root.classList.contains("calm") || !el.animate || alt === "" || n === "" || !el.getClientRects().length) { el.textContent = n; return; }
+    var y = +n > +alt ? "0.9em" : "-0.9em";
+    el.innerHTML = '<span class="roll"><span>' + alt + "</span><span>" + n + "</span></span>";
+    var s = $$(".roll > span", el);
+    el._roll = [
+      s[0].animate([{ transform: "none", opacity: 1 }, { transform: "translateY(calc(" + y + " * -1))", opacity: 0, filter: "blur(2px)" }], { duration: 200, easing: EASE_OUT, fill: "forwards" }),
+      s[1].animate([{ transform: "translateY(" + y + ")", opacity: 0, filter: "blur(2px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 250, easing: EASE_OUT })
+    ];
+    el._roll[1].onfinish = function () { el._roll = null; el.textContent = n; };
+  }
   function refreshSaved(pulse) {
     var list = savedList();
     $$(".nav-badge").forEach(function (b) {
-      b.textContent = list.length ? list.length : "";
+      if (b.hasAttribute("data-n")) rollen(b, list.length ? list.length : ""); else { b.textContent = list.length ? list.length : ""; b.setAttribute("data-n", b.textContent); }
       b.classList.toggle("show", list.length > 0);
       if (pulse) { b.classList.remove("pulse"); void b.offsetWidth; b.classList.add("pulse"); }
     });
@@ -1030,9 +1046,8 @@
         row.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
         hoehe(row, row.offsetHeight, 0, 220, EIO_, function () { if (row._zu) { row.hidden = true; row._zu = false; } row.getAnimations().forEach(function (a) { a.cancel(); }); });
       } else if (n !== war) {
-        /* Zahl ändert sich: kurz aufspringen */
-        zahl.textContent = n;
-        zahl.animate([{ scale: 1.35, color: "var(--rose-deep)" }, { scale: 1 }], { duration: 300, easing: EASE_OUT });
+        /* Zahl ändert sich: rollt */
+        rollen(zahl, n);
       }
     });
   }
@@ -1225,6 +1240,29 @@
         if (!a) d.animate([{ opacity: 0, transform: "scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 250, easing: EASE_OUT });
         else if (Math.abs(a.top - b.top) > 1) d.animate([{ transform: "translateY(" + (a.top - b.top) + "px)" }, { transform: "none" }], { duration: 300, easing: EASE_IO });
       });
+    });
+  });
+
+  /* ---------- Suchfelder: ✕ zum Leeren, die Wörter lösen sich kurz auf (Übergang 11, 12.12.2026) ---------- */
+  $$(".faq-search input, .dial-field input").forEach(function (inp) {
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "feld-x"; x.setAttribute("aria-label", "Eingabe leeren"); x.tabIndex = -1;
+    x.innerHTML = svg('<path d="M6 6l12 12M18 6L6 18"/>', 18);
+    inp.insertAdjacentElement("afterend", x);
+    function zeig() { var da = !!inp.value; x.classList.toggle("da", da); x.tabIndex = da ? 0 : -1; }
+    inp.addEventListener("input", zeig); zeig();
+    x.addEventListener("click", function () {
+      var v = inp.value; if (!v) return;
+      var leer = function () { inp.value = ""; inp.style.color = ""; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.focus(); };
+      if (reduced || root.classList.contains("calm") || !document.body.animate) { leer(); return; }
+      var r = inp.getBoundingClientRect(), cs = getComputedStyle(inp), st = document.createElement("div");
+      st.className = "feld-staub"; st.setAttribute("aria-hidden", "true");
+      st.style.cssText = "left:" + (r.left + parseFloat(cs.paddingLeft)) + "px;top:" + r.top + "px;height:" + r.height + "px;font:" + cs.font + ";color:" + cs.color;
+      v.split("").forEach(function (c) { var s = document.createElement("span"); s.textContent = c === " " ? "\u00a0" : c; st.appendChild(s); });
+      document.body.appendChild(st); inp.style.color = "transparent"; x.classList.remove("da");
+      var sp = $$("span", st), n = Math.min(sp.length, 30);
+      sp.forEach(function (s, i) { s.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translate(" + ((i % 3) - 1) * 3 + "px, -8px) scale(.9)", filter: "blur(3px)" }], { duration: 220, delay: Math.min(i, 30) * 12, easing: EASE_OUT, fill: "forwards" }); });
+      setTimeout(function () { st.remove(); leer(); }, 220 + n * 12);
     });
   });
 
@@ -3484,6 +3522,14 @@
     function nimmFehlerWeg(box) { box.addEventListener("input", function (e) { var f = e.target.closest(".sf-feld"); if (f) { f.classList.remove("fehlt"); e.target.removeAttribute("aria-invalid"); } }); box.addEventListener("change", function (e) { var f = e.target.closest(".sf-feld"); if (f) f.classList.remove("fehlt"); }); }
 
     /* Wimpelkette zum Abschluss: weht kurz auf und blendet dann aus */
+    /* „Weiteres Kind“: ein Symbol, dessen senkrechter Strich sich hinlegt (Plus → Minus); Text blendet weich – Übergang 5, 12.12.2026 */
+    function plusText(btn, an) {
+      var t = an ? "2. Kind wieder entfernen" : "Weiteres Kind hinzufügen", sp = $(".sf-plus-t", btn);
+      if (!sp) { btn.innerHTML = '<svg class="sf-pm" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg><span class="sf-plus-t"></span>'; sp = $(".sf-plus-t", btn); sp.textContent = t; return; }
+      if (sp.textContent === t) return;
+      sp.textContent = t;
+      if (!ruhig() && sp.animate) sp.animate([{ opacity: 0, filter: "blur(3px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 200, easing: E });
+    }
     function wimpel(box) {
       var W = box.clientWidth, n = W < 420 ? 11 : 15, FB = ["#D4B5B0", "#A8C5C0", "#1E3B44", "#F1E5E3", "#2D6A6A"], ns = "http://www.w3.org/2000/svg";
       var s = document.createElementNS(ns, "svg"); s.setAttribute("class", "sf-wimpel"); s.setAttribute("viewBox", "0 0 " + W + " 70"); s.setAttribute("aria-hidden", "true");
@@ -3659,7 +3705,7 @@
           var setK2 = function (an, fokus) {
             k2.forEach(function (x) { x.hidden = !an; });
             plus.setAttribute("aria-expanded", an ? "true" : "false"); plus.classList.toggle("sf-plus-weg", an);
-            plus.innerHTML = an ? ic("minus", 18) + "2. Kind wieder entfernen" : ic("plus", 18) + "Weiteres Kind hinzufügen";
+            plusText(plus, an);
             MERK[k + "-k2"] = an; f.dispatchEvent(new Event("input"));
             if (an && fokus) { var z = $("input", k2[0]); if (z) z.focus(); }
           };
@@ -3736,7 +3782,7 @@
         var setK2 = function (an, fokus) {
           k2.forEach(function (x) { x.hidden = !an; });
           plus.setAttribute("aria-expanded", an ? "true" : "false"); plus.classList.toggle("sf-plus-weg", an);
-          plus.innerHTML = an ? ic("minus", 18) + "2. Kind wieder entfernen" : ic("plus", 18) + "Weiteres Kind hinzufügen";
+          plusText(plus, an);
           c.k2 = an; if (an && fokus) $("input", k2[0]).focus();
         };
         plus.onclick = function () { setK2(plus.getAttribute("aria-expanded") !== "true", true); };
