@@ -1012,8 +1012,8 @@
     if (alt === n) { el.textContent = n; return; }
     if (reduced || root.classList.contains("calm") || !el.animate || alt === "" || n === "" || !el.getClientRects().length) { el.textContent = n; return; }
     var y = +n > +alt ? "0.9em" : "-0.9em";
-    el.innerHTML = '<span class="roll"><span>' + alt + "</span><span>" + n + "</span></span>";
-    var s = $$(".roll > span", el);
+    el.innerHTML = '<span class="zahl-roll"><span>' + alt + "</span><span>" + n + "</span></span>";
+    var s = $$(".zahl-roll > span", el);
     el._roll = [
       s[0].animate([{ transform: "none", opacity: 1 }, { transform: "translateY(calc(" + y + " * -1))", opacity: 0, filter: "blur(2px)" }], { duration: 200, easing: EASE_OUT, fill: "forwards" }),
       s[1].animate([{ transform: "translateY(" + y + ")", opacity: 0, filter: "blur(2px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 250, easing: EASE_OUT })
