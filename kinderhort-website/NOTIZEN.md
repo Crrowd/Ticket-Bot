@@ -1375,6 +1375,18 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Wunsch nach Entwurf https://claude.ai/artifact/BEEa2X3qUBA9tT6nadFx1d, aber schwächer: Die Bereichskarten (Startseite und „Auch bei uns im Haus“) neigen sich höchstens 2,5° zur Maus, ein weicher Lichtschein folgt dem Zeiger (dunkel schwächer). Beim Verlassen legen sie sich in 0,5 s zurück. Nur mit Maus; aus bei „Bewegung reduzieren“ und Ruhig-Schalter.
 - Menü, das sich verwandelt: nicht gewählt.
 
+## Neues Logo (Wimpel, Idee 3) 12.12.2026
+
+- Kopfzeile: Wimpel als Inline-SVG (`.brand-mark`, 52×46, am Handy 44×40) plus Name als Schrift. Im Dunkelmodus werden die dunklen Wimpel hell umgefärbt (dunkel.py HANDARBEIT).
+- Fuß: `img/logo-gestapelt-invers.svg`, darunter nur „Weil Qualität zählt!“.
+- Tab-Symbol (favicon.svg): nur Wimpel, mit eigener Dunkel-Fassung.
+- App-Symbole (app-192/512, maskable, apple-touch-icon): Wimpel auf Salbei.
+- Google-Logo `img/logo.png`: gestapelt auf Weiß.
+- Teilen-Bilder, Druckblatt, Aushang, Prüfbericht: nur Wimpel (`img/logo-wimpel.svg`).
+- Nicht verwendet: quere Fassung, Animation.
+- Druckfehler behoben: `main img {display:none}` hatte das Logo im Druckkopf versteckt.
+- Alte Logo-Dateien (logo-schrift.png, logo-schnur.png, logo-wimpel-1..7.png) entfernt.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

@@ -23,7 +23,7 @@ body{background:#A8C5C0;color:#1E3B44;font-family:"Plus Jakarta Sans",sans-serif
 .titel{margin-top:22px;font:600 66px/1.08 "Plus Jakarta Sans";letter-spacing:-.03em}
 mark{color:inherit;background:#D4B5B0;padding:0 .12em;border-radius:.16em}
 </style></head><body><img class="foto" src="${daten(W + '/img/' + foto, 'image/jpeg')}">
-<div class="links"><div class="marke"><span class="punkt"><svg width="40" height="20" viewBox="0 0 40 20"><path d="M2 3 Q20 9 38 3" fill="none" stroke="#D4B5B0" stroke-width="1.5"/><path d="M4 4 L12 6 L8 15Z" fill="#F3F8F7"/><path d="M14 6.4 L22 7 L18 16Z" fill="#D4B5B0"/><path d="M24 7 L32 6 L28 15Z" fill="#A8C5C0"/></svg></span>Kath. Kinder- und Jugendhort<br>Grombühl e. V.</div>
+<div class="links"><div class="marke"><img src="${daten(W + '/img/logo-wimpel.svg', 'image/svg+xml')}" style="width:78px;height:64px;object-fit:contain;flex:none">Kath. Kinder- und Jugendhort<br>Grombühl e. V.</div>
 <span class="kick">${kick}</span><div class="titel">${z1} <mark>${mark}</mark> ${z2}</div></div></body></html>`;
 (async () => {
   const b = await chromium.launch();

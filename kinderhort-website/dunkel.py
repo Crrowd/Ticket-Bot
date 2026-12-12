@@ -146,6 +146,9 @@ html.dunkel { --fg: @@T@@; --fg-soft: @@T2@@; --rule: rgb(255 255 255 / .14); co
 html.dunkel, html.dunkel body { background-color: #17313A; color: @@T@@; }
 html.dunkel main .lp-h1 { color: @@KOPF@@; }
 html.dunkel .anruf-fab { background: #D4B5B0; color: #1E3B44; }
+html.dunkel .brand-mark .wm-s { stroke: #A8C5C0; } html.dunkel .brand-mark circle.wm-s { fill: #A8C5C0; }
+html.dunkel .brand-mark .wm-2 { fill: #A8C5C0; stroke: #A8C5C0; } html.dunkel .brand-mark .wm-2h { fill: #C2D6D2; stroke: #C2D6D2; }
+html.dunkel .brand-mark .wm-3 { fill: #F3F8F7; stroke: #F3F8F7; } html.dunkel .brand-mark .wm-3h { fill: #fff; stroke: #fff; }
 html.dunkel .lp-licht { background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .12), transparent 55%); }
 html.dunkel .anruf-fab:focus-visible { outline-color: #E6EEEC; }
 html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-accent) * { color: #1E3B44 !important; }

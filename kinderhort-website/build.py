@@ -310,14 +310,8 @@ def bunting(colors=("#D4B5B0", "#A8C5C0", "#D4B5B0", "#F3F8F7"), n=18, bg=None):
         parts.append(f'<path class="flag" d="M{x0:.1f} {y0:.1f} L{x1:.1f} {y1:.1f} L{xm:.1f} {ym:.1f} Z" fill="{c}"/>')
     return f'<svg class="bunting" viewBox="0 0 {w} 46" preserveAspectRatio="none" aria-hidden="true">{"".join(parts)}</svg>'
 
-BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">'
-              '<circle class="bm-kreis" cx="24" cy="24" r="23" fill="#1E3B44"/>'
-              '<path d="M6 17 Q24 25 42 17" fill="none" stroke="#fff" stroke-width="1.6"/>'
-              '<path class="bf" d="M9 18.3 L15 21 L11.2 29Z" fill="#D4B5B0"/>'
-              '<path class="bf" d="M16.5 21.6 L22.5 23 L19 31.5Z" fill="#A8C5C0"/>'
-              '<path class="bf" d="M24.5 23 L30.5 21.8 L28.6 31.4Z" fill="#D4B5B0"/>'
-              '<path class="bf" d="M32 21.3 L38.5 18.4 L37.6 28.3Z" fill="#A8C5C0"/>'
-              '</svg>')
+BRAND_MARK = '<svg class="brand-mark" viewBox="-14 -14 304 268" aria-hidden="true"><g transform="translate(0.00 0.00) scale(2.22222) translate(0 -12)"><path class="wm-s" d="M6 20 Q58 56 118 26" fill="none" stroke="#C9A49E" stroke-width="2.4" stroke-linecap="round"></path><path class="wm-1" d="M17.5 27.1 L36.8 35.3 L25.3 65.7Z" fill="#D4B5B0" stroke="#D4B5B0" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-1h" d="M17.5 27.1 L36.8 35.3 L35.0 40.2 L18.8 33.3Z" fill="#E4CBC6" stroke="#E4CBC6" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-2" d="M47.2 37.9 L70.7 39.5 L58.9 86.4Z" fill="#2D6A6A" stroke="#2D6A6A" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-2h" d="M47.2 37.9 L70.7 39.5 L68.8 47.0 L49.1 45.7Z" fill="#4A8483" stroke="#4A8483" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-3" d="M80.4 38.4 L108.5 30.4 L97.5 95.3Z" fill="#1E3B44" stroke="#1E3B44" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-3h" d="M80.4 38.4 L108.5 30.4 L106.7 40.8 L83.1 47.5Z" fill="#36545C" stroke="#36545C" stroke-width="4.5" stroke-linejoin="round"></path><circle class="wm-s" cx="6" cy="20" r="3" fill="#C9A49E"></circle><circle class="wm-s" cx="118" cy="26" r="3" fill="#C9A49E"></circle></g></svg>'
+FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 304 268"><style>@media (prefers-color-scheme: dark){.wm-s{stroke:#A8C5C0}circle.wm-s{fill:#A8C5C0}.wm-2{fill:#A8C5C0;stroke:#A8C5C0}.wm-2h{fill:#C2D6D2;stroke:#C2D6D2}.wm-3{fill:#F3F8F7;stroke:#F3F8F7}.wm-3h{fill:#fff;stroke:#fff}}</style><g transform="translate(0.00 0.00) scale(2.22222) translate(0 -12)"><path class="wm-s" d="M6 20 Q58 56 118 26" fill="none" stroke="#C9A49E" stroke-width="2.4" stroke-linecap="round"></path><path class="wm-1" d="M17.5 27.1 L36.8 35.3 L25.3 65.7Z" fill="#D4B5B0" stroke="#D4B5B0" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-1h" d="M17.5 27.1 L36.8 35.3 L35.0 40.2 L18.8 33.3Z" fill="#E4CBC6" stroke="#E4CBC6" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-2" d="M47.2 37.9 L70.7 39.5 L58.9 86.4Z" fill="#2D6A6A" stroke="#2D6A6A" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-2h" d="M47.2 37.9 L70.7 39.5 L68.8 47.0 L49.1 45.7Z" fill="#4A8483" stroke="#4A8483" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-3" d="M80.4 38.4 L108.5 30.4 L97.5 95.3Z" fill="#1E3B44" stroke="#1E3B44" stroke-width="4.5" stroke-linejoin="round"></path><path class="wm-3h" d="M80.4 38.4 L108.5 30.4 L106.7 40.8 L83.1 47.5Z" fill="#36545C" stroke="#36545C" stroke-width="4.5" stroke-linejoin="round"></path><circle class="wm-s" cx="6" cy="20" r="3" fill="#C9A49E"></circle><circle class="wm-s" cx="118" cy="26" r="3" fill="#C9A49E"></circle></g></svg>'
 
 NAV = [
     ("index.html", "Startseite"),
@@ -428,8 +422,8 @@ FOOTER = f'''<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo logo-teile" data-logo-wimpel><img class="lt-schrift" src="img/logo-schrift.png" alt="Logo {ORG}" width="1030" height="608" loading="lazy"><img class="lt-schnur" src="img/logo-schnur.png" alt="" width="718" height="187" loading="lazy"><img class="lt-flag lt-w1" src="img/logo-wimpel-1.png" alt="" width="80" height="116" loading="lazy"><img class="lt-flag lt-w2" src="img/logo-wimpel-2.png" alt="" width="81" height="118" loading="lazy"><img class="lt-flag lt-w3" src="img/logo-wimpel-3.png" alt="" width="81" height="120" loading="lazy"><img class="lt-flag lt-w4" src="img/logo-wimpel-4.png" alt="" width="81" height="122" loading="lazy"><img class="lt-flag lt-w5" src="img/logo-wimpel-5.png" alt="" width="80" height="122" loading="lazy"><img class="lt-flag lt-w6" src="img/logo-wimpel-6.png" alt="" width="84" height="122" loading="lazy"><img class="lt-flag lt-w7" src="img/logo-wimpel-7.png" alt="" width="93" height="119" loading="lazy"></div>
-        <p>Kinderkrippe • Kindergarten • Kinderhort<br><span class="footer-claim">Weil Qualität zählt!</span></p>
+        <img class="footer-logo" src="img/logo-gestapelt-invers.svg" alt="Logo {ORG}" width="530" height="422" loading="lazy">
+        <p><span class="footer-claim">Weil Qualität zählt!</span></p>
       </div>
       <div>
         <h2 class="foot-title">Anschrift</h2>
@@ -1616,7 +1610,7 @@ def nb_karte(titel, punkte, links):
     return f'<article class="nb-karte reveal"><h3>{titel}</h3><ul>{li}</ul><div class="nb-links">{ln}</div></article>'
 neu = page_hero("Neu bei uns", "Ihr Kind hat einen Platz bekommen? Hier steht kurz, was in den ersten Wochen wichtig ist.",
                 "img/blick-vom-fenster-in-den-raum.jpg", "Die ersten Wochen", alt="Heller Gruppenraum im Kindergarten")
-neu += section("bereiche-neu", "", "Je nach Bereich", "", '<div class="nb-druck-kopf"><img src="img/favicon.svg" alt="" width="64" height="64"><div><h2>Neu bei uns</h2><p>Kath. Kinder- und Jugendhort Grombühl e. V. – was in den ersten Wochen wichtig ist.</p></div></div><div class="nb-grid">' +
+neu += section("bereiche-neu", "", "Je nach Bereich", "", '<div class="nb-druck-kopf"><img src="img/logo-wimpel.svg" alt="" width="64" height="56"><div><h2>Neu bei uns</h2><p>Kath. Kinder- und Jugendhort Grombühl e. V. – was in den ersten Wochen wichtig ist.</p></div></div><div class="nb-grid">' +
     nb_karte("Kinderkrippe", ["Die Eingewöhnung planen wir gemeinsam mit Ihnen. Sie dauert etwa vier Wochen.",
                               "Bitte Windeln, Feuchttücher und ggf. Wundschutzcreme für Ihr Kind mitbringen.",
                               "Nach dem Mittagessen gibt es jeden Tag eine Ruhezeit."],
@@ -2070,7 +2064,7 @@ with open(os.path.join(W, "sw.js"), "w", encoding="utf-8") as f:
 
 # Favicon
 with open(os.path.join(W, "img/favicon.svg"), "w", encoding="utf-8") as f:
-    f.write(BRAND_MARK.replace('class="brand-mark" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''))
+    f.write(FAVICON_SVG)
 print("ok")
 
 # ---------- css/erzeugt.css: Vorschaubilder, Wortwolke, Reihenfolgen (statt style-Attributen, CSP ohne 'unsafe-inline') ----------
@@ -2268,7 +2262,7 @@ code{{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--gruen);bord
 .k:focus-visible{{outline:3px solid var(--ink);outline-offset:3px}}
 .fuss{{margin-top:28px;font-size:14px;color:var(--soft)}}
 </style></head><body><main>
-<div class="kopf"><img src="../img/favicon.svg" alt=""><div><b>Prüfbericht zur Webseite</b><small>Gebaut am {dt.datetime.now():%d.%m.%Y um %H:%M} Uhr</small></div></div>
+<div class="kopf"><img src="../img/logo-wimpel.svg" alt=""><div><b>Prüfbericht zur Webseite</b><small>Gebaut am {dt.datetime.now():%d.%m.%Y um %H:%M} Uhr</small></div></div>
 <div class="lage {stufe}" role="status"><h1>{kopf}</h1><p>{unter}</p></div>
 {"".join(teile)}
 <div class="knoepfe"><a class="k" href="../index.html">Vorschau ansehen</a>{knopf_anl}</div>

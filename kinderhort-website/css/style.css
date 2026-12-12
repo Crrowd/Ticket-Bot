@@ -149,8 +149,8 @@ strong, b { font-weight: 600; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand-mark { width: 42px; height: 42px; flex: none; transition: rotate .5s var(--ease); }
-@media (hover: hover) and (pointer: fine) { .brand:hover .brand-mark { rotate: -8deg; } }
+.brand-mark { width: 52px; height: 46px; flex: none; }
+
 /* Voller Name in einer Zeile; wird es eng, bricht er sauber in zwei Zeilen um */
 .brand-text { display: block; min-width: 0; font: 600 1.15rem/1.2 var(--font-head); letter-spacing: 0; white-space: nowrap; }
 .brand-text .b-pre, .brand-text .b-name { display: inline; }
@@ -668,7 +668,8 @@ table.plan tfoot td { font-weight: 600; background: var(--rose); color: var(--in
 @media (hover: hover) and (pointer: fine) { .site-footer a:hover { color: var(--rose); } }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .site-footer li { overflow-wrap: anywhere; }
-.footer-logo { width: 200px; margin-bottom: 16px; }
+.footer-logo { display: block; width: 250px; height: auto; margin: 0 0 20px -8px; }
+@media (max-width: 700px) { .footer-logo { width: 220px; } .brand-mark { width: 44px; height: 40px; } }
 .footer-claim { color: var(--rose); font-weight: 600; }
 .footer-bottom { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: .92rem; color: var(--fg-soft); }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
@@ -2966,19 +2967,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 @keyframes gi-funkel { 40% { scale: 1.25; rotate: 18deg; } }
 
 /* ===== Wimpel im Logo (01.12.2026) ===== */
-.logo-teile { position: relative; }
-.logo-teile img { position: absolute; height: auto; display: block; }
-.logo-teile .lt-schrift { position: relative; width: 100%; }
-.logo-teile .lt-flag { transform-origin: 50% 0; }
-.logo-teile .lt-schnur { left: 30.291%; top: 51.151%; width: 69.709%; }
-.logo-teile .lt-w1 { left: 33.786%; top: 80.921%; width: 7.767%; --i: 0; }
-.logo-teile .lt-w2 { left: 43.204%; top: 79.770%; width: 7.864%; --i: 1; }
-.logo-teile .lt-w3 { left: 52.913%; top: 77.632%; width: 7.864%; --i: 2; }
-.logo-teile .lt-w4 { left: 62.524%; top: 73.520%; width: 7.864%; --i: 3; }
-.logo-teile .lt-w5 { left: 71.748%; top: 68.750%; width: 7.767%; --i: 4; }
-.logo-teile .lt-w6 { left: 81.165%; top: 62.007%; width: 8.155%; --i: 5; }
-.logo-teile .lt-w7 { left: 90.097%; top: 54.276%; width: 9.029%; --i: 6; }
-@media (prefers-reduced-motion: reduce) { .timeline li::before, .timeline li > *, .logo-teile img, .group-ic svg { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .timeline li::before, .timeline li > *, .group-ic svg { animation: none !important; } }
 .timeline.tl-lauf li::before { z-index: 1; }
 
 /* ===== Seitenwechsel G „Leichte Tiefe“ + E „Foto wächst“ (01.12.2026) ===== */
@@ -4723,3 +4712,6 @@ table.plan small, .event p > strong, .hint h3, .hint p, .note-card h3 { -webkit-
 @media (prefers-reduced-motion: reduce) { .lp-licht { display: none; } }
 html.calm .lp-licht { display: none; }
 @media print { .lp-licht { display: none !important; } }
+
+/* Neues Logo (Wimpel, 12.12.2026): Druckblatt zeigt den Kopf mit Logo auch beim Drucken */
+@media print { .nb-druck-kopf img { display: block !important; object-fit: contain; } }

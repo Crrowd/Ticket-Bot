@@ -14,7 +14,7 @@ def svg(data):
     s = s[s.index("<svg"):].replace('fill="#000000"', 'fill="#1E3B44"')
     return s
 font = base64.b64encode(open(os.path.join(W, "fonts/plus-jakarta-sans-latin-wght-normal.woff2"), "rb").read()).decode()
-logo = base64.b64encode(open(os.path.join(W, "img/favicon.svg"), "rb").read()).decode()
+logo = base64.b64encode(open(os.path.join(W, "img/logo-wimpel.svg"), "rb").read()).decode()
 karten = "".join(f'<div class="code"><div class="qr">{svg(u)}</div><div><h2>{t}</h2><p>{s}</p><p class="url">{z}</p></div></div>' for t, s, u, z in CODES)
 html = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Aushang mit QR-Codes</title>
 <style>
