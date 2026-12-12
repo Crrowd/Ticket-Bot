@@ -1368,6 +1368,8 @@ html.dunkel .feld-x:focus-visible { outline: 3px solid #D2DEDB; }
 html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 }
 html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
+html.dunkel:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
+html.dunkel:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

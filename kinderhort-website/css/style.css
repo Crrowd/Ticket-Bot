@@ -4756,3 +4756,8 @@ body { overflow-x: clip; }
   /* nur am Bildschirm sinnvoll */
   #auch, .karte, .room-ic, .faq summary::after, .faq summary::before { display: none !important; }
 }
+
+/* ===== 12.12.2026: kräftigere Rahmen (Filter-Knöpfe, runde Pfeile) und mehr Platz am quer gehaltenen Handy ===== */
+html:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
+html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
+@media (orientation: landscape) and (max-height: 500px) { .sticky-title { display: none !important; } }

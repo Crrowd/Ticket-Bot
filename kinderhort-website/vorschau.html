@@ -4764,6 +4764,11 @@ body { overflow-x: clip; }
   #auch, .karte, .room-ic, .faq summary::after, .faq summary::before { display: none !important; }
 }
 
+/* ===== 12.12.2026: kräftigere Rahmen (Filter-Knöpfe, runde Pfeile) und mehr Platz am quer gehaltenen Handy ===== */
+html:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
+html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
+@media (orientation: landscape) and (max-height: 500px) { .sticky-title { display: none !important; } }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6227,6 +6232,8 @@ html.dunkel .feld-x:focus-visible { outline: 3px solid #D2DEDB; }
 html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6EEEC; }
 }
 html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
+html.dunkel:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
+html.dunkel:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

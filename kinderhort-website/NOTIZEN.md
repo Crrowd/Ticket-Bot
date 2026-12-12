@@ -1436,3 +1436,9 @@ Druckansicht behoben (am Bildschirm unsichtbar, Block „Runde 3“ am Ende von 
 Offen, nur mit Freigabe (sichtbar):
 - Handy quer: Leiste + Seitentitel oben belegen 28 % der Höhe. Idee: Seitentitel bei wenig Höhe ausblenden.
 - Rahmen von hellen Knöpfen (1,7:1) und Filter-Chips (ca. 1,1:1) sind blass. Idee: auf mindestens 3:1 stärken.
+
+## Rahmen und Quer-Ansicht 12.12.2026 (freigegeben)
+- Filter-Knöpfe bei den Fragen: Rahmen 62 % der Schriftfarbe (vorher 1,3:1, jetzt 3,7:1).
+- Runde Pfeile (Rundgang): Rahmen 72 % der Schriftfarbe (vorher 2,7:1, jetzt 4,9:1 hell / 4,4:1 dunkel).
+- Handy quer (Höhe bis 500 px): Abschnitts-Schild (sticky-title) ausgeblendet.
+- Regeln am Ende von style.css; html:root-Selektoren, damit sie auch die Dunkel-Regeln schlagen.
