@@ -4723,3 +4723,36 @@ html.calm .lp-licht { display: none; }
 /* Das zugeklappte Handy-Menü liegt außerhalb des Bildschirms: bei großer Schrift darf es die Seite nicht seitlich verschiebbar machen */
 body { overflow-x: clip; }
 .yearline.lsp-tage { grid-template-columns: minmax(0, 1fr); }
+
+/* ===== UX-Prüfung Runde 3 (12.12.2026): Druckansicht ===== */
+@media print {
+  /* Kopfzeile auf dem Papier: wer und wo */
+  body:not(.seite-neu):not(.print-brief):not(.print-tagesblatt) main::before { content: "Kath. Kinder- und Jugendhort Grombühl e. V. · Lindleinstraße 20, 97080 Würzburg · 0931 2789892 0 · kinderhort-grombuehl.de"; display: block; font-size: 8.5pt; color: #333; border-bottom: 1px solid #999; padding-bottom: 4pt; margin-bottom: 8pt; }
+  /* Seitentitel und Einleitung wieder drucken (ohne Foto) */
+  body:not(.seite-neu) .page-hero { display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; min-height: 0 !important; }
+  body:not(.seite-neu) .page-hero-card { display: block !important; min-height: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; color: #000 !important; }
+  body:not(.seite-neu) .page-hero-card > img, body:not(.seite-neu) .page-hero-card > picture, body:not(.seite-neu) .page-hero-card::before, body:not(.seite-neu) .page-hero-card::after, .page-hero .kb-pause, .page-hero .ph-kreis, .page-hero .btn-row, .page-hero .eyebrow { display: none !important; }
+  table.plan-druck tr { break-inside: avoid; }
+  table.plan-druck { break-inside: avoid; }
+  body:not(.seite-neu) .page-hero-content { padding: 0 !important; color: #000 !important; }
+  body:not(.seite-neu) .page-hero-content p { color: #000 !important; }
+  /* „Das Wichtigste in Kürze“ war im Druck leer (noch nicht eingeblendet) */
+  .kurz, .kurz li, html body main .reveal, html body main .reveal > * { opacity: 1 !important; }
+  /* vergangene Termine sind am Bildschirm ausgeblendet, dann auch auf dem Papier */
+  html body .event[hidden] { display: none !important; }
+  /* Karten, die am Bildschirm erst beim Hinscrollen erscheinen, sind auf Papier sofort da */
+  html body .ls-warten *, html body .wave-wait .tour-item { opacity: 1 !important; }
+  details.lp-gruss-mehr[open] > summary { display: none !important; }
+  /* Anführungszeichen-Kreis sitzt auf der Kartenkante, nicht im Text */
+  html body main .zk-kreis { translate: -50% -50% !important; }
+  html body main .zk-gruss .zk-kreis { translate: 0 -50% !important; }
+  /* Symbole werden nicht gedruckt, dann auch keine leeren Kreise */
+  html body main .zk-ic, html body main .ls-kreis:has(> svg) { display: none !important; }
+  html body main .zk-stat { padding-top: 20px !important; }
+  html body .ls-warten :is(.zk-karte, .zk-stat, .ls-karte), html body .wave-wait .tour-item { translate: none !important; transform: none !important; }
+  /* Schließtage als Tabelle statt leerer Überschrift */
+  table.plan-druck { display: table !important; width: 100%; }
+  table.plan-druck .amp-tag { display: none !important; }
+  /* nur am Bildschirm sinnvoll */
+  #auch, .karte, .room-ic, .faq summary::after, .faq summary::before { display: none !important; }
+}

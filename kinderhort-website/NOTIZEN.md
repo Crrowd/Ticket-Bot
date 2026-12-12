@@ -1411,3 +1411,28 @@ Geprüft: 320 px Breite (Zoom 400 %), doppelt große Schrift, Abstände zwischen
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
 - Hochladen per Doppelklick (nur geänderte Dateien, vorher Prüfung, danach Online-Check) – erst wenn der Hoster feststeht; Zugangsdaten nur lokal.
+
+## UX-Prüfung Runde 3 12.12.2026
+
+Geprüft: Bewegung, Fenster, Leer-Zustände, Handy quer, Rahmenkontrast, Druck.
+
+In Ordnung (nichts geändert):
+- Bei „weniger Bewegung“ und Ruhemodus laufen nur sanfte Einblendungen.
+- Suche, Bildansicht, Geschichte, Hausbild: Fokus geht hinein, Escape schließt, Fokus kehrt zurück.
+- Leere Suchergebnisse und leere Fragen-Filter haben hilfreiche Texte.
+
+Druckansicht behoben (am Bildschirm unsichtbar, Block „Runde 3“ am Ende von style.css):
+- Kopfzeile mit Name, Adresse, Telefon auf jeder Druckseite (außer Brief/Tagesblatt/Neu-Seite).
+- Seitentitel und Einleitung werden gedruckt (Foto, Kreis, Knöpfe nicht).
+- Kurz-Box, Brief „Liebe Eltern!“ und Schließtage-Text waren unsichtbar (Einblend-Effekt), jetzt sichtbar.
+- Schließtage-Tabelle bleibt zusammen.
+- Vergangene Termine werden nicht mehr gedruckt.
+- Elternstimmen und Hort-Zahlen (erscheinen am Bildschirm erst beim Hinscrollen) jetzt sichtbar.
+- Anführungszeichen-Kreis lag im Druck über dem Text: wieder auf der Kartenkante.
+- Leere Symbol-Kreise (Symbole werden nie gedruckt) ausgeblendet.
+- Ganzer Gruß der Leitung wird beim Drucken aufgeklappt (main.js, beforeprint).
+- Karte, „Auch bei uns“, rosa Raum-Kreise, Fragen-Pfeile weggelassen.
+
+Offen, nur mit Freigabe (sichtbar):
+- Handy quer: Leiste + Seitentitel oben belegen 28 % der Höhe. Idee: Seitentitel bei wenig Höhe ausblenden.
+- Rahmen von hellen Knöpfen (1,7:1) und Filter-Chips (ca. 1,1:1) sind blass. Idee: auf mindestens 3:1 stärken.

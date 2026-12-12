@@ -1639,7 +1639,7 @@
   /* ---------- Ganze Seite drucken: alle Antworten bei den Fragen mitdrucken, danach wieder schließen ---------- */
   (function () {
     var auf = [];
-    addEventListener("beforeprint", function () { auf = $$(".faq details:not([open])"); auf.forEach(function (d) { d.open = true; }); });
+    addEventListener("beforeprint", function () { auf = $$(".faq details:not([open]), details.lp-gruss-mehr:not([open])"); auf.forEach(function (d) { d.open = true; }); });
     addEventListener("afterprint", function () { auf.forEach(function (d) { d.open = false; }); auf = []; });
   })();
 
