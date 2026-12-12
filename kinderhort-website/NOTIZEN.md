@@ -1387,6 +1387,17 @@ Die Nutzerin hat Entwurf 2 gewählt (+ Logo). Im geöffneten Formular sitzt oben
 - Druckfehler behoben: `main img {display:none}` hatte das Logo im Druckkopf versteckt.
 - Alte Logo-Dateien (logo-schrift.png, logo-schnur.png, logo-wimpel-1..7.png) entfernt.
 
+## UX-Prüfung (ui-ux-pro-max) 12.12.2026
+
+Alle 13 Seiten nachgemessen (Handy hochkant/quer, Computer). Eingebaut:
+- Tippflächen: Impressum/Datenschutz im Fuß jetzt 44 px hoch (unsichtbare Fläche `.footer-bottom a::after`), Kopf-Knöpfe Dunkelmodus/Suche am Handy 44×44, Unternavigation am Handy 44 px. Dafür am Handy etwas engere Lücken im Kopf (4 px) und unter 400 px eine etwas kleinere Wimpel-Marke, damit der Name nicht öfter umbricht als vorher.
+- Schon vorher in Ordnung (unsichtbar vergrößerte Tippfläche, nichts geändert): Telefonnummern der Gruppen, „Route mit Google Maps“, ✕ beim Hinweis, Kopier-Knöpfe.
+- Fotos: jede Aufnahme bekommt zusätzlich eine 480-px-Fassung (`-480.webp`), die Größenangaben (`sizes`) stimmen jetzt mit der echten Anzeigegröße (Räume, Rundgang, Bereichskarten, Seitenkopf). Geprüft: kein Foto wird unschärfer. Fotos aller Bereiche zusammen: Startseite iPhone 639 → 374 KB, Bereichsseiten am Computer rund ein Drittel weniger, am iPhone 3–15 % weniger.
+- Lange Zeilen: Hinweis unter den Schließtagen und Abo-Hinweis höchstens 36em breit; bei mittlerer Breite (Handy quer, Tablet) Fließtext höchstens 38em.
+- Kleine Schrift 12 px → 13 px: Schnellwege „Schon bei uns?“, Altersangaben, Leitsatz-Schild, Datei-Angaben, PDF/ICS-Kästchen, „neu“, Bereich-Schildchen und „in X Tagen“ auf Aktuelles. Einleitung Startseite am Handy 16 px.
+- Bewusst nicht geändert: der runde Alters-Kreis im Seitenkopf der Bereiche (Gestaltung, 12 px passt in den Kreis), Karten-Quellenangabe.
+- Nebenbei behoben: Tage-Zähler zeigte „in 0 Tagen“ (Klasse `.roll` doppelt; die Merklisten-Zahl heißt jetzt `.zahl-roll`).
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).

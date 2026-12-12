@@ -584,7 +584,7 @@ table.plan tbody tr { transition: background .2s; }
 table.plan .num { text-align: right; }
 table.plan td small { display: block; color: var(--fg-soft); font-size: .84rem; }
 table.plan tfoot td { font-weight: 600; background: var(--rose); color: var(--ink); border: 0; }
-.plan-note { color: var(--fg-soft); font-size: 1rem; margin-top: 16px; }
+.plan-note { color: var(--fg-soft); font-size: 1rem; margin-top: 16px; max-width: 36em; }
 
 /* ---------- Aktuelles ---------- */
 .notes-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -617,7 +617,7 @@ table.plan tfoot td { font-weight: 600; background: var(--rose); color: var(--in
 .dl-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .dl-link { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: var(--r-sm); background: rgb(var(--deep-rgb) / .22); text-decoration: none; font-weight: 600; line-height: 1.35; transition: background .2s, translate .25s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .dl-link:hover { background: rgb(var(--deep-rgb) / .4); translate: 3px 0; } }
-.dl-link .ficon { width: 40px; height: 40px; border-radius: 10px; background: var(--rose); color: var(--ink); display: grid; place-items: center; flex: none; font-size: .75rem; font-weight: 600; letter-spacing: .04em; }
+.dl-link .ficon { width: 40px; height: 40px; border-radius: 10px; background: var(--rose); color: var(--ink); display: grid; place-items: center; flex: none; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
 .dl-link small { display: block; color: var(--fg-soft); font-weight: 500; font-size: .84rem; }
 @media (max-width: 900px) { .downloads, .downloads.two { grid-template-columns: minmax(0, 1fr); } }
 
@@ -849,6 +849,7 @@ img.ph { background-size: cover; background-position: center; }
 /* Größere Trefferflächen für kleine Links und Knöpfe (mind. 44 px) */
 .site-footer li a, .plan-note a, .phone-list a, .footer-bottom a, .contact-row a { position: relative; }
 .site-footer li a::after, .plan-note a::after, .phone-list a::after, .footer-bottom a::after, .contact-row a::after, .icon-btn::after, .copy-btn::after { content: ""; position: absolute; inset: -9px -8px; }
+.footer-bottom a::after { inset: -13px -6px; }   /* 44 px hoch (UX-Prüfung 12.12.2026) */
 .round-btn, .lb-btn, .nav-toggle { touch-action: manipulation; }
 
 /* Ränder am Handy mit Aussparung/Systemleisten */
@@ -1329,7 +1330,7 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 
 /* 8 Downloads mit Vorschau */
 .dl-link { position: relative; }
-.dl-link .new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: var(--ok); color: var(--deep); font-size: .75rem; font-weight: 600; vertical-align: 2px; }
+.dl-link .new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: var(--ok); color: var(--deep); font-size: 13px; font-weight: 600; vertical-align: 2px; }
 
 
 
@@ -1475,7 +1476,7 @@ table.plan tr.now > * { background: var(--rose-soft); }
 table.plan tr.next > * { background: var(--next-tint); }
 table.plan tr.now > *, table.plan tr.next > * { color: var(--ink); }
 table.plan tr.now small, table.plan tr.next small { color: var(--ink-soft); }
-table.plan tr th .amp-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 6px; font: 600 .75rem var(--font-body); letter-spacing: .02em; vertical-align: 2px; white-space: nowrap; text-decoration: none; }
+table.plan tr th .amp-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 6px; font: 600 13px var(--font-body); letter-spacing: .02em; vertical-align: 2px; white-space: nowrap; text-decoration: none; }
 table.plan tr.now .amp-tag { background: var(--state-now); color: #fff; }
 table.plan tr.next .amp-tag { background: var(--state-next); color: #fff; }
 
@@ -2009,7 +2010,7 @@ html.revisit .hero-collage figure { animation-duration: .4s; animation-delay: 0s
 .ev-filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) { .ev-filter button[aria-pressed="false"]:hover { background: rgb(var(--ink-rgb) / .08); } }
 .event.bf-out { display: none; }
-.ev-bereich { display: inline-block; margin: 2px 0 4px; padding: 1px 8px; border-radius: 6px; background: rgb(var(--white-rgb) / .16); font-size: .78rem; font-weight: 600; }
+.ev-bereich { display: inline-block; margin: 2px 0 4px; padding: 1px 8px; border-radius: 6px; background: rgb(var(--white-rgb) / .16); font-size: 13px; font-weight: 600; }
 .ev-filter-empty { margin: 0 0 16px; }
 /* Krankmelden: zuletzt angerufene Gruppe */
 .krank .krank-last { justify-self: stretch; justify-content: center; }
@@ -2735,7 +2736,7 @@ a.lp-kreis:focus-visible { outline: 3px solid var(--surface); outline-offset: 4p
 .nb-alle a:focus-visible { outline: 3px solid var(--surface); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .nb-alle a:hover { translate: 0 -2px; } }
 .anm-neu { margin: 16px 0 0; font-size: 18px; line-height: 28px; }
-.abo-hinweis { margin: 18px 0 0; max-width: 70ch; }
+.abo-hinweis { margin: 18px 0 0; max-width: 36em; }
 @media (max-width: 900px) { .nb-grid, .nb-alle { grid-template-columns: minmax(0, 1fr); } .nb-karte { padding: 22px; } }
 .nb-alle span { min-width: 0; }
 .nb-alle b { hyphens: auto; overflow-wrap: break-word; }
@@ -3066,7 +3067,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
 .dk img { width: 100%; height: auto; aspect-ratio: 300 / 424; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px -10px rgb(0 0 0 / .4); }
 .dk span { display: grid; gap: 2px; }
 .dk b { font-size: .95rem; line-height: 1.25; }
-.dk small { font-size: .8rem; color: var(--ink-soft); }
+.dk small { font-size: 13px; color: var(--ink-soft); }
 @media (hover: hover) and (pointer: fine) { .dk { transition: box-shadow .2s var(--ease-out); } .dk:hover { box-shadow: 0 0 0 2px var(--rose); } }
 .dk:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .db-qrb { margin-top: 5mm; padding: 3mm 4mm; gap: 4mm; }
@@ -3201,19 +3202,19 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   .start .lp-hero-bild { order: -1; }
   .start .lp-hero-bild img { aspect-ratio: auto; height: 240px; border-radius: 30px; box-shadow: none; }
   .start .lp-kreis, .start .lp-hero .eyebrow, .start .lp-hero .lp-weiter { display: none; }
-  .start .k-sticker { display: inline-block; position: absolute; padding: 5px 12px; border-radius: 999px; background: var(--rose); font-size: 12px; line-height: 16px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
+  .start .k-sticker { display: inline-block; position: absolute; padding: 5px 12px; border-radius: 999px; background: var(--rose); font-size: 13px; line-height: 16px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
   .start .k-s1 { left: 12px; bottom: -12px; rotate: -6deg; }
   .start .k-s2 { right: 12px; top: 14px; rotate: 5deg; background: #fff; }
   .start main .lp-h1 { margin-top: 8px; font-size: 33px; line-height: 35px; font-weight: 700; letter-spacing: -.035em; }
   .start .lp-h1 br { display: none; }
-  .start .lp-hero .lp-lead { font-size: 15.5px; line-height: 1.6; }
+  .start .lp-hero .lp-lead { font-size: 16px; line-height: 1.6; }
   .start .lp-hero .lp-aktion { display: grid; width: 100%; }
   .start .lp-hero .lp-aktion .lp-btn { width: 100%; justify-content: center; border-radius: 16px; box-shadow: 0 10px 24px -14px rgb(var(--ink-rgb) / .45); }
   /* Schon bei uns? als helle Karte mit vier Symbolen */
   .start .lp-eltern { margin-top: 26px; display: grid; gap: 12px; padding: 18px 12px; border-radius: 24px; background: #fff; box-shadow: 0 18px 40px -28px rgb(var(--ink-rgb) / .5); }
   .start .lp-eltern b { text-align: center; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: 0; }
   .start .lp-eltern-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .start .lp-eltern-links a { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 0; padding: 2px 0; border-radius: 12px; background: none; box-shadow: none; font-size: 12px; line-height: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+  .start .lp-eltern-links a { display: grid; justify-items: center; align-content: start; gap: 7px; min-height: 0; padding: 2px 0; border-radius: 12px; background: none; box-shadow: none; font-size: 13px; line-height: 16px; font-weight: 600; text-align: center; text-decoration: none; }
   .start .lp-eltern-links svg { display: block; width: 54px; height: 54px; padding: 16px; border-radius: 18px; background: var(--rose-soft); color: var(--ink); }
   /* Bereiche als leicht versetzt gestapelte Karten */
   .start #bereiche .lp-karten { gap: 14px; }
@@ -3227,7 +3228,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   .start #bereiche .lp-in h3 { font-size: 19px; line-height: 24px; }
   .start #bereiche .lp-in p { font-size: 13px; line-height: 1.45; }
   .start #bereiche .lp-gruppen, .start #bereiche .lp-in .lp-link { display: none; }
-  .start #bereiche .lp-alter { padding: 4px 10px; font-size: 11.5px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
+  .start #bereiche .lp-alter { padding: 4px 10px; font-size: 13px; font-weight: 700; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .35); }
   /* Leitsatz: rosé Karte, weißer Kreis, weißer Marker */
   .start .lp-leit { padding: 40px 0 16px; background: none; }
   .start .ls-karte { margin-top: 26px; padding: 40px 20px 24px; background: var(--rose); box-shadow: none; }
@@ -3235,7 +3236,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   .start .lp-leit .ls-zitat { margin-bottom: 10px; font-size: 32px; line-height: 1.05; font-weight: 700; }
   .start .ls-mark { background-image: linear-gradient(#fff, #fff); }
   .start .lp-leit .ls-text { font-size: 14.5px; line-height: 1.55; }
-  .start .lp-leit .ls-schild { margin-top: 14px; padding: 4px 12px; background: #fff; font-size: 12px; line-height: 16px; }
+  .start .lp-leit .ls-schild { margin-top: 14px; padding: 4px 12px; background: #fff; font-size: 13px; line-height: 16px; }
   /* Platz: Weg mit gepunkteter Linie */
   .start .lp-schritte { gap: 0; position: relative; }
   .start .lp-schritte::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 44px; width: 2px; background: repeating-linear-gradient(var(--rose-deep) 0 6px, transparent 6px 12px); }
@@ -3405,7 +3406,7 @@ html.calm .timeline.tl-warte li::before, html.calm .timeline.tl-warte li > * { o
   /* Sprungmarken als Knöpfchen */
   .subnav { background: rgb(243 248 247 / .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .subnav ul { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 2px 0 !important; gap: 6px; }
-  .subnav a { min-height: 40px; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+  .subnav a { min-height: 44px; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
   .subnav a:not([aria-current="true"]) { background: #fff; box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .1); }
   .subnav-knob { border-radius: 999px; }
   /* Leitgedanke als rosé Karte mit weißem Kreis */
@@ -4561,8 +4562,8 @@ html.calm .nav-open .nav-dunkel { animation: none; }
 
 /* Dunkelmodus-Knopf auch am Handy in der Kopfleiste sichtbar: Knöpfe etwas schmaler, damit alles in eine Reihe passt */
 @media (max-width: 760px) {
-  .header-inner > .dunkel-btn { display: inline-grid; width: 40px; height: 40px; margin-left: auto; }
-  .header-inner > .dunkel-btn + .search-btn { width: 40px; height: 40px; margin-left: 0; }
+  .header-inner > .dunkel-btn { display: inline-grid; width: 44px; height: 44px; margin-left: auto; }
+  .header-inner > .dunkel-btn + .search-btn { width: 44px; height: 44px; margin-left: 0; }
   .header-inner { gap: 6px; }
   .header-inner > .nav-toggle { margin-left: 0; }
 }
@@ -4707,6 +4708,15 @@ html.calm .lp-licht { display: none; }
 
 /* Neues Logo (Wimpel, 12.12.2026): Druckblatt zeigt den Kopf mit Logo auch beim Drucken */
 @media print { .nb-druck-kopf img { display: block !important; object-fit: contain; } }
+
+/* ===== UX-Prüfung 12.12.2026: kürzere Zeilen bei mittlerer Breite (Handy quer, Tablet) ===== */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .section-head p, .faq details > div p, .note-card p, .pill-list p, .split p, .info-card p, .lotse-item p { max-width: 38em; }
+  .section-head.center p { margin-inline: auto; }
+}
+/* Kopf am Handy: Knöpfe 44 px, dafür etwas engere Lücken und kleinere Marke, damit der Name nicht umbricht (UX-Prüfung 12.12.2026) */
+@media (max-width: 700px) { .header-inner { column-gap: 4px; } }
+@media (max-width: 400px) { .brand-mark { width: 40px; height: 36px; } }
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }

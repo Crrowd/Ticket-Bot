@@ -213,17 +213,20 @@ def webp(src):
         return ""
     base = src[:-4]
     full, small, mid = (os.path.join(W, base + x) for x in (".webp", "-800.webp", "-1200.webp"))
+    mini = os.path.join(W, base + "-480.webp")      # kleine Fassung für Vorschaubilder (UX-Prüfung 12.12.2026)
     w, h = dims(src)
     gross = max(w, h) > 1200          # mittlere Größe für Handys mit hoher Pixeldichte (spart ca. 40 %)
-    if not os.path.exists(full) or not os.path.exists(small) or (gross and not os.path.exists(mid)):
+    if not os.path.exists(full) or not os.path.exists(small) or not os.path.exists(mini) or (gross and not os.path.exists(mid)):
         with Image.open(os.path.join(W, src)) as im:
             im = im.convert("RGB")
             if not os.path.exists(full): im.save(full, "WEBP", quality=74, method=6)
             if not os.path.exists(small): sm = im.copy(); sm.thumbnail((800, 800)); sm.save(small, "WEBP", quality=74, method=6)
+            if not os.path.exists(mini): mi = im.copy(); mi.thumbnail((480, 480)); mi.save(mini, "WEBP", quality=72, method=6)
             if gross: md = im.copy(); md.thumbnail((1200, 1200)); md.save(mid, "WEBP", quality=74, method=6)
+    nw = min(480, w) if w >= h else int(480 * w / h)
     sw = min(800, w) if w >= h else int(800 * w / h)
     mw = min(1200, w) if w >= h else int(1200 * w / h)
-    return f"{base}-800.webp {sw}w, " + (f"{base}-1200.webp {mw}w, " if gross else "") + f"{base}.webp {w}w"
+    return f"{base}-480.webp {nw}w, {base}-800.webp {sw}w, " + (f"{base}-1200.webp {mw}w, " if gross else "") + f"{base}.webp {w}w"
 
 _lqip = {}
 def lqip(src):
@@ -589,7 +592,7 @@ def page_hero(title, sub, image, kicker, links=None, alt="", kreis=None, rahmen=
     return f'''<section class="page-hero{" mit-kreis" if kreis else ""}{" mit-rahmen" if rahmen else ""}">
   <div class="container">{k_wimpel("k-wimpel-ph")}{kr}
     <div class="page-hero-card">
-      {img(image, alt or title, lazy=False, sizes="(max-width: 760px) 100vw, 50vw")}
+      {img(image, alt or title, lazy=False, sizes="(max-width: 600px) 100vw, (max-width: 900px) 48vw, 600px")}
       <div class="page-hero-content">
         <span class="eyebrow">{kicker}</span>
         <h1>{title}</h1>
@@ -622,13 +625,15 @@ def info_cards(cards):
 def rooms(items):
     """Räume mit Foto im Zweierraster; bei ungerader Zahl wird der letzte breit.
     Räume ohne Foto folgen gesammelt in einer eigenen Zeile – so steht nichts allein."""
+    ROOM_GROESSE = "(max-width: 600px) 72vw, 210px"
+    ROOM_GROESSE_BREIT = "(max-width: 600px) 72vw, (max-width: 1000px) 94vw, 620px"
     pics = [r for r in items if r[2]]
     texts = [r for r in items if not r[2]]
     out = []
     for n, r in enumerate(pics):
         name, text, image = r[:3]; alt = r[3] if len(r) > 3 else name
         wide = " wide" if len(pics) % 2 and n == len(pics) - 1 else ""
-        out.append(f'<article class="room{wide} reveal">{img(image, alt)}<div class="txt"><h3>{name}</h3><p>{text}</p></div></article>')
+        out.append(f'<article class="room{wide} reveal">{img(image, alt, sizes=ROOM_GROESSE_BREIT if wide else ROOM_GROESSE)}<div class="txt"><h3>{name}</h3><p>{text}</p></div></article>')
     html = '<div class="rooms wisch" data-wisch="Räume">' + "".join(out) + "</div>"
     if texts:
         html += f'<div class="rooms rooms-text n{len(texts)}">' + "".join(
@@ -652,7 +657,7 @@ def tour(group, items):
         figs.append(
             f'<figure class="tour-item"><button type="button" data-full="{image}" data-group="{group}" '
             f'data-title="{e(title)}" data-text="{e(text)}" aria-label="{e(title)} – {e(text)} (Bild vergrößern)">'
-            f'{img(image, title + " – " + text)}</button>'
+            f'{img(image, title + " – " + text, sizes="(max-width: 600px) 72vw, 460px")}</button>'
             f'<figcaption><strong>{title}</strong><span>{text}</span></figcaption></figure>')
     return f'''<div class="tour">
   <div class="tour-controls">
@@ -953,9 +958,9 @@ home = f'''
   <div class="container">
     <div class="lp-kopf reveal"><h2 class="lp-h2">Ein Haus für jedes Alter</h2><p class="lp-lead">Mit Krippe, Kindergarten und Hort unter einem Dach gibt es ein einheitliches Konzept und einen nahtlosen Wechsel.</p></div>
     <div class="lp-karten">
-      <a class="lp-karte lp-karte-link reveal" href="kinderkrippe.html"><span class="lp-bf">{img("img/p2160110.jpg", "Gruppenraum der Kinderkrippe", sizes="(max-width: 900px) 100vw, 380px")}</span><div class="lp-in"><span class="lp-alter">ab 11 Monaten</span><h3>Kinderkrippe</h3><ul class="lp-gruppen" aria-label="Gruppen"><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonne</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sterne</li></ul><p>Liebevolle Betreuung für die Kleinsten, bis zum August des Jahres, in dem sie 3 werden.</p><span class="lp-link">Zur Kinderkrippe</span></div></a>
-      <a class="lp-karte lp-karte-link reveal" href="kindergarten.html"><span class="lp-bf">{img("img/blick-vom-fenster-in-den-raum.jpg", "Gruppenraum im Kindergarten", sizes="(max-width: 900px) 100vw, 380px")}</span><div class="lp-in"><span class="lp-alter">3 Jahre bis Einschulung</span><h3>Kindergarten</h3><ul class="lp-gruppen" aria-label="Gruppen"><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13.5" r="7"/><path d="M10.2 15.8c1 .8 2.6.8 3.6 0M9.5 12h.01M14.5 12h.01"/></svg></span>Bären</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="5" ry="6"/><path d="M7.4 12.5h9.2M7.4 16.5h9.2M10.5 8.8 9 6M13.5 8.8 15 6"/><path d="M7.6 11.2C5 10.3 3.6 8 4.6 6.6S8 6.8 9 9M16.4 11.2c2.6-.9 4-3.2 3-4.6S16 6.8 15 9"/></svg></span>Bienen</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01M3.5 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.3-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.8V21M7 18a6 6 0 0 0 3.8-10.6"/></svg></span>Spatzen</li></ul><p>Projektarbeit, Englisch, Vorkurs Deutsch und viel Freispiel im großen Garten.</p><span class="lp-link">Zum Kindergarten</span></div></a>
-      <a class="lp-karte lp-karte-link reveal" href="kinderhort.html"><span class="lp-bf">{img("img/kreatviraum-5-1.jpg", "Kreativraum im Kinderhort", sizes="(max-width: 900px) 100vw, 380px")}</span><div class="lp-in"><span class="lp-alter">ab der Einschulung</span><h3>Kinderhort</h3><p>Für alle Schulformen, mit begleiteten und korrigierten Hausaufgaben, Freitagsausflügen und Ferienbetreuung.</p><span class="lp-link">Zum Kinderhort</span></div></a>
+      <a class="lp-karte lp-karte-link reveal" href="kinderkrippe.html"><span class="lp-bf">{img("img/p2160110.jpg", "Gruppenraum der Kinderkrippe", sizes="(max-width: 700px) 120px, (max-width: 900px) 88vw, 360px")}</span><div class="lp-in"><span class="lp-alter">ab 11 Monaten</span><h3>Kinderkrippe</h3><ul class="lp-gruppen" aria-label="Gruppen"><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonne</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sterne</li></ul><p>Liebevolle Betreuung für die Kleinsten, bis zum August des Jahres, in dem sie 3 werden.</p><span class="lp-link">Zur Kinderkrippe</span></div></a>
+      <a class="lp-karte lp-karte-link reveal" href="kindergarten.html"><span class="lp-bf">{img("img/blick-vom-fenster-in-den-raum.jpg", "Gruppenraum im Kindergarten", sizes="(max-width: 700px) 120px, (max-width: 900px) 88vw, 360px")}</span><div class="lp-in"><span class="lp-alter">3 Jahre bis Einschulung</span><h3>Kindergarten</h3><ul class="lp-gruppen" aria-label="Gruppen"><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13.5" r="7"/><path d="M10.2 15.8c1 .8 2.6.8 3.6 0M9.5 12h.01M14.5 12h.01"/></svg></span>Bären</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="5" ry="6"/><path d="M7.4 12.5h9.2M7.4 16.5h9.2M10.5 8.8 9 6M13.5 8.8 15 6"/><path d="M7.6 11.2C5 10.3 3.6 8 4.6 6.6S8 6.8 9 9M16.4 11.2c2.6-.9 4-3.2 3-4.6S16 6.8 15 9"/></svg></span>Bienen</li><li><span class="lp-gi" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01M3.5 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.3-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.8V21M7 18a6 6 0 0 0 3.8-10.6"/></svg></span>Spatzen</li></ul><p>Projektarbeit, Englisch, Vorkurs Deutsch und viel Freispiel im großen Garten.</p><span class="lp-link">Zum Kindergarten</span></div></a>
+      <a class="lp-karte lp-karte-link reveal" href="kinderhort.html"><span class="lp-bf">{img("img/kreatviraum-5-1.jpg", "Kreativraum im Kinderhort", sizes="(max-width: 700px) 120px, (max-width: 900px) 88vw, 360px")}</span><div class="lp-in"><span class="lp-alter">ab der Einschulung</span><h3>Kinderhort</h3><p>Für alle Schulformen, mit begleiteten und korrigierten Hausaufgaben, Freitagsausflügen und Ferienbetreuung.</p><span class="lp-link">Zum Kinderhort</span></div></a>
     </div>
   </div>
 </section>
@@ -978,9 +983,9 @@ home = f'''
   <div class="container">
     <div class="lp-kopf reveal"><h2 class="lp-h2">Mehr als Betreuung</h2><p class="lp-lead">Viel Raum zum Spielen, Lernen und Entspannen, mitten in der Stadt.</p></div>
     <div class="lp-zwei lp-drei">
-      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/garten.jpg" data-full="img/garten.jpg" data-group="aussen" data-title="Großer Außenbereich" data-text="Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche." aria-label="Außenbereich groß ansehen">{img("img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Großer Außenbereich</h3><p>Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche.</p></div></article>
-      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/weisser-raum-wassersaeulen-2.jpg" data-full="img/weisser-raum-wassersaeulen-2.jpg" data-group="weiss" data-title="Weißer Raum" data-text="{e(WEISSER_RAUM)}" aria-label="Weißer Raum groß ansehen">{img("img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Weißer Raum</h3><p>Wasserbett, Lichtwasserfall und Wassersäulen: ein Ort für Ruhe und Traumreisen.</p></div></article>
-      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/p2160054.jpg" data-full="img/p2160054.jpg" data-group="kueche" data-title="Hauseigene Küche" data-text="Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten." aria-label="Hauseigene Küche groß ansehen">{img("img/p2160054.jpg", "Hauseigene Küche", sizes="(max-width: 900px) 100vw, 380px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Hauseigene Küche</h3><p>Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten.</p></div></article>
+      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/garten.jpg" data-full="img/garten.jpg" data-group="aussen" data-title="Großer Außenbereich" data-text="Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche." aria-label="Außenbereich groß ansehen">{img("img/garten.jpg", "Außenbereich mit Liegebank, großem Sitzkissen und Luftballons vor dem Haus", sizes="(max-width: 900px) 88vw, 360px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Großer Außenbereich</h3><p>Sehr großes Außengelände mit altem Baumbestand, trotz Stadtlage – für alle Bereiche.</p></div></article>
+      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/weisser-raum-wassersaeulen-2.jpg" data-full="img/weisser-raum-wassersaeulen-2.jpg" data-group="weiss" data-title="Weißer Raum" data-text="{e(WEISSER_RAUM)}" aria-label="Weißer Raum groß ansehen">{img("img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen", sizes="(max-width: 700px) 160px, (max-width: 900px) 45vw, 360px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Weißer Raum</h3><p>Wasserbett, Lichtwasserfall und Wassersäulen: ein Ort für Ruhe und Traumreisen.</p></div></article>
+      <article class="lp-karte reveal"><a class="lp-bf lp-gross" href="img/p2160054.jpg" data-full="img/p2160054.jpg" data-group="kueche" data-title="Hauseigene Küche" data-text="Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten." aria-label="Hauseigene Küche groß ansehen">{img("img/p2160054.jpg", "Hauseigene Küche", sizes="(max-width: 700px) 160px, (max-width: 900px) 45vw, 360px")}<span class="lp-lupe" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg></span></a><div class="lp-in"><h3>Hauseigene Küche</h3><p>Zwei Köchinnen kochen täglich frisch und mit regionalen Zutaten.</p></div></article>
     </div>
     <div class="lb-mehr" aria-hidden="true">
       <a href="img/weisser-raum-wassersaeulen.jpg" data-full="img/weisser-raum-wassersaeulen.jpg" data-group="weiss" data-title="Weißer Raum" data-text="Die Wassersäulen vor den Spiegeln" tabindex="-1"></a>
@@ -1144,7 +1149,7 @@ krippe += abc_section("KrippenABC", "KrippenABC herunterladen", "downloads/Kripp
 def auch_bei_uns(eigene):
     karten = re.findall(r'<a class="lp-karte lp-karte-link reveal" href="([a-z]+\.html)">.*?</a></div></a>', home, re.S)
     bloecke = [m.group(0) for m in re.finditer(r'<a class="lp-karte lp-karte-link reveal" href="[a-z]+\.html">.*?<span class="lp-link">[^<]*</span></div></a>', home, re.S)]
-    andere = [b for b in bloecke if f'href="{eigene}"' not in b]
+    andere = [b.replace('sizes="(max-width: 700px) 120px, (max-width: 900px) 88vw, 360px"', 'sizes="(max-width: 900px) 88vw, 560px"') for b in bloecke if f'href="{eigene}"' not in b]
     assert len(andere) == 2, len(andere)
     return section("auch", "", "Auch bei uns im Haus", "Geschwister oder der nächste Schritt: Die anderen Bereiche sind gleich nebenan.",
                    '<div class="lp-karten auch-karten">' + "".join(andere) + "</div>", cls="alt")
