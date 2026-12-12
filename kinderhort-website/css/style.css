@@ -1075,7 +1075,7 @@ body:has(.site-header.hide) .subnav { top: calc(8px + env(safe-area-inset-top, 0
 
 
 /* Fragen durchsuchen */
-.faq-search { display: flex; align-items: center; gap: 12px; background: var(--paper); color: var(--ink); border-radius: var(--r-sm); padding: 4px 16px; box-shadow: var(--shadow); margin-bottom: 6px; }
+.faq-search { min-width: 0; display: flex; align-items: center; gap: 12px; background: var(--paper); color: var(--ink); border-radius: var(--r-sm); padding: 4px 16px; box-shadow: var(--shadow); margin-bottom: 6px; }
 .faq-search svg { flex: none; color: var(--ink-soft); }
 .faq-search input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: 500 1rem var(--font-body); color: var(--ink); min-height: 48px; }
 .faq-search:focus-within { box-shadow: 0 0 0 3px var(--ink), var(--shadow); }
@@ -1152,7 +1152,7 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 /* Durchwahl finden */
 .dial { margin-bottom: 20px; display: grid; gap: 8px; }
 .dial label { font-weight: 600; }
-.dial-field { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: var(--r-sm); padding: 4px 16px; box-shadow: var(--shadow); color: var(--ink-soft); }
+.dial-field { min-width: 0; display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: var(--r-sm); padding: 4px 16px; box-shadow: var(--shadow); color: var(--ink-soft); }
 .dial-field input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; font: 500 1rem var(--font-body); color: var(--ink); min-height: 48px; }
 .dial-field:focus-within { box-shadow: 0 0 0 3px var(--ink), var(--shadow); }
 .dial-field.err { box-shadow: 0 0 0 3px var(--rose-deep), var(--shadow); }
@@ -4710,3 +4710,16 @@ html.calm .lp-licht { display: none; }
 /* Kopf am Handy: Knöpfe 44 px, dafür etwas engere Lücken und kleinere Marke, damit der Name nicht umbricht (UX-Prüfung 12.12.2026) */
 @media (max-width: 700px) { .header-inner { column-gap: 4px; } }
 @media (max-width: 400px) { .brand-mark { width: 40px; height: 36px; } }
+
+/* ===== UX-Prüfung Runde 2 (12.12.2026) ===== */
+/* Pause-Knopf lag ab Tablet-Breite unter dem Alters-Kreis: nach unten rechts */
+@media (min-width: 701px) { .kb-pause { top: auto; bottom: 16px; } }
+/* doppelt große Schrift: nichts ragt seitlich heraus */
+.abo-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.abo-tabs::-webkit-scrollbar { display: none; }
+.sf-k strong, .sf-k small { overflow-wrap: anywhere; hyphens: auto; }
+.paed-liste li, .sz-status, .sz-status > * { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.sz-status { max-width: 100%; box-sizing: border-box; }
+/* Das zugeklappte Handy-Menü liegt außerhalb des Bildschirms: bei großer Schrift darf es die Seite nicht seitlich verschiebbar machen */
+body { overflow-x: clip; }
+.yearline.lsp-tage { grid-template-columns: minmax(0, 1fr); }

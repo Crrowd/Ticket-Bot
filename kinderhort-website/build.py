@@ -2099,6 +2099,26 @@ def _versionen():
         if t2 != t: open(f, "w", encoding="utf-8").write(t2)
 _versionen()
 
+def _neuer_tab_hinweis():
+    """Links, die einen neuen Tab öffnen, sagen das Vorlesehilfen an (UX-Prüfung 12.12.2026)."""
+    import glob
+    HINWEIS = "(öffnet neuen Tab)"
+    def tausch(m):
+        tag, inner = m.group(1), m.group(2)
+        if HINWEIS in tag or HINWEIS in inner:
+            return m.group(0)
+        if 'aria-label="' in tag:
+            tag = re.sub(r'aria-label="([^"]*)"', lambda x: f'aria-label="{x.group(1)} {HINWEIS}"', tag, count=1)
+            return f"{tag}{inner}</a>"
+        return f'{tag}{inner}<span class="visually-hidden" lang="de"> {HINWEIS}</span></a>'
+    for f in sorted(glob.glob(os.path.join(W, "*.html"))):
+        if os.path.basename(f).startswith(("vorschau", "google")): continue
+        s = open(f, encoding="utf-8").read()
+        s2 = re.sub(r'(<a [^>]*target="_blank"[^>]*>)(.*?)</a>', tausch, s, flags=re.S)
+        if s2 != s:
+            open(f, "w", encoding="utf-8").write(s2)
+_neuer_tab_hinweis()
+
 def _sicherheits_pruefung():
     import glob
     erlaubt = {_sha(INLINE_JS), _sha(DUNKEL_JS), _sha(SPEC_RULES)}

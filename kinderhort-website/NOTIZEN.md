@@ -1398,6 +1398,15 @@ Alle 13 Seiten nachgemessen (Handy hochkant/quer, Computer). Eingebaut:
 - Bewusst nicht geändert: der runde Alters-Kreis im Seitenkopf der Bereiche (Gestaltung, 12 px passt in den Kreis), Karten-Quellenangabe.
 - Nebenbei behoben: Tage-Zähler zeigte „in 0 Tagen“ (Klasse `.roll` doppelt; die Merklisten-Zahl heißt jetzt `.zahl-roll`).
 
+## UX-Prüfung Runde 2 12.12.2026
+
+Geprüft: 320 px Breite (Zoom 400 %), doppelt große Schrift, Abstände zwischen Tippzielen, Tastatur-Fokus unter dem festen Kopf, Formulare, Linktexte, Bildbeschreibungen, einzelne Wörter in der letzten Überschriften-Zeile, Links in neuen Tabs.
+- Behoben (eigener Fehler): Seit dem ✕-Knopf in den Suchfeldern ließen sich Bereichsseiten und Kontakt bei 320 px seitlich verschieben (Suchfeld 12–24 px zu breit). `.faq-search`/`.dial-field` haben jetzt `min-width: 0`.
+- Behoben: Pause-Knopf des Bildwechsels lag ab 701 px unsichtbar unter dem Alters-Kreis und war mit der Maus nicht erreichbar. Er sitzt dort jetzt unten rechts im Foto.
+- Doppelt große Schrift: nichts verschiebt sich mehr seitlich (Kalender-Reiter rollen in sich, lange Wörter in Formular-Kacheln, Pädagogik-Listen und Schließtage-Kasten brechen um; `body { overflow-x: clip }` für das zugeklappte Handy-Menü).
+- Links, die einen neuen Tab öffnen (Karten, Route, Übersetzung, OpenStreetMap), sagen das Vorlesehilfen an: „(öffnet neuen Tab)“, unsichtbar. Wird beim Bauen automatisch ergänzt (`_neuer_tab_hinweis` in build.py).
+- In Ordnung, nichts zu tun: Fokusring überall sichtbar, Fokus nicht vom Kopf verdeckt, Formularfelder mit Beschriftung/Typ/autocomplete, keine nichtssagenden Linktexte, alle Bilder mit Beschreibung, keine Überschriften mit einzelnem Wort in der letzten Zeile.
+
 ## Für später vorgemerkt (07.12.2026)
 - Prüfbericht als Seite im Browser nach dem Bauen (grün/rosé/rot, einfache Worte). Entwurf: https://claude.ai/artifact/E8hzd7yRV1GpfKQtgvfkbW
 - Vorschau per Doppelklick (lokaler Server + Band „noch nicht online“).
