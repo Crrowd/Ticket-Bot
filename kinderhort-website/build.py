@@ -998,7 +998,7 @@ home = f'''
 </section>
 
 <section class="lp-ab lp-papier">
-  <div class="container lp-gruss reveal">
+  <div class="container lp-gruss reveal" id="gruss">
     {img("img/petra-lachnit.png", "Petra Lachnit, Einrichtungsleitung", extra=' srcset="img/petra-lachnit.webp 407w" sizes="200px"')}
     <div class="lp-gruss-txt"><h2 class="lp-h3">Schön, dass Sie da sind</h2><div class="zk-gruppe zk-gruss">{zk_karte("Wir achten auf die Stärken jedes Kindes.", "Stärken", "")}</div>
       <p class="lp-lead">Ich freue mich sehr, dass Sie sich für unsere Kita interessieren. Wir wollen Ihnen eine gute erste Orientierung geben und weiterhelfen, wenn Sie nach einer passenden Kita suchen.</p>
@@ -1679,9 +1679,9 @@ kon += f'''<section class="section tight" id="schnell">
     </div>
   </div>
 </section>'''
-kon += section("frag", "Schnelle Antwort", "Fragen Sie einfach", "Tippen Sie Ihre Frage ein, zum Beispiel „Haben Sie am 24.12. offen?“, „Darf die Oma mein Kind abholen?“ oder „Nummer der Spatzengruppe“. Findet sich nichts, rufen Sie uns gern an.", f'''
+kon += section("frag", "Schnelle Antwort", "Fragen Sie einfach", "Tippen Sie Ihre Frage ein – die Antwort kommt aus allem, was auf unserer Webseite steht. Zum Beispiel „Haben Sie am 24.12. offen?“, „Darf die Oma mein Kind abholen?“ oder „Nummer der Spatzengruppe“. Findet sich nichts, rufen Sie uns gern an.", f'''
 <div class="ask reveal">
-  <div class="ask-log" aria-live="polite"><div class="msg bot">Was möchten Sie wissen?<div class="sugg"><button type="button">Brotzeit</button><button type="button">Eingewöhnung</button><button type="button">Schulferien</button><button type="button">Windeln</button></div></div></div>
+  <div class="ask-log" aria-live="polite"><div class="msg bot">Was möchten Sie wissen?<div class="sugg"><button type="button">Brotzeit</button><button type="button">Eingewöhnung</button><button type="button">Schulferien</button><button type="button">Wer ist die Leitung?</button></div></div></div>
   <label class="feld-label" for="ask-in">Ihre Frage</label><form class="ask-form"><input id="ask-in" name="frage" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ihre Frage, z. B. „Braucht mein Kind eine Brotzeit?“ …"><button class="btn btn-primary" type="submit">Fragen</button></form>
 </div>
 <p class="frag-weiter">Ausführliche Antworten nach Bereich: <a href="kinderkrippe.html#fragen">Kinderkrippe</a> · <a href="kindergarten.html#fragen">Kindergarten</a> · <a href="kinderhort.html#fragen">Kinderhort</a></p>''', cls="tight alt")
@@ -2082,6 +2082,79 @@ with open(os.path.join(W, "css/erzeugt.css"), "w", encoding="utf-8") as f:
     for i, (w, z, x, y) in enumerate(WORDS):
         f.write(f".word-cloud span:nth-child({i + 1}) {{ left: {x}%; top: {y}%; font-size: {z}rem; --d: {i * -0.45:.2f}s; }}\n")
 
+
+# ---------- Wissen für den Fragen-Helfer (js/wissen.js): alle Texte der Seiten in Abschnitten, 13.12.2026 ----------
+def _wissen():
+    """Sammelt die sichtbaren Texte der Seiten (Absätze, Listen, Tabellenzeilen) mit Seite, Überschrift und Sprungmarke.
+    Der Fragen-Helfer auf der Kontaktseite antwortet daraus – nur mit dem, was wirklich auf der Webseite steht."""
+    from html.parser import HTMLParser
+    SEITEN = {"index.html": "Startseite", "kinderkrippe.html": "Kinderkrippe", "kindergarten.html": "Kindergarten", "kinderhort.html": "Kinderhort",
+              "aktuelles.html": "Aktuelles", "kontakt.html": "Kontakt", "downloads.html": "Downloads", "neu-bei-uns.html": "Neu bei uns", "impressum.html": "Impressum"}
+    BLOCK = {"p", "li", "dd", "dt", "td", "th", "figcaption", "summary", "blockquote", "h1", "h2", "h3", "h4", "tr", "label", "div", "figure", "article", "ul", "ol", "table"}
+    WEG = {"script", "style", "svg", "button", "nav", "form", "select", "template", "noscript", "dialog", "kbd", "label"}
+    WEG_KLASSE = ("subnav", "sf", "ask", "visually-hidden", "sr-only", "no-print", "tb-knopf", "story", "lightbox", "kb-pause", "sticky-title", "frag-weiter", "zk-zitat", "faq-empty", "faq-search")
+    class P(HTMLParser):
+        def __init__(self, datei):
+            super().__init__(convert_charrefs=True); self.d = datei; self.stapel = []; self.aus = 0; self.inmain = False
+            self.id = ""; self.h2 = ""; self.h3 = ""; self.buf = []; self.teile = []; self.hbuf = None; self.frage = None
+        def handle_starttag(self, tag, a):
+            a = dict(a); kl = a.get("class", "") or ""
+            if tag == "main": self.inmain = True
+            void = tag in ("br", "img", "input", "wbr", "hr", "source", "meta", "link")
+            weg = (tag in WEG and not (tag == "button" and "term" in kl.split())) or a.get("aria-hidden") == "true" or "hidden" in a or any(k in kl.split() for k in WEG_KLASSE)
+            if not void: self.stapel.append((tag, weg))
+            if weg and not void: self.aus += 1   # leere Elemente (z. B. <img hidden>) haben kein Ende-Tag
+            if tag == "section" and a.get("id"): self.id = a["id"]; self.h2 = ""; self.h3 = ""
+            if tag in ("h2", "h3") and not self.aus: self.flush(); self.hbuf = []
+            elif tag == "summary" and not self.aus: self.flush(); self.hbuf = []   # Häufige Fragen: Frage und Antwort gehören zusammen
+            elif tag in BLOCK: self.flush()
+            if tag in ("br", "a", "span", "small", "strong", "b", "time", "button"): (self.hbuf if self.hbuf is not None else self.buf).append(" ")
+        def handle_endtag(self, tag):
+            if tag == "main": self.flush(); self.inmain = False
+            while self.stapel:
+                t, weg = self.stapel.pop()
+                if weg: self.aus -= 1
+                if t == tag: break
+            if tag in ("h2", "h3", "summary") and self.hbuf is not None:
+                h = re.sub(r"\s+", " ", "".join(self.hbuf)).strip(); self.hbuf = None
+                if tag == "h2": self.h2, self.h3 = h, ""
+                elif tag == "summary": self.frage = h if h.endswith("?") else (self.h2 + " › " + h if self.h2 else h)
+                else: self.h3 = h
+            elif tag == "details": self.flush(); self.frage = None
+            elif tag in BLOCK: self.flush()
+            elif tag in ("a", "span", "small", "strong", "b", "time", "button"): (self.hbuf if self.hbuf is not None else self.buf).append(" ")
+        def handle_data(self, t):
+            if not self.inmain or self.aus: return
+            (self.hbuf if self.hbuf is not None else self.buf).append(t)
+        def flush(self):
+            x = re.sub(r"\s+([,.;:!?)“])", r"\1", re.sub(r"([„(])\s+", r"\1", re.sub(r"\s+", " ", "".join(self.buf)))).strip(); self.buf = []
+            if len(x) < 12 or not self.inmain or self.id in ("speiseplan", "termine"): return  # Termine und Speiseplan kommen aktuell aus den Tabellen
+            h = self.frage or self.h2 + (" › " + self.h3 if self.h3 and self.h3 != self.h2 else "")
+            self.teile.append((h, self.d + ("#" + self.id if self.id else ""), x, bool(self.frage) and self.frage.endswith("?")))
+    alle = []
+    for datei, name in SEITEN.items():
+        pfad = os.path.join(W, datei)
+        if not os.path.exists(pfad): continue
+        p = P(datei); p.feed(open(pfad, encoding="utf-8").read()); p.flush()
+        # Zusammenhängendes unter derselben Überschrift zu Absätzen bis etwa 600 Zeichen bündeln, Doppeltes weglassen
+        gesehen = set()
+        for h, u, x, frage in p.teile:
+            if x in gesehen: continue
+            gesehen.add(x)
+            if alle and alle[-1]["u"] == u and alle[-1]["h"] == h and alle[-1]["s"] == name and len(alle[-1]["x"]) + len(x) < 600:
+                alle[-1]["x"] += ("" if alle[-1]["x"].endswith((".", "!", "?", ":")) else ".") + " " + x
+            else:
+                alle.append(dict({"s": name, "h": h, "u": u, "x": x}, **({"f": 1} if frage else {})))
+    with open(os.path.join(W, "js/wissen.js"), "w", encoding="utf-8") as f:
+        f.write("/* Automatisch erzeugt von build.py aus den Seiten – nicht von Hand ändern. Für den Fragen-Helfer auf der Kontaktseite. */\n")
+        f.write("window.KITA_WISSEN = " + json.dumps(alle, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    # nur die Kontaktseite braucht das Wissen
+    k = os.path.join(W, "kontakt.html"); t = open(k, encoding="utf-8").read()
+    if "js/wissen.js" not in t:
+        t = t.replace('<script src="js/main.js', '<script src="js/wissen.js" defer></script>\n<script src="js/main.js', 1)
+        open(k, "w", encoding="utf-8").write(t)
+_wissen()
+
 # ---------- css/dunkel.css: Dunkelmodus, automatisch aus style.css abgeleitet ----------
 import dunkel as _dunkel
 with open(os.path.join(W, "css/dunkel.css"), "w", encoding="utf-8") as f:
@@ -2090,7 +2163,7 @@ with open(os.path.join(W, "css/dunkel.css"), "w", encoding="utf-8") as f:
 def _versionen():
     """Hängt an CSS/JS eine Versionsnummer (?v=…), damit Browser nach jeder Änderung sofort die neue Fassung laden."""
     import glob, hashlib
-    dateien = ["css/style.css", "css/erzeugt.css", "css/dunkel.css", "js/main.js", "js/daten.js"]
+    dateien = ["css/style.css", "css/erzeugt.css", "css/dunkel.css", "js/main.js", "js/daten.js", "js/wissen.js"]
     v = {d: hashlib.md5(open(os.path.join(W, d), "rb").read()).hexdigest()[:8] for d in dateien}
     for f in glob.glob(os.path.join(W, "*.html")):
         if os.path.basename(f).startswith("vorschau"): continue

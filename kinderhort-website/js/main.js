@@ -606,14 +606,14 @@
         bindMeant(); return;
       }
       /* Beim Tippen gleiten nur Treffer ein, die neu dazukommen; gleiche Treffer bleiben ruhig stehen */
-      var vorher = {}; $$("a", list).forEach(function (a) { vorher[a.getAttribute("href") + "|" + $("span", a).textContent.replace(/^Zuletzt/, "")] = 1; });
-      var hatteTreffer = $$("a", list).length > 0 || $(".sl-leer", list);
+      var vorher = {}; $$("a[role=option]", list).forEach(function (a) { vorher[a.getAttribute("href") + "|" + $("span", a).textContent.replace(/^Zuletzt/, "")] = 1; });
+      var hatteTreffer = $$("a[role=option]", list).length > 0 || $(".sl-leer", list);
       list.innerHTML = hits.map(function (h, i) {
         return '<li role="presentation"><a role="option" id="treffer-' + i + '" href="' + escH(h.u) + '" aria-selected="' + (i === 0) + '"><span></span><small></small></a></li>';
       }).join("");
       $$("li", list).forEach(function (li, i) { li.style.setProperty("--n", i); });
       if (hatteTreffer && !reduced) { var k = 0; $$("li", list).forEach(function (li, i) { if (!vorher[hits[i].u + "|" + hits[i].t]) { li.classList.add("neu"); li.style.setProperty("--k", Math.min(k++, 5)); } }); }
-      $$("a", list).forEach(function (a, i) {
+      $$("a[role=option]", list).forEach(function (a, i) {
         $("span", a).textContent = hits[i].t; $("small", a).textContent = hits[i].s;
         if (hits[i].recent) { var tg = document.createElement("span"); tg.className = "recent-tag"; tg.textContent = "Zuletzt"; $("span", a).prepend(tg); }
         a.addEventListener("click", function () { remember(hits[i].t, hits[i].s, hits[i].u); });
@@ -621,7 +621,7 @@
       if (meantLi) { list.insertAdjacentHTML("afterbegin", meantLi); bindMeant(); }
     };
     var mark = function (n) {
-      var as = $$("a", list);
+      var as = $$("a[role=option]", list);
       if (!as.length) return;
       sel = (n + as.length) % as.length;
       as.forEach(function (a, i) { a.setAttribute("aria-selected", i === sel); });
@@ -651,12 +651,12 @@
     dlg.addEventListener("close", function () { dlg.style.removeProperty("--drag"); overlayClosed(); });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     list.addEventListener("click", function (e) { if (e.target.closest("a")) { closeTop = null; dlg.close(); } });
-    list.addEventListener("mousemove", function (e) { var a = e.target.closest("a"); if (a) mark($$("a", list).indexOf(a)); });
+    list.addEventListener("mousemove", function (e) { var a = e.target.closest("a[role=option]"); if (a) mark($$("a[role=option]", list).indexOf(a)); });
     input.addEventListener("input", render);
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); mark(sel + 1); }
       if (e.key === "ArrowUp") { e.preventDefault(); mark(sel - 1); }
-      if (e.key === "Enter") { var a = $$("a", list)[sel]; if (a) { e.preventDefault(); a.click(); } else if (meant) { e.preventDefault(); input.value = meant; render(); } }
+      if (e.key === "Enter") { var a = $$("a[role=option]", list)[sel]; if (a) { e.preventDefault(); a.click(); } else if (meant) { e.preventDefault(); input.value = meant; render(); } }
     });
     searchBtns.forEach(function (b) { b.addEventListener("click", openSearch); });
     document.addEventListener("keydown", function (e) {
@@ -2198,26 +2198,54 @@
   (function () {
     var box = $(".ask"); if (!box || !K || !K.faq) return;
     var log = $(".ask-log", box), inp = $("#ask-in", box), F = K.faq, dir = durchwahlen();
-    var STOP = " der die das und ist ein eine einen mein meine meinem kind kinder wir ich sie es zu in im fuer mit auch noch wie was gibt muss muessen kann koennen hat haben den dem des von auf an bei oder ihr ihre unser unsere wann wo wer sind bitte mir mich man ";
+    var STOP = " der die das und ist ein eine einen mein meine meinem kind kinder wir ich sie es zu in im fuer mit auch noch wie was gibt muss muessen kann koennen hat haben den dem des von auf an bei oder ihr ihre unser unsere wann wo wer sind bitte mir mich man welche welcher welches wieviel wieviele viele viel euch eure euer ihnen hallo frage fragen wissen sagen eigentlich genau ungefaehr ungefahr momentan jetzt gerade dort hier dann denn schon immer etwas einfach vielleicht wirklich nochmal weiss moechte moechten wuerde wuerden duerfen darf sollen soll werden wird gerne gern einem einer eines tochter sohn sohnes tochters ";
     function stems0(t) { return normDe(t).split(" ").filter(function (w) { return w.length > 2 && STOP.indexOf(" " + w + " ") < 0; }).map(function (w) { return w.length > 5 ? w.slice(0, -2) : w; }); }
     /* Wörter, die Eltern oft anders sagen als die Fragen: jedes Wort einer Gruppe findet auch die anderen */
     var SYN = [["essen", "mittagess", "brotzeit", "fruehstue", "verpflegu", "kueche", "mahlzeit", "snack"], ["schlaf", "mittagssch", "ruhezeit", "ausruh", "muede"],
       ["kost", "gebueh", "beitra", "preis", "bezahl", "geld"], ["windel", "wickel", "toilett", "topf"], ["abhol", "abholzei", "holen"], ["bring", "bringzei", "morgens"],
-      ["hausaufga", "lernen", "schule"], ["eingewoeh", "anfang", "erste tag", "start"], ["medikame", "medizin", "tablett", "arznei"], ["allergi", "unvertraeg", "vegetar", "schweine"]];
+      ["hausaufga", "lernen", "schule"], ["eingewoeh", "anfang", "erste tag", "start"], ["medikame", "medizin", "tablett", "arznei"], ["allergi", "unvertraeg", "vegetar", "schweine"],
+      ["leitung", "leiterin", "leiter", "chefin", "einrichtungsleit", "verantwortlich"], ["anschrift", "adresse", "lindlein", "anfahrt"], ["team", "personal", "erzieher", "fachkraft", "paedagog"],
+      ["bewerb", "stelle", "job", "praktikum"], ["garten", "draussen", "spielplatz", "aussengelaen", "aussenbere"], ["ausflug", "ausflueg", "freitagsausfl", "aktion"], ["englisch", "english"],
+      ["raeume", "zimmer", "turnraum", "gruppenraum"], ["konzept", "paedagogik", "schwerpunkt"], ["koch", "kuech", "regional", "frisch"]];
     function stems(t) {
       var st = stems0(t), plus = [];
-      st.forEach(function (w) { SYN.forEach(function (g) { if (g.some(function (x) { return w.indexOf(x) === 0 || x.indexOf(w) === 0; })) g.forEach(function (x) { if (st.indexOf(x) < 0 && plus.indexOf(x) < 0) plus.push(x); }); }); });
+      st.forEach(function (w) { SYN.forEach(function (g) { if (g.some(function (x) { return w.indexOf(x) === 0 || (x.indexOf(w) === 0 && w.length >= 5 && x.length - w.length <= 2); })) g.forEach(function (x) { if (st.indexOf(x) < 0 && plus.indexOf(x) < 0) plus.push(x); }); }); });
       return st.concat(plus);
     }
-    function trifft(s, text) { if (text.indexOf(s) >= 0) return 1; if (s.length < 5) return 0; return text.split(" ").some(function (w) { return nah(s, w.slice(0, s.length)); }) ? .7 : 0; }
+    function trifft(s, text) { if (text.indexOf(s) >= 0) return 1; if (s.length < 5) return 0; return text.split(" ").some(function (w) { return w.length >= s.length - 1 && (nah(s, w.slice(0, s.length)) || nah(s, w.slice(0, s.length + 1)) || nah(s, w.slice(0, s.length - 1))); }) ? .7 : 0; }   /* kleine Tippfehler: ein Buchstabe zu viel oder zu wenig */
+    /* Alles, was auf der Webseite steht: häufige Fragen und die Texte aller Seiten (js/wissen.js) */
+    var DOCS = F.map(function (f) { return { faq: true, t: f.q, x: f.a, u: f.u, s: f.b }; })
+      .concat((window.KITA_WISSEN || []).map(function (w) { return { faq: !!w.f, t: w.h || w.s, x: w.x, u: w.u, s: w.s }; }));
+    DOCS.forEach(function (d) { d.nt = normDe(d.t); d.nx = normDe(d.x); });
     function rang(q) {
       var st = stems(q);
-      var idf = st.map(function (s) { var df = F.filter(function (f) { return trifft(s, normDe(f.q + " " + f.a)); }).length; return df ? Math.log(1 + F.length / df) : 0; });
+      var idf = st.map(function (s) { var df = DOCS.filter(function (d) { return trifft(s, d.nt + " " + d.nx) > 0; }).length; return df ? Math.log(1 + DOCS.length / df) : 0; });
       var nq = normDe(q), ber = /krippe/.test(nq) ? "Kinderkrippe" : /garten|kiga/.test(nq) ? "Kindergarten" : /hort|schulkind/.test(nq) ? "Kinderhort" : "";
-      return F.map(function (f) { var q2 = normDe(f.q), a2 = normDe(f.a), v = 0; st.forEach(function (s, k) { v += idf[k] * (2 * trifft(s, q2) + trifft(s, a2)); }); if (ber && v && f.b === ber) v *= 1.6; return { f: f, v: v }; })
-        .filter(function (x) { return x.v >= 1; }).sort(function (a, b) { return b.v - a.v; })
-        .filter(function (x, i, all) { return all.findIndex(function (y) { return y.f.q === x.f.q; }) === i; });
+      return DOCS.map(function (d) {
+        var v = 0, k = 0;
+        st.forEach(function (s, n) { var h = 2 * trifft(s, d.nt) + trifft(s, d.nx); if (h) { k++; if (s.length >= 5) h += .5 * Math.max(0, Math.min(2, d.nx.split(s).length - 2)); } v += idf[n] * h; });   /* kommt ein seltenes Wort öfter vor, geht es dort wirklich darum */
+        if (st.length > 1 && k > 1) v *= 1 + .25 * (k - 1);   /* mehrere Wörter der Frage im selben Abschnitt zählen mehr */
+        if (ber && v && d.s === ber) v *= 1.6;
+        if (d.faq) v *= 1.15;
+        return { f: d, v: v };
+      }).filter(function (x) { return x.v >= 1; }).sort(function (a, b) { return b.v - a.v; })
+        .filter(function (x, i, all) { return all.findIndex(function (y) { return y.f.x === x.f.x; }) === i; });
     }
+    /* aus einem langen Abschnitt nur die Sätze, die zur Frage passen */
+    /* Text in Sätze teilen – Abkürzungen wie „z. B.“ oder „e. V.“ beenden keinen Satz */
+    function teile(x) { return x.replace(/\b(z|u|d|o|e)\. (B|a|h|ä|V)\. ?/g, "$1.\u00a0$2.\u00a0").replace(/\b(ggf|bzw|ca|usw|etc|Nr|Str)\. /g, "$1.\u00a0").replace(/([.!?]) +(?=[A-ZÄÖÜ„\d])/g, "$1\n").split("\n"); }
+    function saetze(d, q) {
+      if (d.faq || d.x.length <= 180) return d.x;
+      var st = stems(q), ss = teile(d.x);
+      var wert = ss.map(function (z) { var nz = normDe(z), w = st.reduce(function (a, s) { return a + trifft(s, nz); }, 0); return /[.!?…:]$/.test(z.trim()) || z.length > 60 ? w : w * .4; });   /* angehängte Zwischenüberschriften sind keine Antwort */
+      var b = wert.indexOf(Math.max.apply(null, wert));
+      if (wert[b] <= 0) b = 0;
+      var out = ss[b];
+      if (ss[b + 1] && (out.length < 70 || (out.length < 160 && wert[b + 1] > 0))) out += " " + ss[b + 1];   /* nur ein passender Gedanke, kein ganzer Block */
+      if (b > 0 && out.length < 60 && !/[.!?…]$/.test(out)) out = ss[b - 1] + " " + out;
+      return out;
+    }
+    function quelle(d) { return d.faq ? "Aus: „" + d.t + "“ (" + d.s + ")" : "Mehr dazu: " + d.s + (d.t && d.t !== d.s ? " · " + d.t.split(" › ").pop() : ""); }
     function el(tag, text, attrs) { var e = document.createElement(tag); if (text) e.textContent = text; for (var k in attrs || {}) e.setAttribute(k, attrs[k]); return e; }
     function link(text, href) { return el("a", text, { href: href }); }
     function z(d) { return fmt(parse(d)); }
@@ -2227,7 +2255,70 @@
       function line(t) { f.appendChild(document.createTextNode(t)); }
       function br() { f.appendChild(el("br")); }
       /* Gruppen im Satz finden: jedes Wort einzeln, Füllwörter zählen nicht */
-      var gruppen = dir.filter(function (d) { return !/allgemein/i.test(d.label) && normDe(q).split(" ").some(function (w) { var a = DW_ALIAS[w]; if (a) return /gruppe$/.test(a) && d.keys.some(function (k) { return k.indexOf(a) === 0; }); var gi = w.indexOf("gru"), w2 = gi >= 4 ? w.slice(0, gi) : w; return w2.length >= 4 && d.keys.some(function (k) { return /gruppe$/.test(k) && passt(w2, k.replace(/gruppe$/, "")); }); }); });
+      var gruppen = dir.filter(function (d) { return !/allgemein/i.test(d.label) && normDe(q).split(" ").filter(function (w) { return STOP.indexOf(" " + w + " ") < 0; }).some(function (w) { var a = DW_ALIAS[w]; if (a) return /gruppe$/.test(a) && d.keys.some(function (k) { return k.indexOf(a) === 0; }); var gi = w.indexOf("gru"), w2 = gi >= 4 ? w.slice(0, gi) : w; return w2.length >= 4 && d.keys.some(function (k) { return /gruppe$/.test(k) && passt(w2, k.replace(/gruppe$/, "")); }); }); });
+      if (/^ ?(hallo|hi|hey|guten (tag|morgen|abend)|servus|gruess gott|moin)\b/.test(n) && n.trim().split(" ").length <= 3) { line("Hallo! Fragen Sie gern, zum Beispiel nach Öffnungszeiten, Ferien, Essen, der Anmeldung oder einer Telefonnummer."); return f; }
+      if (/^ ?(danke|vielen dank|dankeschoen)/.test(n)) { line("Gern geschehen! Bei allem anderen hilft Ihnen das Team unter "); f.appendChild(link("0931 2789892 0", "tel:+4993127898920")); line(" weiter."); return f; }
+      /* Leitung: Name so, wie er auf der Webseite steht (Gruß auf der Startseite) */
+      if (/ (leitung|leiterin|leiter|chefin|chef|einrichtungsleit)/.test(n) && !/ bewerb/.test(n)) {
+        var lw = (window.KITA_WISSEN || []).map(function (w) { var m = /([A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß-]+)\.? Einrichtungsleit/.exec(w.x); return m ? m[1] : null; }).filter(Boolean)[0];
+        if (lw) { line("Unsere Einrichtungsleitung ist " + lw + "."); br(); f.appendChild(link("Ihr Gruß auf der Startseite", "index.html#gruss")); return f; }
+      }
+      /* Text aus den Seiten holen, der ein Stichwort enthält – so steht in der Antwort nur, was auf der Webseite steht */
+      function aus(re) { return (window.KITA_WISSEN || []).filter(function (w) { return re.test(w.x); })[0]; }
+      function satz(w, re) { var s = teile(w.x).filter(function (x) { return re.test(x); })[0]; return (s || w.x).trim(); }
+      /* Arbeiten bei uns: Bewerbung, Stellen, Praktikum, Ausbildung */
+      if (/ bewerb| offene stelle| stellenang| stellen frei| freie stelle| job| praktik| ausbildung| arbeiten bei| bei euch arbeiten| bei ihnen arbeiten| mitarbeit| erzieher(in)? werden/.test(n) && !/ krank/.test(n)) {
+        var bw = aus(/ohne Ausschreibung/);
+        if (bw) { line(satz(bw, /ohne Ausschreibung/) + " " + satz(bw, /Praktika/)); br(); var an = /per E-Mail an ([^:]+):/.exec(bw.x); line("Ihre Bewerbung schicken Sie bitte per E-Mail" + (an ? " an " + an[1] : "") + ": "); f.appendChild(link("kinderhort.grombuehl@t-online.de", "mailto:kinderhort.grombuehl@t-online.de?subject=Bewerbung")); br(); f.appendChild(link("Arbeiten bei uns", "kontakt.html#arbeiten")); return f; }
+      }
+      /* Alter: für wen die Kita ist */
+      if (/ alter| wie alt| jahre alt| monate alt| ab wann (darf|kann|nehmt|nehmen) .*(krippe|kindergarten|kiga|hort|aufgenommen|kommen)| fuer welche kinder| bis wann (darf|kann) .*bleib/.test(n)) {
+        if (/krippe/.test(n)) { var ak = aus(/besuchen Kinder ab dem Alter/); if (ak) { line(satz(ak, /besuchen Kinder ab dem Alter/)); br(); f.appendChild(link("Mehr zur Kinderkrippe", "kinderkrippe.html#ueberblick")); return f; } }
+        var al = aus(/Kinder von 11 Monaten bis 16 Jahren/);
+        if (al) { line(satz(al, /11 Monaten bis 16 Jahren/) + " Krippe ab 11 Monaten, danach Kindergarten und für Schulkinder der Hort."); br(); f.appendChild(link("Unsere drei Bereiche", "index.html#bereiche")); return f; }
+      }
+      /* Garten: „garten“ allein steckt auch in „Kindergarten“, deshalb eigene Antwort */
+      if (/ (garten|aussengelaende?|aussenbereich|spielplatz)( |$)| draussen (spielen|sein)| an der frischen luft/.test(n)) {
+        var ag = aus(/Sehr großes Außengelände mit altem Baumbestand/);
+        if (ag) { line(satz(ag, /Außengelände/)); br(); f.appendChild(link("Mehr dazu: Startseite", "index.html")); return f; }
+      }
+      /* Welche Gruppen es gibt – so, wie sie auf der Webseite heißen */
+      if (/ (wie viele|welche|wieviele) gruppen| gruppen (gibt|habt|haben)| gruppennamen/.test(n)) {
+        var gx = (window.KITA_WISSEN || []).map(function (w) { return w.x; }).join(" "), gk = /Kinderkrippe: ([^.]*?gruppe)/.exec(gx), gg = /Kindergarten: ([^.]*?gruppe)/.exec(gx);
+        var nurK = /krippe/.test(n), nurG = /garten|kiga/.test(n), nurH = /hort/.test(n);
+        if (gk && gg) {
+          if (!nurG && !nurH) { line("Kinderkrippe: " + gk[1] + "."); }
+          if (!nurK && !nurH) { if (!nurG) br(); line("Kindergarten: " + gg[1] + "."); }
+          if (!nurK && !nurG) { if (!nurH) br(); line("Kinderhort: abgesehen von der Hausaufgabenzeit keine festen Gruppen – die Kinder suchen sich Spielbereiche und Spielpartner selbst."); }
+          br(); f.appendChild(link("Alle Durchwahlen der Gruppen", "kontakt.html#durchwahl-finden")); return f;
+        }
+      }
+      /* Bring- und Abholzeiten, wie sie auf den Bereichsseiten stehen (Hort: nach der Schule, daher dort nicht) */
+      if (/ bringzeit| bringen| abholzeit| (wann|ab wann|bis wann) .*(abholen|bringen)/.test(n) && !/ hort/.test(n)) {
+        var kr = "Kinderkrippe: Bringzeit von 6:45 bis 9:00 Uhr, Abholen ab 14:00 Uhr entsprechend der gebuchten Stunden.", kg = "Kindergarten: Bringzeit bis 9:00 Uhr (ab 6:45 Uhr Frühbetreuung), erste Abholzeit ab 12:00 Uhr, je nach gebuchten Stunden.";
+        if (/krippe/.test(n)) line(kr); else if (/garten|kiga/.test(n)) line(kg); else { line(kr); br(); line(kg); }
+        br(); f.appendChild(link("Tagesablauf ansehen", /garten|kiga/.test(n) ? "kindergarten.html#tagesablauf" : "kinderkrippe.html#tagesablauf")); return f;
+      }
+      /* Hausaufgaben im Hort: wie es abläuft */
+      if (/hausaufgab/.test(n) && !/ keine| nicht| fertig| roter| zettel| abhol/.test(n)) {
+        var ha = aus(/Von Montag bis Donnerstag erledigt jedes Kind seine Hausaufgaben/), hb = aus(/helfen bei Bedarf und erklären/);
+        if (ha && hb) { line(satz(ha, /Von Montag bis Donnerstag/) + " " + satz(ha, /Von 14:00 bis 15:00/) + " " + satz(hb, /helfen bei Bedarf/) + " " + satz(hb, /auf Vollständigkeit und Richtigkeit/)); br(); f.appendChild(link("Mehr zu den Hausaufgaben", "kinderhort.html#paedagogik")); return f; }
+      }
+      /* Hort in den Ferien */
+      if (/ hort/.test(n) && /ferien/.test(n) && !/ wann sind| welche ferien| ferienplan/.test(n)) {
+        var hf = aus(/In den Schulferien hat der Hort/);
+        if (hf) { line(satz(hf, /In den Schulferien hat der Hort/) + " " + satz(hf, /Schließtage des Hortes/)); br(); f.appendChild(link("Ganzer Ferienplan", "aktuelles.html#ferienplan")); return f; }
+      }
+      /* Anfahrt: Parken und Straßenbahn, so wie es auf der Kontaktseite steht */
+      if (/ park| auto( |$)| strassenbahn| tram| bus( |$)| haltestelle| oeffentlich/.test(n)) {
+        var pk = aus(/Eigene Parkplätze/);
+        if (pk) { if (/ park| auto/.test(n)) line("Parken: " + satz(pk, /In der Straße möglich/) + " " + satz(pk, /Eigene Parkplätze/)); else line("Mit der Straßenbahn: " + satz(pk, /Linie 5/)); br(); f.appendChild(link("Anschrift und Route", "kontakt.html#anschrift")); return f; }
+      }
+      /* Träger: so, wie es im Impressum steht */
+      if (/ traeger| verein | betreiber| wer betreibt| wer steht hinter/.test(n)) {
+        line("Unser Träger ist der Verein Kath. Kinder- und Jugendhort Grombühl e. V. in der Lindleinstraße 20 in Würzburg – eine katholische Einrichtung."); br();
+        f.appendChild(link("Impressum", "impressum.html")); return f;
+      }
       if (/krank|fieber|abmeld| fehlt| nicht kommen|ausfall/.test(n)) {
         line("Bitte melden Sie Ihr Kind möglichst früh am Morgen ab – am schnellsten telefonisch direkt in der Gruppe oder per E-Mail mit unserer Vorlage."); br();
         f.appendChild(link("Kind krankmelden: Gruppe anrufen oder E-Mail", "kontakt.html#krank")); return f;
@@ -2252,7 +2343,7 @@
         var grund = closedReason(d), wann = TAGE[d.getDay()] + ", " + fmt(d);
         line(grund ? wann + ": geschlossen – " + grund + "." : wann + ": ganz normal geöffnet, ab " + K.oeffnung + " Uhr; Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr."); return f;
       }
-      if (/ kost| gebuehr| beitra| preis| bezahl/.test(n)) {
+      if (/ kost|gebuehr|beitraeg| beitrag| preis| bezahl/.test(n)) {
         line("Zu den Elternbeiträgen beraten wir Sie gern persönlich – rufen Sie uns an oder schreiben Sie uns."); br();
         f.appendChild(link("0931 2789892 0", "tel:+4993127898920")); line(" · "); f.appendChild(link("E-Mail schreiben", "mailto:kinderhort.grombuehl@t-online.de")); return f;
       }
@@ -2263,7 +2354,7 @@
         if (!gruppen.length) { br(); f.appendChild(link("Alle Durchwahlen", "kontakt.html#durchwahl-finden")); }
         return f;
       }
-      if (/ferien|schliess|geschlossen|urlaub|weihnacht|ostern|pfingst|sommer|fasching|herbst/.test(n)) {
+      if (/ferien|schliess|schliest|geschlossen|urlaub|weihnacht|ostern|pfingst|sommer|fasching|herbst/.test(n) && !/ferienbetreu|ferienprogramm|ferienfreizeit|schulferien|ferien .*(betreu|offen|geoeffnet|programm|machen)|fest|feier/.test(n)) {
         var zs = K.schliesszeiten.filter(function (s) { return s.bis >= heute; }), named = zs.filter(function (s) { return n.indexOf(" " + normDe(s.name).split(" ")[0].slice(0, 5)) >= 0; });
         var pick = named.length ? named : zs.slice(0, 2);
         if (!pick.length) { line("Der Ferienplan für das nächste Kita-Jahr folgt in Kürze."); return f; }
@@ -2272,41 +2363,57 @@
       }
       if (/ offen| geoeffnet| oeffnungszeit| bis wann| ab wann| uhrzeit| auf hat| zu hat/.test(n)) {
         if (/ morgen/.test(n)) { var m = new Date(); m.setDate(m.getDate() + 1); var r = closedReason(m); line(r ? "Morgen (" + TAGE[m.getDay()] + ") ist geschlossen – " + r + "." : "Morgen (" + TAGE[m.getDay()] + ") haben wir ganz normal geöffnet: ab " + K.oeffnung + " Uhr, Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr."); return f; }
-        var st = status(); line(st.today + ". " + st.sub); return f;
+        var st = status();
+        if (/ oeffnungszeit| bis wann| ab wann| uhrzeit/.test(n) && !/ heute| jetzt| gerade/.test(n)) { line("Wir öffnen um " + K.oeffnung.replace(/^0/, "") + " Uhr. " + (/krippe/.test(n) ? "Die Kinderkrippe hat bis 16:30 Uhr geöffnet." : /garten|kiga/.test(n) ? "Der Kindergarten hat bis 16:30 Uhr geöffnet." : /hort/.test(n) ? "Der Hort hat bis 18:00 Uhr geöffnet, auch in den Schulferien." : "Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr.")); br(); line(st.today + "."); return f; }
+        line(st.today + ". " + st.sub); return f;
       }
-      if (/platz|anmeld|aufnahme|warteliste|besichtig|kennenlern|bewerb/.test(n)) {
+      if (/platz|anmeld|aufnahme|warteliste|besichtig|kennenlern| melde(n)? (ich |wir )?(mein |unser |unsere )?(kind|sohn|tochter|kinder) an( |$)/.test(n)) {
         var ber = /krippe/.test(n) ? ["Kinderkrippe", "kinderkrippe.html"] : /garten|kiga/.test(n) ? ["Kindergarten", "kindergarten.html"] : /hort/.test(n) ? ["Kinderhort", "kinderhort.html"] : null;
         line("Schreiben Sie uns, ab wann Sie einen Platz suchen – gern zeigen wir Ihnen vorher unser Haus."); br();
         f.appendChild(link(ber ? "Platz anfragen: " + ber[0] : "So bekommen Sie einen Platz", ber ? ber[1] + "#anmeldung" : "kinderkrippe.html#anmeldung")); return f;
       }
-      if (/termin|elternabend| fest |feier|veranstalt| naechst|ausflug/.test(n)) {
-        var ts = K.termine.filter(function (t) { return t.bis >= heute; }).slice(0, 3);
-        if (!ts.length) { line("Aktuell stehen keine weiteren Termine an."); return f; }
-        line("Die nächsten Termine:"); ts.forEach(function (t) { br(); line("• " + z(t.von) + (t.von !== t.bis ? "–" + z(t.bis) : "") + ": " + t.titel); });
+      if (/termin|elternabend|fest( |$)|feier|veranstalt| naechst/.test(n)) {
+        var ts = K.termine.filter(function (t) { return t.bis >= heute; }), gesucht = /elternabend/.test(n) ? /elternabend/i : /fest( |$)|feier/.test(n) ? /fest|feier/i : null, treffer = gesucht ? ts.filter(function (t) { return gesucht.test(t.titel); }) : [];
+        if (treffer.length) ts = treffer; ts = ts.slice(0, 3);
+        if (!ts.length) { line("Aktuell stehen keine weiteren Termine an."); br(); f.appendChild(link("Alle Termine", "aktuelles.html#termine")); return f; }
+        line(gesucht && !treffer.length ? "Dazu steht gerade kein Termin im Kalender. Die nächsten Termine:" : "Die nächsten Termine:"); ts.forEach(function (t) { br(); line("• " + z(t.von) + (t.von !== t.bis ? "–" + z(t.bis) : "") + ": " + t.titel); });
         br(); f.appendChild(link("Alle Termine", "aktuelles.html#termine")); return f;
       }
-      if (/ adresse| anfahrt| wo ist| wo sind| wo liegt| parken| bus | strassenbahn| lindlein/.test(n)) {
+      if (/ adresse| anfahrt| wo (ist|sind|liegt|seid|finde ich) (die kita|ihr|eure|euer|ihre|sie|der hort|die krippe|der kindergarten|die einrichtung|das haus)( |$)| wo (seid ihr|sind sie)| bus | strassenbahn| lindlein/.test(n)) {
         line("Lindleinstraße 20, 97080 Würzburg-Grombühl."); br(); f.appendChild(link("Anschrift und Route", "kontakt.html#anschrift")); return f;
       }
       return null;
     }
     function add(cls, node) { var m = document.createElement("div"); m.className = "msg " + cls; if (typeof node === "string") m.textContent = node; else m.appendChild(node); log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
-    function ask(q) {
+    function antwort(d, q, mehr) {
+      var frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(saetze(d, q)));
+      frag.appendChild(el("br")); frag.appendChild(link(quelle(d), d.u));
+      if (mehr && mehr.length) {
+        var s2 = el("div", "", { class: "sugg" });
+        mehr.forEach(function (x) { var b = el("button", titel(x.f), { type: "button" }); b.addEventListener("click", function () { ask(b.textContent, x.f); }); s2.appendChild(b); });
+        frag.appendChild(el("p", "Auch passend:", { class: "also" })); frag.appendChild(s2);
+      }
+      return frag;
+    }
+    function titel(d) { return d.faq ? d.t : d.s + ": " + d.t.split(" › ").pop(); }
+    function ask(q, doc) {
       add("me", q); vor.innerHTML = "";
       var ty = add("bot typing", document.createDocumentFragment()); ty.innerHTML = "<i></i><i></i><i></i>"; ty.setAttribute("aria-label", "Antwort wird gesucht …");
       setTimeout(function () {
-        ty.remove(); var own = eigene(q);
+        ty.remove();
+        if (doc) { add("bot", antwort(doc, q)); return; }
+        var own = eigene(q);
         if (own) { add("bot", own); return; }
-        var r = rang(q), frag = document.createDocumentFragment();
-        if (r.length) {
-          frag.appendChild(document.createTextNode(r[0].f.a));
-          frag.appendChild(el("br")); frag.appendChild(link("Aus: „" + r[0].f.q + "“ (" + r[0].f.b + ")", r[0].f.u));
-          var more = r.slice(1, 3).filter(function (x) { return x.v >= r[0].v * .5; });
-          if (more.length) { var s2 = el("div", "", { class: "sugg" }); more.forEach(function (x) { var b = el("button", x.f.q, { type: "button" }); b.addEventListener("click", function () { ask(x.f.q); }); s2.appendChild(b); }); frag.appendChild(el("p", "Auch passend:", { class: "also" })); frag.appendChild(s2); }
-        } else {
-          frag.appendChild(document.createTextNode("Dazu habe ich leider nichts gefunden. Rufen Sie uns gern an: "));
-          frag.appendChild(link("0931 2789892 0", "tel:+4993127898920"));
-        }
+        /* Kommt ein wichtiges Wort der Frage (z. B. „Hausschuhe“) nirgends auf der Webseite vor, lieber ehrlich absagen als etwas Falsches zeigen */
+        var r = rang(q), fremd = stems0(q).filter(function (w) { if (w.length < 5) return false; var wk = [w]; SYN.forEach(function (g) { if (g.some(function (x) { return w.indexOf(x) === 0 || x.indexOf(w) === 0; })) wk = wk.concat(g); });
+          return !DOCS.some(function (d) { return wk.some(function (s) { return trifft(s, d.nt + " " + d.nx) > 0; }); }); });
+        if (fremd.length) r = [];
+        if (r.length) { add("bot", antwort(r[0].f, q, r.slice(1, 3).filter(function (x) { return x.v >= r[0].v * .5; }))); return; }
+        var frag = document.createDocumentFragment();
+        frag.appendChild(document.createTextNode("Dazu habe ich auf unserer Webseite leider nichts gefunden. Rufen Sie uns gern an: "));
+        frag.appendChild(link("0931 2789892 0", "tel:+4993127898920"));
+        frag.appendChild(document.createTextNode(" oder schreiben Sie uns: ")); frag.appendChild(link("Nachricht schreiben", "kontakt.html#nachricht"));
         add("bot", frag);
       }, reduced ? 0 : 450);
     }
@@ -2317,7 +2424,7 @@
       clearTimeout(vt);
       vt = setTimeout(function () {
         vor.innerHTML = ""; var v = inp.value.trim(); if (v.length < 3) return;
-        rang(v).slice(0, 3).forEach(function (x) { var b = el("button", x.f.q, { type: "button" }); b.addEventListener("click", function () { inp.value = ""; ask(x.f.q); }); vor.appendChild(b); });
+        rang(v).slice(0, 3).forEach(function (x) { var b = el("button", titel(x.f), { type: "button" }); b.addEventListener("click", function () { inp.value = ""; ask(b.textContent, x.f); }); vor.appendChild(b); });
       }, 180);
     });
     $$(".sugg button", box).forEach(function (b) { b.addEventListener("click", function () { ask(b.textContent); }); });
