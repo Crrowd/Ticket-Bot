@@ -1682,7 +1682,7 @@ kon += f'''<section class="section tight" id="schnell">
 kon += section("frag", "Schnelle Antwort", "Fragen Sie einfach", "Tippen Sie Ihre Frage ein – die Antwort kommt aus allem, was auf unserer Webseite steht. Zum Beispiel „Haben Sie am 24.12. offen?“, „Darf die Oma mein Kind abholen?“ oder „Nummer der Spatzengruppe“. Findet sich nichts, rufen Sie uns gern an.", f'''
 <div class="ask reveal">
   <div class="ask-log" aria-live="polite"><div class="msg bot">Was möchten Sie wissen?<div class="sugg"><button type="button">Brotzeit</button><button type="button">Eingewöhnung</button><button type="button">Schulferien</button><button type="button">Wer ist die Leitung?</button></div></div></div>
-  <label class="feld-label" for="ask-in">Ihre Frage</label><form class="ask-form"><input id="ask-in" name="frage" type="text" autocomplete="off" enterkeyhint="send" placeholder="Ihre Frage, z. B. „Braucht mein Kind eine Brotzeit?“ …"><button class="btn btn-primary" type="submit">Fragen</button></form>
+  <label class="feld-label" for="ask-in">Ihre Frage</label><form class="ask-form"><input id="ask-in" name="frage" type="text" autocomplete="off" enterkeyhint="send" placeholder="z. B. Wer ist die Leitung?"><button class="btn btn-primary" type="submit">Fragen</button></form>
 </div>
 <p class="frag-weiter">Ausführliche Antworten nach Bereich: <a href="kinderkrippe.html#fragen">Kinderkrippe</a> · <a href="kindergarten.html#fragen">Kindergarten</a> · <a href="kinderhort.html#fragen">Kinderhort</a></p>''', cls="tight alt")
 kon += f'''<section class="section">
