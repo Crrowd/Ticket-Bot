@@ -402,8 +402,6 @@ html.dunkel.fring :focus-visible { outline-color: transparent !important; }
 html.dunkel .nav-loader { border-radius: 999px; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .nav-loader span:nth-child(odd) { background: var(--rose-deep); color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
 html.dunkel .nav-loader span:nth-child(even) { background: var(--ink); color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
-html.dunkel .confetti { border-radius: 3px; }
-html.dunkel .confetti.round { border-radius: 50%; }
 html.dunkel .sticky-title span { border-radius: 12px; background: rgb(30 59 68 / .82); color: #E6EEEC; }
 html.dunkel .search-list .recent-tag { border-radius: 6px; background: rgb(var(--white-rgb) / .14); }
 html.dunkel .search-list a[aria-selected="true"] .recent-tag { background: rgb(var(--white-rgb) / .14); }
@@ -555,6 +553,7 @@ html.dunkel .sr-meant button:hover { text-decoration-color: currentColor; }
 html.dunkel .img-ersatz { background: repeating-linear-gradient(135deg, var(--sage, #A8C5C0) 0 14px, #b5cfca 14px 28px); }
 html.dunkel .img-ersatz[data-ersatz]::after { color: #E6EEEC; }
 html.dunkel .open-day { background: var(--rose); color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
+html.dunkel .open-day .eyebrow { background: none; color: inherit; }
 html.dunkel .open-day .btn-primary { background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) {
 html.dunkel .open-day .btn-primary:hover { background: rgb(13 27 32 / .88); }
@@ -1435,5 +1434,9 @@ html.dunkel .site-footer { background-color: #34464B !important; }
 html.dunkel .announce { background: #725B5E !important; }
 html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #1E3B44 !important; }
 html.dunkel .page-hero.simple .page-hero-card { background: #1E3B44 !important; }
+/* Band „Tag der offenen Tür“ (13.12.2026): wie die anderen großen Bänder in Petrol, sonst weiße Schrift auf Rosé */
+html.dunkel .open-day { background: #1E3B44 !important; color: #F3F8F7; --fg: #F3F8F7; --fg-soft: #C5D6D3; }
+html.dunkel .open-day .btn-primary { background: #D4B5B0 !important; color: #1E3B44 !important; }
+html.dunkel .open-day .btn-ghost { border-color: rgb(243 248 247 / .55); color: #F3F8F7; }
 
 }

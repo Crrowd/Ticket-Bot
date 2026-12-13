@@ -1206,7 +1206,6 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 
  
  
-@keyframes open-ping { from { scale: .6; opacity: .9; } to { scale: 1.9; opacity: 0; } }
 .open-pop { position: absolute; left: 0; top: calc(100% + 10px); width: 280px; z-index: 30; background: var(--paper); color: var(--ink); border-radius: var(--r-sm); padding: 16px 16px; box-shadow: var(--shadow-lg); display: grid; gap: 6px; font-size: .92rem;
   transform-origin: 20px 0; opacity: 0; scale: .96; translate: 0 -4px; transition: opacity var(--t-drop-exit) var(--ease-out), scale var(--t-drop-exit) var(--ease-out), translate var(--t-drop-exit) var(--ease-out), display var(--t-drop-exit) allow-discrete; }
 .open-pop:not([hidden]) { display: grid; opacity: 1; scale: 1; translate: 0 0; transition-duration: var(--t-drop); }
@@ -1419,8 +1418,6 @@ body.nav-loading .nav-loader { opacity: 1; translate: -50% 0; }
 
 
 /* 9 Kleine Feier */
-.confetti { position: fixed; z-index: 3000; width: 8px; height: 12px; border-radius: 3px; pointer-events: none; }
-.confetti.round { width: 8px; height: 8px; border-radius: 50%; }
 
 @media (prefers-reduced-motion: reduce) {
   .word-cloud span, .num4 i, .nav-loader span { animation: none !important; }
@@ -1984,7 +1981,7 @@ html.revisit .hero-collage figure { animation-duration: .4s; animation-delay: 0s
 .open-day-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 28px; }
 .open-day h2 { margin: 4px 0; font-size: 1.6rem; }
 .open-day .od-text { margin: 0; max-width: 34em; }
-.open-day .eyebrow { font-weight: 700; }
+.open-day .eyebrow { font-weight: 700; padding: 0; background: none; margin-bottom: 4px; color: inherit; }
 .open-day .btn-primary { background: var(--ink); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) { .open-day .btn-primary:hover { background: rgb(var(--ink-rgb) / .88); } }
 .open-day .btn-ghost { border-color: rgb(var(--ink-rgb) / .45); }
@@ -2485,11 +2482,6 @@ html body .rooms-text .room.no-img .txt { padding: 16px 2px 0; }
 
 }
 
-/* Kontakt: wer über einen Link („Kind krankmelden“ …) ankommt, sieht kurz, welcher Eintrag gemeint ist */
-
-
-   /* wartet den Seitenwechsel ab */
-@keyframes ziel-hinweis { 0% { opacity: 0; } 18% { opacity: .75; } 100% { opacity: 0; } }
 
 /* ===== Bewegung reduzieren: letzte Lücken (23.11.2026) ===== */
 @media (prefers-reduced-motion: reduce) {
@@ -2649,7 +2641,6 @@ html.calm .js .lp-schritte::before, html.calm.js .lp-schritte::before { scale: 1
 .lp-btn, .lp-link.lp-weiter { gap: 8px; }
 .lp-btn svg, .lp-weiter svg { flex: none; transition: translate .25s var(--ease-out); }
 .lp-link.lp-weiter { display: inline-flex; align-items: center; }
-@keyframes lp-klingeln { 25% { rotate: -12deg; } 50% { rotate: 10deg; } 75% { rotate: -6deg; } }
 @media (hover: hover) and (pointer: fine) {
   .lp-btn:hover svg { translate: 0 -2px; }
   .lp-weiter:hover svg { translate: 4px 0; }

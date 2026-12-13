@@ -205,6 +205,10 @@ html.dunkel .site-footer { background-color: #34464B !important; }
 html.dunkel .announce { background: #725B5E !important; }
 html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #1E3B44 !important; }
 html.dunkel .page-hero.simple .page-hero-card { background: #1E3B44 !important; }
+/* Band „Tag der offenen Tür“ (13.12.2026): wie die anderen großen Bänder in Petrol, sonst weiße Schrift auf Rosé */
+html.dunkel .open-day { background: #1E3B44 !important; color: #F3F8F7; --fg: #F3F8F7; --fg-soft: #C5D6D3; }
+html.dunkel .open-day .btn-primary { background: #D4B5B0 !important; color: #1E3B44 !important; }
+html.dunkel .open-day .btn-ghost { border-color: rgb(243 248 247 / .55); color: #F3F8F7; }
 """
 
 # Dämmerung (13.12.2026, freigegeben): helles Blaugrau statt Abend-Petrol, Altrosa statt Burgunderrot.

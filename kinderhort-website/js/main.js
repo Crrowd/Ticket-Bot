@@ -515,7 +515,7 @@
     dlg.innerHTML =
       '<span class="search-grip" aria-hidden="true"></span>' +
       '<div class="search-head">' + svg(ICON.search, 20) +
-      '<input type="text" id="suche" spellcheck="false" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-autocomplete="list" aria-controls="suchliste" aria-label="Suchbegriff" name="suche" placeholder="Wonach suchen Sie? z. B. Ferien, krank, Telefon …" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+      '<input type="text" id="suche" spellcheck="false" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-autocomplete="list" aria-controls="suchliste" aria-label="Suchbegriff" name="suche" placeholder="Wonach suchen Sie? z. B. Ferien, krank, Telefon …" autocomplete="off" autocapitalize="off" enterkeyhint="search">' +
       "<kbd>Esc</kbd></div>" +
       '<ul class="search-list" id="suchliste" role="listbox" aria-label="Treffer"></ul>' +
       '<div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> auswählen</span><span><kbd>↵</kbd> öffnen</span><span><kbd>Esc</kbd> schließen</span></div>';
@@ -2004,24 +2004,6 @@
      Ideenkatalog 3 – eingebaute Ideen
      ===================================================================== */
 
-  /* ---------- Kleine Feier bei Erfolg (Konfetti in den Farben der Seite) ---------- */
-  function confetti(from) {
-    if (reduced || !from || !document.body.animate) return;
-    var r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var cols = ["#D4B5B0", "#1E3B44", "#7FD6A4", "#F1E5E3", "#2D6A6A"];
-    for (var i = 0; i < 16; i++) {
-      var c = document.createElement("span");
-      c.className = "confetti" + (i % 3 === 0 ? " round" : "");
-      c.style.background = cols[i % cols.length]; c.style.left = cx + "px"; c.style.top = cy + "px";
-      document.body.appendChild(c);
-      var ang = -Math.PI / 2 + (Math.random() - .5) * 2.2, sp = 60 + Math.random() * 80, dx = Math.cos(ang) * sp, dy = Math.sin(ang) * sp, rot = (Math.random() - .5) * 720;
-      c.animate([{ translate: "-50% -50%", rotate: "0deg", opacity: 1 },
-        { translate: "calc(-50% + " + dx + "px) calc(-50% + " + dy + "px)", rotate: rot / 2 + "deg", opacity: 1, offset: .45 },
-        { translate: "calc(-50% + " + dx * 1.3 + "px) calc(-50% + " + (dy + 110) + "px)", rotate: rot + "deg", opacity: 0 }],
-        { duration: 850 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = (function (el) { return function () { el.remove(); }; })(c);
-    }
-  }
-
   /* ---------- Termin teilen ---------- */
   $$(".event .share").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -2255,7 +2237,7 @@
         f.appendChild(link("Medikamentenvereinbarung (PDF)", "downloads/Medikamentenvereinbarung.pdf")); return f;
       }
       if (/(oma|opa|nachbar|freund|tante|onkel|babysitter|andere person|jemand anders|jemand anderes|abholperson)/.test(n) && /abhol|holt|holen/.test(n)) {
-        line("Das geht – sagen Sie uns vorher kurz Bescheid, wer Ihr Kind abholt. Sie bringt bitte einen Ausweis mit."); br();
+        line("Das geht – sagen Sie uns vorher kurz Bescheid, wer Ihr Kind abholt. Diese Person bringt bitte einen Ausweis mit."); br();
         f.appendChild(link("Abholung ankündigen", "kontakt.html#abholung")); return f;
       }
       if (/ abwesen| verreis| (im|in den|in) urlaub (ist|sind|fahren|faehrt)| (nicht da|fehlt) (ist|von|vom|bis)| (kind|tochter|sohn) .*(urlaub|verreis|nicht da)/.test(n)) {
@@ -2342,36 +2324,6 @@
     $(".ask-form", box).addEventListener("submit", function (e) { e.preventDefault(); var q = inp.value.trim(); if (!q) return; inp.value = ""; ask(q); });
   })();
 
-  /* ---------- Geöffnet-Anzeige in der Leiste ---------- */
-  (function () {
-    var wrap = $(".open-wrap"); if (!wrap || !K) return;
-    var pill = $(".open-pill", wrap), pop = $(".open-pop", wrap), txt = $(".open-txt", wrap);
-    function hm(m) { return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); }
-    function update() {
-      var now = new Date(), reason = closedReason(now), m = now.getHours() * 60 + now.getMinutes(), o = 405, kk = 990, h = 1080, cls = "", t;
-      if (reason) { cls = "closed"; t = "Heute geschlossen"; }
-      else if (m < o) { cls = "closed"; t = "Öffnet um 6:45"; }
-      else if (m < kk - 30) t = "Geöffnet";
-      else if (m < kk) { cls = "soon"; t = "Krippe & Kiga bis 16:30"; }
-      else if (m < h - 30) t = "Hort geöffnet";
-      else if (m < h) { cls = "soon"; t = "Schließt um 18:00"; }
-      else { cls = "closed"; t = "Für heute geschlossen"; }
-      pill.className = "open-pill " + cls; txt.textContent = t; pill.setAttribute("aria-label", t + " – Öffnungszeiten anzeigen");
-      var rows = [["Kinderkrippe", o, kk], ["Kindergarten", o, kk], ["Kinderhort", o, h]].map(function (r) {
-        return '<div class="row' + (!reason && m >= r[2] ? " done" : "") + '"><span>' + r[0] + "</span><b>" + hm(r[1]) + " – " + hm(r[2]) + " Uhr</b></div>"; }).join("");
-      var st = status();
-      pop.innerHTML = "<strong>" + escH(st.today) + "</strong>" + rows + '<p class="next">' + escH(reason || m >= h ? st.sub : st.morgen || st.next) + "</p>";
-    }
-    function setOpen(on) {
-      pop.hidden = !on; pill.setAttribute("aria-expanded", on);
-      if (on) { overlayOpened(function () { setOpen(false); }); } else if (closeTop) overlayClosed();
-    }
-    pill.addEventListener("click", function () { var on = pop.hidden; if (on) update(); setOpen(on); });
-    document.addEventListener("click", function (e) { if (!pop.hidden && !e.target.closest(".open-wrap")) setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) { setOpen(false); pill.focus(); } });
-    update(); wrap.hidden = false; setInterval(update, 60000);
-  })();
-
   /* Jahreszeiten-Teilchen im Auftakt: entfernt (Design-Review 20.11.2026) */
 
   /* Nach-oben-Knopf: halbdurchsichtig, solange er über Text liegt (Design-Review 20.11.2026) */
@@ -2389,23 +2341,6 @@
       b.classList.toggle("ueber", drauf);
     }
     addEventListener("scroll", function () { if (!q) { q = true; requestAnimationFrame(pruefe); } }, { passive: true });
-  })();
-
-  /* ---------- Handgezeichnete Markierungen zeichnen sich beim Erscheinen ---------- */
-  (function () {
-    var ms = $$(".mark"); if (!ms.length) return;
-    if (!("IntersectionObserver" in window)) { ms.forEach(function (m) { m.classList.add("go"); }); return; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("go"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -15% 0px" });
-    ms.forEach(function (m) { io.observe(m); });
-  })();
-
-  /* ---------- Elternstimmen wechseln weich ---------- */
-  (function () {
-    var box = $(".quotes"); if (!box) return;
-    var qs = $$(".quote", box), dots = $$(".q-dots button", box), i = 0;
-    function show(n) { i = n; qs.forEach(function (q, k) { q.classList.toggle("on", k === n); q.setAttribute("aria-hidden", k !== n); }); dots.forEach(function (d, k) { d.classList.remove("on"); void d.offsetWidth; d.classList.toggle("on", k === n); d.setAttribute("aria-current", k === n); }); }
-    dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); }); if (!reduced) $("i", d).addEventListener("animationend", function () { show((i + 1) % qs.length); }); });
-    show(0);
   })();
 
   /* Tagesablauf zeichnet sich beim Scrollen: entfernt (Unterseiten-Prüfung 20.11.2026) – die Linie steht fest */
@@ -2510,24 +2445,6 @@
     if (tag) { var s = document.createElement("span"); s.className = "amp-tag"; s.textContent = tag; th.appendChild(s); }
   });
 
-
-  /* ---------- Foto-Collage neigt sich mit ---------- */
-  (function () {
-    var hero = $(".hero"), col = $(".hero-collage");
-    if (!hero || !col || reduced) return;
-    function set(x, y) { col.style.transform = "perspective(1100px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg)"; }
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      hero.addEventListener("pointermove", function (e) { var r = col.getBoundingClientRect(); set(Math.max(-.5, Math.min(.5, (e.clientX - r.left) / r.width - .5)), Math.max(-.5, Math.min(.5, (e.clientY - r.top) / r.height - .5))); });
-      hero.addEventListener("pointerleave", function () { set(0, 0); });
-    } else if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
-      /* Android: Neigen des Handys; iPhone bräuchte eine Erlaubnis-Abfrage – darauf verzichten wir bewusst */
-      var tickO = false;
-      addEventListener("deviceorientation", function (e) {
-        if (e.gamma == null || tickO || scrollY > innerHeight) return; tickO = true;
-        requestAnimationFrame(function () { tickO = false; set(Math.max(-.5, Math.min(.5, e.gamma / 50)), Math.max(-.5, Math.min(.5, ((e.beta || 45) - 45) / 60))); });
-      });
-    }
-  })();
 
   /* ---------- Route mit der eigenen Karten-App ---------- */
   /* Karte: drei fertige Bilder (weiter weg, normal, näher); + und − wechseln, nichts lädt von fremden Seiten */
@@ -2692,26 +2609,6 @@
     if (navigator.onLine === false) show("Kein Internet – Sie sehen die zuletzt gespeicherte Fassung.");
   })();
 
-  /* Idee 106 – Leitsatz schreibt sich beim ersten Besuch */
-  (function () {
-    var ls = $(".leitsatz"); if (!ls || reduced || store("leitsatz")) return;
-    store("leitsatz", "1");
-    var n = 0, mark = $(".mark", ls);
-    (function wrap(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 3) { var f = document.createDocumentFragment(); c.textContent.split("").forEach(function (ch) { var s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--n", n++); s.textContent = ch; f.appendChild(s); }); c.replaceWith(f); }
-        else if (c.nodeType === 1 && c.tagName !== "svg") wrap(c);
-      });
-    })(ls);
-    ls.setAttribute("aria-label", "Weil Qualität zählt!");
-    if (mark) { mark.classList.add("hold"); }
-    requestAnimationFrame(function () { ls.classList.add("typing"); });
-    setTimeout(function () { if (mark) { mark.classList.remove("hold"); mark.classList.add("go"); } }, n * 22 + 150);
-    /* danach wieder normaler Text (Vorlesen, Kopieren) */
-    setTimeout(function () { $$(".ch", ls).forEach(function (c) { c.replaceWith(c.textContent); }); ls.normalize(); ls.classList.remove("typing"); ls.removeAttribute("aria-label"); }, n * 22 + 400);
-  })();
-
-
   /* „Auch bei uns im Haus“: Altersaufkleber ploppen einmal beim Erscheinen */
   if (!reduced && !root.classList.contains("calm")) seen($$(".auch-karten"), function (k) { k.classList.add("k-pop"); });
 
@@ -2868,19 +2765,6 @@
       /* ohne Bewegung: der Wimpel hängt einfach wieder an seinem Platz */
       g.hidden = true; l.classList.remove("fehlt");
     });
-  })();
-
-  /* Übergang 45 – Wörter rollen um, wenn sich die Geöffnet-Anzeige ändert */
-  (function () {
-    var txt = $(".open-txt"); if (!txt || reduced) return;
-    var last = txt.textContent, busy = false;
-    new MutationObserver(function () {
-      if (busy) return; var now = txt.textContent; if (now === last || !last) { last = now; return; }
-      last = now; busy = true;
-      txt.innerHTML = '<span class="roll-word">' + now.split("").map(function (c) { return '<span class="rc">' + (c === " " ? "&nbsp;" : escH(c)) + "</span>"; }).join("") + "</span>";
-      $$(".rc", txt).forEach(function (sp, n) { sp.style.setProperty("--n", n); });
-      setTimeout(function () { txt.textContent = now; busy = false; }, 400 + now.length * 18);
-    }).observe(txt, { childList: true, characterData: true, subtree: true });
   })();
 
   /* Übergang 51 – Linie zeichnet sich unter Abschnittsköpfen */
@@ -3231,10 +3115,10 @@
   /* ---------- Wimpelkette im Jahreslauf: leise Farben je Jahreszeit (nur Farbtöne) ---------- */
   (function () {
     var flags = $$(".bunting .flag"); if (!flags.length) return;
-    var mo = new Date().getMonth(), P = mo >= 2 && mo <= 4 ? ["#A8C5C0", "#E8D9B5", "#D4B5B0", "#F3F8F7"]
-      : mo >= 5 && mo <= 7 ? ["#D4B5B0", "#F3F8F7", "#8CC2B5", "#E8D9B5"]
-      : mo >= 8 && mo <= 10 ? ["#D4B5B0", "#C9926F", "#A8C5C0", "#E3C6B8"]
-      : ["#F3F8F7", "#A8C5C0", "#D4B5B0", "#B9CDD0"];
+    var mo = new Date().getMonth(), P = mo >= 2 && mo <= 4 ? ["#A8C5C0", "#F1E5E3", "#D4B5B0", "#F3F8F7"]
+      : mo >= 5 && mo <= 7 ? ["#D4B5B0", "#F3F8F7", "#A8C5C0", "#C9A49E"]
+      : mo >= 8 && mo <= 10 ? ["#D4B5B0", "#C9A49E", "#A8C5C0", "#E2EDEB"]
+      : ["#F3F8F7", "#A8C5C0", "#D4B5B0", "#E2EDEB"];
     document.documentElement.dataset.jahreszeit = ["winter", "winter", "fruehling", "fruehling", "fruehling", "sommer", "sommer", "sommer", "herbst", "herbst", "herbst", "winter"][mo];
     flags.forEach(function (f, i) { f.setAttribute("fill", P[i % P.length]); });
   })();
@@ -3295,7 +3179,7 @@
 
   /* ---------- Tag der offenen Tür / Info-Abend: Band auf der Startseite, sechs Wochen vorher ---------- */
   (function () {
-    var hero = $(".hero"); if (!hero || !K || !K.termine) return;
+    var hero = $(".hero") || $(".lp-hero"); if (!hero || !K || !K.termine) return;
     var heuteD = new Date(), bis = new Date(heuteD.getFullYear(), heuteD.getMonth(), heuteD.getDate() + 42), h = iso(heuteD), b = iso(bis);
     var t = K.termine.filter(function (x) { return /offene[nrs]?\s+t(ü|ue)r|info(rmations)?[\s-]?abend|schnupper|kennenlern/i.test(x.titel) && x.bis >= h && x.von <= b; })[0];
     if (!t) return;
@@ -3501,7 +3385,7 @@
       var a = alt.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: r ? "translateX(" + (-r * 20) + "px)" : "translateY(-6px)" }], { duration: 150, easing: E, fill: "forwards" });
       a.onfinish = function () { buehne.style.height = ""; rein(); };
     }
-    function wackel(el) { return; if (ruhig() || !el) return; el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }], { duration: 320, easing: "ease-out" }); }
+    function wackel() { /* Wackeln beim Fehler bewusst aus: der Hinweis unter dem Feld reicht */ }
     function andersFeld(an) { return an && (an.tagName === "INPUT" ? an : $("input", an)); }
     function fehlerVon(f, box) {
       var el = $("input, select, textarea", f), v = el.value.trim();
