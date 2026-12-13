@@ -1074,11 +1074,11 @@ krippe_tour = [
     ("img/nebenraum.jpg", "Unser Nebenraum", "Er wird täglich zum Freispiel genutzt mit wechselndem Spielmaterial (Polsterbausteine, Parkhaus, kleines Bällebad, …) oder auch zur angeleiteten Kleingruppenarbeit."),
     ("img/schlafen.jpg", "Unser Schlafraum", "Ausgestattet mit einem Bett für jedes Kind zum täglichen Mittagsschlaf. Das Zimmer kann durch ein Rollo bzw. einen Vorhang angenehm abgedunkelt werden, um eine gemütliche Schlafatmosphäre zu ermöglichen."),
     ("img/img_6791.jpg", "Unser Wickelraum", "In geschützter Atmosphäre bieten der Wickeltisch, eine auf Kleinkindgröße ausgerichtete, sehr niedrige Kindertoilette sowie Töpfchen und ein Waschbecken angemessene Möglichkeit zur Körperhygiene und -pflege."),
-    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser weißer Raum", WEISSER_RAUM),
-    ("img/weisser-raum-wassersaeulen.jpg", "Unser weißer Raum", "die Wassersäulen vor den Spiegeln"),
-    ("img/weisser-raum-sitzlandschaft.jpg", "Unser weißer Raum", "die Sofalandschaft zum Ausruhen"),
-    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser weißer Raum", "Farbreflexe der Wassersäulen"),
-    ("img/weisser-raum-lichtvorhang.jpg", "Unser weißer Raum", "der Lichtwasserfall"),
+    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser Weißer Raum", WEISSER_RAUM),
+    ("img/weisser-raum-wassersaeulen.jpg", "Unser Weißer Raum", "die Wassersäulen vor den Spiegeln"),
+    ("img/weisser-raum-sitzlandschaft.jpg", "Unser Weißer Raum", "die Sofalandschaft zum Ausruhen"),
+    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser Weißer Raum", "Farbreflexe der Wassersäulen"),
+    ("img/weisser-raum-lichtvorhang.jpg", "Unser Weißer Raum", "der Lichtwasserfall"),
     ("img/turnraum.jpg", "Unser Turnraum", "Die wöchentliche Bewegungseinheit findet im gut ausgestatteten Turnraum statt. In Kleingruppen werden spielerisch Balance, Reaktion und Kraft gefördert."),
     ("img/img_6768.jpg", "Unser Flur", "Der Flurbereich mit den Kindergarderoben wird ebenfalls als Spielbereich angeboten. Hier laden Bobbycars, kleine Räder und mehr zum Fahren ein. Der täglich ausgelegte Teppich ist der Platz von Morgen- und Mittagskreis, zum Singen und Musizieren."),
     ("img/p2160054.jpg", "Unsere hauseigene Küche", "Hier wird täglich frisch gekocht"),
@@ -1102,7 +1102,7 @@ krippe += section("ueberblick", "Auf einen Blick", "Die Kinderkrippe", "", info_
 krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", "", '''<div class="groups reveal"><span class="muted">Die Kinderkrippe umfasst zwei Gruppen:</span>
 <span class="group-chip"><span class="group-ic gi-sonne" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonnengruppe</span>
 <span class="group-chip"><span class="group-ic gi-stern" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sternengruppe</span></div>''' + rooms([
-    ("Gruppenraum", "Unterteilt in verschiedene Bereiche: wie z. B. Bauecke, Puppenwohnung, Bücherecke und mit dem großen Tisch für die gemeinsamen Mahlzeiten. Die bodentiefen Fenster fluten die Räume mit viel Licht und bieten eine schöne Aussicht in den Garten. Das Spielen auf dem Boden ist durch die Fußbodenheizung besonders einladend.", "img/p2160110.jpg"),
+    ("Gruppenraum", "Unterteilt in verschiedene Bereiche, z. B. Bauecke, Puppenwohnung, Bücherecke und den großen Tisch für die gemeinsamen Mahlzeiten. Die bodentiefen Fenster fluten die Räume mit viel Licht und bieten eine schöne Aussicht in den Garten. Das Spielen auf dem Boden ist durch die Fußbodenheizung besonders einladend.", "img/p2160110.jpg"),
     ("Nebenraum", "Der Nebenraum ist dem Gruppenraum direkt angegliedert. Er wird täglich zum Freispiel genutzt mit wechselndem Spielmaterial (Polsterbausteine, Parkhaus, kleines Bällebad, …) oder auch zur angeleiteten Kleingruppenarbeit.", "img/nebenraum.jpg"),
     ("Schlafraum", "Ausgestattet mit einem Bett für jedes Kind zum täglichen Mittagsschlaf. Das Zimmer kann durch ein Rollo bzw. einen Vorhang angenehm abgedunkelt werden, um eine gemütliche Schlafatmosphäre zu ermöglichen.", "img/schlafen.jpg"),
     ("Flur", "Der Flurbereich mit den Kindergarderoben wird ebenfalls als Spielbereich angeboten. Hier laden Bobbycars, kleine Räder und mehr zum Fahren ein. Der täglich ausgelegte Teppich ist der Platz von Morgen- und Mittagskreis, zum Singen und Musizieren.", "img/img_6768.jpg"),
@@ -1122,7 +1122,7 @@ krippe += section("tagesablauf", "", "Der Tagesablauf der Kinderkrippe", "", tim
     ("10:45 Uhr", "Feste, routinemäßige Wickelzeit – selbstverständlich zu jeder Zeit bei Bedarf"),
     ("11:15 Uhr", "Gemeinsames Mittagessen – zubereitet durch die hauseigene Küche"),
     ("11:50 Uhr", "Körperpflege nach dem Essen; Hände und Mund abwaschen"),
-    ("12:00 Uhr", "Mittagsschlaf, die Kinder dürfen schlafen, so lange sie möchten, anschließend routinemäßige Wickelzeit"),
+    ("12:00 Uhr", "Mittagsschlaf, die Kinder dürfen schlafen, solange sie möchten, anschließend routinemäßige Wickelzeit"),
     ("ab 14:00 Uhr", "Abholen möglich, entsprechend der gebuchten Stunden"),
     ("14:30 Uhr", "Gemeinsamer Nachmittagssnack, i. d. R. Obst"),
     ("ab 15:00 Uhr", "Freispiel am Nachmittag mit gruppenübergreifendem Spielen – meist im Freien"),
@@ -1173,11 +1173,11 @@ kiga_tour = [
     ("img/maltisch.jpg", "Unser Gruppenraum", "der Kreativtisch"),
     ("img/p2160149.jpg", "Unser Zimmer Kunterbunt", "Im Zimmer Kunterbunt findet für alle Mittelkinder (4- bis 5-Jährige) einmal wöchentlich am Vormittag eine Kleingruppenarbeit statt. Die Kinder starten mit dem Morgenkreis und einem gemeinsamen Frühstück."),
     ("img/p2160152.jpg", "Unser Zimmer Kunterbunt", "Hier werden verschiedene Beschäftigungen passend zur Jahreszeit oder zum Projektthema angeboten. Dies sind beispielsweise kreative Angebote, Bilderbuchbetrachtungen, Fingerspiele oder das Singen von Liedern."),
-    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser weißer Raum", WEISSER_RAUM),
-    ("img/weisser-raum-wassersaeulen.jpg", "Unser weißer Raum", "die Wassersäulen vor den Spiegeln"),
-    ("img/weisser-raum-sitzlandschaft.jpg", "Unser weißer Raum", "die Sofalandschaft zum Ausruhen"),
-    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser weißer Raum", "Farbreflexe der Wassersäulen"),
-    ("img/weisser-raum-lichtvorhang.jpg", "Unser weißer Raum", "der Lichtwasserfall"),
+    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser Weißer Raum", WEISSER_RAUM),
+    ("img/weisser-raum-wassersaeulen.jpg", "Unser Weißer Raum", "die Wassersäulen vor den Spiegeln"),
+    ("img/weisser-raum-sitzlandschaft.jpg", "Unser Weißer Raum", "die Sofalandschaft zum Ausruhen"),
+    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser Weißer Raum", "Farbreflexe der Wassersäulen"),
+    ("img/weisser-raum-lichtvorhang.jpg", "Unser Weißer Raum", "der Lichtwasserfall"),
     ("img/turnraum.jpg", "Unser Turnraum", "Der große, hohe Raum bietet den Kindern die Möglichkeit zum Toben und Rennen. Hier finden Bewegungsangebote und -spiele zu speziellen Wünschen und Themen der Kinder statt."),
     ("img/p2170222.jpg", "Unser Flur", "Unser großer Spielbereich im Flur"),
     ("img/p2170225.jpg", "Unser Flur", "mit wechselnden Spielmaterialien"),
@@ -1204,7 +1204,7 @@ kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "",
 <span class="group-chip"><span class="group-ic gi-baer" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13.5" r="7"/><path d="M10.2 15.8c1 .8 2.6.8 3.6 0M9.5 12h.01M14.5 12h.01"/></svg></span>Bärengruppe</span>
 <span class="group-chip"><span class="group-ic gi-biene" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="5" ry="6"/><path d="M7.4 12.5h9.2M7.4 16.5h9.2M10.5 8.8 9 6M13.5 8.8 15 6"/><path d="M7.6 11.2C5 10.3 3.6 8 4.6 6.6S8 6.8 9 9M16.4 11.2c2.6-.9 4-3.2 3-4.6S16 6.8 15 9"/></svg></span>Bienengruppe</span>
 <span class="group-chip"><span class="group-ic gi-spatz" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h.01M3.5 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.3-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.8V21M7 18a6 6 0 0 0 3.8-10.6"/></svg></span>Spatzengruppe</span></div>''' + rooms([
-    ("Gruppenraum", "In unseren großen, hellen Gruppenräumen befinden sich jeweils eine Leseecke, eine Bauecke, eine Puppen- und Rollenspielecke, ein Kreativtisch, ein Frühstücks- und Esstisch für das warme frisch zubereitete Mittagessen sowie Spieltische für Brettspiele und Puzzle. Zu jeder Gruppe gehört ein Nebenraum, dort finden altersspezifische Angebote in Kleingruppen statt. Außerdem hat jede Gruppe einen großen Spielbereich im Flur mit wechselnden Spielmaterialien.", "img/blick-vom-fenster-in-den-raum.jpg"),
+    ("Gruppenraum", "In unseren großen, hellen Gruppenräumen befinden sich jeweils eine Leseecke, eine Bauecke, eine Puppen- und Rollenspielecke, ein Kreativtisch, ein Frühstücks- und Esstisch für das warme, frisch zubereitete Mittagessen sowie Spieltische für Brettspiele und Puzzle. Zu jeder Gruppe gehört ein Nebenraum, dort finden altersspezifische Angebote in Kleingruppen statt. Außerdem hat jede Gruppe einen großen Spielbereich im Flur mit wechselnden Spielmaterialien.", "img/blick-vom-fenster-in-den-raum.jpg"),
     ("Turnraum", "Der große, hohe Raum bietet den Kindern die Möglichkeit zum Toben und Rennen. Hier finden Bewegungsangebote und -spiele zu speziellen Wünschen und Themen der Kinder statt.", "img/turnraum.jpg"),
     ("Weißer Raum", WEISSER_RAUM, "img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen, Spiegeln und weißen Sitzpolstern"),
     ("Zimmer Kunterbunt", "Im Zimmer Kunterbunt findet für alle Mittelkinder (4- bis 5-Jährige) einmal wöchentlich am Vormittag eine Kleingruppenarbeit statt. Die Kinder starten mit dem Morgenkreis und einem gemeinsamen Frühstück. Hier werden verschiedene Beschäftigungen passend zur Jahreszeit oder zum Projektthema angeboten. Dies sind beispielsweise kreative Angebote, Bilderbuchbetrachtungen, Fingerspiele oder das Singen von Liedern.", "img/p2160149.jpg"),
@@ -1279,16 +1279,16 @@ hort_tour = [
     ("img/hausaufgaben1.jpg", "Unsere Hausaufgabenräume", "Hier werden die Hausaufgaben jedes Kindes von den Erziehern korrigiert und auf Vollständigkeit überprüft"),
     ("img/chilloutarea.jpg", "Unsere Chillout-Ecke", "Bereich der ganz Großen: Kinder ab der 6. Klasse haben hier einen eigenen gemütlichen Bereich zum Chillen."),
     ("img/turnraum.jpg", "Unser Turnraum", "Hier spielen, turnen und toben die Kinder. Sie können diesen Raum bei gezielten Angeboten und in ihrer Freizeit nutzen."),
-    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser weißer Raum", WEISSER_RAUM),
-    ("img/weisser-raum-wassersaeulen.jpg", "Unser weißer Raum", "die Wassersäulen vor den Spiegeln"),
-    ("img/weisser-raum-sitzlandschaft.jpg", "Unser weißer Raum", "die Sofalandschaft zum Ausruhen"),
-    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser weißer Raum", "Farbreflexe der Wassersäulen"),
-    ("img/weisser-raum-lichtvorhang.jpg", "Unser weißer Raum", "der Lichtwasserfall"),
+    ("img/weisser-raum-wassersaeulen-2.jpg", "Unser Weißer Raum", WEISSER_RAUM),
+    ("img/weisser-raum-wassersaeulen.jpg", "Unser Weißer Raum", "die Wassersäulen vor den Spiegeln"),
+    ("img/weisser-raum-sitzlandschaft.jpg", "Unser Weißer Raum", "die Sofalandschaft zum Ausruhen"),
+    ("img/weisser-raum-sitzlandschaft-2.jpg", "Unser Weißer Raum", "Farbreflexe der Wassersäulen"),
+    ("img/weisser-raum-lichtvorhang.jpg", "Unser Weißer Raum", "der Lichtwasserfall"),
     ("img/img_1288.jpg", "Unser Spielflur", "Hier hat jedes Kind seinen eigenen Spind für Büchertasche und persönliches Eigentum."),
     ("img/spielflur-bibliothek.jpg", "Unser Spielflur", "die Bibliothek mit Büchern für jedes Lesealter"),
     ("img/p2160035.jpg", "Unser Spielflur", "Im Spielflur gibt es eine Bibliothek mit Büchern für jedes Lesealter"),
     ("img/p2160042.jpg", "Unser Spielflur", "der Tischkicker"),
-    ("img/img_1251.jpg", "Unser Bistro", "Im Bistro nehmen die Kinder täglich nach der Schule in entspannter Atmosphäre gemeinsam mit ihren Freunden ein leckeres frisch gekochtes Mittagessen ein"),
+    ("img/img_1251.jpg", "Unser Bistro", "Im Bistro nehmen die Kinder täglich nach der Schule in entspannter Atmosphäre gemeinsam mit ihren Freunden ein leckeres, frisch gekochtes Mittagessen ein"),
     ("img/p2160052.jpg", "Unser Bistro", "Das Mittagessen wird in unserer hauseigenen Küche frisch zubereitet"),
     ("img/werkraum.jpg", "Unser Werkraum", "Hier können die Kinder erste handwerkliche Erfahrungen sammeln"),
     ("img/p2160054.jpg", "Unsere hauseigene Küche", "Hier wird täglich frisch gekocht"),
@@ -1329,7 +1329,7 @@ PAED_HORT = (
       "<p>Die Freizeitgestaltung ist ein wesentlicher Schwerpunkt unserer Arbeit und ein wichtiger Ausgleich zum schulischen Lernen. Wir arbeiten nach einem offenen Konzept: "
       "Außerhalb der Hausaufgabenzeit bewegen sich die Kinder frei in allen Räumen und wählen ihren Spielort nach ihren eigenen Interessen. "
       "Sie spielen allein, in kleinen und großen Gruppen, malen, basteln, konstruieren oder schlüpfen ins Rollenspiel. "
-      "Zum Ausruhen gibt es den Weißen Raum mit Lichtdusche, Wasserbett und Wassersäulen, ein Bällebad und eine gemütliche Leseecke, für Bewegung die Turnhalle und ein großzügiges Außengelände.</p>"
+      "Zum Ausruhen gibt es den Weißen Raum mit Lichtdusche, Wasserbett und Wassersäulen, ein Bällebad und eine gemütliche Leseecke, für Bewegung den Turnraum und ein großzügiges Außengelände.</p>"
       + liste(["Die Kinder entscheiden selbst, welche Spielbereiche sie nutzen, und wählen ihre Spielpartner.",
                "Es entstehen altersübergreifende Kontakte zu allen Kindern des Hortes.",
                "Montag bis Donnerstag bietet jeden Tag eine Erzieherin oder ein Erzieher ein anderes Angebot an, z. B. Fußballspiel, Kuchen backen, Yoga oder Malen auf Leinwand. Die Teilnahme ist freiwillig.",
@@ -1399,7 +1399,7 @@ hort += section("raeume", "", "Räume für Hausaufgaben, Kreativität und Erholu
     ("Kreativraum", "Freizeitbereich der Hortkinder, in dem eine Puppenecke, eine Bauecke, ein Piratenausguck, mehrere Spielteppiche, ein Billardtisch und ein Kreativbereich mit unterschiedlichsten Materialien zur Verfügung stehen.", "img/kreatviraum-4.jpg"),
     ("Hausaufgabenräume", "Nach Alter und Klassenstufen getrennt fertigt jedes Kind hier eigenständig seine Hausaufgaben an. Jedes Kind erhält die Hilfe und Unterstützung, die es für seine Aufgaben benötigt. Hier werden die Hausaufgaben jedes Kindes von den Erziehern korrigiert und auf Vollständigkeit überprüft.", "img/img_1222.jpg"),
     ("Spielflur", "Hier hat jedes Kind seinen eigenen Spind für Büchertasche und persönliches Eigentum. Im Spielflur gibt es eine Bibliothek mit Büchern für jedes Lesealter, eine gemütliche Lesetreppe, einen Spielbereich mit Spieltischen und einen Tischkicker.", "img/spielflur-bibliothek.jpg", "Bibliothek im Spielflur mit Bücherregal, roten Sesseln und Lesetisch"),
-    ("Bistro", "Im Bistro nehmen die Kinder täglich nach der Schule in entspannter Atmosphäre gemeinsam mit ihren Freunden ein leckeres frisch gekochtes Mittagessen ein, das in unserer hauseigenen Küche zubereitet wurde.", "img/img_1251.jpg"),
+    ("Bistro", "Im Bistro nehmen die Kinder täglich nach der Schule in entspannter Atmosphäre gemeinsam mit ihren Freunden ein leckeres, frisch gekochtes Mittagessen ein, das in unserer hauseigenen Küche zubereitet wurde.", "img/img_1251.jpg"),
     ("Turnraum", "Hier spielen, turnen und toben die Kinder. Sie können diesen Raum bei gezielten Angeboten und in ihrer Freizeit nutzen.", "img/turnraum.jpg"),
     ("Weißer Raum", WEISSER_RAUM, "img/weisser-raum-wassersaeulen-2.jpg", "Weißer Raum mit leuchtenden Wassersäulen, Spiegeln und weißen Sitzpolstern"),
     ("Werkraum", "Handwerkliche und gestalterische Aktionen finden regelmäßig im Werkraum statt.", "img/werkraum.jpg"),
@@ -1418,7 +1418,7 @@ hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", timeli
     ("15:30 – 16:30 Uhr", "Freispiel und Angebotszeit: Alle Bereiche stehen den Kindern offen. Zusätzlich gibt es jeden Tag ein anderes Angebot, z. B. Werken, Häkeln oder Bewegungsspiele, an dem die Kinder freiwillig teilnehmen können."),
     "Freitags",
     ("14:00 – 14:15 Uhr", "In der Kinderkonferenz treffen sich alle Hortkinder und Erzieher: Lob für die Woche, wichtige Informationen und gemeinsame Entscheidungen, z. B. über den Ferienplan oder das „feine Mittagessen“."),
-    ("14:30 – 16:30 Uhr", "Freitagsausflug und Freispielzeit: Je nach Interessen, Jahreszeit oder Gruppenthema geht es in die Stadt, in die Natur, zu Veranstaltungen, zum Spielen oder zum Sport. Die Teilnahme ist freiwillig, wer nicht mitkommt, wird im Hort betreut. Freitags gibt es keine Hausaufgaben."),
+    ("14:30 – 16:30 Uhr", "Freitagsausflug und Freispielzeit: Je nach Interessen, Jahreszeit oder Gruppenthema geht es in die Stadt, in die Natur, zu Veranstaltungen, zum Spielen oder zum Sport. Die Teilnahme ist freiwillig. Wer nicht mitkommt, wird im Hort betreut. Freitags gibt es keine Hausaufgaben."),
     "Täglich",
     ("17:00 – 18:00 Uhr", "Die allgemeine Hortzeit endet um 17:00 Uhr. Kinder, deren Eltern mehr Zeit gebucht haben, besuchen bis 18:00 Uhr den Spätdienst."),
 ]) + f'''<figure class="angebote-tafel reveal"><a href="img/hort-angebote.jpg" data-full="img/hort-angebote.jpg" data-group="angebote" data-title="Unsere Angebotstafel" data-text="Jede Woche hängt im Hort, was es in der Angebotszeit gibt, z. B. Plätzchen backen, Musizieren oder tiergestützte Pädagogik." aria-label="Angebotstafel groß ansehen">{img("img/hort-angebote.jpg", "Angebotstafel im Hort mit den Angeboten von Montag bis Freitag", sizes="(max-width: 900px) 100vw, 720px")}</a><figcaption><strong>So sieht eine Angebotswoche aus</strong> Die Tafel im Hort zeigt, was es in der Angebotszeit gibt, zum Beispiel Plätzchen backen, Musizieren oder tiergestützte Pädagogik.</figcaption></figure>''', cls="alt")
@@ -1456,7 +1456,7 @@ hort += section("schulen", "", "Gemeinsam mit den Schulen", "", f'''
 </div>''', cls="alt")
 hort += section("fragen", "", "Häufige Fragen zum Kinderhort", "", faq([
     ("Hat der Hort auch in den Schulferien geöffnet?", "In den Schulferien hat der Hort von 6:45 bis 18:00 Uhr geöffnet. Die Kinder können entsprechend der von den Eltern gebuchten Ferientage und Ferienstunden den Hort besuchen. Die Schließtage des Hortes betragen maximal 30 pro Jahr."),
-    ("Ich habe mehrere Kinder in dieser Kita – ist die Kita in den Ferien für alle Kinder geöffnet?", "Kinderkrippe, Kindergarten und Kinderhort haben gleiche Ferientage."),
+    ("Ich habe mehrere Kinder in dieser Kita – ist die Kita in den Ferien für alle Kinder geöffnet?", "Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Ferientage."),
     ("Braucht mein Kind im Hort eine Brotzeit?", "Im Hort erhält jedes Kind ein Mittagessen. Falls Ihr Kind am Nachmittag noch einmal Hunger bekommt, ist es ratsam, eine Brotzeit und eine Trinkflasche mit Wasser mitzuschicken."),
     ("Was passiert, wenn mein Kind im Kinder- und Jugendhort Grombühl keine Hausaufgaben machen möchte?", "Die Hausaufgabenzeit im Hort ist ein fester Bestandteil des Tages. Sie beginnt für alle Kinder zur gleichen Zeit. Ihr Kind geht gemeinsam mit allen anderen als Gruppe in die Hausaufgabenzeit. Dadurch sind die Hausaufgaben für jedes Kind selbstverständlich und wichtig."),
     ("Kann ich mein Kind abholen, wann ich möchte?", "Die von Ihnen gebuchten Stunden stellen die Grundlage für die Förderung der Kita durch den Freistaat Bayern dar und müssen auch in diesem Umfang genutzt werden."),
@@ -2128,7 +2128,7 @@ def _wissen():
             (self.hbuf if self.hbuf is not None else self.buf).append(t)
         def flush(self):
             x = re.sub(r"\s+([,.;:!?)“])", r"\1", re.sub(r"([„(])\s+", r"\1", re.sub(r"\s+", " ", "".join(self.buf)))).strip(); self.buf = []
-            if len(x) < 12 or not self.inmain or self.id in ("speiseplan", "termine"): return  # Termine und Speiseplan kommen aktuell aus den Tabellen
+            if (len(x) < 12 and not re.match(r"^(ab |bis )?\d{1,2}:\d{2}", x) and not (self.id == "tagesablauf" and len(x) >= 4)) or not self.inmain or self.id in ("speiseplan", "termine"): return  # Termine und Speiseplan kommen aktuell aus den Tabellen
             h = self.frage or self.h2 + (" › " + self.h3 if self.h3 and self.h3 != self.h2 else "")
             self.teile.append((h, self.d + ("#" + self.id if self.id else ""), x, bool(self.frage) and self.frage.endswith("?")))
     alle = []
@@ -2139,7 +2139,7 @@ def _wissen():
         # Zusammenhängendes unter derselben Überschrift zu Absätzen bis etwa 600 Zeichen bündeln, Doppeltes weglassen
         gesehen = set()
         for h, u, x, frage in p.teile:
-            if x in gesehen: continue
+            if x in gesehen and len(x) >= 20: continue   # kurze Einträge (Uhrzeiten) dürfen mehrfach vorkommen
             gesehen.add(x)
             if alle and alle[-1]["u"] == u and alle[-1]["h"] == h and alle[-1]["s"] == name and len(alle[-1]["x"]) + len(x) < 600:
                 alle[-1]["x"] += ("" if alle[-1]["x"].endswith((".", "!", "?", ":")) else ".") + " " + x

@@ -40,7 +40,7 @@ PAED_HORT = (
       "<p>Die Freizeitgestaltung ist ein wesentlicher Schwerpunkt unserer Arbeit und ein wichtiger Ausgleich zum schulischen Lernen. Wir arbeiten nach einem offenen Konzept: "
       "Außerhalb der Hausaufgabenzeit bewegen sich die Kinder frei in allen Räumen und wählen ihren Spielort nach ihren eigenen Interessen. "
       "Sie spielen allein, in kleinen und großen Gruppen, malen, basteln, konstruieren oder schlüpfen ins Rollenspiel. "
-      "Zum Ausruhen gibt es den Weißen Raum mit Lichtdusche, Wasserbett und Wassersäulen, ein Bällebad und eine gemütliche Leseecke, für Bewegung die Turnhalle und ein großzügiges Außengelände.</p>"
+      "Zum Ausruhen gibt es den Weißen Raum mit Lichtdusche, Wasserbett und Wassersäulen, ein Bällebad und eine gemütliche Leseecke, für Bewegung den Turnraum und ein großzügiges Außengelände.</p>"
       + liste(["Die Kinder entscheiden selbst, welche Spielbereiche sie nutzen, und wählen ihre Spielpartner.",
                "Es entstehen altersübergreifende Kontakte zu allen Kindern des Hortes.",
                "Montag bis Donnerstag bietet jeden Tag eine Erzieherin oder ein Erzieher ein anderes Angebot an, z. B. Fußballspiel, Kuchen backen, Yoga oder Malen auf Leinwand. Die Teilnahme ist freiwillig.",
@@ -110,7 +110,7 @@ patch('build.py', [
  ('''    ("14:00 Uhr", "In der wöchentlichen Kinderkonferenz besprechen die Kinder wichtige Informationen und aktuelle Themen, wie z. B. Freitagsausflüge. Ferienpläne werden von den Kindern abgestimmt."),
     ("14:30 – 16:30 Uhr", "Immer freitags findet ein Ausflug im Stadtgebiet von Würzburg statt. Die Teilnahme am Ausflug ist für die Kinder freiwillig. Freitags findet keine Hausaufgabenbetreuung im Hort statt."),''',
   '''    ("14:00 – 14:15 Uhr", "In der Kinderkonferenz treffen sich alle Hortkinder und Erzieher: Lob für die Woche, wichtige Informationen und gemeinsame Entscheidungen, z. B. über den Ferienplan oder das „feine Mittagessen“."),
-    ("14:30 – 17:00 Uhr", "Freitagsausflug und Freispielzeit: Je nach Interessen, Jahreszeit oder Gruppenthema geht es in die Stadt, in die Natur, zu Veranstaltungen, zum Spielen oder zum Sport. Die Teilnahme ist freiwillig, wer nicht mitkommt, wird im Hort betreut. Freitags gibt es keine Hausaufgaben."),'''),
+    ("14:30 – 17:00 Uhr", "Freitagsausflug und Freispielzeit: Je nach Interessen, Jahreszeit oder Gruppenthema geht es in die Stadt, in die Natur, zu Veranstaltungen, zum Spielen oder zum Sport. Die Teilnahme ist freiwillig. Wer nicht mitkommt, wird im Hort betreut. Freitags gibt es keine Hausaufgaben."),'''),
  ('''    ("16:30 – 18:00 Uhr", "Je nach gebuchter Zeit können die Kinder bis 18:00 Uhr im Hort bleiben."),''',
   '''    ("17:00 – 18:00 Uhr", "Die allgemeine Hortzeit endet um 17:00 Uhr. Kinder, deren Eltern mehr Zeit gebucht haben, besuchen bis 18:00 Uhr den Spätdienst."),'''),
  # Zusammenarbeit mit den Schulen ergänzen

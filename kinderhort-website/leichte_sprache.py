@@ -22,7 +22,7 @@ SPRACHEN = {
     ("wer", "home", "Wer sind wir?", ["Wir sind eine Kita in Würzburg.", "Kita ist das kurze Wort für: Kinder·tages·stätte.",
         "Unsere Kita heißt: Katholischer Kinder- und Jugend·hort Grombühl.", "Bei uns gibt es 3 Bereiche:",
         ("liste", [("krippe", "Kinder·krippe"), ("kiga", "Kinder·garten"), ("hort", "Kinder·hort")])]),
-    ("krippe", "users", "Die Kinder·krippe", ["Die Kinder·krippe ist für kleine Kinder.", "Die Kinder sind ab 11 Monate alt.",
+    ("krippe", "users", "Die Kinder·krippe", ["Die Kinder·krippe ist für kleine Kinder.", "Die Kinder sind mindestens 11 Monate alt.",
         "Die Kinder bleiben bis zum August in dem Jahr, in dem sie 3 Jahre alt werden.",
         ("zeit", "Montag bis Freitag<br>von 6:45 Uhr bis 16:30 Uhr"), "Sie bringen Ihr Kind bis 9:00 Uhr."]),
     ("kiga", "star", "Der Kinder·garten", ["Der Kinder·garten ist für Kinder ab 3 Jahren.", "Die Kinder bleiben, bis sie in die Schule kommen.",

@@ -530,7 +530,7 @@ window.KITA = {
   },
   {
    "q": "Ich habe mehrere Kinder in dieser Kita – ist die Kita in den Ferien für alle Kinder geöffnet?",
-   "a": "Kinderkrippe, Kindergarten und Kinderhort haben gleiche Ferientage.",
+   "a": "Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Ferientage.",
    "u": "kinderhort.html#fragen",
    "b": "Kinderhort"
   },
