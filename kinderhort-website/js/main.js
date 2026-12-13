@@ -2974,7 +2974,7 @@
   (function () {
     var meta = $('meta[name="theme-color"]'), hell = meta && meta.getAttribute("content");
     var zeig = function (an) {
-      if (meta) meta.setAttribute("content", an ? "#2B4A52" : hell);
+      if (meta) meta.setAttribute("content", an ? "#3E5156" : hell);
       $$(".js-dunkel").forEach(function (x) {
         x.setAttribute("aria-pressed", an);
         var t = $(".fs-t", x); if (t) t.textContent = an ? "Hellmodus" : "Dunkelmodus";

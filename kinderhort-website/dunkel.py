@@ -198,7 +198,25 @@ html.dunkel :is(.dl-link .new, .new-tag) { background: #D4B5B0; color: #1E3B44; 
 /* Abend-Petrol: Karten auf den gedämpften Rosé-Flächen in Petrol, Punktmuster leiser */
 html.dunkel .lp-leit .ls-karte, html.dunkel .lp-stimmen .zk-karte:not(.zk-gross) { background: #2B4A52 !important; }
 html.dunkel :is(.lp-rosehell, .lp-stimmen) { background-image: radial-gradient(circle, rgb(212 181 176 / .22) 1.4px, transparent 1.6px); }
+/* Dämmerung (13.12.2026): große Bänder in tiefem Petrol ohne Punktmuster, kleine Akzente in sanftem Altrosa */
+html.dunkel :is(.lp-leit, .lp-stimmen, .lp-rosehell) { background-color: #1E3B44 !important; background-image: none !important; }
+html.dunkel .lp-rosehell .lp-btn-tel { background: #485C61 !important; }
+html.dunkel .site-footer { background-color: #34464B !important; }
+html.dunkel .announce { background: #725B5E !important; }
+html.dunkel :is(.zk-karte.zk-gross, .zk-einzeln .zk-karte) { background: #1E3B44 !important; }
+html.dunkel .page-hero.simple .page-hero-card { background: #1E3B44 !important; }
 """
+
+# Dämmerung (13.12.2026, freigegeben): helles Blaugrau statt Abend-Petrol, Altrosa statt Burgunderrot.
+# Wird ganz am Ende auf alle festen Töne angewendet (auch in der Handarbeit).
+DAEMMERUNG = [("#34565E", "#3E5156"), ("#2B4A52", "#485C61"), ("#3E605B", "#4F6368"), ("#6B5258", "#725B5E")]
+
+def _daemmerung(out):
+    rgb = lambda h: " ".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+    for alt, neu in DAEMMERUNG:
+        out = re.sub(re.escape(alt), neu, out, flags=re.I).replace("rgb(" + rgb(alt), "rgb(" + rgb(neu))
+    return out
+
 
 
 def _umsetzen(out):
@@ -211,7 +229,7 @@ def _umsetzen(out):
 def erzeuge(style_css):
     kopf = "/* Automatisch erzeugt von dunkel.py aus style.css – nicht von Hand ändern. Gilt nur, wenn <html> die Klasse „dunkel“ hat. */\n"
     # nur am Bildschirm: Ausdrucke sind immer hell (sonst helle Schrift auf weißem Papier)
-    return "@media screen {\n" + _umsetzen(kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT)) + "\n}\n"
+    return "@media screen {\n" + _daemmerung(_umsetzen(kopf + _wandle(re.sub(r"/\*.*?\*/", "", style_css, flags=re.S)) + HANDARBEIT.replace("@@KOPF@@", KOPF).replace("@@T2@@", TEXT2).replace("@@T@@", TEXT))) + "\n}\n"
 
 
 if __name__ == "__main__":

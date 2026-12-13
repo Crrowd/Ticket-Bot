@@ -1442,3 +1442,12 @@ Offen, nur mit Freigabe (sichtbar):
 - Runde Pfeile (Rundgang): Rahmen 72 % der Schriftfarbe (vorher 2,7:1, jetzt 4,9:1 hell / 4,4:1 dunkel).
 - Handy quer (Höhe bis 500 px): Abschnitts-Schild (sticky-title) ausgeblendet.
 - Regeln am Ende von style.css; html:root-Selektoren, damit sie auch die Dunkel-Regeln schlagen.
+
+## Dunkelmodus „Dämmerung“ 13.12.2026 (freigegeben, ersetzt „Abend-Petrol“)
+- Nach mehreren Vorschau-Runden gewählt: Grund „Dämmerung“ (helles Blaugrau), große Bänder in tiefem Petrol, kleine Akzente in sanftem Altrosa.
+- Töne: Seitengrund Startseite/Karten #3E5156 (vorher #34565E), Seitengrund Unterseiten #485C61 (vorher #2B4A52), gedämpfte Fläche #4F6368 (vorher #3E605B), Akzent Altrosa #725B5E (vorher Burgunderrot #6B5258).
+- Bänder „Weil Qualität zählt“, „Das sagen Familien“, „Lernen Sie uns kennen“: #1E3B44 ohne Punktmuster. Fußzeile #34464B. Schließzeit-Hinweis Altrosa.
+- Große Flächen auch auf Unterseiten in Petrol: Zitat-Kasten der Bereichsseiten, Kopf-Kasten Kontakt. Kacheln/Karten im Wechsel bleiben Altrosa.
+- Anrufen-Knopf auf dem Petrol-Band heller (#485C61), sonst unsichtbar.
+- Technik: dunkel.py, Liste DAEMMERUNG wird ganz am Ende auf alle festen Töne angewendet (auch Handarbeit). Statusleisten-Farbe (main.js) #3E5156.
+- Geprüft: axe hell und dunkel 0, CSP sauber.
