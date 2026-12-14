@@ -426,48 +426,48 @@ FOOTER = f'''<footer class="site-footer">
     <div class="footer-grid">
       <div>
         <img class="footer-logo" src="img/logo-gestapelt-invers.svg" alt="Logo {ORG}" width="530" height="422" loading="lazy">
-        <p><span class="footer-claim">Weil Qualität zählt!</span></p>
+        <p><span class="footer-claim" data-fu="claim">Weil Qualität zählt!</span></p>
       </div>
       <div>
-        <h2 class="foot-title">Anschrift</h2>
-        <p>{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</p>
-        <p><a class="foot-route js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">{icon("route", 18)} <span>Route öffnen</span></a></p>
+        <h2 class="foot-title" data-fu="anschrift">Anschrift</h2>
+        <p lang="de" dir="ltr">{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</p>
+        <p><a class="foot-route js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">{icon("route", 18)} <span data-fu="route">Route öffnen</span></a></p>
       </div>
       <div>
-        <h2 class="foot-title">Kontakt</h2>
+        <h2 class="foot-title" data-fu="kontakt">Kontakt</h2>
         <ul>
-          <li><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></li>
-          <li><a href="mailto:kinderhort.grombuehl@t-online.de"><span>kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></span></a></li>
-          <li><a href="kontakt.html">Alle Durchwahlen</a></li>
-          <li><a href="kontakt.html#krank">Kind krankmelden</a><span class="foot-kurz">kurz: kinderhort-grombuehl.de/krank</span></li>
+          <li><a href="tel:+4993127898920" dir="ltr">0931&nbsp;2789892&nbsp;0</a></li>
+          <li><a href="mailto:kinderhort.grombuehl@t-online.de" dir="ltr"><span>kinderhort.grombuehl<wbr>@<span class="nw">t-online.de</span></span></a></li>
+          <li><a href="kontakt.html" data-fu="durchwahlen">Alle Durchwahlen</a></li>
+          <li><a href="kontakt.html#krank" data-fu="krank">Kind krankmelden</a><span class="foot-kurz"><span data-fu="kurz">kurz:</span> <bdi dir="ltr">kinderhort-grombuehl.de/krank</bdi></span></li>
         </ul>
       </div>
       <div>
-        <h2 class="foot-title">Seiten</h2>
+        <h2 class="foot-title" data-fu="seiten">Seiten</h2>
         <ul class="fs-links">
-          <li><a href="kinderkrippe.html">Kinderkrippe</a></li>
-          <li><a href="kindergarten.html">Kindergarten</a></li>
-          <li><a href="kinderhort.html">Kinderhort</a></li>
-          <li><a href="aktuelles.html">Aktuelles</a></li>
-          <li><a href="downloads.html">Downloads</a></li>
-          <li><a href="neu-bei-uns.html">Neu bei uns</a></li>
-          <li><a href="kontakt.html#arbeiten">Arbeiten bei uns</a></li>
+          <li><a href="kinderkrippe.html" lang="de">Kinderkrippe</a></li>
+          <li><a href="kindergarten.html" lang="de">Kindergarten</a></li>
+          <li><a href="kinderhort.html" lang="de">Kinderhort</a></li>
+          <li><a href="aktuelles.html" data-fu="aktuelles">Aktuelles</a></li>
+          <li><a href="downloads.html" data-fu="downloads">Downloads</a></li>
+          <li><a href="neu-bei-uns.html" data-fu="neu">Neu bei uns</a></li>
+          <li><a href="kontakt.html#arbeiten" data-fu="arbeiten">Arbeiten bei uns</a></li>
         </ul>
       </div>
       <div class="foot-hilfen">
-        <h2 class="foot-title">Hilfen</h2>
+        <h2 class="foot-title" data-fu="hilfen">Hilfen</h2>
         <ul class="fs-hilfen">
-          <li><a class="fs-z" href="leichte-sprache.html">{icon("book", 20)}<span class="fs-t">Leichte Sprache</span></a></li>
+          <li><a class="fs-z" href="leichte-sprache.html">{icon("book", 20)}<span class="fs-t" data-fu="leicht">Leichte Sprache</span></a></li>
           <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
-          <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t">Als App aufs Handy</span></button></li>
-          <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t">Bewegung aus</span></button></li>
-          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20).replace("<svg ", "<svg class=\"fs-mond\" ", 1)}{icon("sonne", 20).replace("<svg ", "<svg class=\"fs-sonne\" ", 1)}<span class="fs-t">Dunkelmodus</span></button></li>
+          <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t" data-fu="app">Als App aufs Handy</span></button></li>
+          <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t" data-fu="bew_aus">Bewegung aus</span></button></li>
+          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20).replace("<svg ", "<svg class=\"fs-mond\" ", 1)}{icon("sonne", 20).replace("<svg ", "<svg class=\"fs-sonne\" ", 1)}<span class="fs-t" data-fu="dunkel">Dunkelmodus</span></button></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> {ORG}</span>
-      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+      <span lang="de" dir="ltr">© <span id="year">2026</span> {ORG}</span>
+      <span><a href="impressum.html" data-fu="impressum">Impressum</a> · <a href="datenschutz.html" data-fu="datenschutz">Datenschutz</a></span>
     </div>
   </div>
 </footer>'''

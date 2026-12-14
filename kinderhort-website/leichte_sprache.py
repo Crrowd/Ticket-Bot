@@ -355,6 +355,49 @@ def sprachen_seite(icon, krank_mail, platz_mail, site):
     teile = "".join(
         f'<div class="lsp-sprache" id="{c}" data-lsp="{c}" lang="{c}" dir="{SPRACHEN[c]["dir"]}">'
         + _bloecke(c, SPRACHEN[c], icon, krank_mail, platz_mail, site) + "</div>" for c in FREMD)
-    return (f'<div class="lsp"><div class="container lsp-in">'
+    return (f'<div class="lsp" data-fu-texte="{fuss_json()}"><div class="container lsp-in">'
             + '<div class="lsp-leiste">' + zurueck(icon) + f'<div class="lsp-wahl">{sprach_menue(icon, "ue-seite", "ue-auf-seite")}</div></div>'
             + teile + "</div></div>")
+
+# Fußbereich auf der Sprachen-Seite übersetzen (main.js tauscht die Texte beim Sprachwechsel).
+# Namen der Bereiche (Kinderkrippe …), Anschrift und Telefonnummer bleiben deutsch.
+FU_KEYS = ["claim", "anschrift", "route", "route_apple", "route_google", "kontakt", "durchwahlen", "krank", "kurz",
+           "seiten", "aktuelles", "downloads", "neu", "arbeiten", "hilfen", "leicht", "app", "bew_aus", "bew_an",
+           "dunkel", "hell", "impressum", "datenschutz"]
+FUSS = {
+"de": ["Weil Qualität zählt!", "Anschrift", "Route öffnen", "Route mit Apple Karten", "Route mit Google Maps", "Kontakt",
+       "Alle Durchwahlen", "Kind krankmelden", "kurz:", "Seiten", "Aktuelles", "Downloads", "Neu bei uns", "Arbeiten bei uns",
+       "Hilfen", "Leichte Sprache", "Als App aufs Handy", "Bewegung aus", "Bewegung an", "Dunkelmodus", "Hellmodus", "Impressum", "Datenschutz"],
+"en": ["Because quality matters!", "Address", "Open route", "Route with Apple Maps", "Route with Google Maps", "Contact",
+       "All direct numbers", "Report your child sick", "short:", "Pages (in German)", "News", "Downloads", "New here", "Work with us",
+       "Help", "Easy German", "Add as an app to your phone", "Motion off", "Motion on", "Dark mode", "Light mode", "Legal notice", "Privacy policy"],
+"tr": ["Çünkü kalite önemlidir!", "Adres", "Yol tarifini aç", "Apple Haritalar ile yol tarifi", "Google Haritalar ile yol tarifi", "İletişim",
+       "Tüm dahili numaralar", "Çocuğunuzun hastalığını bildirin", "kısa:", "Sayfalar (Almanca)", "Güncel", "İndirmeler", "Yeni gelenler", "Bizimle çalışın",
+       "Yardım", "Kolay Almanca", "Uygulama olarak telefona ekle", "Hareketi kapat", "Hareketi aç", "Karanlık mod", "Aydınlık mod", "Künye", "Gizlilik"],
+"ar": ["لأن الجودة مهمة!", "العنوان", "فتح الطريق", "الطريق عبر خرائط Apple", "الطريق عبر خرائط Google", "التواصل",
+       "جميع الأرقام المباشرة", "الإبلاغ عن مرض الطفل", "مختصر:", "الصفحات (بالألمانية)", "الأخبار", "التنزيلات", "جديد لدينا", "اعمل معنا",
+       "مساعدة", "الألمانية المبسطة", "أضف كتطبيق إلى الهاتف", "إيقاف الحركة", "تشغيل الحركة", "الوضع الداكن", "الوضع الفاتح", "بيانات الناشر", "حماية البيانات"],
+"uk": ["Бо якість має значення!", "Адреса", "Відкрити маршрут", "Маршрут в Apple Картах", "Маршрут у Google Maps", "Контакти",
+       "Усі внутрішні номери", "Повідомити про хворобу дитини", "коротко:", "Сторінки (німецькою)", "Новини", "Завантаження", "Новим батькам", "Робота у нас",
+       "Допомога", "Проста німецька", "Додати як застосунок на телефон", "Вимкнути анімацію", "Увімкнути анімацію", "Темний режим", "Світлий режим", "Вихідні дані", "Захист даних"],
+"ru": ["Потому что качество важно!", "Адрес", "Открыть маршрут", "Маршрут в Apple Картах", "Маршрут в Google Maps", "Контакты",
+       "Все внутренние номера", "Сообщить о болезни ребёнка", "кратко:", "Страницы (на немецком)", "Новости", "Загрузки", "Новым родителям", "Работа у нас",
+       "Помощь", "Простой немецкий", "Добавить как приложение на телефон", "Выключить анимацию", "Включить анимацию", "Тёмный режим", "Светлый режим", "Выходные данные", "Защита данных"],
+"ro": ["Pentru că calitatea contează!", "Adresă", "Deschide traseul", "Traseu cu Apple Maps", "Traseu cu Google Maps", "Contact",
+       "Toate numerele interioare", "Anunțați boala copilului", "scurt:", "Pagini (în germană)", "Noutăți", "Descărcări", "Nou la noi", "Lucrați la noi",
+       "Ajutor", "Germană ușoară", "Adaugă ca aplicație pe telefon", "Oprește animațiile", "Pornește animațiile", "Mod întunecat", "Mod luminos", "Date legale", "Protecția datelor"],
+"pl": ["Bo jakość się liczy!", "Adres", "Otwórz trasę", "Trasa w Apple Mapy", "Trasa w Mapach Google", "Kontakt",
+       "Wszystkie numery wewnętrzne", "Zgłoś chorobę dziecka", "krótko:", "Strony (po niemiecku)", "Aktualności", "Do pobrania", "Nowi u nas", "Praca u nas",
+       "Pomoc", "Prosty niemiecki", "Dodaj jako aplikację na telefon", "Wyłącz animacje", "Włącz animacje", "Tryb ciemny", "Tryb jasny", "Nota prawna", "Ochrona danych"],
+"fa": ["چون کیفیت مهم است!", "نشانی", "باز کردن مسیر", "مسیر با نقشه‌های Apple", "مسیر با نقشه‌های Google", "تماس",
+       "همه شماره‌های داخلی", "اعلام بیماری کودک", "کوتاه:", "صفحه‌ها (به آلمانی)", "اخبار", "دانلودها", "تازه‌واردها", "کار با ما",
+       "راهنما", "آلمانی ساده", "افزودن به‌عنوان برنامه روی گوشی", "خاموش کردن حرکت", "روشن کردن حرکت", "حالت تیره", "حالت روشن", "اطلاعات حقوقی", "حریم خصوصی"],
+}
+for _c, _l in FUSS.items():
+    assert len(_l) == len(FU_KEYS), _c
+    if _c != "de": assert _c in SPRACHEN, _c
+
+def fuss_json():
+    import json, html
+    d = {c: {**dict(zip(FU_KEYS, l)), "dir": SPRACHEN[c]["dir"]} for c, l in FUSS.items()}
+    return html.escape(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True)

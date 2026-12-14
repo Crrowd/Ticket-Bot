@@ -33,6 +33,13 @@
       EASE_OUT = CSSV.getPropertyValue("--ease-out").trim() || "cubic-bezier(.23, 1, .32, 1)";
   /* Zustand in der Adresse (teilen, neu laden, zurück) */
   /* Adresszeile sicher lesen: kaputte %-Zeichen in Links lassen nichts abstürzen */
+  /* Fußbereich auf der Sprachen-Seite: Text in der gewählten Sprache (sonst deutsch) */
+  var FU = null;
+  function fuT(el, key, de) {
+    if (!el.closest(".site-footer")) return de;
+    el.setAttribute("data-fu", key);
+    return (FU && FU[key]) || de;
+  }
   function hashText() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ""; } }
   function getParam(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } }
   function setParam(k, v) { try { var u = new URL(location.href); if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); history.replaceState(history.state, "", u); } catch (e) { /* file:// */ } }
@@ -1200,11 +1207,19 @@
       var nav = (navigator.language || "").slice(0, 2);
       return codes.indexOf(nav) > -1 ? nav : "en";
     }
-    var aktuell = null;
+    var aktuell = null, fuAlle = {};
+    try { fuAlle = JSON.parse($("[data-fu-texte]").getAttribute("data-fu-texte")) || {}; } catch (e) {}
+    function fuSprache(c) {
+      FU = fuAlle[c] || null;
+      var fuss = $(".site-footer"); if (!fuss || !FU) return;
+      fuss.setAttribute("lang", c); fuss.setAttribute("dir", FU.dir || "ltr");
+      $$("[data-fu]", fuss).forEach(function (el) { var k = el.getAttribute("data-fu"); if (FU[k]) el.textContent = FU[k]; });
+    }
     function zeige() {
       var c = aktuell = wahl();
       teile.forEach(function (d) { d.hidden = d.getAttribute("data-lsp") !== c; });
       $$(".ue-auf-seite a[data-sprache]").forEach(function (a) { if (a.getAttribute("data-sprache") === c) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      fuSprache(c);
       var knopf = $(".ue-auf-seite .ue-knopf span"); if (knopf) knopf.innerHTML = "Übersetzen · <span lang=\"en\">Translate</span> · <b lang=\"" + c + "\">" + $("[data-sprache='" + c + "'] .ue-n").textContent + "</b>";
     }
     zeige();
@@ -2812,7 +2827,7 @@
     var apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
     var t = $(":scope > span", a);
     if (apple) a.href = "https://maps.apple.com/?daddr=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg";
-    if (t) t.textContent = apple ? "Route mit Apple Karten" : "Route mit Google Maps";
+    if (t) t.textContent = apple ? fuT(t, "route_apple", "Route mit Apple Karten") : fuT(t, "route_google", "Route mit Google Maps");
   });
 
   /* ---------- Ferienplan als Jahresposter drucken ---------- */
@@ -3188,10 +3203,10 @@
     if (calm) reduced = true;
     $$(".js-calm").forEach(function (b) {
       b.setAttribute("aria-checked", calm);
-      ($(".fs-t", b) || b).textContent = calm ? "Bewegung an" : "Bewegung aus";
+      var bt = $(".fs-t", b) || b; bt.textContent = calm ? fuT(bt, "bew_an", "Bewegung an") : fuT(bt, "bew_aus", "Bewegung aus");
       b.addEventListener("click", function () {
         calm = !calm; store("ruhig", calm ? "1" : null); root.classList.toggle("calm", calm); reduced = calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
-        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); ($(".fs-t", x) || x).textContent = calm ? "Bewegung an" : "Bewegung aus"; });
+        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); var xt = $(".fs-t", x) || x; xt.textContent = calm ? fuT(xt, "bew_an", "Bewegung an") : fuT(xt, "bew_aus", "Bewegung aus"); });
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
@@ -3206,7 +3221,7 @@
       if (meta) meta.setAttribute("content", an ? "#3E5156" : hell);
       $$(".js-dunkel").forEach(function (x) {
         x.setAttribute("aria-pressed", an);
-        var t = $(".fs-t", x); if (t) t.textContent = an ? "Hellmodus" : "Dunkelmodus";
+        var t = $(".fs-t", x); if (t) t.textContent = an ? fuT(t, "hell", "Hellmodus") : fuT(t, "dunkel", "Dunkelmodus");
         if (!t) x.setAttribute("aria-label", an ? "Hellmodus" : "Dunkelmodus");
       });
     };
