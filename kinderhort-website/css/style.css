@@ -4789,3 +4789,29 @@ html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 
 .term { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; text-align: start; }
 /* Druck: Fragefeld und Live-Anzeige „Jetzt geöffnet“ gehören nicht aufs Papier */
 @media print { #frag, .kz-status { display: none !important; } }
+
+/* ---------- Advent (nur 1.12.–6.1., per main.js): Schneeflocken im Kopf, Tannen am Fuß ---------- */
+.mit-schnee { position: relative; }
+.schnee { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.schnee i { position: absolute; left: var(--x); top: -28px; width: var(--s); height: var(--s); color: #F3F8F7; opacity: .95; filter: drop-shadow(0 0 1px rgb(30 59 68 / .55)) drop-shadow(0 1px 3px rgb(30 59 68 / .25));
+  animation: schnee-fall var(--d) linear var(--v) infinite; will-change: transform; }
+.schnee i.fl-r { color: #A8C5C0; }
+.schnee svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  animation: schnee-pendel calc(var(--d) / 3) ease-in-out var(--v) infinite alternate; }
+@keyframes schnee-fall { from { transform: translateY(0); } to { transform: translateY(var(--fall, 600px)); } }
+@keyframes schnee-pendel { from { transform: translateX(-6px) rotate(-20deg); } to { transform: translateX(6px) rotate(20deg); } }
+html.calm .schnee i, html.calm .schnee svg { animation: none; }
+html.calm .schnee i { top: var(--y); }
+@media (prefers-reduced-motion: reduce) { .schnee i, .schnee svg { animation: none; } .schnee i { top: var(--y); } }
+.tannen { position: absolute; left: 0; right: 0; top: 1px; height: 0; pointer-events: none; }
+.tanne { position: absolute; left: var(--x); bottom: calc(var(--b, 20px) - 1px); height: var(--h); width: auto; aspect-ratio: 40 / 64; translate: -50% 0; overflow: visible; }
+.tanne .tb { fill: #2D6A6A; }
+.tanne.hell .tb { fill: #A8C5C0; }
+.tanne .ts { fill: #1E3B44; }
+.tanne .st { fill: #D4B5B0; }
+@media (min-width: 1000px) { .tanne { height: calc(var(--h) * 1.35); } .schnee i { width: calc(var(--s) * 1.25); height: calc(var(--s) * 1.25); } }
+@media (max-width: 700px) { .tanne { height: calc(var(--h) * .8); } .tanne.nur-gross, .tanne:nth-child(2), .tanne:nth-child(5) { display: none; } }
+/* Schrift im Kopf liegt über den Flocken, damit alles gut lesbar bleibt */
+.mit-schnee :is(.lp-hero-txt, .page-hero-content) { position: relative; z-index: 4; }
+@media print { .schnee, .tannen { display: none !important; } }

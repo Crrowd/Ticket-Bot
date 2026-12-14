@@ -1370,6 +1370,13 @@ html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6E
 html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
 html.dunkel:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
 html.dunkel:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
+html.dunkel .schnee i { color: #F3F8F7; }
+html.dunkel .schnee i.fl-r { color: #A8C5C0; }
+html.dunkel .schnee svg { fill: none; stroke: currentColor; }
+html.dunkel .tanne .tb { fill: #D2DEDB; }
+html.dunkel .tanne.hell .tb { fill: #A8C5C0; }
+html.dunkel .tanne .ts { fill: #E6EEEC; }
+html.dunkel .tanne .st { fill: #D4B5B0; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

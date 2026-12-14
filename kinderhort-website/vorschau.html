@@ -4797,6 +4797,32 @@ html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 
 /* Druck: Fragefeld und Live-Anzeige „Jetzt geöffnet“ gehören nicht aufs Papier */
 @media print { #frag, .kz-status { display: none !important; } }
 
+/* ---------- Advent (nur 1.12.–6.1., per main.js): Schneeflocken im Kopf, Tannen am Fuß ---------- */
+.mit-schnee { position: relative; }
+.schnee { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.schnee i { position: absolute; left: var(--x); top: -28px; width: var(--s); height: var(--s); color: #F3F8F7; opacity: .95; filter: drop-shadow(0 0 1px rgb(30 59 68 / .55)) drop-shadow(0 1px 3px rgb(30 59 68 / .25));
+  animation: schnee-fall var(--d) linear var(--v) infinite; will-change: transform; }
+.schnee i.fl-r { color: #A8C5C0; }
+.schnee svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  animation: schnee-pendel calc(var(--d) / 3) ease-in-out var(--v) infinite alternate; }
+@keyframes schnee-fall { from { transform: translateY(0); } to { transform: translateY(var(--fall, 600px)); } }
+@keyframes schnee-pendel { from { transform: translateX(-6px) rotate(-20deg); } to { transform: translateX(6px) rotate(20deg); } }
+html.calm .schnee i, html.calm .schnee svg { animation: none; }
+html.calm .schnee i { top: var(--y); }
+@media (prefers-reduced-motion: reduce) { .schnee i, .schnee svg { animation: none; } .schnee i { top: var(--y); } }
+.tannen { position: absolute; left: 0; right: 0; top: 1px; height: 0; pointer-events: none; }
+.tanne { position: absolute; left: var(--x); bottom: calc(var(--b, 20px) - 1px); height: var(--h); width: auto; aspect-ratio: 40 / 64; translate: -50% 0; overflow: visible; }
+.tanne .tb { fill: #2D6A6A; }
+.tanne.hell .tb { fill: #A8C5C0; }
+.tanne .ts { fill: #1E3B44; }
+.tanne .st { fill: #D4B5B0; }
+@media (min-width: 1000px) { .tanne { height: calc(var(--h) * 1.35); } .schnee i { width: calc(var(--s) * 1.25); height: calc(var(--s) * 1.25); } }
+@media (max-width: 700px) { .tanne { height: calc(var(--h) * .8); } .tanne.nur-gross, .tanne:nth-child(2), .tanne:nth-child(5) { display: none; } }
+/* Schrift im Kopf liegt über den Flocken, damit alles gut lesbar bleibt */
+.mit-schnee :is(.lp-hero-txt, .page-hero-content) { position: relative; z-index: 4; }
+@media print { .schnee, .tannen { display: none !important; } }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6262,6 +6288,13 @@ html.dunkel .feld-x:hover { background: rgb(var(--white-rgb) / .08); color: #E6E
 html.dunkel .lp-licht { border-radius: inherit; background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgb(255 255 255 / .38), transparent 55%); }
 html.dunkel:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
 html.dunkel:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
+html.dunkel .schnee i { color: #F3F8F7; }
+html.dunkel .schnee i.fl-r { color: #A8C5C0; }
+html.dunkel .schnee svg { fill: none; stroke: currentColor; }
+html.dunkel .tanne .tb { fill: #D2DEDB; }
+html.dunkel .tanne.hell .tb { fill: #A8C5C0; }
+html.dunkel .tanne .ts { fill: #E6EEEC; }
+html.dunkel .tanne .st { fill: #D4B5B0; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -11849,6 +11882,68 @@ window.KITA = {
     function ausAdresse() { var h = hashText().replace(/^kontakt[:-]/, ""), m = /^([a-z]+)-(kinderkrippe|kindergarten|kinderhort)$/.exec(h), k; if (m) { h = m[1]; vorBer = m[2].charAt(0).toUpperCase() + m[2].slice(1); } k = h && SPRUNG[h]; if (k) { sofort = true; var strich = !ruhig(); if (!sf.classList.contains("visible")) { sf.style.transition = "none"; sf.classList.add("visible"); requestAnimationFrame(function () { requestAnimationFrame(function () { sf.style.transition = ""; }); }); } zeige(k, 0);
         var uh = $(".sf-seite h3", buehne); if (strich && uh) { var st = document.createElement("span"); st.className = "sf-strich"; st.setAttribute("aria-hidden", "true"); uh.appendChild(st); setTimeout(function () { st.remove(); }, 2200); } var hin = function () { sf.scrollIntoView({ block: "start" }); }; setTimeout(hin, 60); if (document.readyState !== "complete") addEventListener("load", function () { setTimeout(hin, 30); }); } }
     ausAdresse(); addEventListener("hashchange", ausAdresse);
+  })();
+
+  /* ---------- Advent: Schneeflocken oben, Tannen am Fuß (1.12. bis 6.1., danach von selbst aus) ---------- */
+  (function () {
+    var d = new Date(), m = d.getMonth(), t = d.getDate();
+    var an = (m === 11) || (m === 0 && t <= 6);
+    if (/[?&]advent=1/.test(location.search)) an = true;
+    if (/[?&]advent=0/.test(location.search)) an = false;
+    if (!an) return;
+    root.classList.add("advent");
+    var NS = "http://www.w3.org/2000/svg";
+    function svg(vb, inner) { var e = document.createElementNS(NS, "svg"); e.setAttribute("viewBox", vb); e.setAttribute("aria-hidden", "true"); e.setAttribute("focusable", "false"); e.innerHTML = inner; return e; }
+    var FLOCKE = '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.2M12 2l2 2.2M12 22l-2-2.2M12 22l2-2.2M3.3 7l2.9.6M3.3 7l.9 2.9M20.7 17l-2.9-.6M20.7 17l-.9-2.9M3.3 17l.9-2.9M3.3 17l2.9-.6M20.7 7l-.9 2.9M20.7 7l-2.9.6"/>';
+    var held = $(".lp-hero, .page-hero");
+    if (held) {
+      var box = document.createElement("div"); box.className = "schnee"; box.setAttribute("aria-hidden", "true");
+      var n = innerWidth < 700 ? 10 : 16;
+      for (var i = 0; i < n; i++) {
+        var f = document.createElement("i"), g = i / n;
+        f.style.setProperty("--x", (4 + ((i * 37) % 92)) + "%");
+        f.style.setProperty("--y", (8 + ((i * 53) % 80)) + "%");
+        f.style.setProperty("--s", (13 + ((i * 7) % 11)) + "px");
+        f.style.setProperty("--d", (11 + ((i * 5) % 8)) + "s");
+        f.style.setProperty("--v", (-g * 16).toFixed(1) + "s");
+        f.className = i % 3 === 0 ? "fl-r" : "";
+        f.appendChild(svg("0 0 24 24", FLOCKE));
+        box.appendChild(f);
+      }
+      /* Flocken in dieselbe Ebene wie Schrift und Foto: hinter der Schrift, über dem Foto */
+      var txt = $(".lp-hero-txt, .page-hero-content", held), ziel = txt ? txt.parentElement : held;
+      ziel.classList.add("mit-schnee");
+      ziel.insertBefore(box, ziel.firstChild);
+      var hoehe = function () { box.style.setProperty("--fall", (box.offsetHeight + 40) + "px"); };
+      hoehe(); addEventListener("resize", hoehe, { passive: true });
+    }
+    var fuss = $(".site-footer");
+    if (fuss) {
+      var TANNE = '<path class="tb" d="M20 1 31 17h-5l9 13h-6l10 16H1l10-16H5l9-13H9z"/><rect class="ts" x="17" y="46" width="6" height="9" rx="1"/>';
+      var STERN = '<path class="st" d="M20 -7l2 4.3 4.6.6-3.4 3.2.9 4.6L20 3.4 15.9 5.7l.9-4.6-3.4-3.2 4.6-.6z"/>';
+      var reihe = document.createElement("div"); reihe.className = "tannen"; reihe.setAttribute("aria-hidden", "true");
+      [[6, 46, 0], [10, 34, 1], [18, 40, 3], [27, 58, 0], [31, 38, 1], [44, 36, 4], [48, 50, 3], [58, 42, 1], [66, 34, 4], [74, 64, 2], [79, 40, 0], [87, 36, 3], [94, 50, 1]].forEach(function (b) {
+        var e = svg("0 -8 40 64", TANNE + (b[2] === 2 ? STERN : ""));
+        e.setAttribute("class", "tanne" + (b[2] === 1 || b[2] === 4 ? " hell" : "") + (b[2] >= 3 ? " nur-gross" : ""));
+        e.style.setProperty("--x", b[0] + "%"); e.style.setProperty("--h", b[1] + "px");
+        reihe.appendChild(e);
+      });
+      var welle = $(".foot-wave .w1", fuss);
+      fuss.insertBefore(reihe, welle ? welle.ownerSVGElement.nextSibling : fuss.firstChild);
+      /* Jede Tanne steht genau auf der Hügelkante */
+      var stelle = function () {
+        if (!welle || !welle.getTotalLength) return;
+        var bx = welle.ownerSVGElement.getBoundingClientRect(), L = welle.getTotalLength();
+        if (!bx.width) return;
+        reihe.querySelectorAll(".tanne").forEach(function (e) {
+          var ziel = parseFloat(e.style.getPropertyValue("--x")) / 100 * 1440, lo = 0, hi = L * 0.6;
+          for (var k = 0; k < 24; k++) { var mid = (lo + hi) / 2; if (welle.getPointAtLength(mid).x < ziel) lo = mid; else hi = mid; }
+          var py = welle.getPointAtLength(lo).y;
+          e.style.setProperty("--b", Math.round(bx.height - py / 60 * bx.height - 4) + "px");
+        });
+      };
+      stelle(); addEventListener("resize", stelle, { passive: true });
+    }
   })();
 
   var y = document.getElementById("year");

@@ -4104,6 +4104,68 @@
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 
+  /* ---------- Advent: Schneeflocken oben, Tannen am Fuß (1.12. bis 6.1., danach von selbst aus) ---------- */
+  (function () {
+    var d = new Date(), m = d.getMonth(), t = d.getDate();
+    var an = (m === 11) || (m === 0 && t <= 6);
+    if (/[?&]advent=1/.test(location.search)) an = true;
+    if (/[?&]advent=0/.test(location.search)) an = false;
+    if (!an) return;
+    root.classList.add("advent");
+    var NS = "http://www.w3.org/2000/svg";
+    function svg(vb, inner) { var e = document.createElementNS(NS, "svg"); e.setAttribute("viewBox", vb); e.setAttribute("aria-hidden", "true"); e.setAttribute("focusable", "false"); e.innerHTML = inner; return e; }
+    var FLOCKE = '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2 2.2M12 2l2 2.2M12 22l-2-2.2M12 22l2-2.2M3.3 7l2.9.6M3.3 7l.9 2.9M20.7 17l-2.9-.6M20.7 17l-.9-2.9M3.3 17l.9-2.9M3.3 17l2.9-.6M20.7 7l-.9 2.9M20.7 7l-2.9.6"/>';
+    var held = $(".lp-hero, .page-hero");
+    if (held) {
+      var box = document.createElement("div"); box.className = "schnee"; box.setAttribute("aria-hidden", "true");
+      var n = innerWidth < 700 ? 10 : 16;
+      for (var i = 0; i < n; i++) {
+        var f = document.createElement("i"), g = i / n;
+        f.style.setProperty("--x", (4 + ((i * 37) % 92)) + "%");
+        f.style.setProperty("--y", (8 + ((i * 53) % 80)) + "%");
+        f.style.setProperty("--s", (13 + ((i * 7) % 11)) + "px");
+        f.style.setProperty("--d", (11 + ((i * 5) % 8)) + "s");
+        f.style.setProperty("--v", (-g * 16).toFixed(1) + "s");
+        f.className = i % 3 === 0 ? "fl-r" : "";
+        f.appendChild(svg("0 0 24 24", FLOCKE));
+        box.appendChild(f);
+      }
+      /* Flocken in dieselbe Ebene wie Schrift und Foto: hinter der Schrift, über dem Foto */
+      var txt = $(".lp-hero-txt, .page-hero-content", held), ziel = txt ? txt.parentElement : held;
+      ziel.classList.add("mit-schnee");
+      ziel.insertBefore(box, ziel.firstChild);
+      var hoehe = function () { box.style.setProperty("--fall", (box.offsetHeight + 40) + "px"); };
+      hoehe(); addEventListener("resize", hoehe, { passive: true });
+    }
+    var fuss = $(".site-footer");
+    if (fuss) {
+      var TANNE = '<path class="tb" d="M20 1 31 17h-5l9 13h-6l10 16H1l10-16H5l9-13H9z"/><rect class="ts" x="17" y="46" width="6" height="9" rx="1"/>';
+      var STERN = '<path class="st" d="M20 -7l2 4.3 4.6.6-3.4 3.2.9 4.6L20 3.4 15.9 5.7l.9-4.6-3.4-3.2 4.6-.6z"/>';
+      var reihe = document.createElement("div"); reihe.className = "tannen"; reihe.setAttribute("aria-hidden", "true");
+      [[6, 46, 0], [10, 34, 1], [18, 40, 3], [27, 58, 0], [31, 38, 1], [44, 36, 4], [48, 50, 3], [58, 42, 1], [66, 34, 4], [74, 64, 2], [79, 40, 0], [87, 36, 3], [94, 50, 1]].forEach(function (b) {
+        var e = svg("0 -8 40 64", TANNE + (b[2] === 2 ? STERN : ""));
+        e.setAttribute("class", "tanne" + (b[2] === 1 || b[2] === 4 ? " hell" : "") + (b[2] >= 3 ? " nur-gross" : ""));
+        e.style.setProperty("--x", b[0] + "%"); e.style.setProperty("--h", b[1] + "px");
+        reihe.appendChild(e);
+      });
+      var welle = $(".foot-wave .w1", fuss);
+      fuss.insertBefore(reihe, welle ? welle.ownerSVGElement.nextSibling : fuss.firstChild);
+      /* Jede Tanne steht genau auf der Hügelkante */
+      var stelle = function () {
+        if (!welle || !welle.getTotalLength) return;
+        var bx = welle.ownerSVGElement.getBoundingClientRect(), L = welle.getTotalLength();
+        if (!bx.width) return;
+        reihe.querySelectorAll(".tanne").forEach(function (e) {
+          var ziel = parseFloat(e.style.getPropertyValue("--x")) / 100 * 1440, lo = 0, hi = L * 0.6;
+          for (var k = 0; k < 24; k++) { var mid = (lo + hi) / 2; if (welle.getPointAtLength(mid).x < ziel) lo = mid; else hi = mid; }
+          var py = welle.getPointAtLength(lo).y;
+          e.style.setProperty("--b", Math.round(bx.height - py / 60 * bx.height - 4) + "px");
+        });
+      };
+      stelle(); addEventListener("resize", stelle, { passive: true });
+    }
+  })();
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
