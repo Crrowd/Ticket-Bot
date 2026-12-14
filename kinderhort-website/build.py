@@ -2142,7 +2142,7 @@ def _wissen():
             if x in gesehen and len(x) >= 20: continue   # kurze Einträge (Uhrzeiten) dürfen mehrfach vorkommen
             gesehen.add(x)
             if alle and alle[-1]["u"] == u and alle[-1]["h"] == h and alle[-1]["s"] == name and len(alle[-1]["x"]) + len(x) < 600:
-                alle[-1]["x"] += ("" if alle[-1]["x"].endswith((".", "!", "?", ":")) else ".") + " " + x
+                alle[-1]["x"] += ("" if alle[-1]["x"].endswith((".", "!", "?", ":", "…")) else ".") + " " + x
             else:
                 alle.append(dict({"s": name, "h": h, "u": u, "x": x}, **({"f": 1} if frage else {})))
     with open(os.path.join(W, "js/wissen.js"), "w", encoding="utf-8") as f:
