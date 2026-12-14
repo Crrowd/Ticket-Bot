@@ -4777,3 +4777,15 @@ html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 
   .tb-reihe { margin: 8px 0 12px; }
 }
 @media (max-width: 640px) { #frag + .section { padding-top: 28px; } }
+
+/* Große Schrift (z. B. Safari „Aa“): nichts ragt über den Rand */
+@media (max-width: 900px) {
+  .site-footer ul.fs-links, .footer-grid > div:last-child ul.fs-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5em), 1fr)); }
+}
+.sz-liste time { white-space: normal; }
+.sz-liste time bdi { white-space: nowrap; }
+@media (max-width: 520px) { .dk-raster, .dg-gruppe .dk-raster { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); } }
+.lsp-knoepfe .btn { font-size: min(1.1rem, 5.4vw); }
+.term { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; text-align: start; }
+/* Druck: Fragefeld und Live-Anzeige „Jetzt geöffnet“ gehören nicht aufs Papier */
+@media print { #frag, .kz-status { display: none !important; } }
