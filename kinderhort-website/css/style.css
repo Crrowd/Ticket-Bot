@@ -4444,6 +4444,9 @@ html.calm .sf-seg.neu::after { animation: none; }
 .karte-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgba(30, 59, 68, .3)); }
 .karte figcaption { font-size: .8rem; color: #4F656B; margin-top: 6px; }
 .karte figcaption a { color: inherit; }
+/* Kleine Links: größere Tippfläche, ohne dass sich etwas verschiebt */
+.karte figcaption a, .lsp-liste a, .lsp-link { position: relative; }
+.karte figcaption a::after, .lsp-liste a::after, .lsp-link::after { content: ""; position: absolute; inset: -10px -6px; }
 @media (hover: hover) and (pointer: fine) { .karte-link img { transition: transform .3s cubic-bezier(.23, 1, .32, 1); } .karte-link:hover img { transform: scale(1.03); } }
 
 /* Eingänge auf der Karte (Angabe vom Hort) + Anfahrt-Angaben */

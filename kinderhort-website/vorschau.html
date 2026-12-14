@@ -4451,6 +4451,9 @@ html.calm .sf-seg.neu::after { animation: none; }
 .karte-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); filter: drop-shadow(0 2px 3px rgba(30, 59, 68, .3)); }
 .karte figcaption { font-size: .8rem; color: #4F656B; margin-top: 6px; }
 .karte figcaption a { color: inherit; }
+/* Kleine Links: größere Tippfläche, ohne dass sich etwas verschiebt */
+.karte figcaption a, .lsp-liste a, .lsp-link { position: relative; }
+.karte figcaption a::after, .lsp-liste a::after, .lsp-link::after { content: ""; position: absolute; inset: -10px -6px; }
 @media (hover: hover) and (pointer: fine) { .karte-link img { transition: transform .3s cubic-bezier(.23, 1, .32, 1); } .karte-link:hover img { transform: scale(1.03); } }
 
 /* Eingänge auf der Karte (Angabe vom Hort) + Anfahrt-Angaben */
@@ -6745,7 +6748,7 @@ html.dunkel .open-day .btn-ghost { border-color: rgb(243 248 247 / .55); color: 
   </div>
 </section><section class="section " id="auszeichnung">
   <div class="container">
-    <div class="section-head"><h2>Der Kath. Kinder- und Jugendhort Grombühl bietet mehr als Betreuung …</h2></div>
+    <div class="section-head"><h2>Der Kath. Kinder- und Jugendhort Grombühl bietet mehr als Betreuung …</h2></div>
 
 <div class="split split-top">
   <div class="reveal"><p>Wir betrachten jedes Kind stärkenorientiert. Wir fördern die Selbstständigkeit der Schulkinder durch unser gruppenübergreifendes Konzept, das den Kindern die Möglichkeit gibt, selbst zu bestimmen, wo und mit wem sie spielen oder wie sie ihre Freizeit gestalten. Altersübergreifende Kontakte zu Jüngeren und Älteren stärken die Kinder in Verantwortungsübernahme, Rücksicht und Eigenverantwortlichkeit. Zahlreiche <button type="button" class="term" data-term="Partizipationsmöglichkeiten" aria-haspopup="dialog">Partizipationsmöglichkeiten</button> zeigen den Kindern, wie sie Einfluss auf ihren Alltag im Kinderhort nehmen und diesen selbst mitbestimmen können, z. B. in Kinderkonferenzen, Kinderbefragungen und Gruppengesprächen mit den Erziehern.</p></div>
