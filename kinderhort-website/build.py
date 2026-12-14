@@ -461,7 +461,7 @@ FOOTER = f'''<footer class="site-footer">
           <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
           <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t">Als App aufs Handy</span></button></li>
           <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t">Bewegung aus</span></button></li>
-          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20)}<span class="fs-t">Dunkelmodus</span></button></li>
+          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20).replace("<svg ", "<svg class=\"fs-mond\" ", 1)}{icon("sonne", 20).replace("<svg ", "<svg class=\"fs-sonne\" ", 1)}<span class="fs-t">Dunkelmodus</span></button></li>
         </ul>
       </div>
     </div>
@@ -1496,7 +1496,7 @@ akt += section("termine", "", "Aktuelle Termine", "Vormerktermine für Sie, lieb
   </div>
   <div class="note-card reveal">
     {hinweise_html()}
-    <h3 class="hint-end">Termine abonnieren – kostenlos</h3>
+    <h3 class="hint-end">Termine abonnieren – kostenlos</h3>
     <p>Einmal einrichten, dann stehen alle Termine in Ihrem Handy-Kalender. Neue oder geänderte Termine kommen von selbst dazu. Ohne Anmeldung, jederzeit wieder löschbar.</p>
     <a class="btn btn-primary" href="downloads.html#abo">{icon("calendar", 20)} So geht’s</a>
   </div>
@@ -1594,7 +1594,7 @@ downl += section("kalender", "", "Termine direkt ins Handy übernehmen", "Die Ka
   <div class="dl-group reveal"><h3>Termine</h3><ul>{ics_dl("downloads/termine.ics", "Termine &amp; Veranstaltungen", "Kalenderdatei")}</ul></div>
 </div>
 <div class="abo reveal" id="abo">
-  <div class="abo-head"><h3>Kalender abonnieren – kostenlos</h3><p>Einmal einrichten, dann stehen alle Termine und Schließtage in Ihrem Handy-Kalender. Ändert sich etwas, aktualisiert sich Ihr Kalender <strong>von selbst</strong>. Es kostet nichts, Sie müssen sich nirgends anmelden und können das Abo jederzeit wieder löschen.</p></div>
+  <div class="abo-head"><h3>Kalender abonnieren – kostenlos</h3><p>Einmal einrichten, dann stehen alle Termine und Schließtage in Ihrem Handy-Kalender. Ändert sich etwas, aktualisiert sich Ihr Kalender <strong>von selbst</strong>. Es kostet nichts, Sie müssen sich nirgends anmelden und können das Abo jederzeit wieder löschen.</p></div>
   <div class="abo-tabs" role="tablist" aria-label="Gerät wählen"><span class="vs-knob" aria-hidden="true"></span>
     <button type="button" role="tab" id="abo-t1" aria-controls="abo-ios" aria-selected="true">iPhone / iPad</button><button type="button" role="tab" id="abo-t2" aria-controls="abo-android" aria-selected="false" tabindex="-1">Android</button><button type="button" role="tab" id="abo-t3" aria-controls="abo-pc" aria-selected="false" tabindex="-1">Outlook</button></div>
   <div class="abo-panel" role="tabpanel" id="abo-ios" aria-labelledby="abo-t1"><ol><li>Unten auf „Termine abonnieren“ oder „Schließtage abonnieren“ tippen.</li><li>„Abonnieren“ bestätigen.</li><li>Fertig – neue Einträge erscheinen automatisch im Kalender.</li></ol></div>

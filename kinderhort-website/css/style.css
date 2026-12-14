@@ -4460,6 +4460,12 @@ html.calm .sf-seg.neu::after { animation: none; }
 .anfahrt div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid #C5D6D3; }
 .anfahrt dt { color: #4F656B; }
 .anfahrt dd { margin: 0; }
+@media (max-width: 520px) { .anfahrt div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+/* Fußzeile: im Dunkelmodus zeigt der Knopf eine Sonne (wie oben im Menü) */
+.fs-z .fs-sonne, html.dunkel .fs-z .fs-mond { display: none; }
+html.dunkel .fs-z .fs-sonne { display: block; }
+/* Telefonliste am Handy: Gruppe oben, Nummer darunter – bei allen gleich */
+@media (max-width: 520px) { .phone-list li { flex-direction: column; gap: 2px; } }
 .ein-zeile { display: flex; align-items: flex-start; gap: 8px; }
 .ein-zeile .karte-ein { margin-top: .25em; }   /* Punkt bleibt bei umbrochenem Text an der ersten Zeile */
 .ein-zeile + .ein-zeile { margin-top: 4px; }
