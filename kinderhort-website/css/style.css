@@ -1852,6 +1852,8 @@ button, .btn, [role="tab"], .nav-toggle, .open-pill { -webkit-user-select: none;
   table.plan td[data-l]::before { content: attr(data-l); display: block; font-size: .84rem; font-weight: 500; opacity: .8; }
   table.plan td.num { text-align: left; }
   table.plan tfoot td:first-child { grid-column: 1; align-self: center; }
+  table.plan tfoot td:first-child { white-space: nowrap; }
+  table.plan tfoot td.num { text-align: right; align-self: center; font-size: 1.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 }
 @media (max-width: 700px) {
   table.plan tbody tr { background: var(--surface); color: var(--on-surface); }
@@ -4455,7 +4457,8 @@ html.calm .sf-seg.neu::after { animation: none; }
 .anfahrt div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid #C5D6D3; }
 .anfahrt dt { color: #4F656B; }
 .anfahrt dd { margin: 0; }
-.ein-zeile { display: flex; align-items: center; gap: 8px; }
+.ein-zeile { display: flex; align-items: flex-start; gap: 8px; }
+.ein-zeile .karte-ein { margin-top: .25em; }   /* Punkt bleibt bei umbrochenem Text an der ersten Zeile */
 .ein-zeile + .ein-zeile { margin-top: 4px; }
 .tb-reihe { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
 .contact-grid .tb-reihe .tb-knopf { margin: 4px 0 8px; }
@@ -4755,3 +4758,11 @@ body { overflow-x: clip; }
 html:root .faq-topics button[aria-pressed="false"] { border-color: color-mix(in oklab, currentColor 62%, transparent); }
 html:root .round-btn.round-btn { border-color: color-mix(in oklab, currentColor 72%, transparent); }
 @media (orientation: landscape) and (max-height: 500px) { .sticky-title { display: none !important; } }
+
+/* Feinschliff Kontaktseite am Handy (14.12.2026): Knöpfe als ordentliche Reihe, kleinere Lücke nach dem Fragen-Helfer */
+@media (max-width: 520px) {
+  .tb-reihe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .contact-grid .tb-reihe .tb-knopf { width: 100%; justify-content: center; margin: 0; }
+  .tb-reihe { margin: 8px 0 12px; }
+}
+@media (max-width: 640px) { #frag + .section { padding-top: 28px; } }

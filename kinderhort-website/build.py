@@ -742,7 +742,7 @@ def plan_rows():
     for name, open_until, first, fn, last, ln, reopen, n in PLAN:
         f = first + (f"<small>({fn})</small>" if fn else "")
         l = last + (f"<small>({ln})</small>" if ln else "")
-        rows.append(f"<tr data-von=\"{d(first).isoformat()}\" data-bis=\"{d(last).isoformat()}\"><th scope=\"row\">{name}</th><td data-l=\"Geöffnet bis\">{open_until}</td><td data-l=\"Erster Schließtag\">{f}</td><td data-l=\"Letzter Schließtag\">{l}</td><td data-l=\"Wieder offen\">{reopen}</td><td class=\"num\" data-l=\"Schließtage\">{n:02d}</td></tr>")
+        rows.append(f"<tr data-von=\"{d(first).isoformat()}\" data-bis=\"{d(last).isoformat()}\"><th scope=\"row\">{name}</th><td data-l=\"Geöffnet bis\">{open_until}</td><td data-l=\"Erster Schließtag\">{f}</td><td data-l=\"Letzter Schließtag\">{l}</td><td data-l=\"Wieder offen\">{reopen}</td><td class=\"num\" data-l=\"Schließtage\">{n}</td></tr>")
     return rows
 
 def plan_table():
