@@ -21,7 +21,7 @@
   --rose-deep: #C9A49E;
   --on-surface: #F3FAF8;
   --on-surface-soft: #D5E7E4;
-  --ok: #7FD6A4;
+  --ok: #A8C5C0;           /* Salbei – erledigt, gemerkt, geöffnet */
   /* Kanäle für Deckkraft-Varianten: rgb(var(--ink-rgb) / .1) statt fester rgba-Werte */
   --ink-rgb: 30 59 68;        /* Petrol */
   --deep-rgb: 20 42 49;       /* Fußbereich */
@@ -29,15 +29,15 @@
   --night-rgb: 13 27 32;      /* Abdunkeln hinter Fenstern */
   --white-rgb: 255 255 255;
   /* Zustandsfarben */
-  --state-open: #2E8B57;      /* geöffnet */
+  --state-open: #2D6A6A;      /* geöffnet (Türkis) */
   --state-soon: #B8736A;      /* schließt bald */
   --state-closed: #7E9599;    /* geschlossen, vergangen, Wochenende */
   --state-now: #B8574A;       /* jetzt geschlossen, Feiertag */
-  --state-next: #23704A;      /* als Nächstes, wieder verbunden */
+  --state-next: #2D6A6A;      /* als Nächstes, wieder verbunden (Türkis) */
   --print-soft: #3A5860;      /* Nebentext im Druck */
   --cloud-a: #245757;         /* Wortwolke dunkel */
   --cloud-b: #7E504A;         /* Wortwolke warm */
-  --next-tint: #E3F2E9;       /* Zeile „als Nächstes“ im Ferienplan */
+  --next-tint: #E2EDEB;       /* Zeile „als Nächstes“ im Ferienplan */
   --past-ink: #9AABAE;        /* vergangene Zeilen */
 
   /* Aktuelle Vordergrundfarben – werden je Fläche umgestellt */
@@ -1362,6 +1362,9 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 .msg.bot { background: rgb(var(--ink-rgb) / .07); border-bottom-left-radius: 6px; }
 .msg.bot a { font-size: .84rem; display: inline-block; margin-top: 6px; }
 @keyframes msg-in { from { opacity: 0; translate: 0 8px; } }
+/* Unbeantwortete Frage direkt ins Nachrichtenformular mitnehmen */
+.msg.bot a.ask-mit { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; transition: scale .16s var(--ease-out); }
+.msg.bot a.ask-mit:active { scale: .97; }
 .typing { display: inline-flex; gap: 4px; padding: 16px 16px; }
 .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-soft); animation: typing 1s infinite; }
 .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Lückenzettel fürs Team</title>
+<style>
+@font-face { font-family: "PJS"; src: url("../fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@page { size: A4; margin: 12mm 16mm 10mm; }
+body { font-family: "PJS", "Plus Jakarta Sans", sans-serif; color: #1E3B44; margin: 0; font-size: 11pt; line-height: 1.45; }
+h1 { font-size: 22pt; margin: 4mm 0 2mm; letter-spacing: -.02em; }
+.lead { color: #4F656B; margin: 0 0 4mm; }
+.f { border: 1px solid #C5D6D3; border-radius: 4mm; padding: 3mm 5mm 2mm; margin-bottom: 3mm; break-inside: avoid; }
+.f b { display: block; font-size: 12pt; }
+.f small { color: #4F656B; }
+.z { border-bottom: 1px dashed #C9A49E; height: 6.5mm; }
+.fuss { color: #4F656B; font-size: 9pt; margin-top: 4mm; }
+svg { display: block; width: 70mm; height: 8mm; }
+</style></head><body>
+<svg viewBox="0 0 300 34" preserveAspectRatio="none"><path d="M0 3 Q150 19 300 3" fill="none" stroke="#C9A49E" stroke-width="1"/><g id="w"></g></svg>
+<h1>Lückenzettel fürs Team</h1>
+<p class="lead">Diese Fragen stellen Eltern dem Fragen-Helfer auf unserer Webseite. Die Antworten stehen bisher nicht auf der Webseite. Bitte kurz und verbindlich beantworten. Danach kommen die Antworten als „Häufige Fragen“ auf die Webseite, und der Helfer kennt sie automatisch.</p>
+<div id="liste"></div>
+<p class="fuss">Kath. Kinder- und Jugendhort Grombühl e. V. · Bitte ausgefüllt zurück an die Leitung</p>
+<script>
+const F = ["#A8C5C0", "#D4B5B0", "#1E3B44"]; let o = "";
+for (let i = 0; i < 11; i++) { const st = 300 / 11, x0 = i * st + 3, x1 = x0 + st - 6, xm = (x0 + x1) / 2, y = x => 3 + 32 * (x / 300) * (1 - x / 300); o += `<path d="M${x0} ${y(x0)} L${x1} ${y(x1)} L${xm} ${(y(x0) + y(x1)) / 2 + 20}Z" fill="${F[i % 3]}"/>`; }
+document.getElementById("w").innerHTML = o;
+const L = [
+  ["Wie viele Kinder sind in einer Gruppe?", "Krippe, Kindergarten und Hort getrennt"],
+  ["Was soll mein Kind am ersten Tag mitbringen?", "Bisher stehen nur Windeln/Feuchttücher (Krippe) und Brotzeit/Trinkflasche (Kindergarten) auf der Webseite"],
+  ["Braucht mein Kind Hausschuhe, Wechselkleidung oder Matschsachen?", ""],
+  ["Darf mein Kind ein Kuscheltier oder Spielzeug mitbringen?", ""],
+  ["Wann darf ein krankes Kind wiederkommen?", "z. B. nach Fieber, Magen-Darm, Läusen"],
+  ["Was passiert, wenn ich mich beim Abholen verspäte?", ""],
+  ["Gibt es vegetarisches Essen?", "Bisher steht nur: 20-mal im Monat Gemüse oder Salat, 8-mal Speisen mit Fleisch"]
+];
+document.getElementById("liste").innerHTML = L.map(l => `<div class="f"><b>${l[0]}</b>${l[1] ? `<small>${l[1]}</small>` : ""}<div class="z"></div><div class="z"></div></div>`).join("");
+</script></body></html>

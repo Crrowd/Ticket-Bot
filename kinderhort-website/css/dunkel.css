@@ -381,6 +381,7 @@ html.dunkel .ask { background: #3E5156; border-radius: var(--r); color: #E6EEEC;
 html.dunkel .msg { border-radius: 16px; }
 html.dunkel .msg.me { background: var(--ink); color: var(--paper); border-bottom-right-radius: 6px; }
 html.dunkel .msg.bot { background: rgb(var(--white-rgb) / .07); border-bottom-left-radius: 6px; }
+html.dunkel .msg.bot a.ask-mit { border-radius: 999px; background: var(--ink); color: var(--paper); }
 html.dunkel .typing i { border-radius: 50%; background: var(--fg-soft); }
 html.dunkel .sugg button { border: 1.5px solid var(--rule); border-radius: 10px; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 @media (hover: hover) and (pointer: fine) {
@@ -1383,6 +1384,8 @@ html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-colo
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
 @media (max-width: 760px) { html.dunkel .main-nav > ul > li > a.nav-cta { border-color: transparent !important; } html.dunkel .main-nav::before { background: radial-gradient(circle at 100% 12%, #725B5E 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .12) 0 140px, transparent 141px); } html.dunkel .nav-open :is(.nav-zu, .nav-dunkel) { background: #4F6368; color: #E6EEEC; } }
 html.dunkel .k-wimpel .w[fill="#1E3B44"] { fill: #A8C5C0; }
+html.dunkel .msg.bot a.ask-mit { background: #A8C5C0 !important; color: #1E3B44 !important; }
+html.dunkel .kz-status::before { background: #A8C5C0 !important; }
 html.dunkel .start .lp-hero::after { background: rgb(168 197 192 / .08) !important; }
 html.dunkel :is(.lp-leit, .lp-stimmen) { background-color: #725B5E !important; }
 html.dunkel .lp-leit :is(.ls-zitat, .ls-text, p, p span) { color: #E6EEEC !important; }
