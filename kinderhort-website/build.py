@@ -1814,6 +1814,11 @@ imp += f'''<section class="section"><div class="container"><div class="prose rev
 <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
 <p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
 </div></div></section>'''
+def rechtstext(t):
+    """Rechtstexte: § und Abkürzungen nicht vom folgenden Wort trennen."""
+    import re as _re
+    return _re.sub(r'(§§?|Abs\.|Nr\.|lit\.|Art\.) (?=\S)', '\\1\u00a0', t)
+imp = rechtstext(imp)
 page("impressum.html", "Impressum", "Impressum des Kath. Kinder- und Jugendhorts Grombühl e. V., Würzburg.", "impressum.html", imp)
 
 # =====================================================================
@@ -1824,7 +1829,7 @@ dsg += f'''<section class="section"><div class="container"><div class="prose rev
 <p class="todo-hinweis"><strong>Hinweis für den Träger:</strong> Diese Datenschutzerklärung ist weitgehend ausgefüllt. Offen sind nur noch die markierten Stellen (Hoster, Datum). Bitte den Text vor der Veröffentlichung prüfen lassen, z. B. durch die/den Datenschutzbeauftragte/n des Trägers.</p>
 <h2>1. Verantwortliche Stelle</h2>
 <p>{ORG}<br>Lindleinstr. 20<br>97080 Würzburg<br>Telefon: 0931 2789892 0<br>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a><br>Vertreten durch: Helmut Burmester</p>
-<h2>2. Datenschutzbeauftragte/r</h2>
+<h2>2. Datenschutz­beauftragte/r</h2>
 <p>Katrin Hofmann<br>{ORG}, z. Hd. der Datenschutzbeauftragten<br>Lindleinstr. 20, 97080 Würzburg<br>E-Mail: <a href="mailto:{MAIL}?subject=Datenschutz">{MAIL}</a> (Betreff „Datenschutz“)</p>
 <p>Als katholische Einrichtung unterliegen wir dem Gesetz über den Kirchlichen Datenschutz (KDG) in der für das Bistum Würzburg geltenden Fassung.</p>
 <h2>3. Hosting und Server-Protokolle</h2>
@@ -1841,7 +1846,7 @@ dsg += f'''<section class="section"><div class="container"><div class="prose rev
   <li>das Datum Ihres letzten Besuchs (damit neue Termine und Elternbriefe markiert werden können).</li>
 </ul>
 <p>Damit die Seite auch ohne Internetverbindung erreichbar bleibt, legt Ihr Browser außerdem eine Kopie der Seiten an. Sie können all das jederzeit in den Einstellungen Ihres Browsers löschen („Websitedaten löschen“). Das Speichern ist für die von Ihnen gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
-<h2>6. Kontakt per E-Mail und Telefon</h2>
+<h2>6. Kontakt per <span class="nw">E-Mail</span> und Telefon</h2>
 <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren (z. B. für eine Krankmeldung oder Platzanfrage), verarbeiten wir Ihre Angaben ausschließlich zur Bearbeitung Ihres Anliegens (§ 6 Abs. 1 lit. c KDG). Die Knöpfe „Kind krankmelden“, „Platz anfragen“ und ähnliche öffnen lediglich Ihr eigenes E-Mail-Programm mit einem vorbereiteten Text; über diese Webseite selbst werden keine Daten übertragen oder gespeichert. Gleiches gilt für „Teilen“ und „Kopieren“: Diese nutzen nur die Funktionen Ihres eigenen Geräts.</p>
 <h3>Bewerbungen</h3>
 <p>Wenn Sie sich per E-Mail bei uns bewerben, verarbeiten wir Ihre Angaben und Unterlagen nur, um über Ihre Bewerbung zu entscheiden (§ 53 KDG). Sie werden nur den Personen zugänglich gemacht, die an der Auswahl beteiligt sind. Kommt keine Anstellung zustande, löschen wir Ihre Unterlagen spätestens <mark>[Frist ergänzen, üblich sind 6 Monate]</mark> nach Abschluss des Verfahrens, außer Sie willigen in eine längere Aufbewahrung ein. Bitte beachten Sie: Eine normale E-Mail ist auf dem Weg nicht verschlüsselt.</p>
@@ -1852,6 +1857,7 @@ dsg += f'''<section class="section"><div class="container"><div class="prose rev
 <p>Zudem können Sie sich bei der zuständigen kirchlichen Datenschutzaufsicht beschweren (§ 48 KDG):<br>Katholisches Datenschutzzentrum Bayern (KdöR)<br>Datenschutzaufsicht für die bayerischen (Erz-)Diözesen<br>Vordere Sterngasse 1, 90402 Nürnberg<br>Telefon: 0911 47774050 · E-Mail: post@kdsz.bayern</p>
 <p class="muted">Stand: <mark>[Datum ergänzen]</mark></p>
 </div></div></section>'''
+dsg = rechtstext(dsg)
 page("datenschutz.html", "Datenschutz", "Datenschutzerklärung des Kath. Kinder- und Jugendhorts Grombühl e. V., Würzburg.", "datenschutz.html", dsg)
 
 # =====================================================================
