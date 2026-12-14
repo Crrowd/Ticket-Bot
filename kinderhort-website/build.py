@@ -1468,7 +1468,7 @@ hort += abc_section("KinderhortABC", "KinderhortABC herunterladen", "downloads/H
 hort += anmeldung_section("Kinderhort")
 hort += auch_bei_uns("kinderhort.html")
 hort += ferienplan_section(cls="", kurz=True, kicker="")
-page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg", head=bereich_ld("Kinderhort", "kinderhort.html", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Betreuung für Schulkinder aller Schulformen von 6:45 bis 18:00 Uhr – mit Hausaufgabenbetreuung, Ferienprogramm und Freitagsausflügen.", "og-kinderhort.jpg"))
+page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: für Schulkinder aller Schulformen, 6:45 bis 18:00 Uhr, mit Hausaufgabenbetreuung und Ferienprogramm.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg", head=bereich_ld("Kinderhort", "kinderhort.html", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: für Schulkinder aller Schulformen, 6:45 bis 18:00 Uhr, mit Hausaufgabenbetreuung und Ferienprogramm.", "og-kinderhort.jpg"))
 
 # =====================================================================
 # AKTUELLES
