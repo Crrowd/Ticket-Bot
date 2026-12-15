@@ -4384,7 +4384,7 @@ html.calm .sf-lade { display: none; }
 .sf-seg.jetzt::before, .sf-seg.jetzt::after { height: 11px; }
 .sf-seg.neu::after { animation: sf-segneu .45s var(--ease-out) .1s both; }
 @keyframes sf-segneu { from { scale: 0 1; } }
-.sf-seg:disabled { cursor: default; }
+.sf-seg:disabled, .sf-seg[aria-disabled="true"] { cursor: default; }
 .sf-seg:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 1px; border-radius: 10px; }
 @media (hover: hover) and (pointer: fine) { .sf-seg:not(:disabled):not(.jetzt):hover::after { scale: 1 1; background: #2D6A6A; opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .sf-seg::after { transition: none; } .sf-seg.neu::after { animation: none; } }
@@ -4815,3 +4815,16 @@ html.calm .schnee i { top: var(--y); }
 /* Schrift im Kopf liegt über den Flocken, damit alles gut lesbar bleibt */
 .mit-schnee :is(.lp-hero-txt, .page-hero-content) { position: relative; z-index: 4; }
 @media print { .schnee, .tannen { display: none !important; } }
+
+/* Federnder Schalter (Fußbereich: Bewegung aus, Dunkelmodus) – Knopf rutscht mit leichtem Nachfedern */
+.fs-z .schalter { flex: none; margin-inline-start: auto; position: relative; width: 38px; height: 22px; border-radius: 11px; background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); transition: background-color .2s var(--ease-out); }
+.fs-z .schalter > span { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #F3F8F7; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: translate .34s cubic-bezier(.34, 1.56, .64, 1); }
+.fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter { background: #A8C5C0; }
+.fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter > span { translate: 16px 0; background: #1E3B44; }
+[dir="rtl"] .fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter > span { translate: -16px 0; }
+.fs-z:active .schalter > span { scale: 1.12 .9; transition: translate .34s cubic-bezier(.34, 1.56, .64, 1), scale .1s var(--ease-out); }
+html.calm .fs-z .schalter, html.calm .fs-z .schalter > span { transition: none; }
+@media (prefers-reduced-motion: reduce) { .fs-z .schalter, .fs-z .schalter > span { transition: none; } }
+/* Grauer Schritt im Formular: Hinweis, warum es (noch) nicht geht */
+.sf-grau { margin: 6px 2px 0; font-size: .88rem; color: #1E3B44; opacity: 0; translate: 0 -4px; height: 0; overflow: hidden; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
+.sf-grau.zeigen { opacity: 1; translate: 0 0; height: auto; }

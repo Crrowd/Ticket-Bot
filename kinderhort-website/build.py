@@ -460,8 +460,8 @@ FOOTER = f'''<footer class="site-footer">
           <li><a class="fs-z" href="leichte-sprache.html">{icon("book", 20)}<span class="fs-t" data-fu="leicht">Leichte Sprache</span></a></li>
           <li class="ue-li">{leichte_sprache.sprach_menue(icon, "ue-fuss", "fs-ue")}</li>
           <li><button type="button" class="fs-z js-app">{icon("grid", 20)}<span class="fs-t" data-fu="app">Als App aufs Handy</span></button></li>
-          <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t" data-fu="bew_aus">Bewegung aus</span></button></li>
-          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20).replace("<svg ", "<svg class=\"fs-mond\" ", 1)}{icon("sonne", 20).replace("<svg ", "<svg class=\"fs-sonne\" ", 1)}<span class="fs-t" data-fu="dunkel">Dunkelmodus</span></button></li>
+          <li><button class="fs-z js-calm" type="button" role="switch" aria-checked="false">{icon("pause", 20)}<span class="fs-t" data-fu="bew_aus">Bewegung aus</span><span class="schalter" aria-hidden="true"><span></span></span></button></li>
+          <li><button class="fs-z js-dunkel" type="button" aria-pressed="false">{icon("mond", 20).replace("<svg ", "<svg class=\"fs-mond\" ", 1)}{icon("sonne", 20).replace("<svg ", "<svg class=\"fs-sonne\" ", 1)}<span class="fs-t" data-fu="dunkel">Dunkelmodus</span><span class="schalter" aria-hidden="true"><span></span></span></button></li>
         </ul>
       </div>
     </div>

@@ -3203,10 +3203,10 @@
     if (calm) reduced = true;
     $$(".js-calm").forEach(function (b) {
       b.setAttribute("aria-checked", calm);
-      var bt = $(".fs-t", b) || b; bt.textContent = calm ? fuT(bt, "bew_an", "Bewegung an") : fuT(bt, "bew_aus", "Bewegung aus");
+      var bt = $(".fs-t", b) || b; bt.textContent = calm && !$(".schalter", b) ? fuT(bt, "bew_an", "Bewegung an") : fuT(bt, "bew_aus", "Bewegung aus");
       b.addEventListener("click", function () {
         calm = !calm; store("ruhig", calm ? "1" : null); root.classList.toggle("calm", calm); reduced = calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
-        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); var xt = $(".fs-t", x) || x; xt.textContent = calm ? fuT(xt, "bew_an", "Bewegung an") : fuT(xt, "bew_aus", "Bewegung aus"); });
+        $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); var xt = $(".fs-t", x) || x; xt.textContent = calm && !$(".schalter", x) ? fuT(xt, "bew_an", "Bewegung an") : fuT(xt, "bew_aus", "Bewegung aus"); });
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
@@ -3221,7 +3221,7 @@
       if (meta) meta.setAttribute("content", an ? "#3E5156" : hell);
       $$(".js-dunkel").forEach(function (x) {
         x.setAttribute("aria-pressed", an);
-        var t = $(".fs-t", x); if (t) t.textContent = an ? fuT(t, "hell", "Hellmodus") : fuT(t, "dunkel", "Dunkelmodus");
+        var t = $(".fs-t", x); if (t) t.textContent = an && !$(".schalter", x) ? fuT(t, "hell", "Hellmodus") : fuT(t, "dunkel", "Dunkelmodus");
         if (!t) x.setAttribute("aria-label", an ? "Hellmodus" : "Dunkelmodus");
       });
     };
@@ -3699,17 +3699,27 @@
       var n = namen.length;
       return '<div class="sf-rkopf sf-st"><div class="sf-rk-zeile">' + zurueck(zur).replace(" sf-st", "") + MARKE + '</div><h3>' + esc(titel) + '</h3>' +
         (n > 1 ? '<div class="sf-segs" role="group" aria-label="Schritte">' + namen.map(function (nm, k) {
-          return '<button type="button" class="sf-seg' + (k < i ? " fertig" : k === i ? " jetzt" + (i ? " neu" : "") : "") + '" data-s="' + k + '"' + (k > i ? " disabled" : "") + (k === i ? ' aria-current="step"' : "") + ' aria-label="Schritt ' + (k + 1) + " von " + n + ": " + esc(nm) + '"></button>';
+          return '<button type="button" class="sf-seg' + (k < i ? " fertig" : k === i ? " jetzt" + (i ? " neu" : "") : "") + '" data-s="' + k + '"' + (k > i ? ' aria-disabled="true"' : "") + (k === i ? ' aria-current="step"' : "") + ' aria-label="Schritt ' + (k + 1) + " von " + n + ": " + esc(nm) + '"></button>';
         }).join("") + "</div>" : "") + "</div>";
     }
     /* Teile des Balkens: geschafft / jetzt / noch nicht; antippbar bis zum weitesten erreichten Schritt */
     function segsSetzen(s, i, weit) {
       $$(".sf-seg", s).forEach(function (b, k) {
         b.classList.toggle("fertig", k < i); b.classList.toggle("jetzt", k === i); b.classList.remove("neu");
-        b.disabled = k > weit; if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+        gesperrt(b, k > weit); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
       });
     }
-    function segsBinden(s, wohin) { $$(".sf-seg", s).forEach(function (b) { b.onclick = function () { if (!b.classList.contains("jetzt")) wohin(+b.getAttribute("data-s")); }; }); }
+    function gesperrt(b, an) { if (an) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); }
+    /* Grauer Schritt angetippt: kurz sagen, warum es nicht weitergeht */
+    function warumGrau(b) {
+      var segs = b.closest(".sf-segs"); if (!segs) return;
+      var h = segs.nextElementSibling;
+      if (!h || !h.classList.contains("sf-grau")) { h = document.createElement("p"); h.className = "sf-grau"; h.setAttribute("role", "status"); segs.parentNode.insertBefore(h, segs.nextSibling); }
+      h.textContent = "Bitte erst diesen Schritt ausfüllen.";
+      h.classList.remove("zeigen"); void h.offsetWidth; h.classList.add("zeigen");
+      clearTimeout(h._t); h._t = setTimeout(function () { h.classList.remove("zeigen"); }, 2600);
+    }
+    function segsBinden(s, wohin) { $$(".sf-seg", s).forEach(function (b) { b.onclick = function () { if (b.getAttribute("aria-disabled") === "true") { warumGrau(b); return; } if (!b.classList.contains("jetzt")) wohin(+b.getAttribute("data-s")); }; }); }
 
     /* Wechsel mit gleitender Höhe: Altes blendet kurz aus, Neues kommt gestaffelt (r: 1 vor, -1 zurück, 0 senkrecht) */
     var lauf = null;
@@ -4002,7 +4012,7 @@
     /* Krankmeldung: Balken antippen – zurück immer, nach vorn, wenn Gruppe bzw. Zeitraum schon gewählt sind */
     function kSegs(s, i) {
       var weit = c.von && c.bis ? 2 : c.gruppe ? 1 : 0;
-      $$(".sf-seg", s).forEach(function (b, k) { b.disabled = k > Math.max(i, weit); });
+      $$(".sf-seg", s).forEach(function (b, k) { gesperrt(b, k > Math.max(i, weit)); });
       segsBinden(s, function (k) { var r = k < i ? -1 : 1; if (k === 0) k1(r); else if (k === 1) k2(r); else k3(r); });
     }
     function k1(r) {

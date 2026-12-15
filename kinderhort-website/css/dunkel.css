@@ -1377,6 +1377,11 @@ html.dunkel .tanne .tb { fill: #D2DEDB; }
 html.dunkel .tanne.hell .tb { fill: #A8C5C0; }
 html.dunkel .tanne .ts { fill: #E6EEEC; }
 html.dunkel .tanne .st { fill: #D4B5B0; }
+html.dunkel .fs-z .schalter { border-radius: 11px; background: rgb(255 255 255 / .16); }
+html.dunkel .fs-z .schalter > span { border-radius: 50%; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter { background: #A8C5C0; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
+html.dunkel .fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter > span { background: #1E3B44; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .sf-grau { color: #E6EEEC; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
