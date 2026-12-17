@@ -4828,3 +4828,6 @@ html.calm .fs-z .schalter, html.calm .fs-z .schalter > span { transition: none; 
 /* Grauer Schritt im Formular: Hinweis, warum es (noch) nicht geht */
 .sf-grau { margin: 6px 2px 0; font-size: .88rem; color: #1E3B44; opacity: 0; translate: 0 -4px; height: 0; overflow: hidden; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
 .sf-grau.zeigen { opacity: 1; translate: 0 0; height: auto; }
+
+/* Mitlaufender Abschnittstitel: lange Überschriften am Handy umbrechen statt abschneiden */
+.sticky-title span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; width: fit-content; height: auto; min-height: 40px; padding: 9px 16px; line-height: 22px; white-space: normal; text-wrap: balance; }
