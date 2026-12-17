@@ -4114,6 +4114,47 @@
     ausAdresse(); addEventListener("hashchange", ausAdresse);
   })();
 
+  /* ---------- Am Handy kürzer: Wochentage umschalten, lange Texte zum Aufklappen ---------- */
+  (function () {
+    var mq = matchMedia("(max-width: 760px)");
+    /* Tagesablauf: „Montag bis Donnerstag“ und „Freitags“ als Umschalter statt untereinander */
+    $$("#tagesablauf").forEach(function (sec) {
+      var subs = $$(".timeline-sub", sec).filter(function (h) { return /^(Montag bis Donnerstag|Freitags)$/.test(h.textContent.trim()); });
+      if (subs.length !== 2) return;
+      var listen = subs.map(function (h) { h.classList.add("tl-wahl-sub"); return h.nextElementSibling; });
+      var wahl = document.createElement("div"); wahl.className = "tl-wahl"; wahl.setAttribute("role", "group"); wahl.setAttribute("aria-label", "Tagesablauf für");
+      var knoepfe = ["Montag bis Donnerstag", "Freitag"].map(function (t, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = t;
+        b.addEventListener("click", function () { zeige(i); });
+        wahl.appendChild(b); return b;
+      });
+      subs[0].before(wahl);
+      function zeige(i) {
+        knoepfe.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+        subs.forEach(function (h, k) { h.classList.toggle("tl-aus", k !== i); listen[k].classList.toggle("tl-aus", k !== i); });
+      }
+      zeige(new Date().getDay() === 5 ? 1 : 0);
+    });
+    /* Lange Texte: am Handy erst ein Stück, „Weiterlesen“ klappt den Rest auf */
+    $$(".kurz-lesen").forEach(function (box, n) {
+      if (!box.id) box.id = "kl-" + n;
+      var b = document.createElement("button"); b.type = "button"; b.className = "kl-knopf";
+      b.setAttribute("aria-controls", box.id); b.setAttribute("aria-expanded", "false");
+      b.innerHTML = "<span>Weiterlesen</span>";
+      box.after(b);
+      b.addEventListener("click", function () {
+        var auf = box.classList.toggle("kl-auf");
+        b.setAttribute("aria-expanded", auf ? "true" : "false");
+        b.firstChild.textContent = auf ? "Weniger anzeigen" : "Weiterlesen";
+        if (!auf && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
+      });
+      /* kurze Texte brauchen den Knopf nicht */
+      function pruefen() { b.classList.toggle("kl-unnoetig", mq.matches && !box.classList.contains("kl-auf") && box.scrollHeight <= box.clientHeight + 4); }
+      if (mq.addEventListener) mq.addEventListener("change", pruefen); else mq.addListener(pruefen);
+      addEventListener("resize", pruefen); pruefen();
+    });
+  })();
+
   /* ---------- Advent: Schneeflocken oben, Tannen am Fuß (1.12. bis 6.1., danach von selbst aus) ---------- */
   (function () {
     var d = new Date(), m = d.getMonth(), t = d.getDate();

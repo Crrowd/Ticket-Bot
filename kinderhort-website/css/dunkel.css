@@ -1382,6 +1382,15 @@ html.dunkel .fs-z .schalter > span { border-radius: 50%; background: #3E5156; co
 html.dunkel .fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter { background: #A8C5C0; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
 html.dunkel .fs-z:is([aria-checked="true"], [aria-pressed="true"]) .schalter > span { background: #1E3B44; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .sf-grau { color: #E6EEEC; }
+@media (max-width: 760px) {
+html.dunkel .tl-wahl { border-radius: 999px; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .tl-wahl button { border: 0; border-radius: 999px; background: transparent; color: #E6EEEC; }
+html.dunkel .tl-wahl button[aria-pressed="true"] { background: #1E3B44; color: #F3F8F7; }
+html.dunkel .kl-knopf { border: 0; background: none; color: #E6EEEC; }
+html.dunkel .kl-knopf span { text-decoration-color: var(--rose-deep); }
+html.dunkel .kl-knopf::after { border-right: 2px solid; border-bottom: 2px solid; }
+html.dunkel #auszeichnung .zk-stat { border-radius: 20px; }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

@@ -4831,3 +4831,30 @@ html.calm .fs-z .schalter, html.calm .fs-z .schalter > span { transition: none; 
 
 /* Mitlaufender Abschnittstitel: lange Überschriften am Handy umbrechen statt abschneiden */
 .sticky-title span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; width: fit-content; height: auto; min-height: 40px; padding: 9px 16px; line-height: 22px; white-space: normal; text-wrap: balance; }
+
+/* Am Handy kürzer: Umschalter im Tagesablauf, „Weiterlesen“, kompakte Zahlen (Kinderhort) */
+.tl-wahl, .kl-knopf { display: none; }
+@media (max-width: 760px) {
+  .tl-wahl { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 28px 0 10px; padding: 4px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #C5D6D3; }
+  .tl-wahl button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 600 .95rem/1.2 var(--font-body); cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+  .tl-wahl button[aria-pressed="true"] { background: #1E3B44; color: #F3F8F7; }
+  .tl-wahl button:active { scale: .97; }
+  .tl-wahl + .timeline-sub { margin-top: 8px; }
+  #tagesablauf .tl-aus { display: none; }
+  .kurz-lesen:not(.kl-auf) { max-height: 14em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 4em), transparent); mask-image: linear-gradient(#000 calc(100% - 4em), transparent); }
+  .tl-wahl ~ .timeline-sub.tl-wahl-sub { display: none; }
+  .kl-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -12px 0 8px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1rem/1.3 var(--font-body); cursor: pointer; justify-self: start; }
+  .kl-knopf span { text-decoration: underline; text-decoration-color: var(--rose-deep); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  .kl-knopf::after { content: ""; width: 9px; height: 9px; border-right: 2px solid; border-bottom: 2px solid; rotate: 45deg; translate: 0 -3px; transition: rotate .3s var(--ease-out), translate .3s var(--ease-out); }
+  .kl-knopf[aria-expanded="true"]::after { rotate: 225deg; translate: 0 2px; }
+  .kl-knopf.kl-unnoetig { display: none; }
+  #auszeichnung .stats.zk-gruppe { gap: 10px; padding-top: 0; margin-top: 20px; }
+  #auszeichnung .zk-stat { grid-template-columns: 48px auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 14px; text-align: left; padding: 14px 16px !important; border-radius: 20px; }
+  #auszeichnung .zk-stat .zk-kreis { position: static; translate: none; width: 48px; height: 48px; box-shadow: none; }
+  #auszeichnung .zk-stat .zk-kreis svg { width: 22px; height: 22px; }
+  #auszeichnung .stats.three .zk-stat b { margin: 0; font-size: 28px; }
+  #auszeichnung .zk-stat span:last-child { font-size: .95rem; line-height: 1.35; }
+}
+@media print { .tl-wahl, .kl-knopf { display: none !important; } #tagesablauf .tl-aus { display: block !important; } .kurz-lesen { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; } }
+@media (prefers-reduced-motion: reduce) { .kl-knopf::after, .tl-wahl button { transition: none; } }
+html.calm :is(.kl-knopf::after, .tl-wahl button) { transition: none; }

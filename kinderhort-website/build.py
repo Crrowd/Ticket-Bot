@@ -615,12 +615,13 @@ def simple_hero(title, sub, kicker):
   </div>
 </section>'''
 
-def info_cards(cards):
+def info_cards(cards, wisch=""):
     out = []
     for ic, title, big, text in cards:
         b = f'<span class="big">{big}</span>' if big else ""
         out.append(f'<div class="info-card reveal"><div class="icon">{icon(ic, 28)}</div><p class="ic-t">{title}</p>{b}{text}</div>')
-    return '<div class="info-grid">' + "".join(out) + "</div>"
+    w = f' wisch" data-wisch="{wisch}' if wisch else ""
+    return f'<div class="info-grid{w}">' + "".join(out) + "</div>"
 
 def rooms(items):
     """Räume mit Foto im Zweierraster; bei ungerader Zahl wird der letzte breit.
@@ -1146,13 +1147,13 @@ krippe += section("fragen", "", "Häufige Fragen zur Kinderkrippe", "", faq([
     ("Gibt es eine Eingewöhnungszeit?", "Einfühlsame, mit den Eltern gemeinsam geplante Eingewöhnungszeit des Kindes. Dauer der vollständigen Eingewöhnung etwa vier Wochen."),
 ]), cls="alt")
 krippe += abc_section("KrippenABC", "KrippenABC herunterladen", "downloads/KrippenABC.pdf")
-def auch_bei_uns(eigene):
+def auch_bei_uns(eigene, wisch=False):
     karten = re.findall(r'<a class="lp-karte lp-karte-link reveal" href="([a-z]+\.html)">.*?</a></div></a>', home, re.S)
     bloecke = [m.group(0) for m in re.finditer(r'<a class="lp-karte lp-karte-link reveal" href="[a-z]+\.html">.*?<span class="lp-link">[^<]*</span></div></a>', home, re.S)]
     andere = [b.replace('sizes="(max-width: 700px) 120px, (max-width: 900px) 88vw, 360px"', 'sizes="(max-width: 900px) 88vw, 560px"') for b in bloecke if f'href="{eigene}"' not in b]
     assert len(andere) == 2, len(andere)
     return section("auch", "", "Auch bei uns im Haus", "Geschwister oder der nächste Schritt: Die anderen Bereiche sind gleich nebenan.",
-                   '<div class="lp-karten auch-karten">' + "".join(andere) + "</div>", cls="alt")
+                   ('<div class="lp-karten auch-karten wisch" data-wisch="Auch bei uns im Haus">' if wisch else '<div class="lp-karten auch-karten">') + "".join(andere) + "</div>", cls="alt")
 krippe += anmeldung_section("Kinderkrippe")
 krippe += auch_bei_uns("kinderkrippe.html")
 krippe += ferienplan_section(cls="", kurz=True, kicker="")
@@ -1393,7 +1394,7 @@ hort += section("ueberblick", "Auf einen Blick", "Der Kinderhort", "", info_card
     ("users", "Zielgruppe", "ab der Einschulung", "<p>Den Kinderhort besuchen Kinder ab der Einschulung. Gerne begleiten wir die Kinder über die Grundschulzeit hinaus. Wir sind offen für alle Schulformen, wie z. B. Mittelschulen, Realschulen, Gymnasien sowie auch Förderschulen. Jedes Kind darf den Kinderhort so lange besuchen, wie es möchte und es seiner Entwicklung angemessen ist.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 18:00 Uhr", "<p>Während der Schulzeit von 6:45 bis 8:00 Uhr und vom jeweiligen Unterrichtsende bis 18:00 Uhr. Während der Schulferien, in denen der Hort geöffnet ist, können die Kinder ganztags durchgängig von 6:45 bis 18:00 Uhr betreut werden. Eltern buchen die Zeiten, die sie für die Betreuung ihres Kindes benötigen.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
-]))
+], wisch="Auf einen Blick"))
 hort += section("paedagogik", "Pädagogik", "So arbeiten wir im Hort", "Unser Ziel ist es, jedem Kind eine ganzheitliche Handlungs-, Leistungs- und Lernfähigkeit zu vermitteln. Bildung ist für uns nicht nur Förderung, sondern etwas ganz Alltägliches: Wie erfolgreich Kinder in der Schule lernen, hängt entscheidend davon ab, wie neugierig und motiviert sie sind und wie viel Spaß sie am Lernen haben.", PAED_HORT)
 hort += section("raeume", "", "Räume für Hausaufgaben, Kreativität und Erholung", "", rooms([
     ("Kreativraum", "Freizeitbereich der Hortkinder, in dem eine Puppenecke, eine Bauecke, ein Piratenausguck, mehrere Spielteppiche, ein Billardtisch und ein Kreativbereich mit unterschiedlichsten Materialien zur Verfügung stehen.", "img/kreatviraum-4.jpg"),
@@ -1424,7 +1425,7 @@ hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", timeli
 ]) + f'''<figure class="angebote-tafel reveal"><a href="img/hort-angebote.jpg" data-full="img/hort-angebote.jpg" data-group="angebote" data-title="Unsere Angebotstafel" data-text="Jede Woche hängt im Hort, was es in der Angebotszeit gibt, z. B. Plätzchen backen, Musizieren oder tiergestützte Pädagogik." aria-label="Angebotstafel groß ansehen">{img("img/hort-angebote.jpg", "Angebotstafel im Hort mit den Angeboten von Montag bis Freitag", sizes="(max-width: 900px) 100vw, 720px")}</a><figcaption><strong>So sieht eine Angebotswoche aus</strong> Die Tafel im Hort zeigt, was es in der Angebotszeit gibt, zum Beispiel Plätzchen backen, Musizieren oder tiergestützte Pädagogik.</figcaption></figure>''', cls="alt")
 hort += section("auszeichnung", "", "Der Kath. Kinder- und Jugendhort Grombühl bietet mehr als Betreuung …", "", f'''
 <div class="split split-top">
-  <div class="reveal"><p>Wir betrachten jedes Kind stärkenorientiert. Wir fördern die Selbstständigkeit der Schulkinder durch unser gruppenübergreifendes Konzept, das den Kindern die Möglichkeit gibt, selbst zu bestimmen, wo und mit wem sie spielen oder wie sie ihre Freizeit gestalten. Altersübergreifende Kontakte zu Jüngeren und Älteren stärken die Kinder in Verantwortungsübernahme, Rücksicht und Eigenverantwortlichkeit. Zahlreiche Partizipationsmöglichkeiten zeigen den Kindern, wie sie Einfluss auf ihren Alltag im Kinderhort nehmen und diesen selbst mitbestimmen können, z. B. in Kinderkonferenzen, Kinderbefragungen und Gruppengesprächen mit den Erziehern.</p></div>
+  <div class="reveal kurz-lesen"><p>Wir betrachten jedes Kind stärkenorientiert. Wir fördern die Selbstständigkeit der Schulkinder durch unser gruppenübergreifendes Konzept, das den Kindern die Möglichkeit gibt, selbst zu bestimmen, wo und mit wem sie spielen oder wie sie ihre Freizeit gestalten. Altersübergreifende Kontakte zu Jüngeren und Älteren stärken die Kinder in Verantwortungsübernahme, Rücksicht und Eigenverantwortlichkeit. Zahlreiche Partizipationsmöglichkeiten zeigen den Kindern, wie sie Einfluss auf ihren Alltag im Kinderhort nehmen und diesen selbst mitbestimmen können, z. B. in Kinderkonferenzen, Kinderbefragungen und Gruppengesprächen mit den Erziehern.</p></div>
   <div class="reveal"><p>Unsere Fachkraftquote beträgt <strong>100 Prozent</strong>, das heißt, dass die Hortkinder ausschließlich von ausgebildeten, staatlich anerkannten Erziehern betreut werden. Wir sind Ausbildungsstätte und beschäftigen regelmäßig Studierende, die sich in der Ausbildung zum Erzieher befinden.</p>
   <div class="stats three zk-gruppe">
     <div class="stat zk-stat zk-k0"><span class="ls-kreis zk-kreis zk-ic" aria-hidden="true">{icon("users", 26)}</span><b>100 %</b><span>Fachkraftquote</span></div>
@@ -1444,12 +1445,12 @@ hort += section("auszeichnung", "", "Der Kath. Kinder- und Jugendhort Grombühl 
     "Ferienbetreuung",
     "Ausflug an jedem Freitag, z. B. Stadtbücherei, Museum …",
     "Hohe Elternzufriedenheit mit dem Hort (Quelle: Elternbefragung, Zufriedenheitsnote 1,4)",
-], [("Räume &amp; Küche", [0, 1, 3, 7]), ("Zeiten &amp; Ferien", [2, 4, 9, 10]), ("Lernen &amp; Qualität", [5, 6, 8, 11])]))
+], [("Räume &amp; Küche", [0, 1, 3, 7]), ("Zeiten &amp; Ferien", [2, 4, 9, 10]), ("Lernen &amp; Qualität", [5, 6, 8, 11])]).replace('<div class="feature-groups">', '<div class="feature-groups wisch" data-wisch="Das zeichnet uns aus">', 1))
 hort += section("schulen", "", "Gemeinsam mit den Schulen", "", f'''
 <div class="split">
   <figure class="reveal"><a href="img/zusammenarbeit.jpg" data-full="img/zusammenarbeit.jpg" data-group="schule" data-title="Zusammenarbeit mit den Schulen" data-text="Besuch des Hortes auf dem Adventszauber der Josefschule">{img("img/zusammenarbeit.jpg", "Besuch des Hortes auf dem Adventszauber der Josefschule")}</a>
   <figcaption>Besuch des Hortes auf dem Adventszauber der Josefschule</figcaption></figure>
-  <div class="reveal"><p>Wir pflegen eine enge Zusammenarbeit mit den Schulen unserer Hortkinder – zum Beispiel beim Besuch des Hortes auf dem Adventszauber der Josefschule.</p>
+  <div class="reveal kurz-lesen"><p>Wir pflegen eine enge Zusammenarbeit mit den Schulen unserer Hortkinder – zum Beispiel beim Besuch des Hortes auf dem Adventszauber der Josefschule.</p>
   <p>In den ersten sechs Wochen des Schuljahres holt die zuständige Erzieherin die Erstklässler täglich direkt vor dem Klassenzimmer ab. So sind in der Anfangszeit jeden Tag kurze Absprachen mit der Lehrkraft möglich.</p>
   <p>Danach besuchen unsere Fachkräfte zweimal im Jahr die Lehrersprechstunden und sprechen über jedes Hortkind: Wie können wir es noch besser fördern und begleiten? Bei Bedarf tauschen wir uns jederzeit mit den Lehrkräften aus oder begleiten Sie in die Sprechstunde.</p>
   <p>Wir sind offen für alle Schulformen: Grundschulen, Mittelschulen, Realschulen, Gymnasien sowie Förderschulen.</p></div>
@@ -1466,7 +1467,7 @@ hort += section("fragen", "", "Häufige Fragen zum Kinderhort", "", faq([
 ]))
 hort += abc_section("KinderhortABC", "KinderhortABC herunterladen", "downloads/HortABC.pdf")
 hort += anmeldung_section("Kinderhort")
-hort += auch_bei_uns("kinderhort.html")
+hort += auch_bei_uns("kinderhort.html", wisch=True)
 hort += ferienplan_section(cls="", kurz=True, kicker="")
 page("kinderhort.html", "Kinderhort", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: für Schulkinder aller Schulformen, 6:45 bis 18:00 Uhr, mit Hausaufgabenbetreuung und Ferienprogramm.", "kinderhort.html", hort, "theme-hort", og="og-kinderhort.jpg", head=bereich_ld("Kinderhort", "kinderhort.html", "Kinderhort im Kath. Kinder- und Jugendhort Grombühl, Würzburg: für Schulkinder aller Schulformen, 6:45 bis 18:00 Uhr, mit Hausaufgabenbetreuung und Ferienprogramm.", "og-kinderhort.jpg"))
 
