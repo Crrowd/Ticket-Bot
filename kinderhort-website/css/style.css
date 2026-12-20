@@ -4916,3 +4916,4 @@ html.calm :is(.kl-knopf::after, .tl-wahl button) { transition: none; }
     box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .28), inset 0 0 0 1px rgb(var(--white-rgb) / .12);
   }
 }
+@media (max-width: 760px) { .tl-kurz:not(.kl-auf) { max-height: 24em; } .tl-kurz + .kl-knopf { margin-top: 4px; } }

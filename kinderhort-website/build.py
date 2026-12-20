@@ -682,6 +682,10 @@ def timeline(rows):
             out.append(f'<li><time>{t}</time><div class="tl-body">{txt}</div></li>')
     return '<ol class="timeline">' + "".join(out) + "</ol>"
 
+def tag_kurz(html):
+    """Am Handy: Tagesablauf erst bis zum Vormittag, Knopf zeigt den ganzen Tag."""
+    return f'<div class="kurz-lesen tl-kurz" data-kl="Ganzen Tag anzeigen">{html}</div>'
+
 def features(items, groups=None):
     if not groups:
         return '<ul class="features">' + "".join(f'<li class="reveal">{x}</li>' for x in items) + "</ul>"
@@ -1099,7 +1103,7 @@ krippe += section("ueberblick", "Auf einen Blick", "Die Kinderkrippe", "", info_
     ("users", "Zielgruppe", "ab 11 Monaten", "<p>Die Kinderkrippe besuchen Kinder ab dem Alter von 11 Monaten bis zum August des Jahres, in dem sie 3 Jahre alt werden.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Bringzeit von 6:45 bis 9:00 Uhr, Abholen ab 14:00 Uhr entsprechend der gebuchten Stunden. Um 16:30 Uhr schließt die Kinderkrippe.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
-]))
+], wisch="Auf einen Blick"))
 krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", "", '''<div class="groups reveal"><span class="muted">Die Kinderkrippe umfasst zwei Gruppen:</span>
 <span class="group-chip"><span class="group-ic gi-sonne" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></span>Sonnengruppe</span>
 <span class="group-chip"><span class="group-ic gi-stern" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Sternengruppe</span></div>''' + rooms([
@@ -1115,7 +1119,7 @@ krippe += section("raeume", "Räumlichkeiten", "Viel Platz für die Kleinsten", 
 ]), cls="alt")
 krippe += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr von der Kinderkrippe sehen?",
                   "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("krippe", krippe_tour))
-krippe += section("tagesablauf", "", "Der Tagesablauf der Kinderkrippe", "", timeline([
+krippe += section("tagesablauf", "", "Der Tagesablauf der Kinderkrippe", "", tag_kurz(timeline([
     ("6:45 – 9:00 Uhr", "Bringzeit, die Kinder kommen in der Kita an."),
     ("9:00 Uhr", "Freispiel"),
     ("9:30 – 10:00 Uhr", "Gemeinsames Frühstück – zubereitet durch die hauseigene Küche"),
@@ -1128,7 +1132,7 @@ krippe += section("tagesablauf", "", "Der Tagesablauf der Kinderkrippe", "", tim
     ("14:30 Uhr", "Gemeinsamer Nachmittagssnack, i. d. R. Obst"),
     ("ab 15:00 Uhr", "Freispiel am Nachmittag mit gruppenübergreifendem Spielen – meist im Freien"),
     ("16:30 Uhr", "Die Kinderkrippe schließt"),
-]), cls="alt")
+])), cls="alt")
 krippe += section("auszeichnung", "", "Was unsere Krippe besonders macht", "", features([
     "Einfühlsame, mit den Eltern gemeinsam geplante Eingewöhnungszeit des Kindes. Dauer der vollständigen Eingewöhnung etwa vier Wochen",
     "Behutsame Begleitung der Kinder in Pflegesituationen, bei Mahlzeiten, Ruhen und Schlafen",
@@ -1139,7 +1143,7 @@ krippe += section("auszeichnung", "", "Was unsere Krippe besonders macht", "", f
     "30 Schließtage im Jahr",
     "Hauseigene Küche mit zwei Köchinnen, die täglich abwechslungsreiches und saisonales Essen frisch zubereiten",
     "Das Waschen von Bettwäsche wird von der Kita übernommen",
-], [("Begleitung &amp; Team", [0, 1, 2, 3]), ("Haus &amp; Garten", [4, 5, 7]), ("Alltag", [6, 8])]))
+], [("Begleitung &amp; Team", [0, 1, 2, 3]), ("Haus &amp; Garten", [4, 5, 7]), ("Alltag", [6, 8])]).replace('<div class="feature-groups">', '<div class="feature-groups wisch" data-wisch="Was uns besonders macht">', 1))
 krippe += section("fragen", "", "Häufige Fragen zur Kinderkrippe", "", faq([
     ("Müssen wir Windeln usw. für unser Kind mitbringen?", "Ja, jede Familie bringt fürs eigene Kind Windeln, Feuchttücher und ggf. Wundschutzcreme etc. mit, damit jedes Kind mit seinen eigenen Produkten gewickelt werden kann. Bei Bedarf bekommen Sie beim Abholen einen Notizzettel mit der Bitte, neue Produkte mitzubringen, mit nach Hause."),
     ("Gibt es die Möglichkeit für mein Kind zum Schlafen?", "Der Tagesablauf ist speziell auf die Bedürfnisse von Kleinstkindern abgestimmt und sieht somit täglich eine Ruhezeit nach dem Mittagessen vor. In heimeliger Atmosphäre werden die Kinder in ihr Bett gelegt und zum Einschlafen begleitet."),
@@ -1155,7 +1159,7 @@ def auch_bei_uns(eigene, wisch=False):
     return section("auch", "", "Auch bei uns im Haus", "Geschwister oder der nächste Schritt: Die anderen Bereiche sind gleich nebenan.",
                    ('<div class="lp-karten auch-karten wisch" data-wisch="Auch bei uns im Haus">' if wisch else '<div class="lp-karten auch-karten">') + "".join(andere) + "</div>", cls="alt")
 krippe += anmeldung_section("Kinderkrippe")
-krippe += auch_bei_uns("kinderkrippe.html")
+krippe += auch_bei_uns("kinderkrippe.html", wisch=True)
 krippe += ferienplan_section(cls="", kurz=True, kicker="")
 page("kinderkrippe.html", "Kinderkrippe", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "kinderkrippe.html", krippe, "theme-krippe", og="og-krippe.jpg", head=bereich_ld("Kinderkrippe", "kinderkrippe.html", "Kinderkrippe im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Sonnen- und Sternengruppe für Kinder ab 11 Monaten – mit virtuellem Rundgang, Tagesablauf und FAQ.", "og-krippe.jpg"))
 
@@ -1200,7 +1204,7 @@ kiga += section("ueberblick", "Auf einen Blick", "Der Kindergarten", "", info_ca
     ("users", "Zielgruppe", "3 Jahre bis Einschulung", "<p>Den Kindergarten besuchen Kinder im Alter von 3 Jahren bis zur Einschulung.</p>"),
     ("clock", "Öffnungszeiten", "6:45 – 16:30 Uhr", "<p>Der Kindergarten öffnet um 6:45 Uhr. Bis 8:00 Uhr wird die gruppenübergreifende Frühbetreuung angeboten. Um 16:30 Uhr schließt der Kindergarten. Es kann nach Bedarf der Spätdienst im Hort bis 18:00 Uhr dazugebucht werden.</p>"),
     ("pot", "Küche", "frisch &amp; regional", f"<p>{KUECHE}</p>"),
-]))
+], wisch="Auf einen Blick"))
 kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "", '''<div class="groups reveal"><span class="muted">Es gibt drei Kindergartengruppen:</span>
 <span class="group-chip"><span class="group-ic gi-baer" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><circle cx="12" cy="13.5" r="7"/><path d="M10.2 15.8c1 .8 2.6.8 3.6 0M9.5 12h.01M14.5 12h.01"/></svg></span>Bärengruppe</span>
 <span class="group-chip"><span class="group-ic gi-biene" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14.5" rx="5" ry="6"/><path d="M7.4 12.5h9.2M7.4 16.5h9.2M10.5 8.8 9 6M13.5 8.8 15 6"/><path d="M7.6 11.2C5 10.3 3.6 8 4.6 6.6S8 6.8 9 9M16.4 11.2c2.6-.9 4-3.2 3-4.6S16 6.8 15 9"/></svg></span>Bienengruppe</span>
@@ -1213,7 +1217,7 @@ kiga += section("raeume", "", "Große, helle Räume zum Spielen und Lernen", "",
 ]), cls="alt")
 kiga += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr von unserem Kindergarten sehen?",
                 "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("kiga", kiga_tour))
-kiga += section("tagesablauf", "", "Der Tagesablauf des Kindergartens", "", timeline([
+kiga += section("tagesablauf", "", "Der Tagesablauf des Kindergartens", "", tag_kurz(timeline([
     ("6:45 – 8:00 Uhr", "Gruppenübergreifende Frühbetreuung in wechselnden Gruppen"),
     ("8:00 – 9:00 Uhr", "Bringzeit, Ankommen in der eigenen Gruppe, Freispiel, begleitendes Frühstück; jedes Kind darf entscheiden, wann es in dieser Zeit frühstücken möchte"),
     ("9:00 Uhr", "Bringzeit Ende"),
@@ -1227,7 +1231,7 @@ kiga += section("tagesablauf", "", "Der Tagesablauf des Kindergartens", "", time
     ("15:30 Uhr", "Brotzeit"),
     ("16:00 – 16:30 Uhr", "Freispiel, Abholzeit"),
     ("16:30 – 18:00 Uhr", "Spätdienst – gruppenübergreifende Betreuung von Hort und Kindergarten"),
-]), cls="alt")
+])), cls="alt")
 kiga += section("auszeichnung", "", "Was unseren Kindergarten besonders macht", "", features([
     "Mit langen Öffnungszeiten entlasten wir vor allem berufstätige Eltern, auch in den Ferien",
     "Nur max. 30 Schließtage im Jahr",
@@ -1242,8 +1246,8 @@ kiga += section("auszeichnung", "", "Was unseren Kindergarten besonders macht", 
     "Büchereibesuche, Exkursionen (Feuerwehrbesuch, Bäckereibesuch), Jahresausflug",
     "Übernachtung im Kindergarten für die Kinder, die in die Schule kommen",
     "Ab dem Vorschulalter arbeiten wir mit dem Würzburger Trainingsprogramm „Hören, Lauschen, Lernen“",
-], [("Betreuung &amp; Team", [0, 1, 2, 3, 4]), ("Haus &amp; Küche", [5, 6, 7, 8]), ("Erleben &amp; Lernen", [9, 10, 11, 12])]) + '''<h3 class="sub-head">Besondere Vorzüge unserer Einrichtung</h3>
-<div class="pill-list">
+], [("Betreuung &amp; Team", [0, 1, 2, 3, 4]), ("Haus &amp; Küche", [5, 6, 7, 8]), ("Erleben &amp; Lernen", [9, 10, 11, 12])]).replace('<div class="feature-groups">', '<div class="feature-groups wisch" data-wisch="Was uns besonders macht">', 1) + '''<h3 class="sub-head">Besondere Vorzüge unserer Einrichtung</h3>
+<div class="pill-list wisch" data-wisch="Besondere Vorzüge">
   <div class="reveal"><h3>Projektarbeit</h3><p>Wir arbeiten im Kindergarten projektbezogen. Das Thema orientiert sich an den Interessen der Kinder, es wird von ihnen ausgewählt und abgestimmt. Die Projektarbeit bietet eine kindgerechte Form des Lernens: Die Kinder können eigene Ideen einbringen und gestalten den Lernprozess mit.</p></div>
   <div class="reveal"><h3>Englisch</h3><p>Hier lernen die Kinder spielerisch die Farben, die Körperteile des Menschen, verschiedene Tiere und singen englische Lieder. Ziel ist es, den Kindern eine Grundlage und einen vertrauten Umgang mit der englischen Sprache zu vermitteln.</p></div>
   <div class="reveal"><h3>Vorkurs Deutsch</h3><p>Der Vorkurs Deutsch ist für Vorschulkinder, die im sprachlichen Bereich eine zusätzliche schulvorbereitende Förderung benötigen. Die Förderung bezieht sich auf die Grammatik, das Sprachverständnis und die Erweiterung des Wortschatzes.</p></div>
@@ -1258,7 +1262,7 @@ kiga += section("fragen", "", "Häufige Fragen zum Kindergarten", "", faq([
 ]), cls="alt")
 kiga += abc_section("KindergartenABC", "KindergartenABC herunterladen", "downloads/KindergartenABC.pdf")
 kiga += anmeldung_section("Kindergarten")
-kiga += auch_bei_uns("kindergarten.html")
+kiga += auch_bei_uns("kindergarten.html", wisch=True)
 kiga += ferienplan_section(cls="", kurz=True, kicker="")
 page("kindergarten.html", "Kindergarten", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "kindergarten.html", kiga, "theme-kiga", og="og-kindergarten.jpg", head=bereich_ld("Kindergarten", "kindergarten.html", "Kindergarten im Kath. Kinder- und Jugendhort Grombühl, Würzburg: Bären-, Bienen- und Spatzengruppe für Kinder von 3 Jahren bis zur Einschulung.", "og-kindergarten.jpg"))
 

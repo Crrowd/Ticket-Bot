@@ -4140,12 +4140,13 @@
       if (!box.id) box.id = "kl-" + n;
       var b = document.createElement("button"); b.type = "button"; b.className = "kl-knopf";
       b.setAttribute("aria-controls", box.id); b.setAttribute("aria-expanded", "false");
-      b.innerHTML = "<span>Weiterlesen</span>";
+      var mehr = box.dataset.kl || "Weiterlesen";
+      b.innerHTML = "<span></span>"; b.firstChild.textContent = mehr;
       box.after(b);
       b.addEventListener("click", function () {
         var auf = box.classList.toggle("kl-auf");
         b.setAttribute("aria-expanded", auf ? "true" : "false");
-        b.firstChild.textContent = auf ? "Weniger anzeigen" : "Weiterlesen";
+        b.firstChild.textContent = auf ? "Weniger anzeigen" : mehr;
         if (!auf && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
       });
       /* kurze Texte brauchen den Knopf nicht */
