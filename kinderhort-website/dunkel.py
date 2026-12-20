@@ -211,6 +211,10 @@ html.dunkel .page-hero.simple .page-hero-card { background: #1E3B44 !important; 
 html.dunkel .open-day { background: #1E3B44 !important; color: #F3F8F7; --fg: #F3F8F7; --fg-soft: #C5D6D3; }
 html.dunkel .open-day .btn-primary { background: #D4B5B0 !important; color: #1E3B44 !important; }
 html.dunkel .open-day .btn-ghost { border-color: rgb(243 248 247 / .55); color: #F3F8F7; }
+/* Stärkerer Glas-Look im Dunkeln: dunkles Glas mit feiner heller Kante */
+html.dunkel .header-inner::before { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(30 59 68 / .5)); border-color: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 12px 32px -18px rgb(0 0 0 / .6); }
+@media (min-width: 761px) { html.dunkel .subnav ul { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(30 59 68 / .5)); border-color: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 12px 32px -18px rgb(0 0 0 / .6); } }
+@media (max-width: 760px) { html.dunkel .page-hero:not(.simple) .page-hero-content .eyebrow { background: linear-gradient(180deg, rgb(52 86 94 / .78), rgb(30 59 68 / .62)); color: @@T@@; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 0 0 1px rgb(255 255 255 / .12), 0 10px 22px -12px rgb(0 0 0 / .6); } }
 """
 
 # Dämmerung (13.12.2026, freigegeben): helles Blaugrau statt Abend-Petrol, Altrosa statt Burgunderrot.

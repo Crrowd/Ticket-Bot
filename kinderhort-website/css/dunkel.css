@@ -1391,6 +1391,14 @@ html.dunkel .kl-knopf span { text-decoration-color: var(--rose-deep); }
 html.dunkel .kl-knopf::after { border-right: 2px solid; border-bottom: 2px solid; }
 html.dunkel #auszeichnung .zk-stat { border-radius: 20px; }
 }
+html.dunkel .header-inner::before { background: linear-gradient(180deg, rgb(var(--white-rgb) / .5), rgb(30 59 68 / .28)); border: 1px solid rgb(var(--white-rgb) / .7); }
+@media (max-width: 760px) {
+html.dunkel .page-hero:not(.simple) .page-hero-content .eyebrow { background: linear-gradient(180deg, rgb(var(--white-rgb) / .72), rgb(var(--white-rgb) / .5)); }
+}
+html.dunkel .ph-kreis { background: radial-gradient(120% 90% at 30% 15%, rgb(var(--white-rgb) / .45), transparent 55%), rgb(212 181 176 / .72); }
+@media (min-width: 761px) {
+html.dunkel .subnav ul { background: linear-gradient(180deg, rgb(var(--white-rgb) / .5), rgb(30 59 68 / .28)); border: 1px solid rgb(var(--white-rgb) / .7); }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -1462,5 +1470,9 @@ html.dunkel .page-hero.simple .page-hero-card { background: #1E3B44 !important; 
 html.dunkel .open-day { background: #1E3B44 !important; color: #F3F8F7; --fg: #F3F8F7; --fg-soft: #C5D6D3; }
 html.dunkel .open-day .btn-primary { background: #D4B5B0 !important; color: #1E3B44 !important; }
 html.dunkel .open-day .btn-ghost { border-color: rgb(243 248 247 / .55); color: #F3F8F7; }
+/* Stärkerer Glas-Look im Dunkeln: dunkles Glas mit feiner heller Kante */
+html.dunkel .header-inner::before { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(30 59 68 / .5)); border-color: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 12px 32px -18px rgb(0 0 0 / .6); }
+@media (min-width: 761px) { html.dunkel .subnav ul { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(30 59 68 / .5)); border-color: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 12px 32px -18px rgb(0 0 0 / .6); } }
+@media (max-width: 760px) { html.dunkel .page-hero:not(.simple) .page-hero-content .eyebrow { background: linear-gradient(180deg, rgb(62 81 86 / .78), rgb(30 59 68 / .62)); color: #E6EEEC; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 0 0 1px rgb(255 255 255 / .12), 0 10px 22px -12px rgb(0 0 0 / .6); } }
 
 }
