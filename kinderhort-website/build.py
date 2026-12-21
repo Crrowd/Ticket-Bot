@@ -998,6 +998,7 @@ home = f'''
       <a href="img/weisser-raum-sitzlandschaft-2.jpg" data-full="img/weisser-raum-sitzlandschaft-2.jpg" data-group="weiss" data-title="Weißer Raum" data-text="Farbreflexe der Wassersäulen" tabindex="-1"></a>
       <a href="img/weisser-raum-lichtvorhang.jpg" data-full="img/weisser-raum-lichtvorhang.jpg" data-group="weiss" data-title="Weißer Raum" data-text="Der Lichtwasserfall" tabindex="-1"></a>
       <a href="img/haus-panorama.jpg" data-full="img/haus-panorama.jpg" data-group="aussen" data-title="Unser Haus mit Garten" data-text="Garten mit Rutsche und Treppe" tabindex="-1"></a>
+      <a href="img/sandkasten-wasserstelle.jpg" data-full="img/sandkasten-wasserstelle.jpg" data-group="aussen" data-title="Unser Außenbereich" data-text="Der große, teils überdachte Sandkasten mit Wasserstelle" tabindex="-1"></a>
     </div>
   </div>
 </section>
@@ -1087,6 +1088,7 @@ krippe_tour = [
     ("img/turnraum.jpg", "Unser Turnraum", "Die wöchentliche Bewegungseinheit findet im gut ausgestatteten Turnraum statt. In Kleingruppen werden spielerisch Balance, Reaktion und Kraft gefördert."),
     ("img/img_6768.jpg", "Unser Flur", "Der Flurbereich mit den Kindergarderoben wird ebenfalls als Spielbereich angeboten. Hier laden Bobbycars, kleine Räder und mehr zum Fahren ein. Der täglich ausgelegte Teppich ist der Platz von Morgen- und Mittagskreis, zum Singen und Musizieren."),
     ("img/p2160054.jpg", "Unsere hauseigene Küche", "Hier wird täglich frisch gekocht"),
+    ("img/sandkasten-wasserstelle.jpg", "Unser Außenbereich", "der große, teils überdachte Sandkasten mit Wasserstelle"),
 ]
 krippe = page_hero("Kinderkrippe", "Herzlich willkommen beim Kath. Kinder- und Jugendhort Grombühl – geborgen ankommen, spielen, entdecken.",
                    "img/p2160110.jpg", "Sonnen- &amp; Sternengruppe",
@@ -1188,6 +1190,7 @@ kiga_tour = [
     ("img/p2170225.jpg", "Unser Flur", "mit wechselnden Spielmaterialien"),
     ("img/kiga-spielbereich.jpg", "Unser Kindergarten", "Spielbereich mit Bauteppich, Sofa und Maltisch"),
     ("img/p2160054.jpg", "Unsere hauseigene Küche", "Hier wird täglich frisch gekocht."),
+    ("img/sandkasten-wasserstelle.jpg", "Unser Außenbereich", "der große, teils überdachte Sandkasten mit Wasserstelle"),
 ]
 kiga = page_hero("Kindergarten", "Spielen, forschen, Freunde finden – in großen, hellen Räumen und einem riesigen Garten mitten in der Stadt.",
                  "img/blick-vom-fenster-in-den-raum.jpg", "Bären-, Bienen- &amp; Spatzengruppe",
@@ -1297,6 +1300,7 @@ hort_tour = [
     ("img/p2160052.jpg", "Unser Bistro", "Das Mittagessen wird in unserer hauseigenen Küche frisch zubereitet"),
     ("img/werkraum.jpg", "Unser Werkraum", "Hier können die Kinder erste handwerkliche Erfahrungen sammeln"),
     ("img/p2160054.jpg", "Unsere hauseigene Küche", "Hier wird täglich frisch gekocht"),
+    ("img/sandkasten-wasserstelle.jpg", "Unser Außenbereich", "der große, teils überdachte Sandkasten mit Wasserstelle"),
     ("img/img_2423.jpg", "Unser Kreativraum", "Ein Werk unserer Kinder"),
     ("img/img_8912.jpg", "Ein Kunstwerk unserer Kinder", "Gestaltet im Kinderhort"),
     ("img/hort-basteln.jpg", "Gebastelt im Kinderhort", "Weihnachtliche Bastelarbeiten aus der Angebotszeit"),
