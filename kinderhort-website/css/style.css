@@ -516,6 +516,8 @@ strong, b { font-weight: 600; }
 .tour-item figcaption { padding: 20px 24px 24px; }
 .tour-item figcaption strong { display: block; font: 600 1.15rem/1.3 var(--font-head); }
 .tour-item figcaption span { color: var(--fg-soft); font-size: 1rem; display: block; margin-top: 4px; }
+/* Handy: lange Bildtexte nach drei Zeilen kürzen (ganzer Text in der Großansicht), alle Karten gleich hoch – keine leere Lücke unter dem Rundgang */
+@media (max-width: 760px) { .tour-track { align-items: stretch; } .tour-item figcaption span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
 .tour-controls { display: flex; gap: 12px; justify-content: flex-end; margin-bottom: 16px; align-items: center; }
 .tour-controls .count { margin-right: auto; color: var(--fg-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
 .round-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: background .2s, color .2s, scale .2s var(--ease); }
