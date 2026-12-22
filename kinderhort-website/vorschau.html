@@ -4924,6 +4924,19 @@ html.calm :is(.kl-knopf::after, .tl-wahl button) { transition: none; }
   }
 }
 @media (max-width: 760px) { .tl-kurz:not(.kl-auf) { max-height: 24em; } .tl-kurz + .kl-knopf { margin-top: 4px; } }
+/* Glas für die Handy-Bedienteile, zurückhaltend: Aufklapp-Knopf, Wochentag-Umschalter, Wisch-Punkte */
+@media (max-width: 760px) {
+  .kl-knopf, .tl-wahl, .wisch-punkte {
+    background: linear-gradient(180deg, rgb(var(--white-rgb) / .5), rgb(var(--white-rgb) / .22));
+    backdrop-filter: blur(10px) saturate(150%); -webkit-backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .8), 0 0 0 1px rgb(197 214 211 / .6);
+  }
+  .kl-knopf { padding: 0 18px; border-radius: 999px; }
+  .kl-knopf span { text-decoration: none; }
+  .tl-wahl button[aria-pressed="true"] { box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .18); }
+  .wisch-punkte { width: fit-content; margin-inline: auto; padding: 7px 11px; border-radius: 999px; }
+  .lp-stimmen .wisch-punkte { background: rgb(var(--white-rgb) / .14); box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .35), 0 0 0 1px rgb(var(--white-rgb) / .22); }
+}
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -6427,6 +6440,12 @@ html.dunkel .sticky-title span { background: linear-gradient(180deg, rgb(var(--w
 @media (hover: hover) and (pointer: fine) {
 html.dunkel .tour-item figcaption { border-radius: 14px; background: linear-gradient(180deg, rgb(30 59 68 / .42), rgb(20 42 49 / .6)); }
 }
+@media (max-width: 760px) {
+html.dunkel .kl-knopf, html.dunkel .tl-wahl, html.dunkel .wisch-punkte { background: linear-gradient(180deg, rgb(var(--white-rgb) / .5), rgb(var(--white-rgb) / .22)); }
+html.dunkel .kl-knopf { border-radius: 999px; }
+html.dunkel .wisch-punkte { border-radius: 999px; }
+html.dunkel .lp-stimmen .wisch-punkte { background: rgb(var(--white-rgb) / .14); }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6504,6 +6523,7 @@ html.dunkel .header-inner::before { background: linear-gradient(180deg, rgb(255 
 @media (max-width: 760px) { html.dunkel .page-hero:not(.simple) .page-hero-content .eyebrow { background: linear-gradient(180deg, rgb(62 81 86 / .78), rgb(30 59 68 / .62)); color: #E6EEEC; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 0 0 1px rgb(255 255 255 / .12), 0 10px 22px -12px rgb(0 0 0 / .6); } }
 html.dunkel .sticky-title span { background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(30 59 68 / .55)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 1px rgb(255 255 255 / .12), 0 10px 26px -16px rgb(0 0 0 / .6); }
 html.dunkel .to-top, html.dunkel .to-top.ueber { background: linear-gradient(180deg, rgb(168 197 192 / .3), rgb(62 81 86 / .7)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 0 0 1px rgb(255 255 255 / .12), 0 12px 28px -14px rgb(0 0 0 / .6); }
+@media (max-width: 760px) { html.dunkel :is(.kl-knopf, .tl-wahl, .wisch-punkte) { background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .02)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .1); } }
 
 }
 

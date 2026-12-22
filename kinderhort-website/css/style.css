@@ -4917,3 +4917,16 @@ html.calm :is(.kl-knopf::after, .tl-wahl button) { transition: none; }
   }
 }
 @media (max-width: 760px) { .tl-kurz:not(.kl-auf) { max-height: 24em; } .tl-kurz + .kl-knopf { margin-top: 4px; } }
+/* Glas für die Handy-Bedienteile, zurückhaltend: Aufklapp-Knopf, Wochentag-Umschalter, Wisch-Punkte */
+@media (max-width: 760px) {
+  .kl-knopf, .tl-wahl, .wisch-punkte {
+    background: linear-gradient(180deg, rgb(var(--white-rgb) / .5), rgb(var(--white-rgb) / .22));
+    backdrop-filter: blur(10px) saturate(150%); -webkit-backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .8), 0 0 0 1px rgb(197 214 211 / .6);
+  }
+  .kl-knopf { padding: 0 18px; border-radius: 999px; }
+  .kl-knopf span { text-decoration: none; }
+  .tl-wahl button[aria-pressed="true"] { box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .18); }
+  .wisch-punkte { width: fit-content; margin-inline: auto; padding: 7px 11px; border-radius: 999px; }
+  .lp-stimmen .wisch-punkte { background: rgb(var(--white-rgb) / .14); box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .35), 0 0 0 1px rgb(var(--white-rgb) / .22); }
+}
