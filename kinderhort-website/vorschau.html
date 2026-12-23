@@ -7043,10 +7043,10 @@ html.dunkel .to-top, html.dunkel .to-top.ueber { background: linear-gradient(180
     <div class="section-head"><h2>Informationsblätter zum Herunterladen</h2></div>
 
 <div class="downloads two">
-  <div class="dl-group reveal"><h3>Für alle Bereiche</h3><ul><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2026/10/Ferienplan_2026_27.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>Schließtage 2026/2027<span class="new" data-neu="2026-11-15" hidden>neu</span><small>Ferienplan · PDF, 202 KB, 1 Seite</small></span></a></li><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2021/10/Medikamentenvereinbarung.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>Medikamentenvereinbarung<small>Formular zum Ausfüllen · PDF, 129 KB, 1 Seite</small></span></a></li></ul></div>
-  <div class="dl-group theme-krippe reveal"><h3>Nur Kinderkrippe</h3><ul><li><a class="dl-link" href="downloads/KrippenABC.pdf" download><span class="ficon">PDF</span><span>KrippenABC<small>Alles Wichtige von A bis Z · PDF, 167 KB, 4 Seiten</small></span></a></li></ul></div>
-  <div class="dl-group theme-kiga reveal"><h3>Nur Kindergarten</h3><ul><li><a class="dl-link" href="downloads/KindergartenABC.pdf" download><span class="ficon">PDF</span><span>KindergartenABC<small>Alles Wichtige von A bis Z · PDF, 172 KB, 4 Seiten</small></span></a></li></ul></div>
-  <div class="dl-group theme-hort reveal"><h3>Nur Kinderhort</h3><ul><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2021/03/HortABC.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>KinderhortABC<small>Alles Wichtige von A bis Z · PDF, 203 KB, 6 Seiten</small></span></a></li></ul></div>
+  <div class="dl-group reveal"><h3>Für alle Bereiche</h3><ul><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2026/10/Ferienplan_2026_27.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>Schließtage 2026/2027<span class="new" data-neu="2026-11-15" hidden>neu</span><small>Ferienplan · PDF, 202&nbsp;KB, 1&nbsp;Seite</small></span></a></li><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2021/10/Medikamentenvereinbarung.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>Medikamentenvereinbarung<small>Formular zum Ausfüllen · PDF, 129&nbsp;KB, 1&nbsp;Seite</small></span></a></li></ul></div>
+  <div class="dl-group theme-krippe reveal"><h3>Nur Kinderkrippe</h3><ul><li><a class="dl-link" href="downloads/KrippenABC.pdf" download><span class="ficon">PDF</span><span>KrippenABC<small>Alles Wichtige von A bis Z · PDF, 167&nbsp;KB, 4&nbsp;Seiten</small></span></a></li></ul></div>
+  <div class="dl-group theme-kiga reveal"><h3>Nur Kindergarten</h3><ul><li><a class="dl-link" href="downloads/KindergartenABC.pdf" download><span class="ficon">PDF</span><span>KindergartenABC<small>Alles Wichtige von A bis Z · PDF, 172&nbsp;KB, 4&nbsp;Seiten</small></span></a></li></ul></div>
+  <div class="dl-group theme-hort reveal"><h3>Nur Kinderhort</h3><ul><li><a class="dl-link" href="https://kinderhort-grombuehl.de/wp-content/uploads/2021/03/HortABC.pdf" target="_blank" rel="noopener"><span class="ficon">PDF</span><span>KinderhortABC<small>Alles Wichtige von A bis Z · PDF, 203&nbsp;KB, 6&nbsp;Seiten</small></span></a></li></ul></div>
 </div>
   </div>
 </section><section class="section alt" id="kalender">
@@ -8194,7 +8194,12 @@ window.KITA = {
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
         var last = sicht[sicht.length - 1]; if (last.mark.getBoundingClientRect().top < innerHeight) wahl = last;
       }
-      if (wahl) setze(wahl.a);
+      if (wahl) setze(wahl.a); else if (aktiv) loese();
+    }
+    /* wieder ganz oben, vor dem ersten Abschnitt: kein Punkt ist aktiv, die Leiste beginnt von vorn */
+    function loese() {
+      var ul = aktiv.closest("ul"), k = $(".subnav-knob", ul); aktiv.removeAttribute("aria-current"); aktiv = null; if (k) ul.removeChild(k);
+      ul.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
     }
     /* Nach Klick: Balken sofort auf den gewählten Punkt, bis das Scrollen zur Ruhe kommt */
     var gesperrt = false, sperrT = 0, halt = null, geklickt = null;

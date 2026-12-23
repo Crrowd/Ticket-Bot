@@ -253,7 +253,12 @@
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
         var last = sicht[sicht.length - 1]; if (last.mark.getBoundingClientRect().top < innerHeight) wahl = last;
       }
-      if (wahl) setze(wahl.a);
+      if (wahl) setze(wahl.a); else if (aktiv) loese();
+    }
+    /* wieder ganz oben, vor dem ersten Abschnitt: kein Punkt ist aktiv, die Leiste beginnt von vorn */
+    function loese() {
+      var ul = aktiv.closest("ul"), k = $(".subnav-knob", ul); aktiv.removeAttribute("aria-current"); aktiv = null; if (k) ul.removeChild(k);
+      ul.scrollTo({ left: 0, behavior: reduced ? "auto" : "smooth" });
     }
     /* Nach Klick: Balken sofort auf den gewählten Punkt, bis das Scrollen zur Ruhe kommt */
     var gesperrt = false, sperrT = 0, halt = null, geklickt = null;

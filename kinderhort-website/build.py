@@ -1569,7 +1569,7 @@ def pdf_meta(href):
 
 def dl(href, title, kind):
     size, pages, thumb = pdf_meta(href)
-    sub = f"{kind} · PDF, {round(size / 1024)} KB, {pages} {'Seite' if pages == 1 else 'Seiten'}"
+    sub = f"{kind} · PDF, {round(size / 1024)}&nbsp;KB, {pages}&nbsp;{'Seite' if pages == 1 else 'Seiten'}"
     neu = f'<span class="new" data-neu="{NEU_SEIT[href]}" hidden>neu</span>' if href in NEU_SEIT else ""
     return f'<li><a class="dl-link" href="{href}" download><span class="ficon">PDF</span><span>{title}{neu}<small>{sub}</small></span></a></li>'
 plan_dl = dl("downloads/Ferienplan_2026_27.pdf", "Schließtage 2026/2027", "Ferienplan")
