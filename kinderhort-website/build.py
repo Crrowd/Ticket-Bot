@@ -659,10 +659,13 @@ def tour(group, items):
     figs = []
     for i, (image, title, text) in enumerate(items):
         title, text = tour_titel(title, text)
+        bild = img(image, title + " – " + text, sizes="(max-width: 760px) 84vw, 540px")
+        b, h = (int(re.search(rf' {k}="(\d+)"', bild)[1]) for k in ("width", "height"))
+        hoch = " hoch" if h > b else ""   # Hochformate bleiben im Rundgang hochkant
         figs.append(
-            f'<figure class="tour-item"><button type="button" data-full="{image}" data-group="{group}" '
+            f'<figure class="tour-item{hoch}"><button type="button" data-full="{image}" data-group="{group}" '
             f'data-title="{e(title)}" data-text="{e(text)}" aria-label="{e(title)} – {e(text)} (Bild vergrößern)">'
-            f'{img(image, title + " – " + text, sizes="(max-width: 600px) 72vw, 460px")}</button>'
+            f'{bild}</button>'
             f'<figcaption><strong>{title}</strong><span>{text}</span></figcaption></figure>')
     return f'''<div class="tour">
   <div class="tour-controls">

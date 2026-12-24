@@ -319,7 +319,13 @@
   /* ---------- Rundgang: Pfeile und Zähler ---------- */
   $$(".tour").forEach(function (tour) {
     var track = $(".tour-track", tour), items = $$(".tour-item", track), count = $(".count", tour);
-    function step() { return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth; }
+    /* Quer- und Hochformate sind verschieden breit: Anfang jedes Bildes messen */
+    function pos(it) { return it.offsetLeft - items[0].offsetLeft; }
+    function weiter(dir) {
+      var x = track.scrollLeft, z = null;
+      items.forEach(function (it) { var p = pos(it); if (dir > 0 ? (z === null && p > x + 8) : p < x - 8) z = p; });
+      track.scrollTo({ left: z === null ? (dir > 0 ? track.scrollWidth : 0) : z, behavior: "smooth" });
+    }
     /* Ist das erste bzw. letzte Bild schon ganz zu sehen? */
     function atEdge(item, side) {
       var t = track.getBoundingClientRect(), r = item.getBoundingClientRect();
@@ -330,14 +336,16 @@
       track.animate([{ translate: "0 0" }, { translate: (dir * 18) + "px 0" }, { translate: "0 0" }], { duration: 240, easing: EASE_OUT });
     }
     $(".tour-prev", tour).addEventListener("click", function () {
-      if (atEdge(items[0], -1)) bounds(1); else track.scrollBy({ left: -step(), behavior: "smooth" });
+      if (atEdge(items[0], -1)) bounds(1); else weiter(-1);
     });
     $(".tour-next", tour).addEventListener("click", function () {
-      if (atEdge(items[items.length - 1], 1)) bounds(-1); else track.scrollBy({ left: step(), behavior: "smooth" });
+      if (atEdge(items[items.length - 1], 1)) bounds(-1); else weiter(1);
     });
     function update() {
       if (!count) return;
-      var s = step(), i = s > 0 ? Math.round(track.scrollLeft / s) + 1 : 1;
+      var x = track.scrollLeft, i = 1, d = Infinity;
+      items.forEach(function (it, n) { var a = Math.abs(pos(it) - x); if (a < d) { d = a; i = n + 1; } });
+      if (x > 2 && atEdge(items[items.length - 1], 1)) i = items.length;
       count.textContent = "Bild " + Math.min(i, items.length) + " von " + items.length;
     }
     track.addEventListener("scroll", update, { passive: true });
