@@ -702,7 +702,7 @@ def faq(items):
     for q, a in items:
         out.append(f'<details class="reveal"><summary>{q}</summary><div><p>{a}</p></div></details>')
     search = ('<label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal">'
-              f'{icon("search", 20)}<input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit, Ferien, Windeln …" autocomplete="off" enterkeyhint="search">'
+              f'{icon("search", 20)}<input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search">'
               '<span class="faq-count" aria-live="polite"></span></div>'
               '<p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p>')
     return '<div class="faq">' + search + "".join(out) + "</div>"
@@ -1145,7 +1145,7 @@ krippe += section("auszeichnung", "", "Was unsere Krippe besonders macht", "", f
     "30 Schließtage im Jahr",
     "Hauseigene Küche mit zwei Köchinnen, die täglich abwechslungsreiches und saisonales Essen frisch zubereiten",
     "Das Waschen von Bettwäsche wird von der Kita übernommen",
-], [("Begleitung &amp; Team", [0, 1, 2, 3]), ("Haus &amp; Garten", [4, 5, 7]), ("Alltag", [6, 8])]).replace('<div class="feature-groups">', '<div class="feature-groups wisch" data-wisch="Was uns besonders macht">', 1))
+], [("Begleitung &amp; Team", [0, 1, 2, 3]), ("Haus &amp; Garten", [4, 5]), ("Alltag", [7, 6, 8])]).replace('<div class="feature-groups">', '<div class="feature-groups wisch" data-wisch="Was uns besonders macht">', 1))
 krippe += section("fragen", "", "Häufige Fragen zur Kinderkrippe", "", faq([
     ("Müssen wir Windeln usw. für unser Kind mitbringen?", "Ja, jede Familie bringt fürs eigene Kind Windeln, Feuchttücher und ggf. Wundschutzcreme etc. mit, damit jedes Kind mit seinen eigenen Produkten gewickelt werden kann. Bei Bedarf bekommen Sie beim Abholen einen Notizzettel mit der Bitte, neue Produkte mitzubringen, mit nach Hause."),
     ("Gibt es die Möglichkeit für mein Kind zum Schlafen?", "Der Tagesablauf ist speziell auf die Bedürfnisse von Kleinstkindern abgestimmt und sieht somit täglich eine Ruhezeit nach dem Mittagessen vor. In heimeliger Atmosphäre werden die Kinder in ihr Bett gelegt und zum Einschlafen begleitet."),

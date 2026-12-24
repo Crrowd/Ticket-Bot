@@ -4122,6 +4122,41 @@
   /* ---------- Am Handy kürzer: Wochentage umschalten, lange Texte zum Aufklappen ---------- */
   (function () {
     var mq = matchMedia("(max-width: 760px)");
+    function still() { return reduced || root.classList.contains("calm"); }
+    /* von der alten auf die neue Höhe aufgehen statt springen */
+    function gleite(el, von) {
+      if (still() || !el.animate) return; var bis = el.offsetHeight; if (bis <= von) return;
+      el.animate([{ height: von + "px", overflow: "hidden" }, { height: bis + "px", overflow: "hidden" }], { duration: 280, easing: "cubic-bezier(.23, 1, .32, 1)" });
+    }
+    /* Wischkarten: lange Texte kurz halten, damit alle Karten etwa gleich hoch sind und keine leer wirkt */
+    $$(".rooms.wisch .txt p, .info-grid.wisch .info-card > p:last-child").forEach(function (p, n) {
+      if (!p.id) p.id = "wk-" + n;
+      var karte = p.closest(".room, .info-card"), b = document.createElement("button"); b.type = "button"; b.className = "kl-knopf wk-knopf";
+      b.setAttribute("aria-controls", p.id); b.setAttribute("aria-expanded", "false"); b.innerHTML = "<span>Weiterlesen</span>";
+      p.classList.add("wk-text"); p.after(b);
+      b.addEventListener("click", function () {
+        var vorher = p.offsetHeight, auf = karte.classList.toggle("wk-auf");
+        b.setAttribute("aria-expanded", auf ? "true" : "false"); b.firstChild.textContent = auf ? "Weniger anzeigen" : "Weiterlesen";
+        if (auf) gleite(p, vorher);
+      });
+      /* fehlen höchstens zwei Zeilen, steht der Text gleich ganz da */
+      function pruefen() {
+        if (karte.classList.contains("wk-auf")) return;
+        p.classList.toggle("wk-ganz", false);
+        var knapp = p.scrollHeight - p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) * 2 + 4;
+        p.classList.toggle("wk-ganz", knapp); b.classList.toggle("kl-unnoetig", knapp);
+      }
+      addEventListener("resize", pruefen); pruefen(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(pruefen);
+    });
+    /* „Was uns besonders macht“: ist in einer Karte noch Platz, zeigt sie gleich einen Punkt mehr */
+    $$(".feature-groups.wisch").forEach(function (g) {
+      function fuelle() {
+        $$(".fx-da", g).forEach(function (x) { x.classList.toggle("fx-da", false); });
+        if (!mq.matches || g.classList.contains("all")) return; var h = g.clientHeight;
+        $$(".fx", g).forEach(function (x) { x.classList.add("fx-da"); if (g.clientHeight > h + 1) x.classList.toggle("fx-da", false); });
+      }
+      addEventListener("resize", fuelle); fuelle(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fuelle);
+    });
     /* Tagesablauf: „Montag bis Donnerstag“ und „Freitags“ als Umschalter statt untereinander */
     $$("#tagesablauf").forEach(function (sec) {
       var subs = $$(".timeline-sub", sec).filter(function (h) { return /^(Montag bis Donnerstag|Freitags)$/.test(h.textContent.trim()); });
@@ -4137,7 +4172,9 @@
       function zeige(i) {
         knoepfe.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
         subs.forEach(function (h, k) { h.classList.toggle("tl-aus", k !== i); listen[k].classList.toggle("tl-aus", k !== i); });
+        if (bereit && !still() && listen[i].animate) listen[i].animate([{ opacity: 0, translate: (i ? 10 : -10) + "px 0" }, { opacity: 1, translate: "0 0" }], { duration: 220, easing: "cubic-bezier(.23, 1, .32, 1)" });
       }
+      var bereit = false; setTimeout(function () { bereit = true; }, 0);
       zeige(new Date().getDay() === 5 ? 1 : 0);
     });
     /* Lange Texte: am Handy erst ein Stück, „Weiterlesen“ klappt den Rest auf */
@@ -4149,7 +4186,8 @@
       b.innerHTML = "<span></span>"; b.firstChild.textContent = mehr;
       box.after(b);
       b.addEventListener("click", function () {
-        var auf = box.classList.toggle("kl-auf");
+        var vorher = box.offsetHeight, auf = box.classList.toggle("kl-auf");
+        if (auf) gleite(box, vorher);
         b.setAttribute("aria-expanded", auf ? "true" : "false");
         b.firstChild.textContent = auf ? "Weniger anzeigen" : mehr;
         if (!auf && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" });
