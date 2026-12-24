@@ -946,7 +946,7 @@ li, figcaption, summary, td, address, blockquote { text-wrap: pretty; }
     --paper: oklch(97.51% 0.0055 183);
     --ink: oklch(33.37% 0.0383 220.1);
     --rose: oklch(79.86% 0.0366 28.7);
-    --ok: oklch(80.75% 0.1111 157.5);
+    --ok: oklch(80.04% 0.0321 184);   /* Salbei wie --bg, vorher versehentlich kräftiges Grün */
     --on-surface: oklch(97.93% 0.0078 177.3);
     /* abgeleitet: nur Helligkeit und Sättigung ändern sich, der Farbton bleibt */
     --bg-alt: oklch(from var(--bg) calc(l + .0364) calc(c - .0034) h);
@@ -5044,3 +5044,11 @@ html.glas-da .site-header { view-transition-name: none; }
   #arbeiten { break-inside: avoid; }
   table.plan-druck thead { display: table-header-group !important; }
 }
+/* ===== Fünfte Runde 24.12.2026 ===== */
+/* Hinweis „Kein Internet“: breit und flach statt schmal und hoch */
+.offline-note { width: max-content; }
+@media (max-width: 600px) { .offline-note { width: calc(100% - 32px); } }
+/* Kein grüner Haken neben einer Fehlermeldung */
+.sf-feld.fehlt .sf-datfeld.ok .sf-dhaken { opacity: 0; scale: .6; }
+/* Lange Anruf-Knöpfe in den Sprachen: Nummer rutscht in die zweite Zeile statt abgeschnitten zu werden */
+@media (max-width: 600px) { a.btn[href^="tel:"]:has(> bdi) { flex-wrap: wrap; white-space: normal; height: auto; justify-content: center; row-gap: 0; max-width: 100%; } }

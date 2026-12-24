@@ -531,6 +531,8 @@ def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
             {"@type": "ListItem", "position": 2, "name": title, "item": SITE + fname}]}, ensure_ascii=False) + '</script>'
     body = glossar(body)
     body = re.sub(r"z\. B\.(?=[^<>]*<)", "z.&nbsp;B.", body)   # „z. B.“ nie am Zeilenende trennen
+    # Einfache Sprachen: Link zum Essen dieser Woche kennt das Ende des Plans (js/main.js blendet ihn danach aus)
+    body = body.replace('<a class="lsp-link" href="aktuelles.html#speiseplan"', f'<a class="lsp-link" data-sp-bis="{d(SPEISEPLAN[-1]["Datum"]).isoformat() if SPEISEPLAN else "2000-01-01"}" href="aktuelles.html#speiseplan"')
     body = body.replace("Grombühl e. V.<br>", "Grombühl&nbsp;e.&nbsp;V.<br>")  # „e. V.“ nie allein in einer Zeile
     full_title = f"{title} – {ORG}" if title else f"{ORG} – Weil Qualität zählt!"
     bcls = f' class="{theme}"' if theme else ""
@@ -1918,7 +1920,7 @@ FAQ_ALLE = []
 for _pg, _name in [("kinderkrippe.html", "Kinderkrippe"), ("kindergarten.html", "Kindergarten"), ("kinderhort.html", "Kinderhort")]:
     _h = open(os.path.join(W, _pg), encoding="utf-8").read()
     for _q, _a in re.findall(r'<details class="reveal"><summary>(.*?)</summary><div><p>(.*?)</p></div></details>', _h, flags=re.S):
-        FAQ_ALLE.append({"q": re.sub(r"<[^>]+>", "", _q), "a": re.sub(r"<[^>]+>", "", _a), "u": _pg + "#fragen", "b": _name})
+        FAQ_ALLE.append({"q": html.unescape(re.sub(r"<[^>]+>", "", _q)), "a": html.unescape(re.sub(r"<[^>]+>", "", _a)), "u": _pg + "#fragen", "b": _name})
 
 # ---------- Kontakt fürs Adressbuch (.vcf) ----------
 VCF_NUMMERN = [("Zentrale", "+4993127898920")]

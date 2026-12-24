@@ -559,7 +559,7 @@ window.KITA = {
    "b": "Kinderhort"
   },
   {
-   "q": "Mein Kind kann nicht in die Einrichtung kommen (z.&nbsp;B. wegen Krankheit). Was muss ich tun?",
+   "q": "Mein Kind kann nicht in die Einrichtung kommen (z. B. wegen Krankheit). Was muss ich tun?",
    "a": "Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten über unsere Krankmeldung auf der Kontaktseite.",
    "u": "kinderhort.html#fragen",
    "b": "Kinderhort"

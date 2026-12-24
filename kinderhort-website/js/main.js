@@ -859,12 +859,13 @@
   /* ---------- Heute geöffnet / nächste Schließzeit ---------- */
   function closedReason(d) {
     var s = iso(d);
-    if (d.getDay() === 0 || d.getDay() === 6) return "Wochenende";
     for (var i = 0; i < K.feiertage.length; i++) if (K.feiertage[i].datum === s) return K.feiertage[i].name;
     for (var j = 0; j < K.schliesszeiten.length; j++) {
       var z = K.schliesszeiten[j];
       if (s >= z.von && s <= z.bis) return "Schließzeit " + z.name;
     }
+    /* zuletzt: In den Ferien ist die Schließzeit der eigentliche Grund, nicht das Wochenende */
+    if (d.getDay() === 0 || d.getDay() === 6) return "Wochenende";
     return null;
   }
   function nextOpen(from) {
@@ -1178,8 +1179,10 @@
       var jetzt = new Date(), h = iso(jetzt), grund = closedReason(jetzt);
       var laeuft = null, naechste = null;
       K.schliesszeiten.forEach(function (z) { if (h >= z.von && h <= z.bis) laeuft = z; if (!naechste && z.von > h) naechste = z; });
-      var html = '<div class="sz-status"><p class="sz-heute"><i class="' + (grund ? "zu" : "offen") + '" aria-hidden="true"></i>' +
-        (T ? (grund ? T.zu : T.auf) : (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : "Heute geöffnet")) + "</p>";
+      /* nach 18 Uhr nicht mehr „Heute geöffnet“, passend zur Kontaktseite */
+      var spaet = !grund && String(jetzt.getHours()).padStart(2, "0") + ":" + String(jetzt.getMinutes()).padStart(2, "0") >= K.schluss;
+      var html = '<div class="sz-status"><p class="sz-heute"><i class="' + (grund || spaet ? "zu" : "offen") + '" aria-hidden="true"></i>' +
+        (T ? (grund ? T.zu : spaet ? T.jetzt : T.auf) : (grund ? "Heute geschlossen" + (laeuft ? "" : " (" + escS(grund) + ")") : spaet ? "Für heute geschlossen" : "Heute geöffnet")) + "</p>";
       if (laeuft) {
         html += '<div class="sz-naechst"><small>' + (T ? T.jetzt : "Gerade Schließzeit") + '</small><b>' + escS(nm(laeuft)) + '</b><span class="nw">' + zeitraum(laeuft) + "</span><br><span>" + (T ? T.wieder : "Wieder offen: ") + langDat(nextOpen(parse(laeuft.bis))) + "</span></div>";
       } else if (naechste) {
@@ -1757,6 +1760,11 @@
 
   /* ---------- Speiseplan: heute hervorheben, alte Woche ausblenden (02.12.2026) ---------- */
   (function () {
+    /* Leichte Sprache und Fremdsprachen: „Essen von dieser Woche“ nur zeigen, solange der Plan gilt */
+    $$("a[data-sp-bis]").forEach(function (a) {
+      var b = new Date(a.getAttribute("data-sp-bis") + "T00:00:00"); b.setDate(b.getDate() + 3);
+      if (new Date() >= b) (a.closest("p") || a).hidden = true;
+    });
     var woche = $(".sp-woche"); if (!woche) return;
     var jetzt = new Date(), h = jetzt.getFullYear() + "-" + String(jetzt.getMonth() + 1).padStart(2, "0") + "-" + String(jetzt.getDate()).padStart(2, "0");
     /* Ist die Woche vorbei (ab Montag danach), verschwindet der Abschnitt samt Eintrag im Untermenü */
@@ -2313,6 +2321,10 @@
       /* Gruppen im Satz finden: jedes Wort einzeln, Füllwörter zählen nicht */
       var gruppen = dir.filter(function (d) { return !/allgemein/i.test(d.label) && normDe(q).split(" ").filter(function (w) { return STOP.indexOf(" " + w + " ") < 0; }).some(function (w) { var a = DW_ALIAS[w]; if (a) return /gruppe$/.test(a) && d.keys.some(function (k) { return k.indexOf(a) === 0; }); var gi = w.indexOf("gru"), w2 = gi >= 4 ? w.slice(0, gi) : w; return w2.length >= 4 && d.keys.some(function (k) { return /gruppe$/.test(k) && passt(w2, k.replace(/gruppe$/, "")); }); }); });
       if (/^ ?(hallo|hi|hey|guten (tag|morgen|abend)|servus|gruess gott|moin)\b/.test(n) && n.trim().split(" ").length <= 3) { line("Hallo! Fragen Sie gern, zum Beispiel nach Öffnungszeiten, Ferien, Essen, der Anmeldung oder einer Telefonnummer."); return f; }
+      /* Frage auf Englisch: zur englischen Seite führen statt „nichts gefunden“ */
+      if (n.trim().split(" ").filter(function (w) { return /^(the|do|does|you|your|is|are|my|child|kid|when|how|what|where|open|opening|hours|closed|speak|english|have|can|sick|food|much|and|please|there|son|daughter|call)$/.test(w); }).length >= 2) {
+        var en = el("span"); en.lang = "en"; en.appendChild(document.createTextNode("This question box only understands German. The most important information is also available in English: ")); en.appendChild(link("Our Kita – simply explained", "sprachen.html#en")); f.appendChild(en); return f;
+      }
       if (/^ ?(danke|vielen dank|dankeschoen)/.test(n)) { line("Gern geschehen! Bei allem anderen hilft Ihnen das Team unter "); f.appendChild(link("0931 2789892 0", "tel:+4993127898920")); line(" weiter."); return f; }
       /* Leitung: Name so, wie er auf der Webseite steht (Gruß auf der Startseite) */
       if (/ (leitung|leiterin|leiter|chefin|chef|einrichtungsleit)| (leitet|leiten) /.test(n) && !/ bewerb/.test(n)) {
@@ -2558,9 +2570,9 @@
         br(); f.appendChild(link("Ganzer Ferienplan", "aktuelles.html#ferienplan")); return f;
       }
       if (/ (heute|morgen|jetzt|gerade|ihr|sie) zu( |$)|^ ?zu( |$)| (hat|habt|haben|macht|ist) .*auf( |$)| offen| geoeffnet| oeffnungszeit| bis wann| ab wann| uhrzeit| auf hat| zu hat| wann (schliesst|macht)| um wie ?viel uhr| bis wie ?viel uhr/.test(n) && !/offenen tuer| anmeld| platz| plaetze| aufnahme| aufgenommen| eingewoehn| bewerb/.test(n)) {
-        if (/ morgen/.test(n)) { var m = new Date(); m.setDate(m.getDate() + 1); var r = closedReason(m); line(r ? "Morgen (" + TAGE[m.getDay()] + ") ist geschlossen – " + r + "." : "Morgen (" + TAGE[m.getDay()] + ") haben wir ganz normal geöffnet: " + zeitenFuer(n)); return f; }
+        if (/ morgen /.test(n) && !/ (am|jeden) morgen /.test(n)) { var m = new Date(); m.setDate(m.getDate() + 1); var r = closedReason(m); line(r ? "Morgen (" + TAGE[m.getDay()] + ") ist geschlossen – " + r + "." : "Morgen (" + TAGE[m.getDay()] + ") haben wir ganz normal geöffnet: " + zeitenFuer(n)); return f; }
         var st = status();
-        if (/ oeffnungszeit| bis wann| ab wann| uhrzeit| wann (schliesst|macht)| wie ?viel uhr| wie lang(e)? /.test(n) && !/ heute| jetzt| gerade/.test(n)) { line("Wir öffnen um " + K.oeffnung.replace(/^0/, "") + " Uhr. " + (/krippe/.test(n) ? "Die Kinderkrippe hat bis 16:30 Uhr geöffnet." : /garten|kiga/.test(n) ? "Der Kindergarten hat bis 16:30 Uhr geöffnet." : /hort/.test(n) ? "Der Hort hat bis 18:00 Uhr geöffnet, auch in den Schulferien." : "Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr.")); br(); line(st.today + "."); return f; }
+        if (/ oeffnungszeit| bis wann| ab wann| uhrzeit| wann (schliesst|macht)| wie ?viel uhr| wie lang(e)? | morgens | (am|jeden) morgen /.test(n) && !/ heute| jetzt| gerade/.test(n)) { line("Wir öffnen um " + K.oeffnung.replace(/^0/, "") + " Uhr. " + (/krippe/.test(n) ? "Die Kinderkrippe hat bis 16:30 Uhr geöffnet." : /garten|kiga/.test(n) ? "Der Kindergarten hat bis 16:30 Uhr geöffnet." : /hort/.test(n) ? "Der Hort hat bis 18:00 Uhr geöffnet, auch in den Schulferien." : "Krippe und Kindergarten bis 16:30 Uhr, Hort bis 18:00 Uhr.")); br(); line(st.today + "."); return f; }
         if (/krippe|garten|kiga|hort/.test(n) && !closedReason(new Date()) && new Date().getDay() % 6) { line("Heute geöffnet " + zeitenFuer(n)); return f; }
         line(st.today + ". " + st.sub); return f;
       }
@@ -2653,7 +2665,7 @@
     }
     function ask(q, doc) {
       add("me", q); vor.innerHTML = "";
-      if (!doc) { var vb = verbessere(q), q2 = rueckfrage(vb); mitText = q2 === vb ? q : q2; letzte = q2; q = q2; } else mitText = q;
+      if (!doc) { var vb = /^\s*(guten?|hallo|hi|hey|danke|servus)\b/i.test(q) ? q : verbessere(q), q2 = rueckfrage(vb); mitText = q2 === vb ? q : q2; letzte = q2; q = q2; } else mitText = q;
       var ty = add("bot typing", document.createDocumentFragment()); ty.innerHTML = "<i></i><i></i><i></i>"; ty.setAttribute("aria-label", "Antwort wird gesucht …");
       setTimeout(function () {
         ty.remove();
