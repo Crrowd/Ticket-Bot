@@ -475,7 +475,7 @@ FOOTER = f'''<footer class="site-footer">
 
 # ---------- Fachbegriffe (Erklärungen bitte vom Hort prüfen lassen) ----------
 GLOSSAR = {
-    "BayKiBiG": "Bayerisches Kinderbildungs- und -betreuungsgesetz. Es regelt unter anderem die Förderung der Kitas und erlaubt bis zu 30 Schließtage im Jahr.",
+    "BayKiBiG": "Bayerisches Kinderbildungs- und ‑betreuungsgesetz. Es regelt unter anderem die Förderung der Kitas und erlaubt bis zu 30 Schließtage im Jahr.",
     "Inhouse-Schulungen": "Fortbildungen, die im eigenen Haus für das ganze Team gemeinsam stattfinden.",
     "Portfolio": "Eine Mappe, in der die Entwicklung Ihres Kindes mit Fotos, Bildern und Beobachtungen festgehalten wird.",
     "Vorkurs Deutsch": "Zusätzliche, schulvorbereitende Förderung für Vorschulkinder in Grammatik, Sprachverständnis und Wortschatz.",
@@ -798,7 +798,7 @@ def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
                        f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>'
                        f'<button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button></div>'
                        '<div class="yearline reveal" data-yearline data-liste></div>'
-                       f'<table class="plan plan-druck" hidden><tbody>{"".join(plan_rows())}</tbody></table>', cls=cls)
+                       f'<table class="plan plan-druck" hidden><thead><tr><th scope="col">Wann?</th><th scope="col">Wir haben geöffnet bis …</th><th scope="col">Erster Schließtag</th><th scope="col">Letzter Schließtag</th><th scope="col">Wir öffnen wieder am …</th><th scope="col" class="num">Schließtage</th></tr></thead><tbody>{"".join(plan_rows())}</tbody></table>', cls=cls)
     return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                    "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
                    '<div class="yearline reveal" data-yearline></div>' + plan_table(), cls=cls)

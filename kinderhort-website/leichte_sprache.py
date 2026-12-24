@@ -41,7 +41,7 @@ SPRACHEN = {
         ("knoepfe", "platz", "Anrufen", "E-Mail schreiben")]),
     ("weg", "pin", "So finden Sie uns", [ADRESSE, ("link", "KARTE", "Weg auf der Karte zeigen")]),
   ],
-  "schluss": 'Sie möchten mehr wissen?<br>Hier gibt es alle Seiten in normaler Sprache: <a class="lsp-link" href="index.html">Zur Start·seite&nbsp;{pfeil}</a>'},
+  "schluss": 'Sie möchten mehr wissen?<br>Hier gibt es alle Seiten in normaler Sprache: <a class="lsp-link" href="index.html">Zur Start·seite&#8288;{pfeil}</a>'},
 
 "en": {"knopf": "English", "dt": "Englisch", "dir": "ltr", "marke": "Simply explained",
   "h1": "Our Kita – simply explained", "intro": "Here we explain our Kita in simple words.",
@@ -309,7 +309,7 @@ def _bloecke(code, t, icon, krank_mail, platz_mail, site):
             elif x[0] == "link":
                 ziel = KARTE if x[1] == "KARTE" else x[1]
                 ext = ' target="_blank" rel="noopener noreferrer"' if x[1] == "KARTE" else ""
-                h.append(f'<p><a class="lsp-link" href="{ziel}"{ext}>{x[2]}&nbsp;{pfeil}</a></p>')
+                h.append(f'<p><a class="lsp-link" href="{ziel}"{ext}>{x[2]}&#8288;{pfeil}</a></p>')
             elif x[0] == "tage":
                 h.append('<div class="yearline lsp-tage" data-yearline data-liste></div>')
             elif x[0] == "knoepfe":
@@ -317,7 +317,7 @@ def _bloecke(code, t, icon, krank_mail, platz_mail, site):
                 h.append(f'<div class="lsp-knoepfe"><a class="btn btn-primary" href="tel:+4993127898920">{icon("phone", 20)} {x[2]}: {TEL}</a>'
                          f'<a class="btn btn-accent" href="{mail}">{icon("mail", 20)} {x[3]}</a></div>')
             elif x[0] == "google":
-                h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]}&nbsp;{pfeil}</a></p>')
+                h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]}&#8288;{pfeil}</a></p>')
         bl.append(f'<section class="lsp-block reveal" id="{bid}{suf}"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
                   f'<div><h2>{titel}</h2>{"".join(h)}</div></section>')
     kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p></header>'

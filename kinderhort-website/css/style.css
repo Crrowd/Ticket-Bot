@@ -5015,3 +5015,32 @@ html.glas-da .site-header { view-transition-name: none; }
   .start #fragen .lp-mehrfragen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
   .start #fragen .lp-mehrfragen .lp-weiter { margin-top: 0; }
 }
+/* ===== Vierte Runde 24.12.2026 ===== */
+/* Sprachauswahl: deutsche Namen lesbar, am Computer passen die Kacheln in ihre Karte */
+@media (max-width: 600px) { .ue-auf-seite .ue-liste .ue-dt, .site-footer .fs-ue .ue-liste .ue-dt { color: #4F656B; } }
+@media (min-width: 901px) {
+  .site-footer .footer-grid ul.fs-hilfen ul.ue-liste { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .site-footer .fs-ue .ue-liste a { flex-direction: row; justify-content: space-between; align-items: center; min-height: 44px; padding: 6px 12px; }
+}
+/* Weg zum Platz: Linie endet bei Schritt 3 */
+@media (min-width: 761px) { .start .lp-schritte::before { left: 30px; right: calc((100% - 48px) / 3 - 30px); } }
+/* Neu bei uns: Links aller drei Karten auf einer Höhe */
+@media (min-width: 901px) { .nb-karte { display: flex; flex-direction: column; } .nb-karte .nb-links { margin-top: auto; } }
+/* Pfeil am Link: Unterstreichung endet mit dem Wort */
+.lsp-link svg { margin-inline-start: .3em; }
+/* Ausdruck ganzer Seiten */
+@media print {
+  .timeline li { align-items: start; }
+  .timeline li > time { margin: 0 !important; padding: 0 !important; line-height: 1.4 !important; }
+  .timeline li::before { display: none !important; }
+  .timeline li { grid-template-columns: 34mm minmax(0, 1fr) !important; gap: 4mm !important; padding-left: 0 !important; }
+  .kz-kopf, .route-alt, .anm-neu { display: none !important; }
+  .phone-card h3, .phone-list li, .phone-list li > span { padding-left: 0 !important; margin-left: 0 !important; }
+  .phone-list li { align-items: baseline !important; padding: 2pt 0 !important; }
+  .phone-card h3 .dot, .phone-list .grp-mark { display: none !important; }
+  .address-card { padding: 0 !important; }
+  /* runde Kartenecke schnitt den ersten Buchstaben der Überschrift an */
+  .page-hero, .page-hero-card, .page-hero-content { border-radius: 0 !important; overflow: visible !important; }
+  #arbeiten { break-inside: avoid; }
+  table.plan-druck thead { display: table-header-group !important; }
+}

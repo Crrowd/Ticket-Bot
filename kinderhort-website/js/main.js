@@ -530,7 +530,7 @@
     dlg.innerHTML =
       '<span class="search-grip" aria-hidden="true"></span>' +
       '<div class="search-head">' + svg(ICON.search, 20) +
-      '<input type="text" id="suche" spellcheck="false" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-autocomplete="list" aria-controls="suchliste" aria-label="Suchbegriff" name="suche" placeholder="Wonach suchen Sie? z. B. Ferien, krank, Telefon …" autocomplete="off" autocapitalize="off" enterkeyhint="search">' +
+      '<input type="text" id="suche" spellcheck="false" role="combobox" aria-expanded="true" aria-haspopup="listbox" aria-autocomplete="list" aria-controls="suchliste" aria-label="Suchbegriff" name="suche" placeholder="' + (matchMedia("(max-width: 600px)").matches ? "Wonach suchen Sie?" : "Wonach suchen Sie? z. B. Ferien, krank, Telefon …") + '" autocomplete="off" autocapitalize="off" enterkeyhint="search">' +
       "<kbd>Esc</kbd></div>" +
       '<ul class="search-list" id="suchliste" role="listbox" aria-label="Treffer"></ul>' +
       '<div class="search-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> auswählen</span><span><kbd>↵</kbd> öffnen</span><span><kbd>Esc</kbd> schließen</span></div>';
@@ -1169,7 +1169,7 @@
     var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     $$("[data-yearline]").forEach(function (box) {
       var lw = box.closest("[lang]"), sp = ((lw && lw.getAttribute("lang")) || "de").slice(0, 2), T = SZ_T[sp];
-      var kurzDat = T ? function (d) { return d.toLocaleDateString(SZ_LOC[sp] || sp, { weekday: "short", day: "numeric", month: "numeric" }); }
+      var kurzDat = T ? function (d) { return d.toLocaleDateString(SZ_LOC[sp] || sp, { weekday: "short", day: "numeric", month: sp === "ar" || sp === "fa" ? "long" : "numeric" }); }  /* von rechts gelesen wäre „24/12“ missverständlich */
                       : function (d) { return WT[d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."; };
       var langDat = T ? function (d) { return d.toLocaleDateString(SZ_LOC[sp] || sp, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } : fmtLong;
       var nm = function (z) { return T && T.n[z.name] ? T.n[z.name] : z.name; };

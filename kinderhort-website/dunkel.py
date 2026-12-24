@@ -236,6 +236,8 @@ html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
 html.dunkel .sf-btn.sf-hell, html.dunkel .sf-btn.sf-hell * { color: #E6EEEC !important; }
 @media (hover: hover) and (pointer: fine) { html.dunkel .sf-btn.sf-hell:hover { background: #725B5E; } }
 html.dunkel .sf-fehl::before { color: #1E3B44; }
+html.dunkel .start .lp-schritte li::before { color: #1E3B44; }
+html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 @media (max-width: 760px) {
   html.dunkel .main-nav > ul > li > a[aria-current="page"], html.dunkel .main-nav > ul > li > a.nav-cta[aria-current="page"], html.dunkel .main-nav .drop-toggle.current { background-image: linear-gradient(#725B5E, #725B5E); }
   html.dunkel .main-nav > ul > li > a.nav-cta { box-shadow: none !important; }
