@@ -3717,15 +3717,18 @@
     function zurueck(txt) { return '<button class="sf-zurueck sf-st" type="button">' + ic("left", 18) + esc(txt) + "</button>"; }
     /* Entwurf 2: rosé Kopf mit Punktmuster, Logo, Titel und Fortschritt */
     var MARKE = '<svg class="sf-marke" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#1E3B44"/><path d="M6 17 Q24 25 42 17" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 18.3 L15 21 L11.2 29Z" fill="#D4B5B0"/><path d="M16.5 21.6 L22.5 23 L19 31.5Z" fill="#A8C5C0"/><path d="M24.5 23 L30.5 21.8 L28.6 31.4Z" fill="#D4B5B0"/><path d="M32 21.3 L38.5 18.4 L37.6 28.3Z" fill="#A8C5C0"/></svg>';
+    /* In Worten unter dem Balken: wie weit man ist */
+    function standText(i, n) { return i === n - 1 ? "Letzter Schritt" : "Schritt " + (i + 1) + " von " + n; }
     function kopf(zur, titel, namen, i) {
       var n = namen.length;
       return '<div class="sf-rkopf sf-st"><div class="sf-rk-zeile">' + zurueck(zur).replace(" sf-st", "") + MARKE + '</div><h3>' + esc(titel) + '</h3>' +
         (n > 1 ? '<div class="sf-segs" role="group" aria-label="Schritte">' + namen.map(function (nm, k) {
           return '<button type="button" class="sf-seg' + (k < i ? " fertig" : k === i ? " jetzt" + (i ? " neu" : "") : "") + '" data-s="' + k + '"' + (k > i ? ' aria-disabled="true"' : "") + (k === i ? ' aria-current="step"' : "") + ' aria-label="Schritt ' + (k + 1) + " von " + n + ": " + esc(nm) + '"></button>';
-        }).join("") + "</div>" : "") + "</div>";
+        }).join("") + '</div><p class="sf-stand">' + standText(i, n) + "</p>" : "") + "</div>";
     }
     /* Teile des Balkens: geschafft / jetzt / noch nicht; antippbar bis zum weitesten erreichten Schritt */
     function segsSetzen(s, i, weit) {
+      var st = $(".sf-stand", s); if (st) st.textContent = standText(i, $$(".sf-seg", s).length);
       $$(".sf-seg", s).forEach(function (b, k) {
         b.classList.toggle("fertig", k < i); b.classList.toggle("jetzt", k === i); b.classList.remove("neu");
         gesperrt(b, k > weit); if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
@@ -3836,10 +3839,19 @@
     }
 
     /* Fertig-Seite: die wichtigsten Angaben noch einmal auf einen Blick */
+    /* Zusammengehöriges in je einem Kasten: Kind, Anliegen, Kontakt */
+    function kaesten(z) {
+      var hat = function (re) { return z.some(function (m) { return re.test(m[1]); }); };
+      var K = [[hat(/2\. Kind/) ? "Ihre Kinder" : "Ihr Kind", []], [hat(/^Abwesend/) ? "Zeitraum" : hat(/^Abhol/) ? "Abholung" : hat(/^Gewünsch|^Passende|^Bereich/) ? "Ihr Wunsch" : "Ihre Frage", []], ["Ihre Kontaktdaten", []]];
+      z.forEach(function (m) { K[/^(Name des|Gruppe|Geburtsdatum)/.test(m[1]) ? 0 : /^(Name|Telefon|E-Mail|Rückmeldung|Gut erreichbar)/.test(m[1]) ? 2 : 1][1].push(m); });
+      return K.filter(function (k) { return k[1].length; }).map(function (k) {
+        return '<div class="sf-kasten"><p>' + k[0] + '</p><dl class="sf-zus">' + k[1].map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
+      }).join("");
+    }
     function zusammen(text) {
       var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(Boolean);
       if (!z.length) return "";
-      return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p><dl class=\"sf-zus\">" + z.map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
+      return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p>" + kaesten(z) + "</div>";
     }
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
     /* „In meinen Kalender“: ganztägiger Eintrag als Kalenderdatei (Abwesenheit, Abholung) */
@@ -4109,6 +4121,19 @@
       if (!amEnde) { np = 0; for (var z = 0; np < neu.length && z < ziffern; np++) if (/\d/.test(neu.charAt(np))) z++; }
       t.value = neu; try { t.setSelectionRange(np, np); } catch (x) {}
     });
+    /* Kurz getipptes Datum selbst ergänzen: 20.3.27 oder 200327 wird 20.03.2027; ohne Jahr der nächste solche Tag (nicht beim Geburtsdatum) */
+    function jahrDazu(t) {
+      var m = /^(\d{1,2})\.(\d{1,2})\.?(\d{2})?$/.exec(t.value.trim()); if (!m) return;
+      var geb = t.hasAttribute("data-geb"), heute = tageWeg(0), tm = ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2) + ".", j;
+      if (m[3]) { j = 2000 + +m[3]; if (geb && isoAus(tm + j) > heute) return; }
+      else { if (geb) return; j = new Date().getFullYear(); if (isoAus(tm + j) < heute) j++; }
+      t.value = tm + j; t.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    function istDat(t) { return t && t.classList && t.classList.contains("sf-dat"); }
+    /* kurz warten: sonst rutscht „Weiter“ durch den neuen Wochentag unter dem Finger weg */
+    buehne.addEventListener("focusout", function (e) { var t = e.target; if (istDat(t)) setTimeout(function () { if (t.isConnected && document.activeElement !== t) jahrDazu(t); }, 250); });
+    buehne.addEventListener("keydown", function (e) { if (e.key === "Enter" && istDat(e.target)) jahrDazu(e.target); }, true);
+    buehne.addEventListener("click", function (e) { if (e.target.closest("button")) $$(".sf-dat", buehne).forEach(jahrDazu); }, true);
     /* Langer Text: Nachrichtenfeld wächst mit (ohne Verzögerung), ab ca. 18 Zeilen Scrollbalken */
     buehne.addEventListener("input", function (e) {
       var t = e.target; if (t.tagName !== "TEXTAREA") return;

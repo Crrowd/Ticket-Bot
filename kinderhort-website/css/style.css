@@ -5052,3 +5052,9 @@ html.glas-da .site-header { view-transition-name: none; }
 .sf-feld.fehlt .sf-datfeld.ok .sf-dhaken { opacity: 0; scale: .6; }
 /* Lange Anruf-Knöpfe in den Sprachen: Nummer rutscht in die zweite Zeile statt abgeschnitten zu werden */
 @media (max-width: 600px) { a.btn[href^="tel:"]:has(> bdi) { flex-wrap: wrap; white-space: normal; height: auto; justify-content: center; row-gap: 0; max-width: 100%; } }
+/* ===== Formular: Fortschritt in Worten, Zusammenfassung in Kästen (24.12.2026) ===== */
+.sf-stand { margin: 2px 0 0; font-size: .92rem; font-weight: 600; color: #1E3B44; }
+.sf-kasten { padding: 12px 16px; border-radius: 16px; background: #F3F8F7; }
+.sf-kasten + .sf-kasten { margin-top: 8px; }
+.sf-kasten > p { margin: 0 0 4px; font-size: .88rem; font-weight: 700; color: #2D6A6A; }
+.sf-kasten .sf-zus { padding: 0; border-radius: 0; background: none; }
