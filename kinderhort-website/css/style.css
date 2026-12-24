@@ -4953,3 +4953,31 @@ html.calm :is(.kl-knopf::after, .tl-wahl button) { transition: none; }
   body:not(.start) .cta-band .btn { padding-inline: 14px; gap: 8px; font-size: 15px; white-space: nowrap; }
 }
 @media print { .wk-text { display: block !important; } .wk-knopf { display: none !important; } }
+/* ===== Zweite Runde 24.12.2026 ===== */
+/* Milchglas der Kopfleiste: Ein Übergangsname schaltet das Weichzeichnen ab, darum trägt sie ihn nur beim Seitenwechsel */
+html.glas-da .site-header { view-transition-name: none; }
+/* Großansicht am Handy: ganzer Bildtext statt nur drei Zeilen */
+@media (max-width: 700px) {
+  .lightbox figcaption span { display: block; -webkit-line-clamp: none; overflow: visible; }
+  .lightbox figcaption { max-height: 36dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .lightbox img { max-height: calc(64dvh - 170px); }
+  /* Gruß: Zitatzeichen berührt das Foto nicht mehr */
+  .start .lp-gruss-txt > .zk-gruppe { margin-top: 44px; }
+}
+/* Sehr schmale Handys: Knöpfe passen in ihre Karte */
+@media (max-width: 374px) {
+  body:not(.start) .cta-band .btn { white-space: normal; max-width: 100%; }
+  html body main .btn { padding-inline: 14px; gap: 8px; font-size: 15px !important; max-width: 100%; white-space: normal; }
+}
+/* Tablet */
+@media (min-width: 701px) and (max-width: 1000px) {
+  table.plan { min-width: 0; }
+  table.plan th, table.plan td { padding-inline: 10px; }
+  table.plan caption { padding-inline: 16px; }
+  .kz-status { flex-basis: 100%; margin-left: 0; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .footer-grid > .foot-hilfen { grid-column: 1 / -1; }
+  .site-footer .footer-grid > .foot-hilfen ul.fs-hilfen.fs-hilfen { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+}
+@media (min-width: 761px) { .stats.three .zk-stat { align-content: start; } .stats.three .zk-stat b { align-self: start; height: max-content; } }

@@ -530,6 +530,7 @@ def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
             {"@type": "ListItem", "position": 1, "name": "Startseite", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": title, "item": SITE + fname}]}, ensure_ascii=False) + '</script>'
     body = glossar(body)
+    body = re.sub(r"z\. B\.(?=[^<>]*<)", "z.&nbsp;B.", body)   # „z. B.“ nie am Zeilenende trennen
     full_title = f"{title} – {ORG}" if title else f"{ORG} – Weil Qualität zählt!"
     bcls = f' class="{theme}"' if theme else ""
     doc = f'''<!DOCTYPE html>

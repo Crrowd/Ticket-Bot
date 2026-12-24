@@ -3215,6 +3215,11 @@
         toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
       });
     });
+    /* Milchglas der Kopfleiste: außerhalb des Seitenwechsels ohne Übergangsnamen, sonst zeichnet der Browser nichts weich */
+    var glas = function () { setTimeout(function () { root.classList.add("glas-da"); }, 1000); };
+    if (document.prerendering) document.addEventListener("prerenderingchange", glas, { once: true }); else glas();
+    addEventListener("pageswap", function () { root.classList.remove("glas-da"); });
+    addEventListener("pageshow", function (e) { if (e.persisted) glas(); });
     addEventListener("pageswap", function (e) { var v = e.viewTransition; if (!v) return; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(function () {}); }); });
     addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (!v) return; var leer = function () {}; [v.ready, v.finished, v.updateCallbackDone].forEach(function (pr) { if (pr) pr.catch(leer); }); if (root.classList.contains("calm")) v.skipTransition(); });
   })();

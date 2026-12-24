@@ -1493,5 +1493,21 @@ html.dunkel .to-top, html.dunkel .to-top.ueber { background: linear-gradient(180
 html.dunkel .wisch-punkte i.an { background: #F3F8F7; }
 html.dunkel .wisch-punkte i:not(.an) { background: rgb(168 197 192 / .55); }
 html.dunkel .zk-einzeln .zk-kreis { box-shadow: 0 0 0 8px #3E5057; }
+/* Zweite Runde (24.12.2026): alles, was abends kaum zu lesen war */
+html.dunkel .cta-band h2 { color: #1E3B44 !important; }
+html.dunkel .cta-band .btn-accent, html.dunkel .cta-band .btn-accent * { color: #F3F8F7 !important; }
+html.dunkel .cta-band .btn-accent, html.dunkel .cta-band .btn-accent:hover { background-color: #1E3B44 !important; box-shadow: none; }
+html.dunkel .sf-sw-weiter.sf-leer, html.dunkel .sf-sw-weiter.sf-leer * { color: #E6EEEC !important; }
+html.dunkel .nav-toggle span, html.dunkel .nav-toggle span::before, html.dunkel .nav-toggle span::after { background: #F3F8F7; }
+html.dunkel .nav-open .nav-toggle span { background: transparent; }
+html.dunkel .lp-schritte li::before { color: #1E3B44; }
+html.dunkel .zk-stat .zk-ic { color: #1E3B44 !important; }
+html.dunkel .stand-chip i { background: #A8C5C0; }
+html.dunkel .sf-seg::before { background: rgb(243 248 247 / .3) !important; }
+html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
+@media (max-width: 760px) {
+  html.dunkel .main-nav > ul > li > a[aria-current="page"], html.dunkel .main-nav > ul > li > a.nav-cta[aria-current="page"], html.dunkel .main-nav .drop-toggle.current { background-image: linear-gradient(#725B5E, #725B5E); }
+  html.dunkel .main-nav > ul > li > a.nav-cta { box-shadow: none !important; }
+}
 
 }
