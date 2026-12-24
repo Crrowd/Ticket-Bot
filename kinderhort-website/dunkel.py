@@ -236,7 +236,7 @@ html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
 html.dunkel .sf-btn.sf-hell, html.dunkel .sf-btn.sf-hell * { color: #E6EEEC !important; }
 @media (hover: hover) and (pointer: fine) { html.dunkel .sf-btn.sf-hell:hover { background: #725B5E; } }
 html.dunkel .sf-fehl::before { color: #1E3B44; }
-html.dunkel .sf-kasten { background: #485C61 !important; }
+html.dunkel .sf-kasten, html.dunkel .sf-form > .sf-zus { background: #485C61 !important; }
 html.dunkel .start .lp-schritte li::before { color: #1E3B44; }
 html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 @media (max-width: 760px) {

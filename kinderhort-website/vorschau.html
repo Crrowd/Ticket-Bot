@@ -5065,6 +5065,32 @@ html.glas-da .site-header { view-transition-name: none; }
 .sf-kasten + .sf-kasten { margin-top: 8px; }
 .sf-kasten > p { margin: 0 0 4px; font-size: .88rem; font-weight: 700; color: #2D6A6A; }
 .sf-kasten .sf-zus { padding: 0; border-radius: 0; background: none; }
+/* ===== Sechste Runde 24.12.2026 ===== */
+/* Übersicht: passt der Wert nicht neben die Beschriftung, rutscht er als Ganzes in die nächste Zeile */
+.sf-zus div { flex-wrap: wrap; row-gap: 0; }
+.sf-zus dt { flex: none; max-width: 100%; }
+.sf-zus dd { flex: 1 1 auto; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.sf-kasten > .sf-frei { margin: 0; font-size: 1rem; font-weight: 500; color: inherit; white-space: pre-line; overflow-wrap: anywhere; }
+.sf-frei + .sf-zus:not(:empty) { margin-top: 8px; padding-top: 6px; border-top: 1px solid #C5D6D3; }
+/* Merkliste: Überschrift bekommt den Fokus nur für Bildschirmleser */
+.saved-sheet h2:focus { outline: none; }
+/* Zahl neben „Aktuelles“ im Handymenü nicht auf dem letzten Buchstaben */
+@media (max-width: 900px) { .main-nav > ul > li > a .nav-badge { right: -20px; } }
+/* Rechtliche Seiten: lange Wörter sauber trennen */
+.prose p, .prose li { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: break-word; }
+.dg-gruppe summary small { white-space: nowrap; }
+/* Sehr schmale Handys */
+@media (max-width: 360px) {
+  .abo-tabs { display: flex; }
+  .abo-tabs button { flex: 1 1 auto; justify-content: center; font-size: .82rem; padding-inline: 3px; }
+  .nb-links .lp-link { gap: 3px; font-size: .95rem; letter-spacing: -.01em; }
+  .nb-links .lp-link svg { width: 15px; height: 15px; }
+}
+/* Elternbrief drucken: Kopfzeile bündig, keine gepunkteten Linien unter erklärten Wörtern */
+@media print {
+  .brief-print .bp-org { padding: 0 0 6pt !important; margin-left: 0 !important; text-indent: 0; }
+  .brief-print .term { border: 0 !important; text-decoration: none !important; background: none !important; }
+}
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
@@ -6581,6 +6607,9 @@ html.dunkel .sf-stand { color: #E6EEEC; }
 html.dunkel .sf-kasten { border-radius: 16px; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .sf-kasten > p { color: #D2DEDB; }
 html.dunkel .sf-kasten .sf-zus { border-radius: 0; background: none; }
+html.dunkel .sf-kasten > .sf-frei { color: inherit; }
+html.dunkel .sf-frei + .sf-zus:not(:empty) { border-top: 1px solid #C5D6D3; }
+html.dunkel .saved-sheet h2:focus { outline: none; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -6677,7 +6706,7 @@ html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
 html.dunkel .sf-btn.sf-hell, html.dunkel .sf-btn.sf-hell * { color: #E6EEEC !important; }
 @media (hover: hover) and (pointer: fine) { html.dunkel .sf-btn.sf-hell:hover { background: #725B5E; } }
 html.dunkel .sf-fehl::before { color: #1E3B44; }
-html.dunkel .sf-kasten { background: #485C61 !important; }
+html.dunkel .sf-kasten, html.dunkel .sf-form > .sf-zus { background: #485C61 !important; }
 html.dunkel .start .lp-schritte li::before { color: #1E3B44; }
 html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 @media (max-width: 760px) {
@@ -6955,7 +6984,7 @@ html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 </section><section class="section alt" id="fragen">
   <div class="container">
     <div class="section-head"><h2>Häufige Fragen zur Kinderkrippe</h2></div>
-    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p><details class="reveal"><summary>Müssen wir Windeln usw. für unser Kind mitbringen?</summary><div><p>Ja, jede Familie bringt fürs eigene Kind Windeln, Feuchttücher und ggf. Wundschutzcreme etc. mit, damit jedes Kind mit seinen eigenen Produkten gewickelt werden kann. Bei Bedarf bekommen Sie beim Abholen einen Notizzettel mit der Bitte, neue Produkte mitzubringen, mit nach Hause.</p></div></details><details class="reveal"><summary>Gibt es die Möglichkeit für mein Kind zum Schlafen?</summary><div><p>Der Tagesablauf ist speziell auf die Bedürfnisse von Kleinstkindern abgestimmt und sieht somit täglich eine Ruhezeit nach dem Mittagessen vor. In heimeliger Atmosphäre werden die Kinder in ihr Bett gelegt und zum Einschlafen begleitet.</p></div></details><details class="reveal"><summary>Ist die Zugehörigkeit zur katholischen Kirche notwendig?</summary><div><p>Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, sind aber weltoffen für alle Religionen und Kulturen.</p></div></details><details class="reveal"><summary>Gibt es eine Eingewöhnungszeit?</summary><div><p>Einfühlsame, mit den Eltern gemeinsam geplante Eingewöhnungszeit des Kindes. Dauer der vollständigen Eingewöhnung etwa vier Wochen.</p></div></details></div>
+    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p><details class="reveal"><summary>Müssen wir Windeln usw. für unser Kind mitbringen?</summary><div><p>Ja, jede Familie bringt fürs eigene Kind Windeln, Feuchttücher und ggf. Wundschutzcreme etc. mit, damit jedes Kind mit seinen eigenen Produkten gewickelt werden kann. Bei Bedarf bekommen Sie beim Abholen einen Notizzettel mit der Bitte, neue Produkte mitzubringen, mit nach Hause.</p></div></details><details class="reveal"><summary>Gibt es die Möglichkeit für mein Kind zum Schlafen?</summary><div><p>Der Tagesablauf ist speziell auf die Bedürfnisse von Kleinstkindern abgestimmt und sieht somit täglich eine Ruhezeit nach dem Mittagessen vor. In heimeliger Atmosphäre werden die Kinder in ihr Bett gelegt und zum Einschlafen begleitet.</p></div></details><details class="reveal"><summary>Ist die Zugehörigkeit zur katholischen Kirche notwendig?</summary><div><p>Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, sind aber weltoffen für alle Religionen und Kulturen.</p></div></details><details class="reveal"><summary>Gibt es eine Eingewöhnungszeit?</summary><div><p>Einfühlsame, mit den Eltern gemeinsam geplante Eingewöhnungszeit des Kindes. Dauer der vollständigen Eingewöhnung etwa vier Wochen.</p></div></details></div>
   </div>
 </section><section class="section tight">
   <div class="container">
@@ -7042,7 +7071,7 @@ html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 </section><section class="section alt" id="fragen">
   <div class="container">
     <div class="section-head"><h2>Häufige Fragen zum Kindergarten</h2></div>
-    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p><details class="reveal"><summary>Arbeitet der Kindergarten nach dem offenen Konzept?</summary><div><p>Wir haben feste Gruppen mit festen Bezugspersonen. Bei verschiedenen Aktionen und Aktivitäten arbeiten wir gruppenübergreifend.</p></div></details><details class="reveal"><summary>Muss mein Kind für den Kindergarten sauber sein?</summary><div><p>Falls Ihr Kind noch eine Windel benötigt, unterstützen wir es auf dem Weg zum Sauberwerden.</p></div></details><details class="reveal"><summary>Wie verläuft die Eingewöhnung im Kindergarten?</summary><div><p>Die Eingewöhnungsphase verläuft für jedes Kind unterschiedlich. Das pädagogische Personal geht auf jedes Kind bedürfnisorientiert ein, um diese Phase in Absprache mit den Eltern bestmöglich zu gestalten. Bitte nehmen Sie sich am Anfang Zeit, Ihr Kind gemeinsam mit dem Fachpersonal in den Kindergartenalltag einzugewöhnen.</p></div></details><details class="reveal"><summary>Inwieweit muss ich für die Verpflegung meines Kindes sorgen?</summary><div><p>Das warme Mittagessen wird von unserer hauseigenen Küche zubereitet. Für das Frühstück und den Nachmittagssnack, je nach Buchungszeit, richten Sie für Ihr Kind eine Brotzeit und eine Trinkflasche mit Wasser im Mehrwegbehälter.</p></div></details><details class="reveal"><summary>Ist die Zugehörigkeit zur katholischen Kirche notwendig?</summary><div><p>Nein. Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, beten vor dem Mittagessen, sind aber weltoffen für alle Religionen und Kulturen.</p></div></details><details class="reveal"><summary>Sind die Schließtage in allen Abteilungen des Kinder- und Jugendhorts Grombühl gleich?</summary><div><p>Ja, wir haben in allen Abteilungen des Hauses an maximal 30 gleichen Tagen geschlossen.</p></div></details></div>
+    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p><details class="reveal"><summary>Arbeitet der Kindergarten nach dem offenen Konzept?</summary><div><p>Wir haben feste Gruppen mit festen Bezugspersonen. Bei verschiedenen Aktionen und Aktivitäten arbeiten wir gruppenübergreifend.</p></div></details><details class="reveal"><summary>Muss mein Kind für den Kindergarten sauber sein?</summary><div><p>Falls Ihr Kind noch eine Windel benötigt, unterstützen wir es auf dem Weg zum Sauberwerden.</p></div></details><details class="reveal"><summary>Wie verläuft die Eingewöhnung im Kindergarten?</summary><div><p>Die Eingewöhnungsphase verläuft für jedes Kind unterschiedlich. Das pädagogische Personal geht auf jedes Kind bedürfnisorientiert ein, um diese Phase in Absprache mit den Eltern bestmöglich zu gestalten. Bitte nehmen Sie sich am Anfang Zeit, Ihr Kind gemeinsam mit dem Fachpersonal in den Kindergartenalltag einzugewöhnen.</p></div></details><details class="reveal"><summary>Inwieweit muss ich für die Verpflegung meines Kindes sorgen?</summary><div><p>Das warme Mittagessen wird von unserer hauseigenen Küche zubereitet. Für das Frühstück und den Nachmittagssnack, je nach Buchungszeit, richten Sie für Ihr Kind eine Brotzeit und eine Trinkflasche mit Wasser im Mehrwegbehälter.</p></div></details><details class="reveal"><summary>Ist die Zugehörigkeit zur katholischen Kirche notwendig?</summary><div><p>Nein. Wir sind eine katholische Einrichtung, feiern die Feste des christlichen Kirchenjahres, beten vor dem Mittagessen, sind aber weltoffen für alle Religionen und Kulturen.</p></div></details><details class="reveal"><summary>Sind die Schließtage in allen Abteilungen des Kinder- und Jugendhorts Grombühl gleich?</summary><div><p>Ja, wir haben in allen Abteilungen des Hauses an maximal 30 gleichen Tagen geschlossen.</p></div></details></div>
   </div>
 </section><section class="section tight">
   <div class="container">
@@ -7148,7 +7177,7 @@ html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 </section><section class="section " id="fragen">
   <div class="container">
     <div class="section-head"><h2>Häufige Fragen zum Kinderhort</h2></div>
-    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p><details class="reveal"><summary>Hat der Hort auch in den Schulferien geöffnet?</summary><div><p>In den Schulferien hat der Hort von 6:45 bis 18:00 Uhr geöffnet. Die Kinder können entsprechend der von den Eltern gebuchten Ferientage und Ferienstunden den Hort besuchen. Die Schließtage des Hortes betragen maximal 30 pro Jahr.</p></div></details><details class="reveal"><summary>Ich habe mehrere Kinder in dieser Kita – ist die Kita in den Ferien für alle Kinder geöffnet?</summary><div><p>Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Ferientage.</p></div></details><details class="reveal"><summary>Braucht mein Kind im Hort eine Brotzeit?</summary><div><p>Im Hort erhält jedes Kind ein Mittagessen. Falls Ihr Kind am Nachmittag noch einmal Hunger bekommt, ist es ratsam, eine Brotzeit und eine Trinkflasche mit Wasser mitzuschicken.</p></div></details><details class="reveal"><summary>Was passiert, wenn mein Kind im Kinder- und Jugendhort Grombühl keine Hausaufgaben machen möchte?</summary><div><p>Die Hausaufgabenzeit im Hort ist ein fester Bestandteil des Tages. Sie beginnt für alle Kinder zur gleichen Zeit. Ihr Kind geht gemeinsam mit allen anderen als Gruppe in die Hausaufgabenzeit. Dadurch sind die Hausaufgaben für jedes Kind selbstverständlich und wichtig.</p></div></details><details class="reveal"><summary>Kann ich mein Kind abholen, wann ich möchte?</summary><div><p>Die von Ihnen gebuchten Stunden stellen die Grundlage für die Förderung der Kita durch den Freistaat Bayern dar und müssen auch in diesem Umfang genutzt werden.</p></div></details><details class="reveal"><summary>Kann ich mein Kind vor der Hausaufgabenzeit abholen?</summary><div><p>Unsere <button type="button" class="term" data-term="Mindestbuchungszeit" aria-haspopup="dialog">Mindestbuchungszeit</button> beträgt 4 bis 5 Stunden, somit ist die Hausaufgabenzeit Bestandteil des Hortalltages. Ausnahmen bilden hier wichtige Arzttermine.</p></div></details><details class="reveal"><summary>Mein Kind kann nicht in die Einrichtung kommen (z.&nbsp;B. wegen Krankheit). Was muss ich tun?</summary><div><p>Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten über unsere <a href="#kontakt:krank">Krankmeldung auf der Kontaktseite</a>.</p></div></details><details class="reveal"><summary>Sie arbeiten mit einem gruppenübergreifenden Konzept. Was bedeutet das?</summary><div><p>Bei uns im Hort gibt es, abgesehen von der Hausaufgabenzeit, keine festen Gruppen. Die Kinder suchen sich ihre Spielbereiche und -partner selbst. Jeder Bereich ist mit einem Erzieher besetzt. So stehen den Kindern jederzeit alle Bereiche, wie etwa Garten oder Kreativraum, zur Verfügung.</p></div></details></div>
+    <div class="faq"><label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search"><span class="faq-count" aria-live="polite"></span></div><p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p><details class="reveal"><summary>Hat der Hort auch in den Schulferien geöffnet?</summary><div><p>In den Schulferien hat der Hort von 6:45 bis 18:00 Uhr geöffnet. Die Kinder können entsprechend der von den Eltern gebuchten Ferientage und Ferienstunden den Hort besuchen. Die Schließtage des Hortes betragen maximal 30 pro Jahr.</p></div></details><details class="reveal"><summary>Ich habe mehrere Kinder in dieser Kita – ist die Kita in den Ferien für alle Kinder geöffnet?</summary><div><p>Kinderkrippe, Kindergarten und Kinderhort haben die gleichen Ferientage.</p></div></details><details class="reveal"><summary>Braucht mein Kind im Hort eine Brotzeit?</summary><div><p>Im Hort erhält jedes Kind ein Mittagessen. Falls Ihr Kind am Nachmittag noch einmal Hunger bekommt, ist es ratsam, eine Brotzeit und eine Trinkflasche mit Wasser mitzuschicken.</p></div></details><details class="reveal"><summary>Was passiert, wenn mein Kind im Kinder- und Jugendhort Grombühl keine Hausaufgaben machen möchte?</summary><div><p>Die Hausaufgabenzeit im Hort ist ein fester Bestandteil des Tages. Sie beginnt für alle Kinder zur gleichen Zeit. Ihr Kind geht gemeinsam mit allen anderen als Gruppe in die Hausaufgabenzeit. Dadurch sind die Hausaufgaben für jedes Kind selbstverständlich und wichtig.</p></div></details><details class="reveal"><summary>Kann ich mein Kind abholen, wann ich möchte?</summary><div><p>Die von Ihnen gebuchten Stunden stellen die Grundlage für die Förderung der Kita durch den Freistaat Bayern dar und müssen auch in diesem Umfang genutzt werden.</p></div></details><details class="reveal"><summary>Kann ich mein Kind vor der Hausaufgabenzeit abholen?</summary><div><p>Unsere <button type="button" class="term" data-term="Mindestbuchungszeit" aria-haspopup="dialog">Mindestbuchungszeit</button> beträgt 4 bis 5 Stunden, somit ist die Hausaufgabenzeit Bestandteil des Hortalltages. Ausnahmen bilden hier wichtige Arzttermine.</p></div></details><details class="reveal"><summary>Mein Kind kann nicht in die Einrichtung kommen (z.&nbsp;B. wegen Krankheit). Was muss ich tun?</summary><div><p>Bitte geben Sie uns in diesem Fall telefonisch oder per E-Mail Bescheid – am einfachsten über unsere <a href="#kontakt:krank">Krankmeldung auf der Kontaktseite</a>.</p></div></details><details class="reveal"><summary>Sie arbeiten mit einem gruppenübergreifenden Konzept. Was bedeutet das?</summary><div><p>Bei uns im Hort gibt es, abgesehen von der Hausaufgabenzeit, keine festen Gruppen. Die Kinder suchen sich ihre Spielbereiche und -partner selbst. Jeder Bereich ist mit einem Erzieher besetzt. So stehen den Kindern jederzeit alle Bereiche, wie etwa Garten oder Kreativraum, zur Verfügung.</p></div></details></div>
   </div>
 </section><section class="section tight">
   <div class="container">
@@ -9639,7 +9668,7 @@ window.KITA = {
       timer = setTimeout(function () {
         inp.parentNode.classList.add("err");
         if (!reduced) { inp.parentNode.classList.remove("shake"); void inp.parentNode.offsetWidth; inp.parentNode.classList.add("shake"); }
-        show('<p><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a><span>Keine Gruppe gefunden – die Zentrale verbindet Sie gern.</span></p>');
+        show('<p><span>Keine Gruppe gefunden – die Zentrale verbindet Sie gern:</span><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>');
       }, 500);
     });
     inp.addEventListener("keydown", function (e) { if (e.key === "Escape" && inp.value) { inp.value = ""; inp.dispatchEvent(new Event("input")); } });
@@ -11412,7 +11441,7 @@ window.KITA = {
   (function () {
     var btns = $$(".js-saved-sheet"); if (!btns.length) return;
     var dlg = document.createElement("dialog"); dlg.className = "saved-sheet"; dlg.setAttribute("aria-labelledby", "ss-t");
-    dlg.innerHTML = '<div class="ss-grip" aria-hidden="true"></div><h2 id="ss-t">Gemerkte Termine</h2><ul class="ss-list"></ul><p class="ss-empty" hidden>Noch nichts gemerkt.</p><div class="btn-row"><button class="btn btn-primary ss-ics" type="button">' + svg(ICON.calendar, 20) + ' Alle in den Kalender</button><button class="btn btn-ghost ss-close" type="button">Schließen</button></div>';
+    dlg.innerHTML = '<div class="ss-grip" aria-hidden="true"></div><h2 id="ss-t" tabindex="-1" autofocus>Gemerkte Termine</h2><ul class="ss-list"></ul><p class="ss-empty" hidden>Noch nichts gemerkt.</p><div class="btn-row"><button class="btn btn-primary ss-ics" type="button">' + svg(ICON.calendar, 20) + ' Alle in den Kalender</button><button class="btn btn-ghost ss-close" type="button">Schließen</button></div>';
     document.body.appendChild(dlg);
     var src = null;
     function fill() {
@@ -11939,17 +11968,19 @@ window.KITA = {
 
     /* Fertig-Seite: die wichtigsten Angaben noch einmal auf einen Blick */
     /* Zusammengehöriges in je einem Kasten: Kind, Anliegen, Kontakt */
+    var FREI = "";   /* frei geschriebene Nachricht, steht als ganzer Text in der Übersicht */
     function kaesten(z) {
       var hat = function (re) { return z.some(function (m) { return re.test(m[1]); }); };
       var K = [[hat(/2\. Kind/) ? "Ihre Kinder" : "Ihr Kind", []], [hat(/^Abwesend/) ? "Zeitraum" : hat(/^Abhol/) ? "Abholung" : hat(/^Gewünsch|^Passende|^Bereich/) ? "Ihr Wunsch" : "Ihre Frage", []], ["Ihre Kontaktdaten", []]];
       z.forEach(function (m) { K[/^(Name des|Gruppe|Geburtsdatum)/.test(m[1]) ? 0 : /^(Name|Telefon|E-Mail|Rückmeldung|Gut erreichbar)/.test(m[1]) ? 2 : 1][1].push(m); });
-      return K.filter(function (k) { return k[1].length; }).map(function (k) {
-        return '<div class="sf-kasten"><p>' + k[0] + '</p><dl class="sf-zus">' + k[1].map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
+      return K.filter(function (k, i) { return k[1].length || (i === 1 && FREI); }).map(function (k) {
+        return '<div class="sf-kasten"><p>' + k[0] + "</p>" + (FREI && k === K[1] ? '<p class="sf-frei">' + esc(FREI) + "</p>" : "") + '<dl class="sf-zus">' + k[1].map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
       }).join("");
     }
     function zusammen(text) {
-      var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(Boolean);
-      if (!z.length) return "";
+      var bekannt = ["Abwesend von – bis"]; Object.keys(F).forEach(function (k) { F[k].felder.forEach(function (f) { bekannt.push(f[0]); }); });
+      var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(function (m) { return m && bekannt.indexOf(m[1]) > -1 && !(FREI && FREI.split("\n").indexOf(m[0]) > -1); });
+      if (!z.length && !FREI) return "";
       return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p>" + kaesten(z) + "</div>";
     }
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
@@ -12135,7 +12166,7 @@ window.KITA = {
           if (k === "abhol") kal = { titel: wert("Abholende Person (Name)") + " holt " + kinder + " ab" + (wert("Uhrzeit") ? " (" + wert("Uhrzeit") + ")" : ""), von: isoAus(wert("Abholung am")), text: "Abholung angekündigt beim Kinderhort Grombühl. Die Person bringt einen Ausweis mit.", datei: "abholung" };
           if (kal) { kal.bis = kal.bis || kal.von; if (!/^\d{4}-\d{2}-\d{2}$/.test(kal.von) || !/^\d{4}-\d{2}-\d{2}$/.test(kal.bis)) kal = null; }
           var th = $$(".sf-feld", f).filter(function (x) { return x.getAttribute("data-l") === "Thema"; })[0], thv = th ? $("select", th).value : "";
-          senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft", "", kal);
+          FREI = nachricht; senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft", "", kal);
         });
       });
     }
@@ -12195,7 +12226,7 @@ window.KITA = {
           var text = "Liebes Team,\n\n" + (zwei ? "unsere Kinder können" : "unser Kind kann") + " leider nicht in die Einrichtung kommen.\n\nName des Kindes: " + wert("Name des Kindes") + "\nGruppe / Bereich: " + c.gruppe +
             (zwei ? "\nName des 2. Kindes: " + zwei + "\nGruppe / Bereich (2. Kind): " + wert("Gruppe / Bereich (2. Kind)") : "") +
             "\nAbwesend von – bis: " + c.von + " – " + c.bis + (grund ? "\nGrund: " + grund : "") + "\n\nViele Grüße\n";
-          senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
+          FREI = ""; senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
         });
       });
     }

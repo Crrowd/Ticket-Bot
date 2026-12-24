@@ -1419,6 +1419,9 @@ html.dunkel .sf-stand { color: #E6EEEC; }
 html.dunkel .sf-kasten { border-radius: 16px; background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
 html.dunkel .sf-kasten > p { color: #D2DEDB; }
 html.dunkel .sf-kasten .sf-zus { border-radius: 0; background: none; }
+html.dunkel .sf-kasten > .sf-frei { color: inherit; }
+html.dunkel .sf-frei + .sf-zus:not(:empty) { border-top: 1px solid #C5D6D3; }
+html.dunkel .saved-sheet h2:focus { outline: none; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -1515,7 +1518,7 @@ html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
 html.dunkel .sf-btn.sf-hell, html.dunkel .sf-btn.sf-hell * { color: #E6EEEC !important; }
 @media (hover: hover) and (pointer: fine) { html.dunkel .sf-btn.sf-hell:hover { background: #725B5E; } }
 html.dunkel .sf-fehl::before { color: #1E3B44; }
-html.dunkel .sf-kasten { background: #485C61 !important; }
+html.dunkel .sf-kasten, html.dunkel .sf-form > .sf-zus { background: #485C61 !important; }
 html.dunkel .start .lp-schritte li::before { color: #1E3B44; }
 html.dunkel .sl-btn.sl-hell { color: #F3F8F7 !important; }
 @media (max-width: 760px) {

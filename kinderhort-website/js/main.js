@@ -1540,7 +1540,7 @@
       timer = setTimeout(function () {
         inp.parentNode.classList.add("err");
         if (!reduced) { inp.parentNode.classList.remove("shake"); void inp.parentNode.offsetWidth; inp.parentNode.classList.add("shake"); }
-        show('<p><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a><span>Keine Gruppe gefunden – die Zentrale verbindet Sie gern.</span></p>');
+        show('<p><span>Keine Gruppe gefunden – die Zentrale verbindet Sie gern:</span><a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>');
       }, 500);
     });
     inp.addEventListener("keydown", function (e) { if (e.key === "Escape" && inp.value) { inp.value = ""; inp.dispatchEvent(new Event("input")); } });
@@ -3313,7 +3313,7 @@
   (function () {
     var btns = $$(".js-saved-sheet"); if (!btns.length) return;
     var dlg = document.createElement("dialog"); dlg.className = "saved-sheet"; dlg.setAttribute("aria-labelledby", "ss-t");
-    dlg.innerHTML = '<div class="ss-grip" aria-hidden="true"></div><h2 id="ss-t">Gemerkte Termine</h2><ul class="ss-list"></ul><p class="ss-empty" hidden>Noch nichts gemerkt.</p><div class="btn-row"><button class="btn btn-primary ss-ics" type="button">' + svg(ICON.calendar, 20) + ' Alle in den Kalender</button><button class="btn btn-ghost ss-close" type="button">Schließen</button></div>';
+    dlg.innerHTML = '<div class="ss-grip" aria-hidden="true"></div><h2 id="ss-t" tabindex="-1" autofocus>Gemerkte Termine</h2><ul class="ss-list"></ul><p class="ss-empty" hidden>Noch nichts gemerkt.</p><div class="btn-row"><button class="btn btn-primary ss-ics" type="button">' + svg(ICON.calendar, 20) + ' Alle in den Kalender</button><button class="btn btn-ghost ss-close" type="button">Schließen</button></div>';
     document.body.appendChild(dlg);
     var src = null;
     function fill() {
@@ -3840,17 +3840,19 @@
 
     /* Fertig-Seite: die wichtigsten Angaben noch einmal auf einen Blick */
     /* Zusammengehöriges in je einem Kasten: Kind, Anliegen, Kontakt */
+    var FREI = "";   /* frei geschriebene Nachricht, steht als ganzer Text in der Übersicht */
     function kaesten(z) {
       var hat = function (re) { return z.some(function (m) { return re.test(m[1]); }); };
       var K = [[hat(/2\. Kind/) ? "Ihre Kinder" : "Ihr Kind", []], [hat(/^Abwesend/) ? "Zeitraum" : hat(/^Abhol/) ? "Abholung" : hat(/^Gewünsch|^Passende|^Bereich/) ? "Ihr Wunsch" : "Ihre Frage", []], ["Ihre Kontaktdaten", []]];
       z.forEach(function (m) { K[/^(Name des|Gruppe|Geburtsdatum)/.test(m[1]) ? 0 : /^(Name|Telefon|E-Mail|Rückmeldung|Gut erreichbar)/.test(m[1]) ? 2 : 1][1].push(m); });
-      return K.filter(function (k) { return k[1].length; }).map(function (k) {
-        return '<div class="sf-kasten"><p>' + k[0] + '</p><dl class="sf-zus">' + k[1].map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
+      return K.filter(function (k, i) { return k[1].length || (i === 1 && FREI); }).map(function (k) {
+        return '<div class="sf-kasten"><p>' + k[0] + "</p>" + (FREI && k === K[1] ? '<p class="sf-frei">' + esc(FREI) + "</p>" : "") + '<dl class="sf-zus">' + k[1].map(function (m) { return "<div><dt>" + esc(m[1]) + "</dt><dd>" + esc(m[2]) + "</dd></div>"; }).join("") + "</dl></div>";
       }).join("");
     }
     function zusammen(text) {
-      var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(Boolean);
-      if (!z.length) return "";
+      var bekannt = ["Abwesend von – bis"]; Object.keys(F).forEach(function (k) { F[k].felder.forEach(function (f) { bekannt.push(f[0]); }); });
+      var z = text.split("\n").map(function (l) { return /^([^:]{2,40}): (.+)$/.exec(l); }).filter(function (m) { return m && bekannt.indexOf(m[1]) > -1 && !(FREI && FREI.split("\n").indexOf(m[0]) > -1); });
+      if (!z.length && !FREI) return "";
       return '<div class="sf-zbox sf-st"><p class="sf-ztitel">' + ic("ok", 16) + "Das steht in Ihrer E-Mail</p>" + kaesten(z) + "</div>";
     }
     /* Fertig: E-Mail-Programm öffnen, Text zum Kopieren anbieten */
@@ -4036,7 +4038,7 @@
           if (k === "abhol") kal = { titel: wert("Abholende Person (Name)") + " holt " + kinder + " ab" + (wert("Uhrzeit") ? " (" + wert("Uhrzeit") + ")" : ""), von: isoAus(wert("Abholung am")), text: "Abholung angekündigt beim Kinderhort Grombühl. Die Person bringt einen Ausweis mit.", datei: "abholung" };
           if (kal) { kal.bis = kal.bis || kal.von; if (!/^\d{4}-\d{2}-\d{2}$/.test(kal.von) || !/^\d{4}-\d{2}-\d{2}$/.test(kal.bis)) kal = null; }
           var th = $$(".sf-feld", f).filter(function (x) { return x.getAttribute("data-l") === "Thema"; })[0], thv = th ? $("select", th).value : "";
-          senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft", "", kal);
+          FREI = nachricht; senden(d.betreff + (thv ? " – " + thv : ""), text, "Fast geschafft", "", kal);
         });
       });
     }
@@ -4096,7 +4098,7 @@
           var text = "Liebes Team,\n\n" + (zwei ? "unsere Kinder können" : "unser Kind kann") + " leider nicht in die Einrichtung kommen.\n\nName des Kindes: " + wert("Name des Kindes") + "\nGruppe / Bereich: " + c.gruppe +
             (zwei ? "\nName des 2. Kindes: " + zwei + "\nGruppe / Bereich (2. Kind): " + wert("Gruppe / Bereich (2. Kind)") : "") +
             "\nAbwesend von – bis: " + c.von + " – " + c.bis + (grund ? "\nGrund: " + grund : "") + "\n\nViele Grüße\n";
-          senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
+          FREI = ""; senden("Krankmeldung / Abwesenheit", text, "Fast geschafft", "Gute Besserung!");
         });
       });
     }

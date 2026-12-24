@@ -708,7 +708,7 @@ def faq(items):
     search = ('<label class="feld-label reveal" for="faq-suche">Fragen durchsuchen</label><div class="faq-search reveal">'
               f'{icon("search", 20)}<input type="search" id="faq-suche" name="frage" placeholder="Frage suchen, z. B. Brotzeit" autocomplete="off" enterkeyhint="search">'
               '<span class="faq-count" aria-live="polite"></span></div>'
-              '<p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: 0931 2789892 0.</p>')
+              '<p class="faq-empty muted" hidden>Keine passende Frage gefunden. Rufen Sie uns gern an: <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>')
     return '<div class="faq">' + search + "".join(out) + "</div>"
 
 def zk_karte(text, wort, wer, gross=False, kreis="“", k=0):

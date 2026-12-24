@@ -5058,3 +5058,29 @@ html.glas-da .site-header { view-transition-name: none; }
 .sf-kasten + .sf-kasten { margin-top: 8px; }
 .sf-kasten > p { margin: 0 0 4px; font-size: .88rem; font-weight: 700; color: #2D6A6A; }
 .sf-kasten .sf-zus { padding: 0; border-radius: 0; background: none; }
+/* ===== Sechste Runde 24.12.2026 ===== */
+/* Übersicht: passt der Wert nicht neben die Beschriftung, rutscht er als Ganzes in die nächste Zeile */
+.sf-zus div { flex-wrap: wrap; row-gap: 0; }
+.sf-zus dt { flex: none; max-width: 100%; }
+.sf-zus dd { flex: 1 1 auto; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.sf-kasten > .sf-frei { margin: 0; font-size: 1rem; font-weight: 500; color: inherit; white-space: pre-line; overflow-wrap: anywhere; }
+.sf-frei + .sf-zus:not(:empty) { margin-top: 8px; padding-top: 6px; border-top: 1px solid #C5D6D3; }
+/* Merkliste: Überschrift bekommt den Fokus nur für Bildschirmleser */
+.saved-sheet h2:focus { outline: none; }
+/* Zahl neben „Aktuelles“ im Handymenü nicht auf dem letzten Buchstaben */
+@media (max-width: 900px) { .main-nav > ul > li > a .nav-badge { right: -20px; } }
+/* Rechtliche Seiten: lange Wörter sauber trennen */
+.prose p, .prose li { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: break-word; }
+.dg-gruppe summary small { white-space: nowrap; }
+/* Sehr schmale Handys */
+@media (max-width: 360px) {
+  .abo-tabs { display: flex; }
+  .abo-tabs button { flex: 1 1 auto; justify-content: center; font-size: .82rem; padding-inline: 3px; }
+  .nb-links .lp-link { gap: 3px; font-size: .95rem; letter-spacing: -.01em; }
+  .nb-links .lp-link svg { width: 15px; height: 15px; }
+}
+/* Elternbrief drucken: Kopfzeile bündig, keine gepunkteten Linien unter erklärten Wörtern */
+@media print {
+  .brief-print .bp-org { padding: 0 0 6pt !important; margin-left: 0 !important; text-indent: 0; }
+  .brief-print .term { border: 0 !important; text-decoration: none !important; background: none !important; }
+}
