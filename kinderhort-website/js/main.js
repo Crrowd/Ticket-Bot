@@ -966,7 +966,7 @@
     if (lSz) {
       var wDa = nextOpen(new Date());
       nextEv = { titel: lSz.name, von: iso(wDa), bis: iso(wDa) };
-      bandKopf = lSz.name + ":"; bandText = "Wir sind ab " + fmtLong(wDa) + " wieder für Sie da"; bandZiel = "aktuelles.html#ferienplan"; bandLink = "Alle Schließtage";
+      bandKopf = lSz.name + ":"; bandText = "Wir sind ab " + fmtLong(wDa) + " wieder für Sie\u00a0da"; bandZiel = "aktuelles.html#ferienplan"; bandLink = "Alle Schließtage";
     }
     /* kein Termin in Sicht: dann die nächste Schließzeit, wenn sie in höchstens 14 Tagen beginnt (08.12.2026) */
     if (!nextEv && K.schliesszeiten) {
@@ -989,7 +989,7 @@
       var dleft = Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())) / 864e5);
       if (dleft > 0) {
         var when = document.createElement("span"); when.className = "announce-in";
-        when.innerHTML = 'in <span class="roll"></span> ' + (dleft === 1 ? "Tag" : "Tagen");
+        when.innerHTML = '(in <span class="roll"></span> ' + (dleft === 1 ? "Tag" : "Tagen") + ")";
         $("p", note).appendChild(when);
         var rl = $(".roll", when); roll(rl, 0);
         if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { setTimeout(function () { roll(rl, dleft); }, 400); o.disconnect(); } }).observe(note);

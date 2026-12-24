@@ -32,7 +32,7 @@
   --state-open: #2D6A6A;      /* geöffnet (Türkis) */
   --state-soon: #B8736A;      /* schließt bald */
   --state-closed: #7E9599;    /* geschlossen, vergangen, Wochenende */
-  --state-now: #B8574A;       /* jetzt geschlossen, Feiertag */
+  --state-now: #1E3B44;       /* jetzt geschlossen, Feiertag */
   --state-next: #2D6A6A;      /* als Nächstes, wieder verbunden (Türkis) */
   --print-soft: #3A5860;      /* Nebentext im Druck */
   --cloud-a: #245757;         /* Wortwolke dunkel */
@@ -5084,3 +5084,17 @@ html.glas-da .site-header { view-transition-name: none; }
   .brief-print .bp-org { padding: 0 0 6pt !important; margin-left: 0 !important; text-indent: 0; }
   .brief-print .term { border: 0 !important; text-decoration: none !important; background: none !important; }
 }
+/* ===== Siebte Runde 24.12.2026 ===== */
+/* Kinderhort: zehn Sprungmarken passen am Computer in eine Zeile, die erste wird nicht mehr angeschnitten */
+@media (min-width: 901px) { .subnav ul:has(> li:nth-child(10)) { gap: 4px; } }
+/* Lange Wörter in schmalen Karten mit Trennstrich trennen */
+.info-card p, .features li, .features li > * { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 6 6; }
+/* Kein einzelnes Satzende in der letzten Zeile */
+.lp-lead { text-wrap: balance; }
+/* Platzhalter endet mit Punkten statt mitten im Wort */
+.faq-search input { text-overflow: ellipsis; }
+.lotse-item .btn { max-width: 100%; white-space: normal; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+/* Foto der Angebotstafel am Tablet so breit wie alles andere */
+@media (max-width: 900px) { .angebote-tafel { max-width: none; } }
+.lotse-item { min-width: 0; }
+.lotse-item p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: anywhere; }
