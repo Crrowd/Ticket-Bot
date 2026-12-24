@@ -430,7 +430,7 @@ FOOTER = f'''<footer class="site-footer">
       </div>
       <div>
         <h2 class="foot-title" data-fu="anschrift">Anschrift</h2>
-        <p lang="de" dir="ltr">{ORG}<br>Lindleinstraße 20<br>97080 Würzburg</p>
+        <p lang="de" dir="ltr">{ORG.replace("Grombühl e. V.", "Grombühl&nbsp;e.&nbsp;V.")}<br>Lindleinstraße 20<br>97080 Würzburg</p>
         <p><a class="foot-route js-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lindleinstra%C3%9Fe%2020%2C%2097080%20W%C3%BCrzburg" target="_blank" rel="noopener noreferrer">{icon("route", 18)} <span data-fu="route">Route öffnen</span></a></p>
       </div>
       <div>
@@ -531,6 +531,7 @@ def page(fname, title, desc, active, body, theme="", head="", og="og-bild.jpg"):
             {"@type": "ListItem", "position": 2, "name": title, "item": SITE + fname}]}, ensure_ascii=False) + '</script>'
     body = glossar(body)
     body = re.sub(r"z\. B\.(?=[^<>]*<)", "z.&nbsp;B.", body)   # „z. B.“ nie am Zeilenende trennen
+    body = body.replace("Grombühl e. V.<br>", "Grombühl&nbsp;e.&nbsp;V.<br>")  # „e. V.“ nie allein in einer Zeile
     full_title = f"{title} – {ORG}" if title else f"{ORG} – Weil Qualität zählt!"
     bcls = f' class="{theme}"' if theme else ""
     doc = f'''<!DOCTYPE html>

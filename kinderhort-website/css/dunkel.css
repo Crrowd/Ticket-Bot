@@ -1505,6 +1505,9 @@ html.dunkel .zk-stat .zk-ic { color: #1E3B44 !important; }
 html.dunkel .stand-chip i { background: #A8C5C0; }
 html.dunkel .sf-seg::before { background: rgb(243 248 247 / .3) !important; }
 html.dunkel .sf-seg::after { background: #F3F8F7 !important; }
+html.dunkel .sf-btn.sf-hell, html.dunkel .sf-btn.sf-hell * { color: #E6EEEC !important; }
+@media (hover: hover) and (pointer: fine) { html.dunkel .sf-btn.sf-hell:hover { background: #725B5E; } }
+html.dunkel .sf-fehl::before { color: #1E3B44; }
 @media (max-width: 760px) {
   html.dunkel .main-nav > ul > li > a[aria-current="page"], html.dunkel .main-nav > ul > li > a.nav-cta[aria-current="page"], html.dunkel .main-nav .drop-toggle.current { background-image: linear-gradient(#725B5E, #725B5E); }
   html.dunkel .main-nav > ul > li > a.nav-cta { box-shadow: none !important; }

@@ -4981,3 +4981,37 @@ html.glas-da .site-header { view-transition-name: none; }
   .site-footer .footer-grid > .foot-hilfen ul.fs-hilfen.fs-hilfen { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 }
 @media (min-width: 761px) { .stats.three .zk-stat { align-content: start; } .stats.three .zk-stat b { align-self: start; height: max-content; } }
+/* ===== Dritte Runde 24.12.2026 ===== */
+/* Große Schrift am Handy: nichts überlappt, nichts wird abgeschnitten */
+@media (max-width: 700px) {
+  .brand-text { font-size: min(.92rem, 4.1vw); }
+  .tl-wahl button { padding-block: 6px; font-size: min(.95rem, 4.4vw); }
+  .kz-status > .status-today { flex: 0 1 calc(100% - 17px); min-width: 0; }
+  .dial-field input { text-overflow: ellipsis; }
+  .abo-tabs button { font-size: min(.95rem, 3.9vw); padding-inline: 10px; }
+  .lsp-knoepfe .btn { font-size: min(1.1rem, max(4.6vw, 16px)); }
+}
+/* Pfeil steht direkt hinter dem letzten Wort, auch bei zweizeiligen Links */
+.lsp-link { display: inline-block; }
+.lsp-link svg { vertical-align: -.15em; }
+/* Knöpfe unter der Telefonliste kleben nicht mehr an der Karte */
+.contact-grid .tb-reihe { margin-top: 16px; }
+/* Lange Wörter in den Raumkarten sauber trennen */
+.room .txt p { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 12 5 5; overflow-wrap: break-word; }
+/* Kleiner Computer: Raumfoto über dem Text statt schmaler Spalten */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .rooms:not(.rooms-text) > .room:not(.wide, .no-img) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rooms:not(.rooms-text) > .room:not(.wide, .no-img) > img { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+}
+/* Handy quer: Menüleiste der Seite einzeilig zum Wischen, damit Platz für den Inhalt bleibt */
+@media (min-width: 701px) and (max-height: 500px) {
+  .subnav ul:has(> li:nth-child(10)) { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .subnav ul:has(> li:nth-child(10)) a { white-space: nowrap; }
+}
+/* Zeitraum im Terminkasten („06.–10.“) zerfällt bei großer Schrift nicht */
+@media (max-width: 700px) { .event .date b { font-size: min(1.6rem, 26px); } .event .date.lang b { font-size: min(1.15rem, 19px); } }
+/* Luft zwischen Frage und Knopf, wenn beide nebeneinander stehen */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .start #fragen .lp-mehrfragen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .start #fragen .lp-mehrfragen .lp-weiter { margin-top: 0; }
+}

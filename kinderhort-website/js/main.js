@@ -1163,7 +1163,7 @@
           n: { Herbstferien: "تعطیلات پاییزی", Weihnachten: "کریسمس", Fasching: "کارناوال (Fasching)", Ostern: "عید پاک", Pfingsten: "عید پنجاهه (Pfingsten)", "Brückentag nach Fronleichnam": "روز تعطیل بعد از Fronleichnam", Sommerferien: "تعطیلات تابستانی" } }
   };
   /* Datumsformat: immer westlicher Kalender und westliche Ziffern, damit die Daten zum Ferienplan passen */
-  var SZ_LOC = { ar: "ar-u-ca-gregory-nu-latn", fa: "fa-u-ca-gregory-nu-latn" };
+  var SZ_LOC = { en: "en-GB", ar: "ar-u-ca-gregory-nu-latn", fa: "fa-u-ca-gregory-nu-latn" };
   if (K && K.schliesszeiten && K.schliesszeiten.length) {
     var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
     var escS = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
