@@ -12093,6 +12093,12 @@ window.KITA = {
       if (still() || !el.animate) return; var bis = el.offsetHeight; if (bis <= von) return;
       el.animate([{ height: von + "px", overflow: "hidden" }, { height: bis + "px", overflow: "hidden" }], { duration: 280, easing: "cubic-bezier(.23, 1, .32, 1)" });
     }
+    /* neu messen, sobald ein Bereich sichtbar wird oder seine Breite wechselt (z. B. zuerst verborgene Seiten) */
+    function beobachte(el, fn) {
+      addEventListener("resize", fn); fn(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn);
+      if (!("ResizeObserver" in window)) return; var b = el.clientWidth;
+      new ResizeObserver(function () { if (el.clientWidth !== b) { b = el.clientWidth; if (b) requestAnimationFrame(fn); } }).observe(el);
+    }
     /* Wischkarten: lange Texte kurz halten, damit alle Karten etwa gleich hoch sind und keine leer wirkt */
     $$(".rooms.wisch .txt p, .info-grid.wisch .info-card > p:last-child").forEach(function (p, n) {
       if (!p.id) p.id = "wk-" + n;
@@ -12106,21 +12112,21 @@ window.KITA = {
       });
       /* fehlen höchstens zwei Zeilen, steht der Text gleich ganz da */
       function pruefen() {
-        if (karte.classList.contains("wk-auf")) return;
+        if (karte.classList.contains("wk-auf") || !karte.clientWidth) return;
         p.classList.toggle("wk-ganz", false);
         var knapp = p.scrollHeight - p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) * 2 + 4;
         p.classList.toggle("wk-ganz", knapp); b.classList.toggle("kl-unnoetig", knapp);
       }
-      addEventListener("resize", pruefen); pruefen(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(pruefen);
+      beobachte(karte, pruefen);
     });
     /* „Was uns besonders macht“: ist in einer Karte noch Platz, zeigt sie gleich einen Punkt mehr */
     $$(".feature-groups.wisch").forEach(function (g) {
       function fuelle() {
         $$(".fx-da", g).forEach(function (x) { x.classList.toggle("fx-da", false); });
-        if (!mq.matches || g.classList.contains("all")) return; var h = g.clientHeight;
+        if (!mq.matches || !g.clientWidth || g.classList.contains("all")) return; var h = g.clientHeight;
         $$(".fx", g).forEach(function (x) { x.classList.add("fx-da"); if (g.clientHeight > h + 1) x.classList.toggle("fx-da", false); });
       }
-      addEventListener("resize", fuelle); fuelle(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fuelle);
+      beobachte(g, fuelle);
     });
     /* Tagesablauf: „Montag bis Donnerstag“ und „Freitags“ als Umschalter statt untereinander */
     $$("#tagesablauf").forEach(function (sec) {
@@ -12160,7 +12166,7 @@ window.KITA = {
       /* kurze Texte brauchen den Knopf nicht */
       function pruefen() { b.classList.toggle("kl-unnoetig", mq.matches && !box.classList.contains("kl-auf") && box.scrollHeight <= box.clientHeight + 4); }
       if (mq.addEventListener) mq.addEventListener("change", pruefen); else mq.addListener(pruefen);
-      addEventListener("resize", pruefen); pruefen();
+      beobachte(box, pruefen);
     });
   })();
 
