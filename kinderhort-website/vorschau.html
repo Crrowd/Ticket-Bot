@@ -5156,6 +5156,7 @@ html.calm .sf-haken, html.calm .sf-haken * { animation: none; }
   html:not(.calm) .search-panel.aus-lupe:not([open]) > * { opacity: 0; transition: opacity .1s linear; }
 }
 .saved-row .ganz { white-space: nowrap; }   /* „Kalender (1)“ bleibt am Handy zusammen */
+.saved-row:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px; }   /* Abstand, wenn die Knöpfe am Handy untereinander stehen */
 
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }

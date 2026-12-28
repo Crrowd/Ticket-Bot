@@ -5149,3 +5149,4 @@ html.calm .sf-haken, html.calm .sf-haken * { animation: none; }
   html:not(.calm) .search-panel.aus-lupe:not([open]) > * { opacity: 0; transition: opacity .1s linear; }
 }
 .saved-row .ganz { white-space: nowrap; }   /* „Kalender (1)“ bleibt am Handy zusammen */
+.saved-row:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px; }   /* Abstand, wenn die Knöpfe am Handy untereinander stehen */
