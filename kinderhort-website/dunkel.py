@@ -220,6 +220,7 @@ html.dunkel .to-top, html.dunkel .to-top.ueber { background: linear-gradient(180
 @media (max-width: 760px) { html.dunkel :is(.kl-knopf, .tl-wahl, .wisch-punkte) { background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .02)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 0 0 1px rgb(255 255 255 / .1); } }
 html.dunkel .wisch-punkte i.an { background: #F3F8F7; }
 html.dunkel .wisch-punkte i:not(.an) { background: rgb(168 197 192 / .55); }
+html.dunkel .sf-haken { --sf-leer: #4F6368; }
 html.dunkel .zk-einzeln .zk-kreis { box-shadow: 0 0 0 8px #3E5057; }
 /* Zweite Runde (24.12.2026): alles, was abends kaum zu lesen war */
 html.dunkel .cta-band h2 { color: #1E3B44 !important; }

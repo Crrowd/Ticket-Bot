@@ -663,6 +663,15 @@
         var r = src.getBoundingClientRect(), w = Math.min(620, innerWidth - 32), left = (innerWidth - w) / 2, top = innerHeight * 0.12;
         dlg.style.setProperty("--origin", Math.round(r.left + r.width / 2 - left) + "px " + Math.round(r.top + r.height / 2 - top) + "px");
       } else dlg.style.removeProperty("--origin");
+      /* Handy: das Suchfeld wächst aus der Lupe in der Kopfleiste (und schrumpft beim Schließen dorthin zurück) */
+      var lupe = $(".header-inner > .search-btn"), lr = lupe && lupe.getBoundingClientRect(), handy = matchMedia("(pointer: coarse)").matches;
+      var ausLupe = handy && lr && lr.width > 0 && lr.top >= 0 && lr.bottom < innerHeight;
+      dlg.classList.toggle("aus-lupe", !!ausLupe);
+      if (ausLupe) {
+        var pb = Math.min(620, innerWidth - 16), pl = (innerWidth - pb) / 2, pt = (vv ? vv.offsetTop : 0) + 8;
+        dlg.style.setProperty("--l1", Math.max(0, lr.left - pl) + "px"); dlg.style.setProperty("--l2", Math.max(0, lr.right - pl) + "px");
+        dlg.style.setProperty("--o1", Math.max(0, lr.top - pt) + "px"); dlg.style.setProperty("--o2", Math.max(0, lr.bottom - pt) + "px");
+      }
       input.value = "";
       list.classList.add("fresh");
       setTimeout(function () { list.classList.remove("fresh"); }, 500);
@@ -2055,6 +2064,16 @@
       if (navigator.clipboard) navigator.clipboard.writeText(text + " – " + url).then(function () { ok("Link zum Termin kopiert"); }, function () { ok("Link: " + url); });
       else ok("Link: " + url);
     });
+  });
+
+  /* ---------- Schalter in der Fußzeile: Knopf streckt sich unterwegs und staucht sich beim Ankommen ---------- */
+  document.addEventListener("click", function (e) {
+    var z = e.target.closest && e.target.closest(".fs-z"), k = z && $(".schalter > span", z);
+    if (!k || !k.animate) return;
+    setTimeout(function () {
+      if (reduced || root.classList.contains("calm")) return;
+      k.animate([{ scale: "1 1" }, { scale: "1.4 .82", offset: .3 }, { scale: ".86 1.1", offset: .66 }, { scale: "1 1" }], { duration: 340, easing: "ease-out" });
+    }, 0);
   });
 
   /* ---------- Gleitender Knopf in Umschaltern ---------- */
@@ -3883,8 +3902,8 @@
       if (Date.now() - gesendet < 2000) return; gesendet = Date.now();
       getippt = false;
       var link = "mailto:" + MAIL + "?subject=" + encodeURIComponent(betreff) + "&body=" + encodeURIComponent(text);
-      wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
-        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' + (ruhig() ? "" : '<div class="sf-lade sf-st" aria-hidden="true"><i></i></div>') +
+      wechsle('<div class="sf-fertig' + (ruhig() ? "" : " sf-mitw") + '"><div class="sf-haken sf-st"><svg class="sf-ring" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle pathLength="1" cx="42" cy="42" r="39" transform="rotate(-90 42 42)"/></svg><svg class="sf-hk" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+        '<h3 class="sf-st">' + esc(titel) + '</h3><p class="sf-st">Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte dort noch auf <b>Senden</b> tippen.</p>' +
         (gruss ? '<p class="sf-gruss sf-st">' + esc(gruss) + "</p>" : "") +
         zusammen(text) +
         '<div class="sf-knoepfe sf-st"><a class="sf-btn" href="' + esc(link) + '">' + ic("mail") + 'E-Mail noch einmal öffnen</a><button class="sf-btn sf-hell sf-kopie" type="button"><span class="sf-ics">' + ic("copy").replace("<svg ", '<svg class="sf-i1" ') + ic("ok").replace("<svg ", '<svg class="sf-i2" ') + '</span><span class="sf-wo"><span class="sf-w1">Text kopieren</span><span class="sf-w2" aria-hidden="true">Kopiert</span></span></button></div>' +

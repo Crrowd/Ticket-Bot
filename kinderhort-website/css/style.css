@@ -5127,3 +5127,24 @@ html body:not(.x) main :is(.sf, .address-card) { box-shadow: var(--shadow); }
   .tour .tour-item figcaption { padding: 10px 4px 4px; }
 }
 .tour .tour-item:last-child { scroll-snap-align: end; }
+/* Übergänge 28.12.2026: Kreis schließt sich zum Haken (Formular), Suche wächst aus der Lupe (Handy) */
+.sf-haken { position: relative; background: #2D6A6A; color: #F3F8F7; }
+.sf-mitw .sf-haken { animation: sf-plopp .5s var(--ease-out) both, sf-voll .25s var(--ease-out) .55s backwards; }
+@keyframes sf-voll { from { background-color: var(--sf-leer, #E2EDEB); } }
+.sf-haken path { animation: none; }
+.sf-mitw .sf-haken .sf-hk path { animation: sf-zieh .3s cubic-bezier(.65, 0, .35, 1) .6s both; }
+.sf-ring { position: absolute; inset: 0; width: 100%; height: 100%; color: #2D6A6A; }
+.sf-ring circle { stroke-dasharray: 1; }
+.sf-mitw .sf-ring circle { animation: sf-zieh .5s cubic-bezier(.65, 0, .35, 1) .08s both; }
+@media (prefers-reduced-motion: reduce) { .sf-mitw .sf-haken, .sf-mitw .sf-haken * { animation: none; } }
+html.calm .sf-haken, html.calm .sf-haken * { animation: none; }
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:not(.calm) .search-panel.aus-lupe {
+    translate: 0 0; scale: 1; clip-path: inset(var(--o1) calc(100% - var(--l2)) calc(100% - var(--o2)) var(--l1) round 16px);
+    transition: clip-path .22s var(--ease-out), opacity .12s linear .1s, overlay .22s allow-discrete, display .22s allow-discrete;
+  }
+  html:not(.calm) .search-panel.aus-lupe[open] { translate: 0 var(--drag, 0px); clip-path: inset(0px 0px 0px 0px round var(--r-lg)); transition: clip-path .36s cubic-bezier(.3, .3, 0, 1), opacity .04s linear, overlay .36s allow-discrete, display .36s allow-discrete; }
+  html:not(.calm) .search-panel.aus-lupe[open] > * { opacity: 1; transition: opacity .2s var(--ease-out) .14s; }
+  @starting-style { html:not(.calm) .search-panel.aus-lupe[open] { opacity: 0; translate: 0 0; clip-path: inset(var(--o1) calc(100% - var(--l2)) calc(100% - var(--o2)) var(--l1) round 16px); } html:not(.calm) .search-panel.aus-lupe[open] > * { opacity: 0; } }
+  html:not(.calm) .search-panel.aus-lupe:not([open]) > * { opacity: 0; transition: opacity .1s linear; }
+}
