@@ -4338,6 +4338,74 @@
     }
   })();
 
+  /* Leichte Sprache vorlesen: nur mit Stimmen, die auf dem Gerät liegen. So geht kein Text an fremde Dienste. */
+  (function () {
+    var knopf = $(".js-vorlesen"), sp = window.speechSynthesis;
+    if (!knopf || !sp || !window.SpeechSynthesisUtterance) return;
+    var wort = $(".vl-text", knopf), seite = knopf.closest(".lsp"), stimme = null, teile = [], nr = 0, lauf = 0, an = false, folgen = true, uhr, satz, block;
+    var unten = document.createElement("button");
+    unten.type = "button"; unten.className = "btn btn-primary vl-unten"; unten.hidden = true;
+    unten.innerHTML = $(".vl-aus", knopf).innerHTML + "<span>Stopp</span>";
+    document.body.appendChild(unten);
+
+    function suche() {
+      var d = sp.getVoices().filter(function (v) { return /^de\b|^de[-_]/i.test(v.lang) && v.localService; });
+      stimme = d.filter(function (v) { return /^de[-_]DE/i.test(v.lang); })[0] || d[0] || null;
+      if (stimme) knopf.hidden = false;
+    }
+    suche(); if (sp.addEventListener) sp.addEventListener("voiceschanged", suche);
+
+    /* Sichtbare Zeilen der Reihe nach. Die Trennpunkte der Leichten Sprache werden nicht mitgelesen. */
+    function sammle() {
+      return $$(".lsp-kopf h1, .lsp-kopf > p:not(.lsp-marke), .lsp-block h2, .lsp-block p, .lsp-block li, .lsp-knoepfe .btn", seite).filter(function (e) {
+        return e.getClientRects().length && !$("p, li", e) && text(e);
+      });
+    }
+    function text(e) { return (e.innerText || "").replace(/[\u00b7\u00ad\u2060]/g, "").replace(/\s*\n\s*/g, ", ").replace(/([:.!?]),/g, "$1")
+        .replace(/,? ?\(öffnet neuen Tab\)/, "").replace(/, \(/g, " (").replace(/ – /g, " bis ")
+        .replace(/\b(Mo|Di|Mi|Do|Fr|Sa|So)(?= \d)/g, function (k) { return { Mo: "Montag", Di: "Dienstag", Mi: "Mittwoch", Do: "Donnerstag", Fr: "Freitag", Sa: "Samstag", So: "Sonntag" }[k]; })
+        .replace(/0931[\d\s]+/, function (z) { return z.replace(/\s/g, "").split("").join(" "); }).trim(); }
+
+    function marke(e) {
+      if (satz) satz.classList.remove("vl-satz");
+      var b = e && e.closest(".lsp-block");
+      if (block && block !== b) block.classList.remove("vl-block");
+      satz = e; block = b;
+      if (e) e.classList.add("vl-satz"); if (b) b.classList.add("vl-block");
+    }
+    function zeige() {
+      root.classList.toggle("vl-laeuft", an);
+      wort.textContent = an ? "Stopp" : nr ? "Weiter vorlesen" : "Seite vorlesen";
+      var q = knopf.getBoundingClientRect(); unten.hidden = !an || (q.bottom > 80 && q.top < innerHeight);
+    }
+    function halt(fertig) {
+      lauf++; an = false; clearTimeout(uhr); sp.cancel(); if (fertig) nr = 0; marke(null); zeige();
+    }
+    function lies() {
+      var e = teile[nr], l = lauf;
+      if (!e) { halt(true); return; }
+      marke(e);
+      var q = e.getBoundingClientRect();
+      if (folgen && (q.top < 100 || q.bottom > innerHeight - 110)) e.scrollIntoView({ block: "center", behavior: reduced || root.classList.contains("calm") ? "instant" : "smooth" });
+      var u = lies.u = new SpeechSynthesisUtterance(text(e));   /* festhalten, sonst vergisst Safari das Ende */
+      u.voice = stimme; u.lang = stimme.lang; u.rate = .9;
+      u.onstart = function () { clearTimeout(uhr); };
+      u.onend = function () { if (l !== lauf) return; nr++; lies(); };
+      u.onerror = function () { if (l === lauf) halt(); };
+      clearTimeout(uhr); uhr = setTimeout(function () { if (l === lauf) halt(); }, 8000);
+      sp.speak(u);
+    }
+    function start() { sp.cancel(); lauf++; an = true; folgen = true; teile = sammle(); if (nr >= teile.length) nr = 0; lies(); zeige(); }
+
+    knopf.addEventListener("click", function () { if (an) halt(); else start(); });
+    unten.addEventListener("click", function () { halt(); knopf.focus({ preventScroll: true }); });
+    /* Wer selbst scrollt, wird nicht zurückgeholt */
+    ["wheel", "touchmove"].forEach(function (n) { addEventListener(n, function () { folgen = false; }, { passive: true }); });
+    addEventListener("scroll", function () { if (an) zeige(); }, { passive: true });
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && an) halt(); });
+    addEventListener("pagehide", function () { if (an) halt(); });
+  })();
+
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();

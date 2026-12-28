@@ -153,6 +153,8 @@ html.dunkel :is(.btn-primary, .btn-accent), html.dunkel :is(.btn-primary, .btn-a
 html.dunkel .btn-primary, html.dunkel .lp-btn:not(.lp-btn-tel) { background-color: #D4B5B0 !important; color: #1E3B44 !important; }
 @media (min-width: 761px) { html.dunkel .main-nav [aria-current="page"], html.dunkel .main-nav [aria-current="page"] * { color: #1E3B44 !important; } }
 @media (max-width: 760px) { html.dunkel .main-nav > ul > li > a.nav-cta { border-color: transparent !important; } html.dunkel .main-nav::before { background: radial-gradient(circle at 100% 12%, #3A4049 0 120px, transparent 121px), radial-gradient(circle at 0% 88%, rgb(168 197 192 / .12) 0 140px, transparent 141px); } html.dunkel .nav-open :is(.nav-zu, .nav-dunkel) { background: #24474F; color: @@T@@; } }
+html.dunkel .lsp .vl-satz:not(.btn), html.dunkel .lsp .vl-satz:not(.btn) * { color: #1E3B44 !important; }
+html.dunkel .anm-weg li::before { background: #A8C5C0; color: #1E3B44; }
 html.dunkel .k-wimpel .w[fill="#1E3B44"] { fill: #A8C5C0; }
 html.dunkel .msg.bot a.ask-mit { background: #A8C5C0 !important; color: #1E3B44 !important; }
 html.dunkel .kz-status::before { background: #A8C5C0 !important; }

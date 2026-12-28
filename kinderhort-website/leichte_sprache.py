@@ -293,6 +293,12 @@ def google_link(site, code):
     return f"https://{proxy}/?_x_tr_sl=de&amp;_x_tr_tl={code}&amp;_x_tr_hl={code}"
 
 
+def vorlesen(icon):
+    """Knopf „Seite vorlesen“. main.js zeigt ihn nur, wenn das Gerät eine eigene deutsche Stimme hat."""
+    return (f'<button class="btn btn-primary vl-knopf js-vorlesen" type="button" hidden><span class="vl-an">{icon("ton", 22)}</span>'
+            f'<span class="vl-aus">{icon("stopp", 22)}</span><span class="vl-text">Seite vorlesen</span></button>')
+
+
 def _bloecke(code, t, icon, krank_mail, platz_mail, site):
     pfeil = icon("right", 18)
     suf = "" if code == "de" else "-" + code
@@ -320,7 +326,7 @@ def _bloecke(code, t, icon, krank_mail, platz_mail, site):
                 h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]}&#8288;{pfeil}</a></p>')
         bl.append(f'<section class="lsp-block reveal" id="{bid}{suf}"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
                   f'<div><h2>{titel}</h2>{"".join(h)}</div></section>')
-    kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p></header>'
+    kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p>{vorlesen(icon) if code == "de" else ""}</header>'
     schluss = f'<p class="lsp-normal reveal">{t["schluss"].format(pfeil=pfeil)}</p>' if "schluss" in t else ""
     return kopf + "".join(bl) + schluss
 

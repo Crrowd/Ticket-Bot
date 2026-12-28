@@ -1451,3 +1451,7 @@ Offen, nur mit Freigabe (sichtbar):
 - Anrufen-Knopf auf dem Petrol-Band heller (#485C61), sonst unsichtbar.
 - Technik: dunkel.py, Liste DAEMMERUNG wird ganz am Ende auf alle festen Töne angewendet (auch Handarbeit). Statusleisten-Farbe (main.js) #3E5156.
 - Geprüft: axe hell und dunkel 0, CSP sauber.
+
+## Vorlesen + Weg zum Platz (28.12.2026)
+- Leichte Sprache: Knopf „Seite vorlesen“ (Wunsch; ersetzt die Entscheidung vom 01.12. „keine Vorlese-Funktion“, gilt nur für diese Seite). Nutzt nur Stimmen, die auf dem Gerät liegen (localService), nichts geht an fremde Dienste. Ohne deutsche Stimme bleibt der Knopf unsichtbar.
+- Krippe/Kindergarten/Hort: vier Schritte vor „Platz anfragen“ (.anm-weg). Bewusst ohne Zeitangaben (Wunsch).

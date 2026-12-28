@@ -5150,3 +5150,32 @@ html.calm .sf-haken, html.calm .sf-haken * { animation: none; }
 }
 .saved-row .ganz { white-space: nowrap; }   /* „Kalender (1)“ bleibt am Handy zusammen */
 .saved-row:not([hidden]) { display: flex; flex-wrap: wrap; gap: 12px; }   /* Abstand, wenn die Knöpfe am Handy untereinander stehen */
+
+/* ---------- Der Weg zum Platz: vier Schritte vor der Anmeldung ---------- */
+.anm-weg { list-style: none; margin: 0 0 32px; padding: 0; counter-reset: weg; }
+.anm-weg li { counter-increment: weg; position: relative; margin: 0; padding: 0 0 24px 56px; }
+.anm-weg li:last-child { padding-bottom: 0; }
+.anm-weg li::before { content: counter(weg); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; background: #1E3B44; color: #F3F8F7; display: grid; place-items: center; font-weight: 600; }
+.anm-weg li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #A8C5C0; }
+.anm-weg h3 { margin: 0; font: 600 19px/40px var(--font-head); }
+.anm-weg p { margin: 0; color: var(--fg-soft); line-height: 1.55; }
+@media (min-width: 761px) {
+  .anm-weg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 40px; }
+  .anm-weg li, .anm-weg li:last-child { padding: 56px 24px 0 0; }
+  .anm-weg li:not(:last-child)::after { left: 40px; right: 0; top: 19px; bottom: auto; width: auto; height: 2px; }
+  .anm-weg h3 { line-height: 28px; margin-bottom: 4px; }
+}
+@media print { .anm-weg { display: block; } .anm-weg li { padding: 0 0 4pt !important; } .anm-weg li::before, .anm-weg li::after { display: none !important; } }
+
+/* ---------- Leichte Sprache vorlesen ---------- */
+.vl-knopf { margin-top: 20px; }
+.vl-knopf[hidden], .vl-unten[hidden] { display: none; }
+.vl-knopf .vl-an, .vl-knopf .vl-aus { display: grid; }
+html:not(.vl-laeuft) .vl-aus, .vl-laeuft .vl-an { display: none !important; }
+.vl-aus svg, .vl-unten svg { fill: currentColor; }
+.lsp-block { position: relative; }
+.vl-block::after { content: "wird vorgelesen" / ""; position: absolute; right: 18px; top: 28px; background: #2D6A6A; color: #F3F8F7; border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 600; line-height: 22px; }
+.lsp .vl-satz { background: #D4B5B0; border-radius: 4px; box-shadow: 0 0 0 6px #D4B5B0; }
+.lsp .vl-satz:not(.btn), .lsp .vl-satz:not(.btn) * { color: #1E3B44 !important; }
+.vl-unten { position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: var(--shadow-lg); }
+@media print { .vl-knopf, .vl-unten { display: none !important; } }

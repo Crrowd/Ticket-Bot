@@ -255,6 +255,8 @@ def img(src, alt="", cls="", lazy=True, extra="", sizes="(max-width: 900px) 100v
 # ---------- Icons ----------
 def icon(name, size=24):
     p = {
+        "ton": '<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
+        "stopp": '<rect x="5" y="5" width="14" height="14" rx="3"/>',
         "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/>',
         "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
         "pot": '<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 10h20M9 6c0-1.5 1-1.5 1-3M14 6c0-1.5 1-1.5 1-3"/>',
@@ -821,8 +823,16 @@ def anmeldung_section(bereich):
              f'<div class="anm-card reveal"><h3>Kennenlernen vereinbaren</h3>'
              '<p>Gern zeigen wir Ihnen unser Haus und beantworten Ihre Fragen. Nennen Sie uns einfach Tage, die Ihnen passen.</p>'
              f'<a class="btn btn-primary" href="kontakt.html#kennenlernen-{bereich.lower()}">{icon("calendar", 20)} Kennenlernen vereinbaren</a></div>')
+    eingewoehnung = {"Kinderkrippe": "Wir planen sie gemeinsam mit Ihnen. Sie dauert etwa vier Wochen.",
+                     "Kindergarten": "Sie verläuft für jedes Kind anders.",
+                     "Kinderhort": "Wir planen sie gemeinsam mit Ihnen, ganz nach den Bedürfnissen Ihres Kindes."}[bereich]
+    weg = "".join(f"<li><h3>{t}</h3><p>{x}</p></li>" for t, x in (
+        ("Platz anfragen", "Über das Formular oder am Telefon."),
+        ("Kennenlernen", "Wir zeigen Ihnen das Haus und beantworten Ihre Fragen."),
+        ("Zusage", "Wir melden uns bei Ihnen, sobald wir Ihnen einen Platz anbieten können."),
+        ("Eingewöhnung", eingewoehnung)))
     return section("anmeldung", "Anmeldung", "So bekommen Sie einen Platz", "",
-                   f'<div class="anm-grid">{cards}</div><p class="anm-tel">Lieber telefonisch? <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>'
+                   f'<ol class="anm-weg reveal">{weg}</ol><div class="anm-grid">{cards}</div><p class="anm-tel">Lieber telefonisch? <a href="tel:+4993127898920">0931&nbsp;2789892&nbsp;0</a></p>'
                    f'<p class="anm-neu reveal"><b>Platz bekommen?</b> Was in den ersten Wochen wichtig ist: <a class="lp-link lp-weiter" href="neu-bei-uns.html">Neu bei uns {icon("right", 18)}</a></p>')
 
 def abc_section(name, link_text, pdf):
