@@ -1291,8 +1291,11 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 .view-switch button, .abo-tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 .92rem var(--font-body); cursor: pointer; transition: color .2s; }
 .view-switch button[aria-pressed="true"], .abo-tabs button[aria-selected="true"] { color: var(--paper); }
 .vs-knob { position: absolute; z-index: 0; top: 4px; left: 0; width: 100%; height: calc(100% - 8px); background: var(--ink);
-  clip-path: inset(0 calc(100% - var(--vx, 0px) - var(--vw, 0px)) 0 var(--vx, 0px) round 8px);
-  transition: clip-path 200ms var(--ease-in-out); }
+  clip-path: inset(0 calc(100% - var(--vr)) 0 var(--vx) round var(--vk, 8px));
+  transition: --vr .2s var(--ease-out), --vx .38s var(--ease-out); }
+.vs-knob.nach-links { transition: --vx .2s var(--ease-out), --vr .38s var(--ease-out); }
+@property --vx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --vr { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .month-cal { background: var(--paper); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); max-width: 520px; }
 .mc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .mc-head b { font: 600 1.15rem var(--font-head); }
@@ -5179,3 +5182,11 @@ html:not(.vl-laeuft) .vl-aus, .vl-laeuft .vl-an { display: none !important; }
 .lsp .vl-satz:not(.btn), .lsp .vl-satz:not(.btn) * { color: #1E3B44 !important; }
 .vl-unten { position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: var(--shadow-lg); }
 @media print { .vl-knopf, .vl-unten { display: none !important; } }
+
+/* Termine nach Bereich und Tagesablauf: gleitender Knopf statt hartem Umspringen */
+.ev-filter, .tl-wahl { position: relative; }
+.ev-filter button, .tl-wahl button { position: relative; z-index: 1; }
+.tl-wahl { --vk: 999px; }
+:is(.ev-filter, .tl-wahl):not(.mit-knopf) > .vs-knob { display: none; }
+:is(.ev-filter, .tl-wahl).mit-knopf button[aria-pressed="true"] { background: none !important; box-shadow: none !important; }
+html.calm .vs-knob { transition: none; }

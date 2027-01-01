@@ -2080,9 +2080,25 @@
   function slideKnob(group, btn, anim) {
     var k = $(".vs-knob", group); if (!k || !btn) return;
     if (!anim || reduced) k.style.transition = "none";
-    k.style.setProperty("--vx", btn.offsetLeft + "px"); k.style.setProperty("--vw", btn.offsetWidth + "px");
+    /* Elastisch: Die vordere Kante läuft voraus, die hintere zieht nach */
+    var l = btn.offsetLeft, r = l + btn.offsetWidth; k.classList.toggle("nach-links", l < (k._l || 0)); k._l = l;
+    k.style.setProperty("--vx", l + "px"); k.style.setProperty("--vr", r + "px");
     if (!anim || reduced) { void k.offsetWidth; k.style.transition = ""; }
   }
+
+  /* Derselbe gleitende Knopf für weitere Umschalter (Termine nach Bereich, Tagesablauf), solange alles in einer Zeile steht */
+  function gleitKnopf(box) {
+    if (!window.MutationObserver) return;
+    var k = document.createElement("span"); k.className = "vs-knob"; k.setAttribute("aria-hidden", "true"); box.insertBefore(k, box.firstChild);
+    function setz(anim) {
+      var bs = $$("button", box), b = $('[aria-pressed="true"]', box), eine = b && b.offsetWidth && bs[0].offsetTop === bs[bs.length - 1].offsetTop;
+      box.classList.toggle("mit-knopf", !!eine); if (eine) slideKnob(box, b, anim);
+    }
+    new MutationObserver(function () { setz(box.classList.contains("mit-knopf")); }).observe(box, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    setz(false); addEventListener("resize", function () { setz(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setz(false); });
+  }
+  $$(".ev-filter").forEach(gleitKnopf);
 
   /* ---------- Termine als Liste oder Kalender (mit Schließtagen) ---------- */
   (function () {
@@ -4253,6 +4269,7 @@
       }
       var bereit = false; setTimeout(function () { bereit = true; }, 0);
       zeige(new Date().getDay() === 5 ? 1 : 0);
+      gleitKnopf(wahl);
     });
     /* Lange Texte: am Handy erst ein Stück, „Weiterlesen“ klappt den Rest auf */
     $$(".kurz-lesen").forEach(function (box, n) {

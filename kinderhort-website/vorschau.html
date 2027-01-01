@@ -1298,8 +1298,11 @@ h2.words.go .hw > span { translate: 0 0; transition: translate .7s var(--ease-ou
 .view-switch button, .abo-tabs button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 .92rem var(--font-body); cursor: pointer; transition: color .2s; }
 .view-switch button[aria-pressed="true"], .abo-tabs button[aria-selected="true"] { color: var(--paper); }
 .vs-knob { position: absolute; z-index: 0; top: 4px; left: 0; width: 100%; height: calc(100% - 8px); background: var(--ink);
-  clip-path: inset(0 calc(100% - var(--vx, 0px) - var(--vw, 0px)) 0 var(--vx, 0px) round 8px);
-  transition: clip-path 200ms var(--ease-in-out); }
+  clip-path: inset(0 calc(100% - var(--vr)) 0 var(--vx) round var(--vk, 8px));
+  transition: --vr .2s var(--ease-out), --vx .38s var(--ease-out); }
+.vs-knob.nach-links { transition: --vx .2s var(--ease-out), --vr .38s var(--ease-out); }
+@property --vx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --vr { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .month-cal { background: var(--paper); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); max-width: 520px; }
 .mc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .mc-head b { font: 600 1.15rem var(--font-head); }
@@ -5187,6 +5190,14 @@ html:not(.vl-laeuft) .vl-aus, .vl-laeuft .vl-an { display: none !important; }
 .vl-unten { position: fixed; z-index: 60; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); translate: -50% 0; box-shadow: var(--shadow-lg); }
 @media print { .vl-knopf, .vl-unten { display: none !important; } }
 
+/* Termine nach Bereich und Tagesablauf: gleitender Knopf statt hartem Umspringen */
+.ev-filter, .tl-wahl { position: relative; }
+.ev-filter button, .tl-wahl button { position: relative; z-index: 1; }
+.tl-wahl { --vk: 999px; }
+:is(.ev-filter, .tl-wahl):not(.mit-knopf) > .vs-knob { display: none; }
+:is(.ev-filter, .tl-wahl).mit-knopf button[aria-pressed="true"] { background: none !important; box-shadow: none !important; }
+html.calm .vs-knob { transition: none; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6718,6 +6729,7 @@ html.dunkel .vl-aus svg, html.dunkel .vl-unten svg { fill: currentColor; }
 html.dunkel .vl-block::after { background: #2D6A6A; color: #F3F8F7; border-radius: 99px; }
 html.dunkel .lsp .vl-satz { background: #D4B5B0; border-radius: 4px; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
 html.dunkel .lsp .vl-satz:not(.btn), html.dunkel .lsp .vl-satz:not(.btn) * { color: #E6EEEC !important; }
+html.dunkel :is(.ev-filter, .tl-wahl).mit-knopf button[aria-pressed="true"] { background: none !important; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -10319,9 +10331,25 @@ window.KITA = {
   function slideKnob(group, btn, anim) {
     var k = $(".vs-knob", group); if (!k || !btn) return;
     if (!anim || reduced) k.style.transition = "none";
-    k.style.setProperty("--vx", btn.offsetLeft + "px"); k.style.setProperty("--vw", btn.offsetWidth + "px");
+    /* Elastisch: Die vordere Kante läuft voraus, die hintere zieht nach */
+    var l = btn.offsetLeft, r = l + btn.offsetWidth; k.classList.toggle("nach-links", l < (k._l || 0)); k._l = l;
+    k.style.setProperty("--vx", l + "px"); k.style.setProperty("--vr", r + "px");
     if (!anim || reduced) { void k.offsetWidth; k.style.transition = ""; }
   }
+
+  /* Derselbe gleitende Knopf für weitere Umschalter (Termine nach Bereich, Tagesablauf), solange alles in einer Zeile steht */
+  function gleitKnopf(box) {
+    if (!window.MutationObserver) return;
+    var k = document.createElement("span"); k.className = "vs-knob"; k.setAttribute("aria-hidden", "true"); box.insertBefore(k, box.firstChild);
+    function setz(anim) {
+      var bs = $$("button", box), b = $('[aria-pressed="true"]', box), eine = b && b.offsetWidth && bs[0].offsetTop === bs[bs.length - 1].offsetTop;
+      box.classList.toggle("mit-knopf", !!eine); if (eine) slideKnob(box, b, anim);
+    }
+    new MutationObserver(function () { setz(box.classList.contains("mit-knopf")); }).observe(box, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    setz(false); addEventListener("resize", function () { setz(false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setz(false); });
+  }
+  $$(".ev-filter").forEach(gleitKnopf);
 
   /* ---------- Termine als Liste oder Kalender (mit Schließtagen) ---------- */
   (function () {
@@ -12492,6 +12520,7 @@ window.KITA = {
       }
       var bereit = false; setTimeout(function () { bereit = true; }, 0);
       zeige(new Date().getDay() === 5 ? 1 : 0);
+      gleitKnopf(wahl);
     });
     /* Lange Texte: am Handy erst ein Stück, „Weiterlesen“ klappt den Rest auf */
     $$(".kurz-lesen").forEach(function (box, n) {
