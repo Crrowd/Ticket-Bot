@@ -3321,9 +3321,18 @@
         };
         /* Weiches Überblenden der ganzen Seite (selten und gewollt); bei „Bewegung aus“ sofort */
         if (!reduced && document.startViewTransition) {
-          root.classList.add("thema-wechsel");
-          var vt = document.startViewTransition(wechsel), weg = function () { root.classList.remove("thema-wechsel"); };
-          vt.finished.then(weg, weg);
+          /* Läuft der Wechsel noch, wird er beendet und sofort umgeschaltet */
+          if (root._thema) { root._thema.skipTransition(); wechsel(); }
+          else {
+            /* Das neue Bild breitet sich als Kreis vom angetippten Knopf aus */
+            var q = b.getBoundingClientRect(), kx = q.left + q.width / 2, ky = q.top + q.height / 2;
+            root.style.setProperty("--kreis-x", kx + "px"); root.style.setProperty("--kreis-y", ky + "px");
+            root.style.setProperty("--kreis-r", Math.ceil(Math.hypot(Math.max(kx, innerWidth - kx), Math.max(ky, innerHeight - ky))) + "px");
+            root.classList.add("thema-wechsel", "thema-kreis");
+            var vt = root._thema = document.startViewTransition(wechsel), leer = function () {};
+            var weg = function () { root._thema = null; root.classList.remove("thema-wechsel", "thema-kreis"); };
+            vt.ready.catch(leer); vt.finished.then(weg, weg);
+          }
         } else wechsel();
         toast(an ? "Dunkelmodus eingeschaltet" : "Hellmodus eingeschaltet", 0, 0, "dunkel");
       });

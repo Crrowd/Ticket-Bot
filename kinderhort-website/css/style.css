@@ -5202,3 +5202,9 @@ html.calm .vs-knob { transition: none; }
 .nav-badge.show { translate: 0 0; transition: scale .42s cubic-bezier(.34, 1.56, .64, 1), translate .42s cubic-bezier(.34, 1.56, .64, 1), opacity .12s var(--ease-out); }
 html.calm .nav-badge, html.calm .nav-badge.show { translate: 0 0; transition: none; }
 @media (prefers-reduced-motion: reduce) { .nav-badge, .nav-badge.show { translate: 0 0; transition: none; } }
+
+/* Dunkelmodus breitet sich als Kreis vom Knopf aus */
+html.thema-kreis * { view-transition-name: none !important; }
+html.thema-kreis::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html.thema-kreis::view-transition-new(root) { animation: thema-kreis .52s cubic-bezier(.65, 0, .35, 1) both; mix-blend-mode: normal; }
+@keyframes thema-kreis { from { clip-path: circle(0 at var(--kreis-x) var(--kreis-y)); } to { clip-path: circle(var(--kreis-r) at var(--kreis-x) var(--kreis-y)); } }
