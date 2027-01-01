@@ -1436,6 +1436,8 @@ html.dunkel .vl-block::after { background: #2D6A6A; color: #F3F8F7; border-radiu
 html.dunkel .lsp .vl-satz { background: #D4B5B0; border-radius: 4px; color: #1E3B44; --fg: #1E3B44; --fg-soft: #2C4A52; }
 html.dunkel .lsp .vl-satz:not(.btn), html.dunkel .lsp .vl-satz:not(.btn) * { color: #E6EEEC !important; }
 html.dunkel :is(.ev-filter, .tl-wahl).mit-knopf button[aria-pressed="true"] { background: none !important; }
+html.dunkel .toast[data-tiefe]:not(.leaving) { background: color-mix(in oklab, var(--deep) 66%, #A8C5C0); }
+html.dunkel .toast[data-tiefe="2"]:not(.leaving) { background: color-mix(in oklab, var(--deep) 44%, #A8C5C0); }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

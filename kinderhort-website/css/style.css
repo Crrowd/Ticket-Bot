@@ -5190,3 +5190,15 @@ html:not(.vl-laeuft) .vl-aus, .vl-laeuft .vl-an { display: none !important; }
 :is(.ev-filter, .tl-wahl):not(.mit-knopf) > .vs-knob { display: none; }
 :is(.ev-filter, .tl-wahl).mit-knopf button[aria-pressed="true"] { background: none !important; box-shadow: none !important; }
 html.calm .vs-knob { transition: none; }
+
+/* Hinweise unten: liegen übereinander statt zu springen */
+.toasts > .toast { grid-area: 1 / 1; align-self: end; transform-origin: 50% 0; }
+.toast[data-tiefe]:not(.leaving) { translate: 0 -12px; scale: .93; overflow: hidden; white-space: nowrap; pointer-events: none; background: color-mix(in oklab, var(--deep) 66%, #A8C5C0); }
+.toast[data-tiefe="2"]:not(.leaving) { translate: 0 -23px; scale: .86; background: color-mix(in oklab, var(--deep) 44%, #A8C5C0); }
+.toast > * { transition: opacity .18s var(--ease-out); }
+.toast[data-tiefe] > *, .toast[data-tiefe].mit-zeit::after { opacity: 0; }
+/* Zähler am Menü: springt schräg aus dem Knopf */
+.nav-badge { translate: -9px 9px; transition: scale .2s var(--ease-out), translate .2s var(--ease-out), opacity .15s var(--ease-out); }
+.nav-badge.show { translate: 0 0; transition: scale .42s cubic-bezier(.34, 1.56, .64, 1), translate .42s cubic-bezier(.34, 1.56, .64, 1), opacity .12s var(--ease-out); }
+html.calm .nav-badge, html.calm .nav-badge.show { translate: 0 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .nav-badge, .nav-badge.show { translate: 0 0; transition: none; } }

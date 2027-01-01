@@ -278,26 +278,38 @@
   toasts.setAttribute("role", "status");
   toasts.setAttribute("aria-live", "polite");
   document.body.appendChild(toasts);
-  function toast(text, undoLabel, undo) {
+  function toast(text, undoLabel, undo, thema) {
     var t = document.createElement("div");
     t.className = "toast";
     t.innerHTML = '<span class="toast-ok">' + svg(ICON.check, 18) + "</span><span></span>";
     t.querySelector("span:not(.toast-ok)").textContent = text;
-    function leave() { t.classList.add("leaving"); setTimeout(function () { t.remove(); }, 200); }
+    function leave() { if (t.classList.contains("leaving")) return; t.classList.add("leaving"); stapel(); setTimeout(function () { t.remove(); }, 200); }
+    t._weg = leave;
+    /* Mehrere Hinweise liegen wie Karten übereinander: der neueste vorn, ältere schauen oben heraus und warten */
+    function stapel() {
+      var da = $$(".toast:not(.leaving)", toasts).reverse(), breit = da[0] && da[0].offsetWidth;
+      da.forEach(function (x, i) {
+        if (i > 2) { x._weg(); return; }
+        if (i) { x.setAttribute("data-tiefe", i); x.style.width = breit + "px"; x.inert = true; if (x._halt) x._halt(); }
+        else if (x.hasAttribute("data-tiefe")) { x.removeAttribute("data-tiefe"); x.style.width = ""; x.inert = false; if (x._weiter) x._weiter(); }
+      });
+    }
     if (undo) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = undoLabel;
       b.addEventListener("click", function () { undo(); leave(); });
       t.appendChild(b);
     }
-    while (toasts.children.length > 1) toasts.firstChild.remove();
-    toasts.appendChild(t);
+    /* Gleiches Thema (derselbe Termin, derselbe Schalter): der alte Hinweis stimmt nicht mehr und geht */
+    if (thema) { $$(".toast:not(.leaving)", toasts).forEach(function (x) { if (x._thema === thema) x._weg(); }); t._thema = thema; }
+    toasts.appendChild(t); stapel();
     if (!undo) { setTimeout(leave, 2600); return; }
     /* Mit „Rückgängig“: eine feine Linie zeigt die verbleibende Zeit; Maus oder Finger darauf hält sie an */
     var rest = 7000, seit = Date.now(), uhr = setTimeout(leave, rest);
     t.classList.add("mit-zeit"); t.style.setProperty("--dauer", rest + "ms");
     var halt = function () { if (!uhr) return; clearTimeout(uhr); uhr = null; rest -= Date.now() - seit; t.classList.add("haelt"); };
-    var weiter = function () { if (uhr || !t.isConnected || t.classList.contains("leaving")) return; seit = Date.now(); uhr = setTimeout(leave, Math.max(rest, 1500)); t.classList.remove("haelt"); };
+    var weiter = function () { if (uhr || !t.isConnected || t.classList.contains("leaving") || t.hasAttribute("data-tiefe")) return; seit = Date.now(); uhr = setTimeout(leave, Math.max(rest, 1500)); t.classList.remove("haelt"); };
+    t._halt = halt; t._weiter = weiter;
     t.addEventListener("pointerenter", halt); t.addEventListener("pointerleave", weiter);
     t.addEventListener("focusin", halt); t.addEventListener("focusout", weiter);
     t.addEventListener("touchstart", halt, { passive: true }); t.addEventListener("touchend", function () { setTimeout(weiter, 1200); });
@@ -1123,7 +1135,7 @@
           { transform: "translate(" + dx + "px," + dy + "px) scale(.2)", opacity: .2 }
         ], { duration: 600, easing: EASE_IO }).onfinish = function () { f.remove(); refreshSaved(true); };
       } else refreshSaved(on);
-      toast(on ? "Termin gemerkt" : "Nicht mehr gemerkt", "Rückgängig", function () { btn.click(); });
+      toast(on ? "Termin gemerkt" : "Nicht mehr gemerkt", "Rückgängig", function () { btn.click(); }, btn);
     });
   });
   refreshSaved(false);
@@ -3267,7 +3279,7 @@
       b.addEventListener("click", function () {
         calm = !calm; store("ruhig", calm ? "1" : null); root.classList.toggle("calm", calm); reduced = calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
         $$(".js-calm").forEach(function (x) { x.setAttribute("aria-checked", calm); var xt = $(".fs-t", x) || x; xt.textContent = calm && !$(".schalter", x) ? fuT(xt, "bew_an", "Bewegung an") : fuT(xt, "bew_aus", "Bewegung aus"); });
-        toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet");
+        toast(calm ? "Bewegung ausgeschaltet" : "Bewegung eingeschaltet", 0, 0, "ruhig");
       });
     });
     /* Milchglas der Kopfleiste: außerhalb des Seitenwechsels ohne Übergangsnamen, sonst zeichnet der Browser nichts weich */
@@ -3313,7 +3325,7 @@
           var vt = document.startViewTransition(wechsel), weg = function () { root.classList.remove("thema-wechsel"); };
           vt.finished.then(weg, weg);
         } else wechsel();
-        toast(an ? "Dunkelmodus eingeschaltet" : "Hellmodus eingeschaltet");
+        toast(an ? "Dunkelmodus eingeschaltet" : "Hellmodus eingeschaltet", 0, 0, "dunkel");
       });
     });
   })();
