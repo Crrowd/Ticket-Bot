@@ -5329,3 +5329,36 @@ html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg x
   html body .main-nav > ul > li > a.nav-cta { margin: 16px 0 0 !important; }
   html body .main-nav .mega .mm-bild { display: none !important; }
 }
+
+/* Leichte Sprache und Sprachen-Seite: vier Abkürzungen zu den häufigsten Fragen */
+.lsp-schnell { margin: 0 0 28px; }
+.lsp-schnell ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lsp .lsp-schnell li { margin: 0; display: grid; font-size: 1.05rem; line-height: 1.35; }
+.lsp-schnell a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 16px; background: #F1E5E3; color: #1E3B44; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; transition: scale .16s var(--ease-out); }
+.lsp-schnell li:is(:nth-child(2), :nth-child(3)) a { background: #E2EDEB; }
+.lsp-schnell .lsp-zk { background: #fff; }
+.lsp-schnell a:active { scale: .98; }
+.lsp-schnell a:focus-visible { outline: 3px solid #2D6A6A; outline-offset: 3px; }
+@media (min-width: 701px) { .lsp-schnell a { flex-direction: row; align-items: center; } }
+html.dunkel .lsp-schnell a, html.dunkel .lsp-schnell li:is(:nth-child(2), :nth-child(3)) a { background: #4F6368; color: #E6EEEC; }
+html.dunkel .lsp-schnell li:is(:nth-child(1), :nth-child(4)) a { background: #725B5E; }
+html.dunkel .lsp-schnell .lsp-zk { background: #3E5156; }
+/* Datenschutz: aufklappbares Inhaltsverzeichnis */
+.inhalt { margin: 0 0 32px; border-radius: 16px; background: #E2EDEB; }
+.inhalt summary { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 18px; font-weight: 600; cursor: pointer; list-style: none; }
+.inhalt summary::-webkit-details-marker { display: none; }
+.inhalt summary small { font-size: .9rem; font-weight: 400; color: #4F656B; }
+.inhalt summary::after { content: ""; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.inhalt[open] summary::after { rotate: 225deg; margin-top: 4px; }
+.inhalt ul { list-style: none; margin: 0; padding: 0 18px 12px; }
+.inhalt li { margin: 0; border-top: 1px solid #C5D6D3; }
+.inhalt a { display: flex; align-items: center; min-height: 46px; padding: 6px 0; line-height: 1.35; text-decoration: none; }
+html.dunkel .inhalt { background: #4F6368; }
+html.dunkel .inhalt summary small { color: #D2DEDB; }
+html.dunkel .inhalt li { border-color: #725B5E; }
+/* E-Mail-Adresse nicht mitten im Wort umbrechen */
+@media (min-width: 361px) { .prose a[href^="mailto:"] { white-space: nowrap; } }
+html body .lsp .lsp-block { scroll-margin-top: 0; }
+html.dunkel body main .prose .inhalt { background: #4F6368 !important; }
+html.dunkel body main .prose .inhalt summary { background: none !important; color: #F3F8F7 !important; }
+html.dunkel body main .prose .inhalt summary small { color: #E6EEEC !important; }

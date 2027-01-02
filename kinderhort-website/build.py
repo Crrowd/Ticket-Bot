@@ -1884,6 +1884,14 @@ dsg += f'''<section class="section"><div class="container"><div class="prose rev
 <p class="muted">Stand: <mark>[Datum ergänzen]</mark></p>
 </div></div></section>'''
 dsg = rechtstext(dsg)
+# Inhaltsverzeichnis aus den nummerierten Überschriften
+_dz = []
+def _dz_h2(m):
+    _dz.append(re.sub("&shy;|\u00ad", "", m.group(1)))
+    return f'<h2 id="ds-{len(_dz)}">{m.group(1)}</h2>'
+dsg = re.sub(r"<h2>(\d+\. .*?)</h2>", _dz_h2, dsg)
+_dz_liste = "".join(f'<li><a href="#ds-{i}"><span>{h}</span></a></li>' for i, h in enumerate(_dz, 1))
+dsg = dsg.replace('<h2 id="ds-1">', f'<details class="inhalt no-print"><summary>Inhalt <small>{len(_dz)} Abschnitte</small></summary><ul>{_dz_liste}</ul></details><h2 id="ds-1">', 1)
 page("datenschutz.html", "Datenschutz", "Datenschutzerklärung des Kath. Kinder- und Jugendhorts Grombühl e. V., Würzburg.", "datenschutz.html", dsg)
 
 # =====================================================================

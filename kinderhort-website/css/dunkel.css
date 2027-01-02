@@ -1456,6 +1456,23 @@ html.dunkel.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.b
 @media (max-width: 760px) {
 html.dunkel.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary svg { color: #E6EEEC !important; stroke: #E6EEEC !important; }
 }
+html.dunkel .lsp-schnell a { border-radius: 16px; background: #725B5E; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .lsp-schnell li:is(:nth-child(2), :nth-child(3)) a { background: #4F6368; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .lsp-schnell .lsp-zk { background: #3E5156; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .lsp-schnell a:focus-visible { outline: 3px solid #D2DEDB; }
+html.dunkel.dunkel .lsp-schnell a, html.dunkel.dunkel .lsp-schnell li:is(:nth-child(2), :nth-child(3)) a { background: #4F6368; color: #E6EEEC; }
+html.dunkel.dunkel .lsp-schnell li:is(:nth-child(1), :nth-child(4)) a { background: #725B5E; }
+html.dunkel.dunkel .lsp-schnell .lsp-zk { background: #3E5156; }
+html.dunkel .inhalt { border-radius: 16px; background: #4F6368; color: #E6EEEC; --fg: #E6EEEC; --fg-soft: #D2DEDB; }
+html.dunkel .inhalt summary small { color: #D2DEDB; }
+html.dunkel .inhalt summary::after { border: solid currentColor; border-width: 0 2px 2px 0; }
+html.dunkel .inhalt li { border-top: 1px solid #C5D6D3; }
+html.dunkel.dunkel .inhalt { background: #4F6368; }
+html.dunkel.dunkel .inhalt summary small { color: #D2DEDB; }
+html.dunkel.dunkel .inhalt li { border-color: #725B5E; }
+html.dunkel.dunkel body main .prose .inhalt { background: #4F6368 !important; }
+html.dunkel.dunkel body main .prose .inhalt summary { background: none !important; color: #F3F8F7 !important; }
+html.dunkel.dunkel body main .prose .inhalt summary small { color: #E6EEEC !important; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

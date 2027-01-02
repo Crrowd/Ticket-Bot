@@ -299,9 +299,13 @@ def vorlesen(icon):
             f'<span class="vl-aus">{icon("stopp", 22)}</span><span class="vl-text">Seite vorlesen</span></button>')
 
 
+SCHNELL = ["krank", "zu", "platz", "weg"]
+
+
 def _bloecke(code, t, icon, krank_mail, platz_mail, site):
     pfeil = icon("right", 18)
     suf = "" if code == "de" else "-" + code
+    schnell = {}
     bl = []
     for bid, ic, titel, inhalt in t["bloecke"]:
         h = []
@@ -324,11 +328,15 @@ def _bloecke(code, t, icon, krank_mail, platz_mail, site):
                          f'<a class="btn btn-accent" href="{mail}">{icon("mail", 20)} {x[3]}</a></div>')
             elif x[0] == "google":
                 h.append(f'<p><a class="lsp-link" href="{google_link(site, code)}" target="_blank" rel="noopener noreferrer">{x[1]}&#8288;{pfeil}</a></p>')
+        if bid in SCHNELL:
+            schnell[bid] = f'<li><a href="#{bid}{suf}"><span class="lsp-zk" aria-hidden="true">{icon(ic, 22)}</span><span>{titel}</span></a></li>'
         bl.append(f'<section class="lsp-block reveal" id="{bid}{suf}"><span class="lsp-ic" aria-hidden="true">{icon(ic, 30)}</span>'
                   f'<div><h2>{titel}</h2>{"".join(h)}</div></section>')
-    kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1>{t["h1"]}</h1><p>{t["intro"]}</p>{vorlesen(icon) if code == "de" else ""}</header>'
+    kopf = f'<header class="lsp-kopf"><p class="lsp-marke">{icon("book", 22)} {t["marke"]}</p><h1 id="h1{suf}">{t["h1"]}</h1><p>{t["intro"]}</p>{vorlesen(icon) if code == "de" else ""}</header>'
     schluss = f'<p class="lsp-normal reveal">{t["schluss"].format(pfeil=pfeil)}</p>' if "schluss" in t else ""
-    return kopf + "".join(bl) + schluss
+    # Abkürzungen ganz oben: dieselben Überschriften wie in den Karten darunter
+    nav = f'<nav class="lsp-schnell no-print" aria-labelledby="h1{suf}"><ul>{"".join(schnell[b] for b in SCHNELL if b in schnell)}</ul></nav>'
+    return kopf + nav + "".join(bl) + schluss
 
 
 def zurueck(icon):
