@@ -5288,3 +5288,23 @@ html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg x
   .site-footer .fs-hilfen > li > .fs-z, .site-footer .fs-ue .ue-knopf { min-height: 44px; padding-block: 8px; }
 }
 @media (min-width: 1200px) { .footer-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.02fr) minmax(0, 1.15fr) minmax(0, .75fr) minmax(0, 1.3fr); } }
+
+/* Bereichsseiten am Handy: Auskunft zuerst, weniger doppelt */
+.yearline + .plan-knoepfe { margin: 24px 0 0; }
+.sz-liste .sz-an { flex: 1 1 5em; min-width: min-content; }
+@media (max-width: 760px) {
+  html body:not(.x):not(.start) main .anm-grid .anm-card { padding: 0; background: none; box-shadow: none; border: 0; border-radius: 0; }
+  body:not(.start) .anm-grid { gap: 10px !important; }
+  .anm-grid .anm-card :is(h3, p) { display: none; }
+  body:not(.start) .anm-grid .anm-card .btn { justify-self: stretch; justify-content: center; margin: 0; }
+  body:not(.start) .anm-grid .anm-card + .anm-card .btn { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; border-color: transparent; }
+  html.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary { background: transparent !important; color: #E6EEEC !important; box-shadow: inset 0 0 0 1.5px currentColor; }
+  .groups { gap: 8px 6px; }
+  .groups > .muted { flex: 1 0 100%; }
+  .group-chip { gap: 7px; padding: 5px 11px 5px 5px; }
+}
+@media (max-width: 760px) {
+  .group-chip { font-size: .96rem; }
+  .group-chip .group-ic { width: 28px; height: 28px; }
+  html.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary svg { color: #E6EEEC !important; stroke: #E6EEEC !important; }
+}

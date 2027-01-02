@@ -801,10 +801,10 @@ def ferienplan_section(cls="alt", kurz=False, kicker="Schließtage"):
     if kurz:
         return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                        "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
+                       '<div class="yearline reveal" data-yearline data-liste></div>'
                        f'<div class="btn-row no-print plan-knoepfe reveal"><a class="btn btn-primary" href="aktuelles.html#ferienplan">{icon("calendar", 20)} Ganzen Ferienplan ansehen</a>'
                        f'<a class="btn btn-ghost" href="downloads.html#abo">{icon("calendar", 20)} Schließtage abonnieren</a>'
                        f'<button class="btn btn-ghost js-print-plan" type="button">{icon("file", 20)} Ferienplan drucken</button></div>'
-                       '<div class="yearline reveal" data-yearline data-liste></div>'
                        f'<table class="plan plan-druck" hidden><thead><tr><th scope="col">Wann?</th><th scope="col">Wir haben geöffnet bis&nbsp;…</th><th scope="col">Erster Schließtag</th><th scope="col">Letzter Schließtag</th><th scope="col">Wir öffnen wieder am&nbsp;…</th><th scope="col" class="num">Schließtage</th></tr></thead><tbody>{"".join(plan_rows())}</tbody></table>', cls=cls)
     return section("ferienplan", kicker, f"Schließtage {PLAN_JAHR}",
                    "In allen Abteilungen des Hauses haben wir an maximal 30 gleichen Tagen im Jahr geschlossen. " + stand("schliesstage.csv"),
@@ -1434,7 +1434,7 @@ hort += section("raeume", "", "Räume für Hausaufgaben, Kreativität und Erholu
 ]), cls="alt")
 hort += section("rundgang", "Virtueller Rundgang", "Möchten Sie mehr vom Kinderhort sehen?",
                 "Herzlich willkommen bei unserem virtuellen Rundgang. Klicken Sie auf ein Bild, um es groß anzusehen.", tour("hort", hort_tour))
-hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", timeline([
+hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", tag_kurz(timeline([
     ("6:45 – 8:00 Uhr", "In der Frühbetreuung können die Kinder vor der Schule schon spielen oder sich noch ein wenig ausruhen. Gemeinsam gehen die Schulkinder dann zu Unterrichtsbeginn in die Schule."),
     ("11:15 Uhr", "Jetzt haben die ersten Kinder bereits Schulschluss und im Hort die Möglichkeit, draußen zu spielen, das Gespräch mit den Erzieherinnen und Erziehern zu suchen oder sich nach dem anstrengenden Schultag erst einmal auszuruhen und zu entspannen."),
     ("12:00 – 13:45 Uhr", "Gleitendes Mittagessen in gemütlicher Runde. Gleichzeitig stehen den Kindern in dieser Zeit alle Bereiche des Hortes zum Spielen zur Verfügung."),
@@ -1447,7 +1447,7 @@ hort += section("tagesablauf", "", "Der Tagesablauf des Kinderhorts", "", timeli
     ("14:30 – 16:30 Uhr", "Freitagsausflug und Freispielzeit: Je nach Interessen, Jahreszeit oder Gruppenthema geht es in die Stadt, in die Natur, zu Veranstaltungen, zum Spielen oder zum Sport. Die Teilnahme ist freiwillig. Wer nicht mitkommt, wird im Hort betreut. Freitags gibt es keine Hausaufgaben."),
     "Täglich",
     ("17:00 – 18:00 Uhr", "Die allgemeine Hortzeit endet um 17:00 Uhr. Kinder, deren Eltern mehr Zeit gebucht haben, besuchen bis 18:00 Uhr den Spätdienst."),
-]) + f'''<figure class="angebote-tafel reveal"><a href="img/hort-angebote.jpg" data-full="img/hort-angebote.jpg" data-group="angebote" data-title="Unsere Angebotstafel" data-text="Jede Woche hängt im Hort, was es in der Angebotszeit gibt, z. B. Plätzchen backen, Musizieren oder tiergestützte Pädagogik." aria-label="Angebotstafel groß ansehen">{img("img/hort-angebote.jpg", "Angebotstafel im Hort mit den Angeboten von Montag bis Freitag", sizes="(max-width: 900px) 100vw, 720px")}</a><figcaption><strong>So sieht eine Angebotswoche aus</strong> Die Tafel im Hort zeigt, was es in der Angebotszeit gibt, zum Beispiel Plätzchen backen, Musizieren oder tiergestützte Pädagogik.</figcaption></figure>''', cls="alt")
+])) + f'''<figure class="angebote-tafel reveal"><a href="img/hort-angebote.jpg" data-full="img/hort-angebote.jpg" data-group="angebote" data-title="Unsere Angebotstafel" data-text="Jede Woche hängt im Hort, was es in der Angebotszeit gibt, z. B. Plätzchen backen, Musizieren oder tiergestützte Pädagogik." aria-label="Angebotstafel groß ansehen">{img("img/hort-angebote.jpg", "Angebotstafel im Hort mit den Angeboten von Montag bis Freitag", sizes="(max-width: 900px) 100vw, 720px")}</a><figcaption><strong>So sieht eine Angebotswoche aus</strong> Die Tafel im Hort zeigt, was es in der Angebotszeit gibt, zum Beispiel Plätzchen backen, Musizieren oder tiergestützte Pädagogik.</figcaption></figure>''', cls="alt")
 hort += section("auszeichnung", "", "Der Kath. Kinder- und Jugendhort Grombühl bietet mehr als Betreuung …", "", f'''
 <div class="split split-top">
   <div class="reveal kurz-lesen"><p>Wir betrachten jedes Kind stärkenorientiert. Wir fördern die Selbstständigkeit der Schulkinder durch unser gruppenübergreifendes Konzept, das den Kindern die Möglichkeit gibt, selbst zu bestimmen, wo und mit wem sie spielen oder wie sie ihre Freizeit gestalten. Altersübergreifende Kontakte zu Jüngeren und Älteren stärken die Kinder in Verantwortungsübernahme, Rücksicht und Eigenverantwortlichkeit. Zahlreiche Partizipationsmöglichkeiten zeigen den Kindern, wie sie Einfluss auf ihren Alltag im Kinderhort nehmen und diesen selbst mitbestimmen können, z. B. in Kinderkonferenzen, Kinderbefragungen und Gruppengesprächen mit den Erziehern.</p></div>

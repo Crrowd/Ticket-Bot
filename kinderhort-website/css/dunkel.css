@@ -1448,6 +1448,14 @@ html.dunkel .search-list a.sr-text[aria-selected="true"] em { color: #E6EEEC; }
 html.dunkel .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: #E6EEEC; }
 html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 20px !important; }
 html.dunkel.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C5C0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }
+@media (max-width: 760px) {
+html.dunkel body:not(.x):not(.start) main .anm-grid .anm-card { background: none; border: 0; border-radius: 0; }
+html.dunkel body:not(.start) .anm-grid .anm-card + .anm-card .btn { background: transparent; border-color: transparent; }
+html.dunkel.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary { background: transparent !important; color: #E6EEEC !important; }
+}
+@media (max-width: 760px) {
+html.dunkel.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary svg { color: #E6EEEC !important; stroke: #E6EEEC !important; }
+}
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
