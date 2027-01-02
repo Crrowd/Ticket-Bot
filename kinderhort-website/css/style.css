@@ -5244,3 +5244,7 @@ html.calm .lb-reihe button { transition: none; }
 .search-list a.sr-text mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .search-list a.sr-text[aria-selected="true"] em { color: var(--ink); }
 .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: var(--ink); }
+
+/* Auswahlfelder im Formular: eigener Pfeil mit Abstand zum Rand */
+.sf-feld select { -webkit-appearance: none; appearance: none; padding-right: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 20px !important; }
+html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C5C0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }

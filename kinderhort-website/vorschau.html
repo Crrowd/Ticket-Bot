@@ -5252,6 +5252,10 @@ html.calm .lb-reihe button { transition: none; }
 .search-list a.sr-text[aria-selected="true"] em { color: var(--ink); }
 .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: var(--ink); }
 
+/* Auswahlfelder im Formular: eigener Pfeil mit Abstand zum Rand */
+.sf-feld select { -webkit-appearance: none; appearance: none; padding-right: 46px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 20px !important; }
+html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C5C0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }
+
 /* Automatisch erzeugt von build.py – nicht von Hand ändern. */
 .lq-baellebad { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAwAA8BgJbACdAEPh73a5VeAAP7oL1N5R0MNjOcSAru9g+tJveYlhbfjB4i5d7jgfld92ZLHRyeBpKvdQUm4CaR4Wm0TNWqP73mxRdY4IAAA); }
 .lq-bauecke-2 { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAQCdASoQAAwAA8BgJQBOgMXhW+0iAAD2ufidlmoA6jus4LLBIamoOgvKvb1ULui6sj+gups24mptpi3q9We0UxemyX9Tb999RAbPn1RK473DB06hBUvR/7qse8AOw1opARWNKwAAAA==); }
@@ -6794,6 +6798,8 @@ html.dunkel .search-list a.sr-text em { color: var(--fg-soft); }
 html.dunkel .search-list a.sr-text mark { background: none; color: inherit; text-decoration-color: var(--rose-deep); }
 html.dunkel .search-list a.sr-text[aria-selected="true"] em { color: #E6EEEC; }
 html.dunkel .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: #E6EEEC; }
+html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 20px !important; }
+html.dunkel.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C5C0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
@@ -8434,6 +8440,19 @@ window.KITA_WISSEN = [{"s":"Startseite","h":"","u":"#index","x":"Lindleinstraße
   document.addEventListener("focusin", function (e) {
     var el = e.target;
     if (!touch.matches || !/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.closest("dialog")) return;
+    /* Im Formular ruhig bleiben: nur so weit schieben, dass Feld und Hinweis über der Tastatur stehen */
+    if (el.closest(".sf")) {
+      setTimeout(function () {
+        if (document.activeElement !== el) return;
+        var tippt = el.tagName !== "SELECT" && !/radio|checkbox/.test(el.type), fe = (el.closest(".sf-feld") || el).getBoundingClientRect();
+        var obr = vv ? vv.offsetTop : 0, unten = root.classList.contains("kb-open") ? obr + vv.height : window.innerHeight * (tippt ? .55 : 1);
+        var o = Math.min(fe.top, el.getBoundingClientRect().top - 30), u = Math.max(el.getBoundingClientRect().bottom, Math.min(fe.bottom, o + 190));
+        var d = u > unten - 20 ? u - unten + 20 : 0;
+        if (o - d < obr + 92) d = o - obr - 92;
+        if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: reduced || root.classList.contains("calm") ? "instant" : "smooth" });
+      }, 380);
+      return;
+    }
     setTimeout(function () {
       var oben = (vv ? vv.offsetTop : 0) + 72, y = el.getBoundingClientRect().top + window.scrollY - oben - 8;
       window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
@@ -12339,7 +12358,8 @@ window.KITA_WISSEN = [{"s":"Startseite","h":"","u":"#index","x":"Lindleinstraße
         });
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
-        var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
+        var top = sf.getBoundingClientRect().top; /* Am Handy rückt das gewählte Anliegen nach oben, statt unter der alten Überschrift zu stehen */
+        if (!still && (top < 70 || (top > 110 && innerWidth < 760 && sf.classList.contains("sf-drin")))) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
         if (still) return;
         var h1 = buehne.offsetHeight;
         if (lauf) lauf.cancel();

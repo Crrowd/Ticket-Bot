@@ -115,6 +115,19 @@
   document.addEventListener("focusin", function (e) {
     var el = e.target;
     if (!touch.matches || !/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.closest("dialog")) return;
+    /* Im Formular ruhig bleiben: nur so weit schieben, dass Feld und Hinweis über der Tastatur stehen */
+    if (el.closest(".sf")) {
+      setTimeout(function () {
+        if (document.activeElement !== el) return;
+        var tippt = el.tagName !== "SELECT" && !/radio|checkbox/.test(el.type), fe = (el.closest(".sf-feld") || el).getBoundingClientRect();
+        var obr = vv ? vv.offsetTop : 0, unten = root.classList.contains("kb-open") ? obr + vv.height : window.innerHeight * (tippt ? .55 : 1);
+        var o = Math.min(fe.top, el.getBoundingClientRect().top - 30), u = Math.max(el.getBoundingClientRect().bottom, Math.min(fe.bottom, o + 190));
+        var d = u > unten - 20 ? u - unten + 20 : 0;
+        if (o - d < obr + 92) d = o - obr - 92;
+        if (Math.abs(d) > 4) window.scrollBy({ top: d, behavior: reduced || root.classList.contains("calm") ? "instant" : "smooth" });
+      }, 380);
+      return;
+    }
     setTimeout(function () {
       var oben = (vv ? vv.offsetTop : 0) + 72, y = el.getBoundingClientRect().top + window.scrollY - oben - 8;
       window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
@@ -4020,7 +4033,8 @@
         });
         var ziel = $("h3", neu) || neu.querySelector("input, select, textarea, button");
         if (ziel && fokus !== false) { if (ziel.tagName === "H3") ziel.setAttribute("tabindex", "-1"); ziel.focus({ preventScroll: true }); }
-        var top = sf.getBoundingClientRect().top; if (top < 70 && !still) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
+        var top = sf.getBoundingClientRect().top; /* Am Handy rückt das gewählte Anliegen nach oben, statt unter der alten Überschrift zu stehen */
+        if (!still && (top < 70 || (top > 110 && innerWidth < 760 && sf.classList.contains("sf-drin")))) window.scrollBy({ top: top - 90, behavior: ruhig() ? "auto" : "smooth" });
         if (still) return;
         var h1 = buehne.offsetHeight;
         if (lauf) lauf.cancel();

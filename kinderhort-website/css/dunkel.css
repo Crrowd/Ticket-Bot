@@ -1446,6 +1446,8 @@ html.dunkel .search-list a.sr-text em { color: var(--fg-soft); }
 html.dunkel .search-list a.sr-text mark { background: none; color: inherit; text-decoration-color: var(--rose-deep); }
 html.dunkel .search-list a.sr-text[aria-selected="true"] em { color: #E6EEEC; }
 html.dunkel .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: #E6EEEC; }
+html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A6A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 15px center !important; background-size: 20px !important; }
+html.dunkel.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C5C0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }
