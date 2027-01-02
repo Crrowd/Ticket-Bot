@@ -1960,10 +1960,10 @@ with open(os.path.join(W, "manifest.webmanifest"), "w", encoding="utf-8") as f:
 
 # ---------- Suchindex (Schnellsuche, Strg+K) ----------
 def _bereich(page, name, extra):
-    secs = [("ueberblick", "Zielgruppe & Öffnungszeiten", "alter uhrzeit zeiten wann geöffnet küche essen mittagessen"),
+    secs = [("ueberblick", "Zielgruppe & Öffnungszeiten", "alter uhrzeit zeiten wann geöffnet"),
             ("raeume", "Räumlichkeiten", "räume gruppenraum turnraum weißer raum garten gruppen"),
             ("rundgang", "Virtueller Rundgang", "fotos bilder galerie ansehen"),
-            ("tagesablauf", "Tagesablauf", "ablauf bringzeit abholzeit abholen mittagsschlaf hausaufgaben"),
+            ("tagesablauf", "Tagesablauf", "ablauf bringzeit abholzeit abholen " + ("hausaufgaben" if name == "Kinderhort" else "mittagsschlaf")),
             ("auszeichnung", "Das zeichnet uns aus", "vorteile besonderheiten konzept fachkraft"),
             ("fragen", "Häufige Fragen", "faq fragen antworten windeln eingewöhnung brotzeit krank ferien katholisch"),
             ("anmeldung", "Platz anfragen & Kennenlernen", "anmeldung anmelden platz anfragen kennenlernen besichtigung aufnahme"),
@@ -2013,6 +2013,7 @@ kita = {
     "feiertage": [{"datum": d(r["Datum"]).isoformat(), "name": r["Feiertag"]} for r in FEIERTAGE],
     "planEnde": (d(SCHLIESSTAGE[-1]["wieder geöffnet"]) if SCHLIESSTAGE else dt.date(_KJ + 1, 8, 31)).isoformat(),
     "oeffnung": "06:45", "schluss": "18:00",
+    "speiseplanBis": d(SPEISEPLAN[-1]["Datum"]).isoformat() if SPEISEPLAN else "",
     "termine": [{"von": d(r["von"]).isoformat(), "bis": d(r["bis"] or r["von"]).isoformat(), "titel": r["Titel"], "text": r["Beschreibung"], "bereich": r.get("_b", [])} for r in TERMINE],
     "suche": [{"t": t, "s": sub, "u": u, "k": k} for t, sub, u, k in SUCHE],
     "glossar": GLOSSAR,
@@ -2128,7 +2129,7 @@ def _wissen():
     class P(HTMLParser):
         def __init__(self, datei):
             super().__init__(convert_charrefs=True); self.d = datei; self.stapel = []; self.aus = 0; self.inmain = False
-            self.id = ""; self.h2 = ""; self.h3 = ""; self.buf = []; self.teile = []; self.hbuf = None; self.frage = None
+            self.id = ""; self.h2 = ""; self.h3 = ""; self.buf = []; self.teile = []; self.hbuf = None; self.frage = None; self.dt = ""
         def handle_starttag(self, tag, a):
             a = dict(a); kl = a.get("class", "") or ""
             if tag == "main": self.inmain = True
@@ -2153,6 +2154,8 @@ def _wissen():
                 elif tag == "summary": self.frage = h if h.endswith("?") else (self.h2 + " › " + h if self.h2 else h)
                 else: self.h3 = h
             elif tag == "details": self.flush(); self.frage = None
+            elif tag == "dt" and self.d == "kontakt.html": self.dt = re.sub(r"\s+", " ", "".join(self.buf)).strip(); self.buf = []   # „Parken“, „Haltestelle“: gehört vor die Angabe dahinter
+            elif tag == "dd" and self.dt: self.buf.insert(0, self.dt + ": "); self.dt = ""; self.flush()
             elif tag in BLOCK: self.flush()
             elif tag in ("a", "span", "small", "strong", "b", "time", "button"): (self.hbuf if self.hbuf is not None else self.buf).append(" ")
         def handle_data(self, t):
@@ -2178,7 +2181,7 @@ def _wissen():
             else:
                 alle.append(dict({"s": name, "h": h, "u": u, "x": x}, **({"f": 1} if frage else {})))
     with open(os.path.join(W, "js/wissen.js"), "w", encoding="utf-8") as f:
-        f.write("/* Automatisch erzeugt von build.py aus den Seiten – nicht von Hand ändern. Für den Fragen-Helfer auf der Kontaktseite. */\n")
+        f.write("/* Automatisch erzeugt von build.py aus den Seiten – nicht von Hand ändern. Für die Suche und den Fragen-Helfer auf der Kontaktseite. */\n")
         f.write("window.KITA_WISSEN = " + json.dumps(alle, ensure_ascii=False, separators=(",", ":")) + ";\n")
     # nur die Kontaktseite braucht das Wissen
     k = os.path.join(W, "kontakt.html"); t = open(k, encoding="utf-8").read()

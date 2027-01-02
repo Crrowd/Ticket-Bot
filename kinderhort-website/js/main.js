@@ -654,6 +654,16 @@
     remember(names[page] || h1.textContent.replace(/\s+/g, " ").trim(), "Seite", page);
   })();
 
+  /* Aus der Suche zu einer häufigen Frage: genau diese Frage aufklappen */
+  function frageAuf() {
+    var q = null; try { q = sessionStorage.getItem("frage-auf"); } catch (e) { return; }
+    if (!q || !/(^|:)fragen$/.test(hashText())) return;
+    var d = $$("details").filter(function (x) { var s = $("summary", x); return s && s.getClientRects().length && s.textContent.replace(/\s+/g, " ").trim().indexOf(q.replace(/\s+/g, " ").trim()) === 0; })[0]; if (!d) return;
+    sessionStorage.removeItem("frage-auf"); d.open = true;
+    setTimeout(function () { d.scrollIntoView({ block: "center", behavior: "auto" }); $("summary", d).focus({ preventScroll: true }); }, 350);
+  }
+  addEventListener("load", frageAuf); addEventListener("hashchange", frageAuf);
+
   /* ---------- Schnellsuche (Strg+K) ---------- */
   var searchBtns = $$(".js-search");
   if (K && K.suche && window.HTMLDialogElement) {
@@ -688,12 +698,62 @@
       }
       return true;
     };
+    /* Alle Texte der Seiten (js/wissen.js): erst beim ersten Öffnen der Suche laden */
+    var texte = [], geladen = false;
+    var FUELL = " der die das den dem des und oder ist sind ein eine einen mein meine meinem ihr ihre unser unsere wir ich sie es zu zum zur in im am an auf bei fuer mit von wie was wann wo wer gibt kann muss darf soll habe hat haben man mich mir auch noch kind kinder ";
+    function textIndex() {
+      var da = {};
+      texte = (window.KITA_WISSEN || []).filter(function (w) { if (!w.x || /^(Impressum|Datenschutz|Leichte Sprache)/.test(w.s) || /^Auch bei uns im Haus/.test(w.h) || da[w.x]) return false; da[w.x] = 1; return true; })
+        .map(function (w) { var k = (w.h || "").split(" › ").pop() || w.s; return { t: k, s: w.s, u: k === "Anschrift" ? "kontakt.html#anschrift" : w.u, x: w.x, f: !!w.f, nt: " " + norm(k), nx: " " + norm(w.x), ns: " " + norm(w.s) }; });
+    }
+    function texteLaden() {
+      if (geladen) return; geladen = true;
+      if (window.KITA_WISSEN) { textIndex(); return; }
+      var m = $('script[src*="js/main.js"]'); if (!m) return;
+      var s = document.createElement("script"); s.src = m.getAttribute("src").replace(/main\.js.*$/, "wissen.js");
+      s.onload = function () { textIndex(); if (dlg.open && input.value.trim()) render(); };
+      document.head.appendChild(s);
+    }
+    function wortteil(w) { return w.length > 6 ? w.slice(0, -2) : w.length === 6 && /en$/.test(w) ? w.slice(0, 4) : w.length > 4 ? w.slice(0, -1) : w; }
+    /* Was Eltern tippen und wie es auf der Seite heißt */
+    var AUCH = { essen: ["mittagess", "verpfleg"], mittag: ["mittagess"], schlafen: ["mittagsschl", "schlafraum"], draussen: ["aussengel", "garten"], spielplatz: ["aussengel"] };
+    var STATT = { parken: ["parken", "parkpl"], parkplatz: ["parken", "parkpl"], auto: ["parken", "parkpl"], bus: ["haltest"], bahn: ["haltest"], strassenbahn: ["haltest"], tram: ["haltest"] };
+    /* Zu den Kosten steht nichts auf der Webseite: das ehrlich sagen, statt das kostenlose Kalender-Abo anzubieten */
+    function nachKosten(q) { return /(^| )(was |wie viel |wieviel )?(kost|gebuehr|beitrag|beitraeg|preis|bezahl|essensgeld|elternbeitr)/.test(norm(q)) && !/kostenlos|kalender/.test(norm(q)) && !texte.some(function (d) { return /elternbeitr|gebuehr|monatsbeitr/.test(d.nx + d.nt); }); }
+    function kern(q) { var a = norm(q).split(" ").filter(Boolean), k = a.filter(function (w) { return FUELL.indexOf(" " + w + " ") < 0; }); return k.length ? k : a; }
+    /* Treffer im Text: jedes Wort muss vorkommen, am Wortanfang; häufige Fragen zählen mehr */
+    function textTreffer(q) {
+      var ws = kern(q).filter(function (w) { return w.length > 2; }).map(function (w) { return STATT[w] ? STATT[w] : w.length === 3 ? [w + " "] : [wortteil(w)].concat(AUCH[w] || []); }); if (!ws.length) return [];
+      return texte.map(function (d) {
+        var v = 0;
+        for (var i = 0; i < ws.length; i++) {
+          var imT = false, n = 0, imS = false;
+          ws[i].forEach(function (k) { var lang = k.length >= 6 ? k : " " + k; if ((d.nt + " ").indexOf(lang) >= 0) imT = true; n += (d.nx + " ").split(lang).length - 1; if ((d.ns + " ").indexOf(k.length > 3 ? k : " " + k) >= 0) imS = true; });
+          if (!imT && !n && !imS) return null;
+          v += (imT ? 3 : 0) + Math.min(n, 3) * .6;
+        }
+        /* häufige Fragen nach vorn, reine Aufzählungen ohne Sätze nach hinten */
+        return v ? { d: d, v: d.f ? v * 1.5 : d.x.split(/[.!?] |[.!?]$/).length - 1 < d.x.length / 140 ? v * .5 : v } : null;
+      }).filter(Boolean).sort(function (a, b) { return b.v - a.v; })
+        .filter(function (r, i, alle) { return alle.findIndex(function (y) { return y.d.t === r.d.t && (r.d.f || y.d.s === r.d.s); }) === i; })
+        .slice(0, 4).map(function (r) { return { t: r.d.t, s: r.d.s, u: r.d.u, x: r.d.x, f: r.d.f, w: [].concat.apply([], ws).map(function (k) { return k.trim(); }) }; });
+    }
+    /* Ausschnitt rund um das erste gefundene Wort, das Wort selbst hervorgehoben */
+    function ausschnitt(ziel, h) {
+      var ti = -1, woerter = h.x.split(/(\s+)/), pos = 0, tr = function (w) { var n = norm(w).trim(); return h.w.some(function (k) { return n.indexOf(k) === 0 || (k.length >= 6 && n.indexOf(k) > 0) || n.split(" ").some(function (z) { return z.indexOf(k) === 0; }); }); };
+      for (var i = 0; i < woerter.length; i++) if (woerter[i].trim() && tr(woerter[i])) { ti = i; break; }
+      var von = 0;
+      if (ti > 0) { for (von = ti, pos = 0; von > 0 && pos < 46; von--) { pos += woerter[von].length; if (von < ti && /[.!?…]$/.test(woerter[von - 1] || "")) break; } if (!woerter[von].trim()) von++; }
+      var n = 0; if (von > 0) ziel.appendChild(document.createTextNode(/[.!?…]$/.test(woerter[von - 2] || "") ? "" : "… "));
+      for (i = von; i < woerter.length && n < 125; i++) { n += woerter[i].length; if (woerter[i].trim() && tr(woerter[i])) { var m = document.createElement("mark"); m.textContent = woerter[i]; ziel.appendChild(m); } else ziel.appendChild(document.createTextNode(woerter[i])); }
+      if (i < woerter.length) ziel.appendChild(document.createTextNode(" …"));
+    }
     var index = K.suche.map(function (it) {
       var t = norm(it.t), all = norm(it.t + " " + it.s + " " + it.k);
       return { it: it, t: t, all: all, words: all.split(" ") };
     });
     var search = function (q) {
-      var tokens = norm(q).split(" ").filter(Boolean);
+      var tokens = kern(q);
       if (!tokens.length) {
         /* ohne Eingabe: zuerst die zuletzt angesehenen Seiten, dann die am häufigsten gebrauchten Wege */
         var here = location.pathname.split("/").pop() || "index.html";
@@ -702,18 +762,29 @@
         var basis = oft.map(function (t) { return index.filter(function (e) { return e.it.t === t && !/^Kinder/.test(e.it.s); })[0]; }).filter(Boolean).map(function (e) { return e.it; });
         return zuletzt.concat(basis.filter(function (b) { return !zuletzt.some(function (z) { return z.u === b.u; }); })).slice(0, 8);
       }
-      return index.map(function (e) {
+      if (nachKosten(q)) return [];
+      var tief = textTreffer(q);
+      var seiten = index.map(function (e) {
         var score = 0;
         for (var n = 0; n < tokens.length; n++) {
           var tk = tokens[n];
-          if (e.t.indexOf(tk) >= 0) score += 3;
-          else if (e.all.indexOf(tk) >= 0) score += 2;
+          if ((" " + e.t).indexOf(" " + tk) >= 0) score += 3.5;
+          else if (tk.length > 3 && e.t.indexOf(tk) >= 0) score += 1.8;
+          else if (e.words.indexOf(tk) >= 0) score += 2.4;
+          else if ((" " + e.all).indexOf(" " + tk) >= 0) score += 2;
+          else if (tk.length > 3 && e.all.indexOf(tk) >= 0) score += 1.6;
           else if (tk.length >= 4 && e.t.split(" ").some(function (w) { return near(w.slice(0, tk.length), tk) || near(w, tk); })) score += 1.5;
           else if (tk.length >= 4 && e.words.some(function (w) { return near(w.slice(0, tk.length + 1), tk) || near(w, tk); })) score += 1;
           else return null;
         }
         return { it: e.it, score: score };
-      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 8).map(function (r) { return r.it; });
+      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).map(function (r) { return r.it; });
+      /* Ohne gültigen Plan nicht zum leeren Speiseplan führen, außer man sucht genau danach */
+      if (!K.speiseplanBis || K.speiseplanBis < iso(new Date())) { if (norm(q).indexOf("speisep") < 0) seiten = seiten.filter(function (h) { return !/#speiseplan$/.test(h.u); }); }
+      if (!tief.length) return seiten.slice(0, 8);
+      /* Steht die Antwort schon da, braucht es den allgemeinen Verweis auf „Häufige Fragen“ nicht */
+      if (tief.some(function (h) { return h.f; })) seiten = seiten.filter(function (h) { return !/#fragen$/.test(h.u); });
+      return seiten.slice(0, 4).concat(tief);
     };
     /* „Meinten Sie …?“: Wörter, die so nirgends vorkommen, gegen den Wortschatz der Suche prüfen */
     var abst = function (a, b) {
@@ -726,7 +797,7 @@
     var korr = function (q) {
       var ws = norm(q).split(" ").filter(Boolean), out = [], neu = false;
       ws.forEach(function (w) {
-        if (w.length < 4 || index.some(function (e) { return e.all.indexOf(w) >= 0; })) { out.push(w); return; }
+        if (w.length < 4 || index.some(function (e) { return e.all.indexOf(w) >= 0; }) || texte.some(function (d) { var k = " " + wortteil(w); return d.nx.indexOf(k) >= 0 || d.nt.indexOf(k) >= 0; })) { out.push(w); return; }
         var best = null, bd = w.length >= 8 ? 3 : 2;
         Object.keys(wortschatz).forEach(function (k) { var d = Math.min(abst(w, k), k.length > w.length ? abst(w, k.slice(0, w.length)) + .5 : 99); if (d < bd || (d === bd && best && k.length < best.length)) { bd = d; best = k; } });
         if (best && bd <= (w.length >= 8 ? 2.5 : 1.5)) { var vw = wortschatz[best]; out.push(vw.charAt(0).toUpperCase() + vw.slice(1)); neu = true; } else out.push(w);
@@ -737,7 +808,8 @@
     var bindMeant = function () { var b = $(".sr-meant button", list); if (b) b.addEventListener("click", function () { input.value = b.textContent; render(); input.focus(); }); };
     var render = function () {
       hits = search(input.value);
-      meant = input.value.trim() ? korr(input.value) : null;
+      var kosten = nachKosten(input.value);
+      meant = input.value.trim() && !kosten ? korr(input.value) : null;
       var meantLi = meant ? '<li role="presentation" class="sr-meant"><p>Meinten Sie: <button type="button">' + escH(meant) + "</button>?</p></li>" : "";
       sel = 0;
       input.setAttribute("aria-expanded", hits.length ? "true" : "false");
@@ -745,8 +817,8 @@
       if (!hits.length) {
         /* Entwurf D: erst Vorschläge zum Antippen, dann direkt fragen */
         var VORSCHLAG = ["Ferien", "Krankmelden", "Speiseplan", "Öffnungszeiten", "Anmeldung"];
-        list.innerHTML = meantLi + '<li role="presentation" class="sl-leer"><p class="sl-t">Zu „' + escH(input.value.trim()) + '“ haben wir nichts gefunden</p>' +
-          '<p class="sl-s">Prüfen Sie die Schreibweise oder probieren Sie:</p><div class="sl-chips">' +
+        list.innerHTML = meantLi + '<li role="presentation" class="sl-leer"><p class="sl-t">' + (kosten ? "Zu den Kosten steht nichts auf unserer Webseite" : "Zu „" + escH(input.value.trim()) + "“ haben wir nichts gefunden") + "</p>" +
+          '<p class="sl-s">' + (kosten ? "Rufen Sie uns gern an oder schreiben Sie uns. Oder suchen Sie nach:" : "Prüfen Sie die Schreibweise oder probieren Sie:") + '</p><div class="sl-chips">' +
           VORSCHLAG.map(function (v) { return '<button type="button" class="sl-chip">' + v + "</button>"; }).join("") + "</div>" +
           '<p class="sl-s sl-frag">Lieber direkt fragen?</p><div class="sl-zwei">' +
           '<a class="sl-btn" href="tel:+4993127898920">' + svg(ICON.phone, 18) + " Anrufen</a>" +
@@ -764,6 +836,11 @@
       if (hatteTreffer && !reduced) { var k = 0; $$("li", list).forEach(function (li, i) { if (!vorher[hits[i].u + "|" + hits[i].t]) { li.classList.add("neu"); li.style.setProperty("--k", Math.min(k++, 5)); } }); }
       $$("a[role=option]", list).forEach(function (a, i) {
         $("span", a).textContent = hits[i].t; $("small", a).textContent = hits[i].s;
+        if (hits[i].x) {
+          a.classList.add("sr-text"); var aus = document.createElement("em"); ausschnitt(aus, hits[i]); a.appendChild(aus);
+          if (!i || !hits[i - 1].x) { var kopfz = document.createElement("li"); kopfz.className = "sr-kopf"; kopfz.setAttribute("role", "presentation"); kopfz.textContent = "Direkt von unserer Webseite"; a.parentNode.before(kopfz); }
+          a.addEventListener("click", function () { if (hits[i].f) { try { sessionStorage.setItem("frage-auf", hits[i].t); } catch (e) { /* dann eben nur zum Abschnitt */ } setTimeout(frageAuf, 60); } });
+        }
         if (hits[i].recent) { var tg = document.createElement("span"); tg.className = "recent-tag"; tg.textContent = "Zuletzt"; $("span", a).prepend(tg); }
         a.addEventListener("click", function () { remember(hits[i].t, hits[i].s, hits[i].u); });
       });
@@ -798,7 +875,7 @@
         dlg.style.setProperty("--l1", Math.max(0, lr.left - pl) + "px"); dlg.style.setProperty("--l2", Math.max(0, lr.right - pl) + "px");
         dlg.style.setProperty("--o1", Math.max(0, lr.top - pt) + "px"); dlg.style.setProperty("--o2", Math.max(0, lr.bottom - pt) + "px");
       }
-      input.value = "";
+      input.value = ""; texteLaden();
       list.classList.add("fresh");
       setTimeout(function () { list.classList.remove("fresh"); }, 500);
       render();

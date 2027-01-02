@@ -109,6 +109,8 @@ router = """
 })();
 """
 
+wissen = re.sub(r'"u":"([a-z-]+)\.html#([\w-]+)"', r'"u":"#\1:\2"', read("js/wissen.js"))
+wissen = re.sub(r'"u":"([a-z-]+)\.html"', r'"u":"#\1"', wissen)
 daten = re.sub(r'"u": "([a-z-]+)\.html#([\w-]+)"', r'"u": "#\1:\2"', read("js/daten.js"))
 daten = re.sub(r'"u": "([a-z-]+)\.html"', r'"u": "#\1"', daten)
 for k, v in PDFS.items():
@@ -127,7 +129,7 @@ html = f"""<!DOCTYPE html>
 <div class="preview-note">Vorschau der neuen Webseite – alle Seiten in einer Datei</div>
 {doc}
 <script>{img_map}</script>
-<script>{daten}</script>\n<script>{js}</script>
+<script>{daten}</script>\n<script>{wissen}</script>\n<script>{js}</script>
 <script>{router}</script>
 </body>
 </html>

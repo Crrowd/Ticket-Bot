@@ -1441,6 +1441,11 @@ html.dunkel .toast[data-tiefe="2"]:not(.leaving) { background: color-mix(in okla
 html.dunkel .lb-reihe button { border: 0; border-radius: 10px; background: rgb(var(--white-rgb) / .1); }
 html.dunkel .lb-reihe button:focus-visible { outline: 3px solid var(--rose); }
 html.dunkel .lightbox .lb-reihe img { border-radius: 0; }
+html.dunkel .search-list .sr-kopf { color: var(--fg-soft); }
+html.dunkel .search-list a.sr-text em { color: var(--fg-soft); }
+html.dunkel .search-list a.sr-text mark { background: none; color: inherit; text-decoration-color: var(--rose-deep); }
+html.dunkel .search-list a.sr-text[aria-selected="true"] em { color: #E6EEEC; }
+html.dunkel .search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: #E6EEEC; }
 
 /* ---------- Handarbeit: Feinkorrekturen ---------- */
 html.dunkel { --fg: #E6EEEC; --fg-soft: #D2DEDB; --rule: rgb(255 255 255 / .14); color-scheme: dark; }

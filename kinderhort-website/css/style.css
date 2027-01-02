@@ -5235,3 +5235,12 @@ html.calm .lb-reihe button { transition: none; }
 
 /* Bildansicht: das Nachbarbild beim Wischen */
 .lightbox .lb-nachbar { position: absolute; pointer-events: none; }
+
+/* Suche: Antworten mit Textausschnitt */
+.search-list .sr-kopf { padding: 14px 16px 4px; font-size: .84rem; font-weight: 600; color: var(--fg-soft); }
+.search-list .sr-kopf:first-child { padding-top: 6px; }
+.search-list a.sr-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; }
+.search-list a.sr-text em { grid-column: 1 / -1; font-style: normal; font-weight: 400; font-size: .92rem; line-height: 1.45; color: var(--fg-soft); }
+.search-list a.sr-text mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--rose-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.search-list a.sr-text[aria-selected="true"] em { color: var(--ink); }
+.search-list a.sr-text[aria-selected="true"] mark { text-decoration-color: var(--ink); }

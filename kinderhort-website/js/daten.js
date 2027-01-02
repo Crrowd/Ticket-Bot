@@ -105,6 +105,7 @@ window.KITA = {
  "planEnde": "2027-08-30",
  "oeffnung": "06:45",
  "schluss": "18:00",
+ "speiseplanBis": "2026-12-04",
  "termine": [
   {
    "von": "2026-12-04",
@@ -147,7 +148,7 @@ window.KITA = {
    "t": "Zielgruppe & Öffnungszeiten",
    "s": "Kinderkrippe",
    "u": "kinderkrippe.html#ueberblick",
-   "k": "alter uhrzeit zeiten wann geöffnet küche essen mittagessen"
+   "k": "alter uhrzeit zeiten wann geöffnet"
   },
   {
    "t": "Räumlichkeiten",
@@ -165,7 +166,7 @@ window.KITA = {
    "t": "Tagesablauf",
    "s": "Kinderkrippe",
    "u": "kinderkrippe.html#tagesablauf",
-   "k": "ablauf bringzeit abholzeit abholen mittagsschlaf hausaufgaben"
+   "k": "ablauf bringzeit abholzeit abholen mittagsschlaf"
   },
   {
    "t": "Das zeichnet uns aus",
@@ -201,7 +202,7 @@ window.KITA = {
    "t": "Zielgruppe & Öffnungszeiten",
    "s": "Kindergarten",
    "u": "kindergarten.html#ueberblick",
-   "k": "alter uhrzeit zeiten wann geöffnet küche essen mittagessen"
+   "k": "alter uhrzeit zeiten wann geöffnet"
   },
   {
    "t": "Räumlichkeiten",
@@ -219,7 +220,7 @@ window.KITA = {
    "t": "Tagesablauf",
    "s": "Kindergarten",
    "u": "kindergarten.html#tagesablauf",
-   "k": "ablauf bringzeit abholzeit abholen mittagsschlaf hausaufgaben"
+   "k": "ablauf bringzeit abholzeit abholen mittagsschlaf"
   },
   {
    "t": "Das zeichnet uns aus",
@@ -255,7 +256,7 @@ window.KITA = {
    "t": "Zielgruppe & Öffnungszeiten",
    "s": "Kinderhort",
    "u": "kinderhort.html#ueberblick",
-   "k": "alter uhrzeit zeiten wann geöffnet küche essen mittagessen"
+   "k": "alter uhrzeit zeiten wann geöffnet"
   },
   {
    "t": "Räumlichkeiten",
@@ -273,7 +274,7 @@ window.KITA = {
    "t": "Tagesablauf",
    "s": "Kinderhort",
    "u": "kinderhort.html#tagesablauf",
-   "k": "ablauf bringzeit abholzeit abholen mittagsschlaf hausaufgaben"
+   "k": "ablauf bringzeit abholzeit abholen hausaufgaben"
   },
   {
    "t": "Das zeichnet uns aus",
