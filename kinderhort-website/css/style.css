@@ -5308,3 +5308,24 @@ html.dunkel .sf-feld select { background-image: url("data:image/svg+xml,%3Csvg x
   .group-chip .group-ic { width: 28px; height: 28px; }
   html.dunkel body:not(.start) main .anm-grid .anm-card + .anm-card a.btn.btn-primary svg { color: #E6EEEC !important; stroke: #E6EEEC !important; }
 }
+
+/* Tablet und quer gehaltenes Handy: Karten nebeneinander statt riesig untereinander */
+@media screen and (min-width: 761px) and (max-width: 960px) {
+  body .lp-karten:not(.auch-karten), body .lp-schritte, body .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; align-items: stretch; }
+  body .auch-karten, body .downloads, body .downloads.two, body .nb-alle, body .lotse, body .dg { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+  body .lotse, body .dg { display: grid; align-items: start; max-width: none; }
+  html body:not(.x) main .info-card { padding: 20px; }
+  html body:not(.x) main .info-card .big { font-size: 1.3rem; line-height: 1.3; }
+  html body:not(.x) main :is(.lp-karten:not(.auch-karten), .lp-schritte) h3 { font-size: 20px; line-height: 26px; letter-spacing: -.02em; hyphens: manual; }
+  .lp-karten:not(.auch-karten) .lp-link { white-space: nowrap; }
+  html body .lp-karten:not(.auch-karten) .lp-karte .lp-link { padding-left: 14px; padding-right: 14px; font-size: 15px; }
+}
+/* Handy quer: Menü in zwei Spalten, damit alle Punkte ohne Scrollen zu sehen sind */
+@media screen and (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  html body.nav-open .main-nav, html.nav-open body .main-nav, html body .main-nav { padding-top: 76px !important; }
+  html body .main-nav > ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 24px; align-content: start; width: 100%; }
+  html body .main-nav > ul > li:not(.nav-extra) { grid-column: auto !important; grid-row: auto !important; margin-top: 0; margin-bottom: 0; }
+  html body .main-nav > ul > li.has-drop.open, html body .main-nav > ul > li:has(.nav-cta) { grid-column: 1 / -1 !important; }
+  html body .main-nav > ul > li > a.nav-cta { margin: 16px 0 0 !important; }
+  html body .main-nav .mega .mm-bild { display: none !important; }
+}
