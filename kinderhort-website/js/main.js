@@ -135,6 +135,30 @@
   }  /* Handy: Schließen-Knopf unten in Daumennähe */
   $$(".nav-zu").forEach(function (z) { z.addEventListener("click", function () { setMenu(false); closeTop = null; toggle.focus({ preventScroll: true }); }); });
 
+  /* Handy: das Menü kam von rechts und lässt sich mit dem Finger dorthin zurückschieben */
+  (function () {
+    var nav = $(".main-nav"), ul = nav && $("ul", nav), w0 = null; if (!toggle || !ul) return;
+    function lage(dx) { nav.style.transition = ul.style.transition = "none"; nav.style.clipPath = "inset(0 0 0 " + dx + "px)"; ul.style.translate = dx + "px 0"; }
+    function frei() { [nav, ul].forEach(function (x) { x.style.transition = ""; }); void nav.offsetWidth; nav.style.clipPath = ""; ul.style.translate = ""; }
+    nav.addEventListener("touchstart", function (e) {
+      if (w0 && w0.x) frei();
+      w0 = e.touches.length === 1 && document.body.classList.contains("nav-open") && getComputedStyle(nav).position === "fixed" ? { a: e.touches[0].clientX, b: e.touches[0].clientY, t: Date.now(), x: 0, achse: null } : null;
+    }, { passive: true });
+    nav.addEventListener("touchmove", function (e) {
+      if (!w0) return; var dx = e.touches[0].clientX - w0.a, dy = e.touches[0].clientY - w0.b;
+      if (!w0.achse && Math.abs(dx) + Math.abs(dy) > 10) w0.achse = dx > Math.abs(dy) * 1.3 ? "x" : "y";
+      if (w0.achse !== "x") return;
+      if (e.cancelable) e.preventDefault();
+      w0.x = Math.max(0, dx); lage(w0.x);
+    }, { passive: false });
+    function ende() {
+      var w = w0; w0 = null; if (!w || w.achse !== "x") return;
+      var zu = w.x > 110 || w.x > 30 && w.x / (Date.now() - w.t) > .4;
+      frei(); if (zu) { setMenu(false); overlayClosed(); toggle.focus({ preventScroll: true }); }
+    }
+    nav.addEventListener("touchend", ende); nav.addEventListener("touchcancel", ende);
+  })();
+
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = !document.body.classList.contains("nav-open");
@@ -432,7 +456,41 @@
     var k = reihe.children[idx];
     reihe.scrollTo({ left: k.offsetLeft + k.offsetWidth / 2 - reihe.clientWidth / 2, behavior: sanft && !reduced ? "smooth" : "auto" });
   }
+  /* Wischen wie in einer Fotos-App: das Nachbarbild hängt direkt daneben am Finger */
+  var nachbar = null, nachSchub = null;
+  function nachbarWeg() { if (nachbar) { nachbar.el.remove(); nachbar = null; } }
+  function nachbarHolen(seite) {
+    if (nachbar && nachbar.seite === seite) return;
+    nachbarWeg();
+    var el = group[(idx + seite + group.length) % group.length], n = lbFig.cloneNode(true), m = $("img", n), th = el.querySelector("img");
+    n.className = "lb-nachbar"; n.setAttribute("aria-hidden", "true"); n.style.transition = "none"; n.style.width = lbFig.offsetWidth + "px";
+    m.className = "ready"; m.removeAttribute("style"); m.alt = "";
+    m.src = th && th.complete && th.naturalWidth ? th.currentSrc || th.src : el.getAttribute("data-full");
+    $("figcaption strong", n).textContent = el.getAttribute("data-title") || ""; $("figcaption span", n).textContent = el.getAttribute("data-text") || "";
+    lb.insertBefore(n, lbFig.nextSibling);
+    n.style.setProperty("--lb-text", $("figcaption", n).offsetHeight + "px");
+    nachbar = { el: n, seite: seite };
+  }
+  function schieb(dx) {
+    lbFig.style.setProperty("--dx", dx + "px");
+    if (nachbar) nachbar.el.style.setProperty("--dx", dx + nachbar.seite * innerWidth + "px");
+  }
+  /* Nach dem Loslassen: fertig schieben (oder zurück), dann unsichtbar austauschen */
+  function gleiten(weiter) {
+    var n = nachbar, ms = reduced ? 0 : 280, uhr;
+    lbFig.style.transition = n.el.style.transition = ms ? "translate " + ms + "ms " + EASE_OUT : "none";
+    void n.el.offsetWidth;
+    schieb(weiter ? -n.seite * innerWidth : 0);
+    nachSchub = function () {
+      clearTimeout(uhr); nachSchub = null;
+      lbFig.style.transition = "none"; lbFig.style.removeProperty("--dx");
+      if (weiter) { show(idx + n.seite, 0, true); reiheZeig(true); }
+      nachbarWeg();
+    };
+    uhr = setTimeout(nachSchub, ms);
+  }
   function show(i, dir, taste) {
+    if (nachSchub) nachSchub();
     zoomReset();
     var prev = lbImg.classList.contains("ready") && lb.classList.contains("open") ? lbImg.getBoundingClientRect() : null;
     if (prev && !reduced && !taste) {
@@ -478,6 +536,8 @@
   }
   function hideLb() {
     var el = group[idx];
+    if (nachSchub) nachSchub();
+    nachbarWeg(); el = group[idx];
     zoom.on = false; zoomApply(); zoom.s = 2.5; zwei = null;
     if (flight) flight.cancel();
     /* Zurück in die Vorschau: falls sie in der Reihe verborgen ist, erst dorthin scrollen */
@@ -509,6 +569,7 @@
     $(".lb-close", lb).focus({ preventScroll: true });
     overlayOpened(hideLb);
   });
+  lb.addEventListener("click", function () { if (nachSchub) nachSchub(); }, true);
   $(".lb-close", lb).addEventListener("click", closeLb);
   $(".lb-prev", lb).addEventListener("click", function () { show(idx - 1, -1); });
   $(".lb-next", lb).addEventListener("click", function () { show(idx + 1, 1); });
@@ -524,9 +585,10 @@
   /* Zwei Finger auf dem Bild: stufenlos vergrößern, die Stelle zwischen den Fingern bleibt stehen */
   function finger(e) { var a = e.touches[0], b = e.touches[1]; return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1 }; }
   lb.addEventListener("touchstart", function (e) {
+    if (nachSchub) nachSchub();
     if (e.target.closest(".lb-reihe")) { t0 = null; return; }
     if (e.touches.length > 1) {
-      t0 = null; lbFig.style.removeProperty("--drag"); lbFig.style.removeProperty("--dx");
+      t0 = null; nachbarWeg(); lbFig.style.removeProperty("--drag"); lbFig.style.removeProperty("--dx");
       if (e.touches.length !== 2 || e.touches[0].target !== lbImg || e.touches[1].target !== lbImg) return;
       if (!zoom.on) { zoom.on = true; zoom.s = 1; zoom.tx = zoom.ty = 0; }
       lb.classList.add("panning"); zoomApply();
@@ -548,7 +610,10 @@
     var dy = e.touches[0].clientY - t0.y, dx = e.touches[0].clientX - t0.x;
     if (!t0.axis && Math.abs(dx) + Math.abs(dy) > 8) t0.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
     if (t0.axis === "y") lbFig.style.setProperty("--drag", (dy > 0 ? dy : rubber(dy, 60)) + "px");
-    if (t0.axis === "x") lbFig.style.setProperty("--dx", (group.length > 1 ? dx : rubber(dx, 60)) + "px");
+    if (t0.axis === "x") {
+      if (group.length > 1 && dx) nachbarHolen(dx < 0 ? 1 : -1);
+      schieb(group.length > 1 ? dx : rubber(dx, 60));
+    }
   }, { passive: true });
   lb.addEventListener("touchend", function (e) {
     if (zwei) {
@@ -567,10 +632,11 @@
       t0 = null; lbFig.style.removeProperty("--drag"); lbFig.style.removeProperty("--dx"); return;
     }
     if (zoom.on) { t0 = null; return; }
+    /* weit genug oder mit Schwung: weiter; sonst zurück */
+    if (axis === "x" && nachbar) { gleiten(dx * nachbar.seite < 0 && (Math.abs(dx) > 70 || Math.abs(dx) > 20 && Math.abs(dx) / (Date.now() - t0.t) > .3)); t0 = null; return; }
     lbFig.style.transition = "translate .3s " + EASE_OUT;
     lbFig.style.removeProperty("--drag"); lbFig.style.removeProperty("--dx");
     if (axis === "y" && dy > 110) closeLb();
-    else if (axis === "x" && Math.abs(dx) > 50 && group.length > 1) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     t0 = null;
   });
 

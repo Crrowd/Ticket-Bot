@@ -5232,3 +5232,6 @@ html.thema-kreis::view-transition-new(root) { animation: thema-kreis .52s cubic-
 @media (max-height: 520px) { .lightbox .lb-reihe { display: none; } .lightbox.mit-reihe { padding-block: 16px; } .lightbox.mit-reihe figure img { max-height: max(120px, calc(100dvh - 52px - var(--lb-text, 56px))); } }
 html.calm .lb-reihe button { transition: none; }
 @media (prefers-reduced-motion: reduce) { .lb-reihe button { transition: none; } }
+
+/* Bildansicht: das Nachbarbild beim Wischen */
+.lightbox .lb-nachbar { position: absolute; pointer-events: none; }
